@@ -99,6 +99,21 @@
 .pix-tab:hover { color: var(--fg1); }
 .pix-tab[aria-selected="true"] { color: var(--fg1); font-weight: 600; border-bottom-color: var(--zinc-900); }
 
+/* ---------- Breadcrumb (<nav class="pix-breadcrumb" aria-label="Breadcrumb"><ol class="pix-breadcrumb__list">; aria-current="page" on the last item; separators are decorative, so set aria-hidden="true") ---------- */
+.pix-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; list-style: none; min-width: 0; font: 500 13px/1.4 var(--font-sans); }
+.pix-breadcrumb__item { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--fg2); }
+.pix-breadcrumb__link, .pix-breadcrumb__current { display: inline-block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.pix-breadcrumb__link { color: var(--fg2); font-weight: 500; text-decoration: none; text-underline-offset: 3px; border-radius: 2px; transition: color var(--dur-fast) var(--ease); }
+.pix-breadcrumb__link:hover { color: var(--fg1); text-decoration: underline; }
+.pix-breadcrumb__current { max-width: 308px; color: var(--fg1); font-weight: 600; }
+.pix-breadcrumb__separator { display: inline-flex; flex-shrink: 0; color: var(--fg-muted); }
+.pix-breadcrumb__separator svg { width: 14px; height: 14px; }
+.pix-breadcrumb__more { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 5px; border: 0; border-radius: 3px; background: transparent; color: var(--fg2); font: 600 13px/1 var(--font-sans); cursor: pointer; }
+.pix-breadcrumb__more:hover { background: var(--bg-muted); color: var(--fg1); }
+.pix-breadcrumb--sm .pix-breadcrumb__list { gap: 4px 6px; font-size: 12px; }
+.pix-breadcrumb--sm .pix-breadcrumb__item { gap: 6px; }
+.pix-breadcrumb--sm .pix-breadcrumb__separator svg { width: 12px; height: 12px; }
+
 /* ---------- Avatar ---------- */
 .pix-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: var(--bg-muted); color: var(--fg2); font: 600 12px var(--font-sans); overflow: hidden; flex-shrink: 0; }
 .pix-avatar--sm { width: 24px; height: 24px; font-size: 10px; }

@@ -50,6 +50,8 @@ export const COMPONENTS = [
   ["textarea"],
   ["checkbox"],
   ["card"],
+  ["breadcrumb"],
+  ["page"],
 ];
 
 // Overlay components: also capture the first preview with its overlay open.

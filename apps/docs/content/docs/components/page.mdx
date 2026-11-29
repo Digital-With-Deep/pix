@@ -3,7 +3,7 @@ title: Page
 description: The header and content frame every screen is built on.
 ---
 
-Page gives every screen the same header shape — avatar, title, secondary line, actions, meta, and an optional full-width slot below — so a run detail, a settings screen, and a dashboard all orient a reader the same way.
+Page gives every screen the same header shape — breadcrumb, avatar, title, secondary line, actions, meta, and an optional full-width slot below — so a run detail, a settings screen, and a dashboard all orient a reader the same way.
 
 <Preview name="page-basic" />
 
@@ -16,6 +16,7 @@ Page gives every screen the same header shape — avatar, title, secondary line,
 
 ## Anatomy
 
+- `breadcrumb` — the trail above the title: a `Breadcrumb` element, its `items` array, or a `BreadcrumbProps` object. See [Breadcrumb](/docs/components/breadcrumb).
 - `avatar` — a rendered element, an `AvatarProps` object, or a plain name string resolved into an `Avatar`.
 - `title` / `secondary` — the heading and the line underneath it, such as an owner or a timestamp.
 - `actions` — a right-aligned row that wraps under the title on narrow viewports.
@@ -25,6 +26,8 @@ Page gives every screen the same header shape — avatar, title, secondary line,
 - `sticky` — pins the header while the page content scrolls.
 
 <Preview title="WITH META AND TABS" name="page-tabs" />
+
+<Preview title="WITH A BREADCRUMB" name="page-breadcrumb" />
 
 ## Accessibility
 

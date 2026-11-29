@@ -1,7 +1,10 @@
 import type React from "react";
 import type { AvatarProps } from "../Avatar/Avatar";
+import type { BreadcrumbItem, BreadcrumbProps } from "../Breadcrumb/Breadcrumb";
 
 export interface PageProps {
+  /** Trail above the title: a `Breadcrumb` element, its `items` array, or a `BreadcrumbProps` object. */
+  breadcrumb?: React.ReactNode | BreadcrumbItem[] | BreadcrumbProps;
   /** Avatar element, `AvatarProps` object, or a name string. */
   avatar?: React.ReactNode | AvatarProps | string;
   title?: React.ReactNode;

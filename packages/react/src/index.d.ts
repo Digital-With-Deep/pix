@@ -7,6 +7,7 @@ export * from "./components/AuditLog/AuditLog";
 export * from "./components/AutonomySetting/AutonomySetting";
 export * from "./components/Avatar/Avatar";
 export * from "./components/Badge/Badge";
+export * from "./components/Breadcrumb/Breadcrumb";
 export * from "./components/BarChart/BarChart";
 export * from "./components/Button/Button";
 export * from "./components/Callout/Callout";

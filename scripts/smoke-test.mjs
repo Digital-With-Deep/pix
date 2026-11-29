@@ -28,6 +28,7 @@ const props = {
   MultiSelect: { options: [{ value: "a", label: "A" }] },
   RadioGroup: { options: [{ value: "a", label: "A" }] },
   Menu: { trigger: React.createElement("button", null, "open"), items: [{ label: "x" }] },
+  Breadcrumb: { items: [{ label: "Home", href: "/" }, { label: "Here" }] },
 };
 let rendered = 0, crashed = [];
 for (const n of names) {
@@ -36,6 +37,15 @@ for (const n of names) {
 }
 ok(rendered >= names.length - crashed.length, `react: ${rendered}/${names.length} render on the server with minimal props`);
 if (crashed.length) console.log("   needs required props (expected for data-driven components):\n   - " + crashed.join("\n   - "));
+
+const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
+const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));
+ok(/<nav[^>]*aria-label="Breadcrumb"/.test(crumbs) && /<ol/.test(crumbs) && (crumbs.match(/aria-current="page"/g) || []).length === 1 && />Run</.test(crumbs),
+  "react: Breadcrumb is a labelled nav around an ordered list, with aria-current on the last item only");
+ok(/aria-label="Show 2 more levels"/.test(crumbs) && !/>Evals</.test(crumbs) && !/>Suite</.test(crumbs) && />Case</.test(crumbs),
+  "react: Breadcrumb collapses the middle of a long trail behind an expand button");
+const pageCrumbs = renderToString(React.createElement(pixEsm.Page, { title: "Run", breadcrumb: [{ label: "Runs", href: "/runs" }, { label: "Run" }] }));
+ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page renders its breadcrumb above the title");
 ok(renderToString(React.createElement(pixEsm.Button, { variant: "filled" }, "Run")).includes("Run"), "react: Button renders its label");
 {
   const md = renderToString(React.createElement(pixEsm.Markdown, { text: "A **bold** and *soft* [link](#x) with `code`.\n\n- one **two**" }));
