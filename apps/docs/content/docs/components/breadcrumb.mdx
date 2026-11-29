@@ -1,0 +1,90 @@
+---
+title: Breadcrumb
+description: The trail from the top level down to the page someone is on.
+---
+
+Breadcrumb shows where a screen sits in the hierarchy above it, and lets people step back up
+one level or several in a single click. The last item is the current page; every item before
+it is a link.
+
+<Preview title="FOUR LEVELS DEEP" name="breadcrumb-overview" />
+
+## When to use
+
+- On any screen two or more levels below the top of the app: a run inside an agent, a case
+  inside a suite, a version inside a model.
+- Put it above the page title. `Page` takes a `breadcrumb` prop that places it for you.
+- Not for steps in a flow someone moves through in order; use `Stepper` for that.
+- Not as the only way to navigate. It mirrors the hierarchy; the sidebar or tabs still own
+  moving between siblings.
+
+## Long trails
+
+Set `maxItems` and the middle of the trail collapses into an expand button once the trail is
+longer than that. `itemsBeforeCollapse` (default 1) and `itemsAfterCollapse` (default 2) set
+how many levels stay visible on each side. Pressing the button reveals every level and moves
+focus to the first one it revealed.
+
+Labels longer than `itemMaxWidth` (default 220px) truncate with an ellipsis and show in full on
+hover, so one long name never pushes the trail onto three lines.
+
+<Preview title="COLLAPSED AFTER FOUR LEVELS" name="breadcrumb-collapsed" />
+
+## Separator and size
+
+The chevron is the default separator. Pass `separator="slash"` for a path-like trail, or any
+node of your own. `size="sm"` drops the text to 12px for dense panel headers. Set `mono` on an
+item whose label is an identifier, such as a run ID or a model name.
+
+<Preview title="SLASH, SMALL, MONOSPACE IDS" name="breadcrumb-slash" />
+
+## In a page header
+
+Pass the items straight to `Page` and the trail renders above the title, inside the header's
+padding. See [Page](/docs/components/page).
+
+<Preview title="PAGE WITH A BREADCRUMB" name="page-breadcrumb" />
+
+## Routing
+
+Items with an `href` render as `<a>`. Pass `linkAs` to use your router's link instead, such as
+Next.js `Link`; it receives `href`, `onClick`, `title` and `style`. An item with `onClick` and
+no `href` renders as a button.
+
+## Loading
+
+Pass `loading` while the trail is still being resolved. It renders one placeholder bar per
+item, up to four, in the same height as the trail.
+
+<Preview title="LOADING" name="breadcrumb-loading" />
+
+## Accessibility
+
+- Renders a `nav` landmark named "Breadcrumb" (change it with `label`) around an ordered list,
+  so screen readers announce how many levels there are.
+- The current page carries `aria-current="page"` and is plain text, not a link to itself.
+- Separators and icons are hidden from assistive tech; only the labels are read.
+- The expand button has an accessible name ("Show 3 more levels", or `expandLabel`) and is
+  reachable with the keyboard. Links and buttons use the global focus ring.
+- Text uses `fg2` for ancestors and `fg1` for the current page, both 4.5:1 or better on every
+  surface in light and dark.
+
+## Plain HTML
+
+`@pix-ui/css` ships the same look as classes:
+
+```html
+<nav class="pix-breadcrumb" aria-label="Breadcrumb">
+  <ol class="pix-breadcrumb__list">
+    <li class="pix-breadcrumb__item"><a class="pix-breadcrumb__link" href="/agents">Agents</a></li>
+    <li class="pix-breadcrumb__item">
+      <span class="pix-breadcrumb__separator" aria-hidden="true">/</span>
+      <span class="pix-breadcrumb__current" aria-current="page">Support agent</span>
+    </li>
+  </ol>
+</nav>
+```
+
+## Props
+
+<PropsTable component="Breadcrumb" />

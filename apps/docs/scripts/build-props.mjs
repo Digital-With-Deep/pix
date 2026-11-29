@@ -27,7 +27,7 @@ export const COMPONENTS = [
   // Inputs
   "MultiSelect", "RadioGroup", "Slider", "DateField", "Switch", "SearchField", "SavedSearch", "FormActions", "ProviderConfig", "Menu", "Sidebar",
   // Feedback, content and onboarding
-  "EmptyState", "Skeleton", "Disclosure", "LicenseBanner", "GettingStarted", "NextSteps", "PlanCard", "Stepper", "Page",
+  "EmptyState", "Skeleton", "Disclosure", "LicenseBanner", "GettingStarted", "NextSteps", "PlanCard", "Stepper", "Page", "Breadcrumb",
   // Basics pack
   "Card", "Checkbox", "Dialog", "Popover", "TextField", "Textarea", "Tooltip", "Toast",
   // Multi-export directories

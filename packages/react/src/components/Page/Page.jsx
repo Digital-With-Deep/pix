@@ -1,13 +1,20 @@
 import * as React from "react";
 import { Avatar } from "../Avatar/Avatar.jsx";
+import { Breadcrumb } from "../Breadcrumb/Breadcrumb.jsx";
 const pageFont = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 
-export function Page({ avatar, title, secondary, actions, meta, below, maxWidth = 1200, padding = 24, sticky = false, children, style }) {
+export function Page({ breadcrumb, avatar, title, secondary, actions, meta, below, maxWidth = 1200, padding = 24, sticky = false, children, style }) {
   const h = React.createElement;
   const av = avatar
     ? React.isValidElement(avatar)
       ? avatar
       : h(Avatar, typeof avatar === "string" ? { name: avatar } : avatar)
+    : null;
+  // An items array or BreadcrumbProps object becomes a Breadcrumb; any other element renders as given.
+  const crumbs = breadcrumb
+    ? React.isValidElement(breadcrumb)
+      ? breadcrumb
+      : h(Breadcrumb, Array.isArray(breadcrumb) ? { items: breadcrumb } : breadcrumb)
     : null;
   return h("div", { style: { fontFamily: pageFont, background: "var(--bg, #fafafa)", color: "var(--fg1, #18181b)", minHeight: "100%", ...style } },
     h("header", {
@@ -18,7 +25,8 @@ export function Page({ avatar, title, secondary, actions, meta, below, maxWidth 
         zIndex: sticky ? 10 : undefined,
       },
     },
-      h("div", { style: { maxWidth, margin: "0 auto", padding: padding + "px " + padding + "px " + (below ? padding * 0.75 : padding) + "px" } },
+      h("div", { style: { maxWidth, margin: "0 auto", padding: (crumbs ? padding * 0.75 : padding) + "px " + padding + "px " + (below ? padding * 0.75 : padding) + "px" } },
+        crumbs && h("div", { style: { marginBottom: 12, minWidth: 0 } }, crumbs),
         h("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, minWidth: 0 } },
           h("div", { style: { display: "flex", alignItems: "flex-start", gap: 12, minWidth: 0, flex: "1 1 260px" } },
             av,
