@@ -40,6 +40,16 @@ export const blockTarget = (slug) => `components/pix/blocks/${slug}.tsx`;
 export const blockSourcePath = (slug) => `apps/docs/app/(home)/blocks/preview/${slug}/page.tsx`;
 
 /**
+ * A block's kind written to sit mid-sentence: the first letter drops to
+ * lowercase unless the first word is an acronym, so "Supply chain command
+ * center" reads "supply chain command center" and "LLM observability" stays.
+ */
+export function blockKindInline(kind) {
+  const first = kind.split(" ")[0];
+  return first.length > 1 && first === first.toUpperCase() ? kind : kind.charAt(0).toLowerCase() + kind.slice(1);
+}
+
+/**
  * The block's page source as a user gets it: the docs-only ThemedShell wrapper
  * (which applies the /themes designer's saved theme) is removed, so the file
  * depends on nothing but React and @pix-ui/react.
@@ -70,7 +80,7 @@ export function blockHandoff(block) {
   const target = blockTarget(block.slug);
   const shadcn = `npx shadcn@latest add ${url}`;
   const prompt = [
-    `Add the PIX ${block.title} block (${block.kind.toLowerCase()}) to this project as a new page.`,
+    `Add the PIX ${block.title} block (${blockKindInline(block.kind)}) to this project as a new page.`,
     `Run ${shadcn} to install it; that adds @pix-ui/react and writes ${target}.`,
     `If this project does not use shadcn, fetch ${url} instead, install @pix-ui/react, and write each entry of files[] to its target path.`,
     `Import "@pix-ui/react/styles.css" once at the app root, then render the default export of ${target} on a new route that fits this app.`,

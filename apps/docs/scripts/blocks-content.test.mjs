@@ -64,3 +64,11 @@ test("each block is a registry item named block-<slug> with one standalone file"
   assert.ok(!lynx.files[0].content.includes("ThemedShell"));
   assert.equal(index.items[0].files[0].content, undefined);
 });
+
+test("a block's kind keeps its acronyms when it sits mid-sentence", async () => {
+  const { blockKindInline } = await import("./blocks-content.mjs");
+  assert.equal(blockKindInline("Supply chain command center"), "supply chain command center");
+  assert.equal(blockKindInline("LLM observability"), "LLM observability");
+  assert.equal(blockKindInline("AI chat assistant"), "AI chat assistant");
+  assert.equal(blockKindInline("RAG knowledge assistant"), "RAG knowledge assistant");
+});

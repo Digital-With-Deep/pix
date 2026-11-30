@@ -11,7 +11,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { docsRoot, readComponentPages, readTsxExamples, sentenceCase, siteUrl } from "./docs-content.mjs";
-import { BLOCKS, blockRegistryName, blockSourcePath, blockTarget, readBlockSource, standaloneBlockSource } from "./blocks-content.mjs";
+import { BLOCKS, blockKindInline, blockRegistryName, blockSourcePath, blockTarget, readBlockSource, standaloneBlockSource } from "./blocks-content.mjs";
 
 export const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 export const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
@@ -74,7 +74,7 @@ export function buildBlockItem(block, source) {
     $schema: ITEM_SCHEMA,
     name: blockRegistryName(block.slug),
     type: "registry:block",
-    title: `${block.title} block: ${block.kind.toLowerCase()}`,
+    title: `${block.title} block: ${blockKindInline(block.kind)}`,
     description: block.blurb,
     dependencies: ["@pix-ui/react"],
     categories: ["blocks"],
