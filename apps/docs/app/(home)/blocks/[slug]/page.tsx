@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<'/blocks/[slug]'>):
   const { slug } = await params;
   const block = blocks.find((b) => b.slug === slug);
   if (!block) return {};
-  const title = `${block.title}: ${block.kind.toLowerCase()} — PIX blocks`;
+  const title = `${block.title}: ${block.kindInline} — PIX blocks`;
   return {
     title,
     description: block.blurb,

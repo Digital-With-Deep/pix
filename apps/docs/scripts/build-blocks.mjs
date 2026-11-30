@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHighlighter } from "shiki";
-import { BLOCKS, blockHandoff, blockPreviewPath, blockSourcePath, blockTarget, readBlockSource, standaloneBlockSource } from "./blocks-content.mjs";
+import { BLOCKS, blockHandoff, blockPreviewPath, blockSourcePath, blockTarget, readBlockSource, standaloneBlockSource, blockKindInline } from "./blocks-content.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, "..", "registry", "__generated__");
@@ -27,6 +27,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       source,
       highlighted,
       target: blockTarget(b.slug),
+      kindInline: blockKindInline(b.kind),
       previewPath: blockPreviewPath(b.slug),
       sourcePath: blockSourcePath(b.slug),
       handoff: blockHandoff(b),
