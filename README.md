@@ -105,7 +105,7 @@ Minimal per-framework starters, each installing PIX from npm:
 
 ## Layouts
 
-Full screens built only from PIX components, ready to copy as a starting point. Preview each one at any width and read its source on the **[Blocks](https://pixui.digitalwithdeep.com/blocks/)** page; the source lives in [`apps/docs/app/(home)/blocks`](apps/docs/app/(home)/blocks).
+Full screens built only from PIX components, ready to copy as a starting point. Preview each one at any width and read its source on the **[Blocks](https://pixui.digitalwithdeep.com/blocks/)** page; the source lives in [`apps/docs/app/(home)/blocks/preview`](apps/docs/app/(home)/blocks/preview). Each block also has a **Use this template** button that hands it to Claude Code, Codex or Cursor with a ready prompt, or installs it with `npx shadcn@latest add https://pixui.digitalwithdeep.com/r/block-<name>.json`.
 
 <a href="https://pixui.digitalwithdeep.com/blocks/helm/">
 <picture>

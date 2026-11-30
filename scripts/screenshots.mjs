@@ -20,7 +20,8 @@
 //   <component>--<variant>--<theme>.png   e.g. approval-card--pending--light.png
 // where <variant> is the example name without the component prefix.
 // Dialog, Popover and Tooltip also get an `--open` shot with the overlay shown.
-// Blocks: a full-page screenshot of /blocks/<slug>/, named
+// Blocks: a full-page screenshot of the full-screen demo at
+// /blocks/preview/<slug>/, named
 //   block--<slug>--<theme>.png
 import { createServer } from "node:http";
 import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -273,7 +274,7 @@ async function captureComponent(page, origin, slug, keep, theme, outDir, log) {
 
 async function captureBlock(page, origin, slug, theme, outDir) {
   const file = blockFile(slug, theme);
-  await openPage(page, `${origin}/blocks/${slug}/`, theme);
+  await openPage(page, `${origin}/blocks/preview/${slug}/`, theme);
   await settle(page, 1500); // let streamed demo text finish
   await page.screenshot({ path: join(outDir, file), fullPage: true, animations: "disabled" });
   return file;

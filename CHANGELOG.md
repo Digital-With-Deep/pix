@@ -73,6 +73,14 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
   `AIResponse`, with Stop and Regenerate. The first answer has numbered `InlineCitation` markers
   that highlight the matching row in a `SourcePanel`, where each source is checked once the answer
   lands. Follow-ups are asked in `PromptInput` or picked from suggestions.
+- **Blocks page**: it opens on **Lynx**, and every block has its own link, such as
+  [/blocks/lynx/](https://pixui.digitalwithdeep.com/blocks/lynx/), that selects its tab and
+  survives a refresh. The full-screen demos moved to `/blocks/preview/<name>/`.
+- **Use this template** on each block hands it to a coding agent: copy a prompt for Claude Code,
+  Codex, Cursor or any agent, copy a `claude` or `codex` command that starts the agent with that
+  prompt, open it in Cursor, or copy `npx shadcn@latest add .../r/block-<name>.json`. Every block
+  is now a registry item, `block-<name>`, holding the screen as one file that imports only React
+  and `@pix-ui/react`; the Code tab shows that same file.
 
 ### Fixed
 

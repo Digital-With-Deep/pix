@@ -5,11 +5,13 @@
 //
 // PIX ships as a package whose components import each other, so the registry
 // never copies component source: each item is one example file plus a
-// dependency on @pix-ui/react. The output is generated (gitignored) and served
-// as static files by the docs export.
+// dependency on @pix-ui/react. Each block on /blocks is an item too, named
+// block-<slug>, holding the whole screen as one file. The output is generated
+// (gitignored) and served as static files by the docs export.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { docsRoot, readComponentPages, readTsxExamples, sentenceCase, siteUrl } from "./docs-content.mjs";
+import { BLOCKS, blockRegistryName, blockSourcePath, blockTarget, readBlockSource, standaloneBlockSource } from "./blocks-content.mjs";
 
 export const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 export const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
@@ -61,15 +63,50 @@ export function buildRegistryItem(example, ref) {
   };
 }
 
-export function buildRegistry(examples, pages) {
+/**
+ * A whole block (a full screen from /blocks) as one registry item: the block's
+ * page source without the docs-only theme wrapper, written to
+ * components/pix/blocks/<slug>.tsx. `source` is the block's page.tsx as it is
+ * in the docs app.
+ */
+export function buildBlockItem(block, source) {
+  return {
+    $schema: ITEM_SCHEMA,
+    name: blockRegistryName(block.slug),
+    type: "registry:block",
+    title: `${block.title} block: ${block.kind.toLowerCase()}`,
+    description: block.blurb,
+    dependencies: ["@pix-ui/react"],
+    categories: ["blocks"],
+    docs: INSTALL_NOTE + " Render the default export on a route of its own; it fills the viewport.",
+    files: [
+      {
+        path: blockSourcePath(block.slug),
+        type: "registry:component",
+        content: standaloneBlockSource(source),
+        target: blockTarget(block.slug),
+      },
+    ],
+  };
+}
+
+export function buildRegistry(examples, pages, blocks = []) {
   const byExample = indexPagesByExample(pages);
   const seen = new Set();
+  const claim = (name) => {
+    if (seen.has(name)) throw new Error(`duplicate registry item: ${name}`);
+    if (name === "registry") throw new Error("an example named \"registry\" would overwrite registry.json");
+    seen.add(name);
+  };
   const items = examples.map((e) => {
-    if (seen.has(e.name)) throw new Error(`duplicate registry item: ${e.name}`);
-    if (e.name === "registry") throw new Error("an example named \"registry\" would overwrite registry.json");
-    seen.add(e.name);
+    claim(e.name);
     return buildRegistryItem(e, byExample.get(e.name));
   });
+  for (const { block, source } of blocks) {
+    const item = buildBlockItem(block, source);
+    claim(item.name);
+    items.push(item);
+  }
   const index = {
     $schema: REGISTRY_SCHEMA,
     name: "pix",
@@ -84,10 +121,11 @@ export function buildRegistry(examples, pages) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const outDir = join(docsRoot, "public", "r");
-  const { items, index } = buildRegistry(readTsxExamples(), readComponentPages());
+  const blocks = BLOCKS.map((block) => ({ block, source: readBlockSource(block.slug) }));
+  const { items, index } = buildRegistry(readTsxExamples(), readComponentPages(), blocks);
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
   for (const item of items) writeFileSync(join(outDir, `${item.name}.json`), JSON.stringify(item, null, 2) + "\n");
   writeFileSync(join(outDir, "registry.json"), JSON.stringify(index, null, 2) + "\n");
-  console.log(`@pix-ui/docs: shadcn registry → ${items.length} items in public/r`);
+  console.log(`@pix-ui/docs: shadcn registry → ${items.length} items in public/r (${blocks.length} blocks)`);
 }
