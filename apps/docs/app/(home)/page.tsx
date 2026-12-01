@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   AIResponse, Button, Callout, MetricCard, DataTable, PromptInput, Badge,
   ThinkingTrace, BarChart, RateBars, CoverageMatrix, Tabs, Alert, Switch, Select,
-  AvatarGroup, UsageMeter, InferenceChain,
+  AvatarGroup, UsageMeter, InferenceChain, ExecutionSteps, type ExecutionStep,
 } from '@pix-ui/react';
 
 const ink = 'var(--fg1, #1c1917)';
@@ -48,6 +48,39 @@ function AnimatedResponse() {
   );
 }
 
+const RUN: { label: string; detail?: string; ms: number }[] = [
+  { label: 'Pull open invoices from the ERP', detail: '214 found', ms: 1100 },
+  { label: 'Match each invoice to its purchase order', ms: 1500 },
+  { label: 'Flag price differences over 2%', detail: '9 invoices', ms: 1300 },
+  { label: 'Check the flagged invoices against supplier contracts', ms: 1700 },
+  { label: 'Draft credit requests for the 2 overcharges', ms: 1400 },
+  { label: 'Log each request in the audit trail', ms: 1000 },
+];
+
+// Loops a simulated agent run so the newest component is seen working. With reduced motion it
+// shows the run part-way through and stays still.
+function LiveExecution() {
+  const [at, setAt] = React.useState(0);
+  React.useEffect(() => {
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (still && at === 4) return;
+    const done = at >= RUN.length;
+    const t = setTimeout(() => setAt(still ? 4 : done ? 0 : at + 1), still ? 0 : done ? 3200 : RUN[at].ms);
+    return () => clearTimeout(t);
+  }, [at]);
+  const steps: ExecutionStep[] = RUN.map((s, i) => ({
+    id: String(i), label: s.label, detail: i < at ? s.detail : undefined,
+    status: i < at ? 'done' : i === at ? 'running' : 'pending',
+  }));
+  return <ExecutionSteps steps={steps} />;
+}
+
+const RECENT = [
+  { name: 'Breadcrumb', href: '/docs/components/breadcrumb', note: 'The trail above a page title, with collapse for long paths.' },
+  { name: 'MessageActions', href: '/docs/components/message-actions', note: 'Copy, regenerate and feedback under an agent message.' },
+  { name: 'Slider and DateField', href: '/docs/components/slider', note: 'New form inputs, also rendered for A2UI catalogs.' },
+];
+
 function FormCard() {
   const [on, setOn] = React.useState(true);
   const [model, setModel] = React.useState('gpt-5.2');
@@ -76,8 +109,8 @@ export default function HomePage() {
     <main style={{ color: ink }}>
       {/* Hero — monochrome */}
       <section className="mx-auto w-full max-w-5xl px-6" style={{ paddingTop: 72, paddingBottom: 48, textAlign: 'center' }}>
-        <Link href="/themes" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
-          New: theme designer <span aria-hidden>→</span>
+        <Link href="#whats-new" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
+          New: ExecutionSteps <span aria-hidden>→</span>
         </Link>
         <h1 style={{ font: '700 clamp(36px, 6vw, 60px)/1.03 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.03em', margin: '0 auto', maxWidth: 820 }}>
           The foundation for AI product interfaces.
@@ -93,6 +126,39 @@ export default function HomePage() {
         </div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 20, padding: '8px 14px', borderRadius: 8, border: `1px solid ${line}`, background: 'var(--surface-alt, #fafaf9)', font: `13px ${mono}`, color: ink }}>
           <span style={{ color: faint }}>$</span> npm i @pix-ui/react
+        </div>
+      </section>
+
+      {/* What's new — the latest component, live, and the other recent additions */}
+      <section id="whats-new" aria-labelledby="whats-new-title" className="mx-auto w-full max-w-6xl px-6" style={{ paddingBottom: 56 }}>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center" style={{ border: `1px solid ${line}`, borderRadius: 12, background: 'var(--surface-alt, #fafaf9)', padding: 'clamp(20px, 3vw, 32px)' }}>
+          <div style={{ minWidth: 0 }}>
+            <LiveExecution />
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <Badge tone="success" dot>New</Badge>
+            <h2 id="whats-new-title" style={{ font: '700 26px/1.2 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.01em', margin: '12px 0 8px' }}>
+              ExecutionSteps: watch an agent work.
+            </h2>
+            <p style={{ color: muted, lineHeight: 1.6, margin: 0 }}>
+              A collapsible checklist of the steps an agent is running, headed by how many are done.
+              The running step spins, finished steps check off and the count ticks up, with reduced
+              motion respected and progress announced to screen readers.
+            </p>
+            <div className="flex flex-wrap gap-3" style={{ marginTop: 16 }}>
+              <Button variant="primary" size="sm" onClick={() => router.push('/docs/components/execution-steps')}>See ExecutionSteps</Button>
+              <Button variant="outline" size="sm" onClick={() => router.push('/docs/changelog')}>Changelog</Button>
+            </div>
+            <h3 style={{ font: '600 14px var(--font-sans, ui-sans-serif, system-ui)', margin: '24px 0 8px' }}>Also new</h3>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
+              {RECENT.map((r) => (
+                <li key={r.name} style={{ fontSize: 14, lineHeight: 1.5, color: muted }}>
+                  <Link href={r.href} style={{ color: ink, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>{r.name}</Link>{' '}
+                  {r.note}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
