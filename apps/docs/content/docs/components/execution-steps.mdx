@@ -1,0 +1,112 @@
+---
+title: ExecutionSteps
+description: A collapsible checklist of the steps an agent is running, headed by how many are done.
+---
+
+ExecutionSteps shows an agent's work as it happens: a header that counts the finished steps, and
+a list where each step is done, running or still to come. The header collapses the list, so a
+long run can sit in a chat thread without taking it over.
+
+<Preview title="9 OF 11 STEPS DONE" name="execution-steps-overview" />
+
+## When to use
+
+- Under an agent's message while it works through a task, so people can see where it is and
+  what is left.
+- When the steps are plain-language tasks ("Match each invoice to its purchase order"), not tool
+  calls. For the literal tool calls behind a run, use `ExecutionTrace`; for one call, `ToolCall`.
+- Prefer `PlanView` when people should approve the plan before anything runs. ExecutionSteps has
+  no actions; it reports progress.
+
+## Live progress
+
+Pass new `steps` as the agent moves on. Each change is animated:
+
+- The running step has a spinning ring and bold text.
+- When a step finishes, its check pops in and its text settles to the secondary colour.
+- The done count in the header ticks up.
+- Steps appended to the list fade in. Give every step a stable `id` so only rows that changed
+  animate.
+- Opening and closing the list slides its height and turns the chevron.
+
+Nothing animates on the first render, only on changes, so a finished run loads still.
+
+<Preview title="LIVE, SIMULATED RUN" name="execution-steps-live" />
+
+## Results
+
+`detail` is the result of a step. It reads after the label and a colon, like "Flag price
+differences over 2%: 9 invoices", and wraps with it. Labels wrap too; nothing truncates while
+the list is open.
+
+## Collapsed
+
+`defaultOpen={false}` starts with the list closed. While closed, the header keeps the running
+step in view under the count, with a small spinner; turn that off with
+`showCurrentWhenCollapsed={false}`. Use `open` and `onOpenChange` to control it yourself, for
+example to close the list once the run finishes. `meta` puts a monospace readout, such as the
+elapsed time, at the right of the header.
+
+<Preview title="COLLAPSED WHILE RUNNING" name="execution-steps-collapsed" />
+
+## Failed and skipped steps
+
+A `failed` step has a filled claim-red mark and says "Failed" in words, and the header adds the
+failed count in the same colour. A `skipped` step keeps a dashed mark and is struck through.
+
+<Preview title="STOPPED AT A FAILED STEP" name="execution-steps-failed" />
+
+## Loading
+
+Pass `loading` while the steps are still being planned. It renders one placeholder row per step,
+four by default, in the same footprint.
+
+<Preview title="LOADING" name="execution-steps-loading" />
+
+## Accessibility
+
+- The header is a `button` with `aria-expanded` and `aria-controls`, reachable with the keyboard
+  and using the focus ring. A closed list is hidden from assistive tech and the tab order.
+- Steps are an ordered list named "Steps" (change it with `label`). The running step carries
+  `aria-current="step"`, and every step has its status in words for screen readers, not only
+  as an icon.
+- A polite live region announces the running step ("Step 10 of 11: Send the 2 credit
+  requests"), a failure, and "All 11 steps done" at the end.
+- Text is `fg1` for the running and failed steps and `fg2` for the rest, 4.5:1 or better on
+  every surface in light and dark. The pending mark uses `border-field`, 3:1 or better.
+- With reduced motion on, nothing spins, pops, slides or fades; the states still read from
+  their marks and words.
+
+## Plain HTML
+
+`@pix-ui/css` ships the same look on a native `details` element, so it opens and closes without
+any script:
+
+```html
+<details class="pix-execution" open>
+  <summary class="pix-execution__summary">2 of 3 steps done</summary>
+  <ol class="pix-execution__list" aria-label="Steps">
+    <li class="pix-execution__step" data-status="done">
+      <span class="pix-execution__icon" aria-hidden="true"></span>Read the ticket
+      <span class="pix-execution__status">(Done)</span>
+    </li>
+    <li class="pix-execution__step" data-status="running" aria-current="step">
+      <span class="pix-execution__icon" aria-hidden="true"></span>Draft a reply
+      <span class="pix-execution__status">(In progress)</span>
+    </li>
+    <li class="pix-execution__step" data-status="pending">
+      <span class="pix-execution__icon" aria-hidden="true"></span>Queue it for review
+      <span class="pix-execution__status">(Not started)</span>
+    </li>
+  </ol>
+</details>
+```
+
+## React Native
+
+Not in `@pix-ui/react-native` yet. It is planned to follow with the same props, once the web
+version has settled.
+
+## Props
+
+<PropsTable component="ExecutionSteps" />

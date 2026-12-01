@@ -38,6 +38,7 @@ export const COMPONENTS = [
   ["markdown"],
   ["ai-response", ["ai-response-streaming"]],
   ["plan-view"],
+  ["execution-steps", ["execution-steps-overview", "execution-steps-collapsed", "execution-steps-failed", "execution-steps-loading"]],
   ["inline-citation"],
   ["source-panel"],
   ["confidence-badge"],

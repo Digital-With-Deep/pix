@@ -22,6 +22,7 @@ export * from "./components/DateField/DateField.jsx";
 export * from "./components/Dialog/Dialog.jsx";
 export * from "./components/Disclosure/Disclosure.jsx";
 export * from "./components/EmptyState/EmptyState.jsx";
+export * from "./components/ExecutionSteps/ExecutionSteps.jsx";
 export * from "./components/ExecutionTrace/ExecutionTrace.jsx";
 export * from "./components/FingerprintDiff/FingerprintDiff.jsx";
 export * from "./components/FormActions/FormActions.jsx";
