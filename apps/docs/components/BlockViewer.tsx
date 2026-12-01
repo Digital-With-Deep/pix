@@ -1,15 +1,14 @@
 'use client';
 import * as React from 'react';
 import Link from 'next/link';
-import blocks from '../registry/__generated__/blocks.json';
 import { CodeBlock } from './CodeBlock';
 
 type Handoff = { registryUrl: string; shadcn: string; prompt: string; claude: string; codex: string; cursor: string };
-type Block = {
-  slug: string; title: string; kind: string; blurb: string; parts: string[]; source: string; highlighted: string;
+export type Block = {
+  slug: string; title: string; kind: string; blurb: string; parts: string[]; source: string; codePath: string;
   target: string; previewPath: string; sourcePath: string; handoff: Handoff;
 };
-const BLOCKS = blocks as Block[];
+export type BlockTab = { slug: string; title: string };
 
 const faint = 'var(--fg3, #78716c)';
 const muted = 'var(--fg2, #52525b)';
@@ -188,12 +187,32 @@ function UseTemplate({ block }: { block: Block }) {
   );
 }
 
-export function BlockViewer({ slug: slugProp }: { slug?: string }) {
-  const slug = slugProp ?? BLOCKS[0].slug;
+// Fetch a block's Shiki-highlighted HTML the first time its Code tab opens.
+// Until it arrives (or if it fails) CodeBlock shows the plain source.
+const codeCache = new Map<string, string>();
+function useHighlightedCode(path: string | null) {
+  const [, setLoaded] = React.useState(0);
+  React.useEffect(() => {
+    if (!path || codeCache.has(path)) return;
+    const ctrl = new AbortController();
+    fetch(path, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((text) => { codeCache.set(path, text); setLoaded((n) => n + 1); })
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [path]);
+  return path ? codeCache.get(path) : undefined;
+}
+
+// `tabs` lists every block; `block` is the selected one. The page passes only
+// the selected block's source and highlighted code, so the browser never
+// downloads all fifteen blocks' code to show one.
+export function BlockViewer({ tabs, block }: { tabs: BlockTab[]; block: Block }) {
+  const slug = block.slug;
   const [tab, setTab] = React.useState<'preview' | 'code'>('preview');
+  const highlighted = useHighlightedCode(tab === 'code' ? block.codePath : null);
   const [viewport, setViewport] = React.useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [nonce, setNonce] = React.useState(0);
-  const block = BLOCKS.find((b) => b.slug === slug) ?? BLOCKS[0];
   const vp = VIEWPORTS.find((v) => v.id === viewport) ?? VIEWPORTS[0];
   const src = block.previewPath;
 
@@ -208,7 +227,7 @@ export function BlockViewer({ slug: slugProp }: { slug?: string }) {
     <div>
       {/* Block selector: each tab is a link to /blocks/<slug>/, so a block can be bookmarked and shared */}
       <nav aria-label="Blocks" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 20, borderBottom: `1px solid ${line}` }}>
-        {BLOCKS.map((b) => (
+        {tabs.map((b) => (
           <Link key={b.slug} href={`/blocks/${b.slug}/`} scroll={false} aria-current={slug === b.slug ? 'page' : undefined}
             style={{ font: `500 14px var(--font-sans, ui-sans-serif, system-ui)`, padding: '8px 4px', marginBottom: -1, borderBottom: `2px solid ${slug === b.slug ? ink : 'transparent'}`, color: slug === b.slug ? ink : faint, textDecoration: 'none', marginRight: 16 }}>
             {b.title}
@@ -255,7 +274,7 @@ export function BlockViewer({ slug: slugProp }: { slug?: string }) {
         </div>
       ) : (
         <div style={{ maxHeight: PREVIEW_H, overflow: 'auto', borderRadius: 12, border: `1px solid ${line}` }}>
-          <CodeBlock code={block.source} highlighted={block.highlighted} filename={block.target} embedded />
+          <CodeBlock code={block.source} highlighted={highlighted} filename={block.target} embedded />
         </div>
       )}
 

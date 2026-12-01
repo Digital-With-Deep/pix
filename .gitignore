@@ -32,6 +32,7 @@ apps/docs/out/
 apps/docs/.source/
 apps/docs/registry/__generated__/
 apps/docs/public/r/
+apps/docs/public/code/
 apps/docs/next-env.d.ts
 *.tsbuildinfo
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRegistrySource, collectExamples } from "./build-registry.mjs";
+import { buildRegistrySource, clientWrapperSource, collectExamples } from "./build-registry.mjs";
 
 test("collects tsx and css examples with unique keys", () => {
   const entries = collectExamples();
@@ -25,4 +25,10 @@ test("duplicate names fail loudly", () => {
     ]),
     /duplicate registry name: dup/,
   );
+});
+
+test("each tsx example gets a use-client wrapper, so pages ship only the examples they show", () => {
+  const src = clientWrapperSource({ name: "button-variants" });
+  assert.match(src, /^"use client";/);
+  assert.match(src, /import Example from "\.\.\/\.\.\/examples\/button-variants";/);
 });

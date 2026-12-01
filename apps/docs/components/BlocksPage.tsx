@@ -1,4 +1,12 @@
-import { BlockViewer } from '@/components/BlockViewer';
+import blocks from '@/registry/__generated__/blocks.json';
+import { BlockViewer, type Block } from '@/components/BlockViewer';
+
+const BLOCKS = blocks as (Block & { highlighted: string })[];
+
+// The highlighted code is fetched by the Code tab when opened, not inlined.
+function withoutHighlighted({ highlighted: _highlighted, ...block }: Block & { highlighted: string }): Block {
+  return block;
+}
 
 const faint = 'var(--fg3, #78716c)';
 const muted = 'var(--fg2, #52525b)';
@@ -17,7 +25,10 @@ export function BlocksPage({ slug }: { slug?: string }) {
         Full product UIs assembled entirely from PIX components — no custom one-offs. Preview each at
         any size, read the source, and pull it into your app or coding agent.
       </p>
-      <BlockViewer slug={slug} />
+      <BlockViewer
+        tabs={BLOCKS.map((b) => ({ slug: b.slug, title: b.title }))}
+        block={withoutHighlighted(BLOCKS.find((b) => b.slug === slug) ?? BLOCKS[0])}
+      />
     </main>
   );
 }
