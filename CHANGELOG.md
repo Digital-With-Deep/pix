@@ -58,6 +58,11 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
 - The screenshot workflow also checks every live example on the component pages for form
   controls and buttons without an accessible name and images without alt text
   (`scripts/a11y-pages.mjs`).
+- **`ExecutionSteps`** in `@pix-ui/react` and `pix-execution` classes in `@pix-ui/css`: a
+  collapsible checklist of the steps an agent is running, headed by how many are done. The
+  running step spins, a finished step's check pops in, the count ticks up and the list slides
+  open and closed; reduced motion turns the animation off. A polite live region announces the
+  running step.
 
 ### Changed
 

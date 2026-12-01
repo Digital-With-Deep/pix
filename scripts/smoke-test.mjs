@@ -46,6 +46,22 @@ ok(/aria-label="Show 2 more levels"/.test(crumbs) && !/>Evals</.test(crumbs) && 
   "react: Breadcrumb collapses the middle of a long trail behind an expand button");
 const pageCrumbs = renderToString(React.createElement(pixEsm.Page, { title: "Run", breadcrumb: [{ label: "Runs", href: "/runs" }, { label: "Run" }] }));
 ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page renders its breadcrumb above the title");
+{
+  const esSteps = [
+    { id: "a", status: "done", label: "Read the ticket", detail: "found 3" },
+    { id: "b", status: "running", label: "Draft a reply" },
+    { id: "c", status: "pending", label: "Queue it" },
+  ];
+  const es = renderToString(React.createElement(pixEsm.ExecutionSteps, { steps: esSteps }));
+  ok(/<button[^>]*aria-expanded="true"[^>]*aria-controls="[^"]+"/.test(es) && /<ol[^>]*aria-label="Steps"/.test(es) && (es.match(/<li/g) || []).length === 3,
+    "react: ExecutionSteps is a toggle button over an ordered list of steps");
+  const esText = es.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, "");
+  ok(esText.includes("1 of 3 steps done") && (es.match(/aria-current="step"/g) || []).length === 1 && esText.includes("Read the ticket: found 3"),
+    "react: ExecutionSteps counts done steps, marks the running one and prints results after a colon");
+  ok(/aria-live="polite"[^>]*>Step 2 of 3: Draft a reply</.test(es), "react: ExecutionSteps announces the running step");
+  const esClosed = renderToString(React.createElement(pixEsm.ExecutionSteps, { steps: esSteps, defaultOpen: false }));
+  ok(/aria-expanded="false"/.test(esClosed) && /visibility:hidden/.test(esClosed), "react: ExecutionSteps collapses and hides the list from assistive tech");
+}
 ok(renderToString(React.createElement(pixEsm.Button, { variant: "filled" }, "Run")).includes("Run"), "react: Button renders its label");
 {
   const md = renderToString(React.createElement(pixEsm.Markdown, { text: "A **bold** and *soft* [link](#x) with `code`.\n\n- one **two**" }));

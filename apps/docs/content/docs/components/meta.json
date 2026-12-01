@@ -24,6 +24,7 @@
     "dialog",
     "disclosure",
     "empty-state",
+    "execution-steps",
     "execution-trace",
     "fingerprint-diff",
     "form-actions",

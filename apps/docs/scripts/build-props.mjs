@@ -21,7 +21,7 @@ export const COMPONENTS = [
   // AI, trace and evaluation
   "ThinkingTrace", "ExecutionTrace", "InferenceChain", "FingerprintDiff", "InvariantPanel", "CoverageMatrix", "StageFlow", "TaxonomyTree",
   // Trust loop: plans, sources, confidence, and what agents did
-  "PlanView", "InlineCitation", "SourcePanel", "ConfidenceBadge", "ActionHistory", "AutonomySetting",
+  "PlanView", "ExecutionSteps", "InlineCitation", "SourcePanel", "ConfidenceBadge", "ActionHistory", "AutonomySetting",
   // Data and charts
   "BarChart", "RateBars", "UsageMeter", "AuditLog",
   // Inputs
