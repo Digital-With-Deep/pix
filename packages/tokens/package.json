@@ -1,6 +1,6 @@
 {
   "name": "@pix-ui/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "PIX (Primitives for Intelligent eXperiences) design tokens for web, iOS, Android, Compose, Flutter and React Native.",
   "license": "MIT",
   "author": "Mandeep Sidhu (#digitalwithdeep)",
