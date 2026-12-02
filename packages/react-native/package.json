@@ -1,6 +1,6 @@
 {
   "name": "@pix-ui/react-native",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "PIX (Primitives for Intelligent eXperiences) React Native components for iOS and Android: theme provider, buttons, badges, cards, AI responses, thinking traces and prompt input.",
   "license": "MIT",
   "author": "Mandeep Sidhu (#digitalwithdeep)",
