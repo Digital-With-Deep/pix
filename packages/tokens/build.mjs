@@ -65,20 +65,22 @@ const camel = (s) => s.replace(/[-.](\w)/g, (_, c) => c.toUpperCase()).replace(/
 const snake = (s) => s.replace(/[-.]/g, "_");
 
 // ============ CSS ============
-const cssBlock = (sel, map) => `${sel} {\n${Object.entries(map).map(([k, v]) => `  --${k}: ${v};`).join("\n")}\n}\n`;
+// `scheme` sets color-scheme too, so native controls, scrollbars and form
+// fields render to match the theme with no extra CSS (Modern Web Guidance).
+const cssBlock = (sel, map, scheme) => `${sel} {\n${scheme ? `  color-scheme: ${scheme};\n` : ""}${Object.entries(map).map(([k, v]) => `  --${k}: ${v};`).join("\n")}\n}\n`;
 const darkDiff = Object.fromEntries(Object.entries(colors.dark).filter(([k, v]) => v !== colors[primary][k]));
 const scalarCss = Object.fromEntries(Object.values(scalar).flat().map((t) => [t.name, t.value]));
 const tokensCss =
   `/* ${HEADER} */\n` +
-  cssBlock(':root, [data-theme="light"]', colors[primary]) +
-  cssBlock('[data-theme="dark"], .dark', darkDiff) +
+  cssBlock(':root, [data-theme="light"]', colors[primary], "light") +
+  cssBlock('[data-theme="dark"], .dark', darkDiff, "dark") +
   cssBlock(":root", scalarCss);
 write("css/tokens.css", tokensCss);
 write("css/tokens.auto-dark.css",
   `/* ${HEADER} — follows the OS colour scheme unless data-theme="light" is set */\n` +
-  cssBlock(':root, [data-theme="light"]', colors[primary]) +
-  `@media (prefers-color-scheme: dark) {\n${cssBlock(':root:not([data-theme="light"])', darkDiff).replace(/^/gm, "  ")}}\n` +
-  cssBlock('[data-theme="dark"], .dark', darkDiff) + cssBlock(":root", scalarCss));
+  cssBlock(':root, [data-theme="light"]', colors[primary], "light") +
+  `@media (prefers-color-scheme: dark) {\n${cssBlock(':root:not([data-theme="light"])', darkDiff, "dark").replace(/^/gm, "  ")}}\n` +
+  cssBlock('[data-theme="dark"], .dark', darkDiff, "dark") + cssBlock(":root", scalarCss));
 
 // ============ SCSS ============
 write("scss/_tokens.scss",

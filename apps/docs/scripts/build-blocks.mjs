@@ -11,6 +11,10 @@ import { BLOCKS, blockHandoff, blockPreviewPath, blockSourcePath, blockTarget, r
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, "..", "registry", "__generated__");
+// The Code tab fetches a block's highlighted HTML from here only when opened,
+// so a blocks page (and each tab link's prefetch) skips ~180 KB of markup.
+export const codeDir = join(here, "..", "public", "code", "blocks");
+export const blockCodePath = (slug) => `/code/blocks/${slug}.html`;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   mkdirSync(outDir, { recursive: true });
@@ -26,6 +30,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       ...b,
       source,
       highlighted,
+      codePath: blockCodePath(b.slug),
       target: blockTarget(b.slug),
       kindInline: blockKindInline(b.kind),
       previewPath: blockPreviewPath(b.slug),
@@ -34,6 +39,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     };
   });
   highlighter.dispose();
+  mkdirSync(codeDir, { recursive: true });
+  for (const b of out) writeFileSync(join(codeDir, `${b.slug}.html`), b.highlighted);
   writeFileSync(join(outDir, "blocks.json"), JSON.stringify(out));
   console.log(`@pix-ui/docs: blocks → ${out.length} compositions (highlighted)`);
 }

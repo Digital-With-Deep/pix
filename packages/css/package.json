@@ -24,6 +24,7 @@
   ],
   "exports": {
     ".": "./dist/pix.css",
+    "./layered.css": "./dist/pix.layered.css",
     "./base.css": "./dist/base.css",
     "./components.css": "./dist/components.css",
     "./package.json": "./package.json"

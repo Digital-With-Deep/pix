@@ -23,6 +23,8 @@ import "@pix-ui/css/components.css";   // no element resets
 <div class="pix-prompt"><textarea rows="2" placeholder="Ask a follow-up…"></textarea><span class="pix-prompt__hint">Enter to send</span></div>
 ```
 
-Dark mode: set `data-theme="dark"` (or class `dark`) on `<html>`. To follow the OS setting, import `@pix-ui/tokens/css/auto-dark` before `@pix-ui/css/base.css` and `components.css`.
+Cascade layers: `import "@pix-ui/css/layered.css"` instead of `@pix-ui/css` to get the same styles inside `@layer pix.tokens, pix.base, pix.components`. Any unlayered CSS in your app then overrides PIX without specificity fights, and you can place the layers in your own order (for example `@layer reset, pix, app;`).
+
+Dark mode: set `data-theme="dark"` (or class `dark`) on `<html>`. Each theme also sets `color-scheme`, so native scrollbars and form controls follow it. To follow the OS setting, import `@pix-ui/tokens/css/auto-dark` before `@pix-ui/css/base.css` and `components.css`.
 
 Classes: `pix-btn` (`--filled --secondary --outline --destructive --ghost --sm --lg`), `pix-badge` (`--accent --success --warning --danger --info --outline`), `pix-card`, `pix-metric`, `pix-callout` (`--note --warn --truth --claim`), `pix-field`, `pix-input`, `pix-select`, `pix-textarea`, `pix-switch`, `pix-tabs`/`pix-tab`, `pix-avatar`, `pix-table`, `pix-skeleton`, `pix-ask`, `pix-response`, `pix-citation`, `pix-thinking`, `pix-prompt`, `pix-claim`/`pix-truth`/`pix-fault`, `pix-stack`, `pix-row`, `pix-grid`.

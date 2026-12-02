@@ -85,6 +85,23 @@ ctx.window = ctx; ctx.self = ctx;
 vm.runInNewContext(readFileSync("packages/react/dist/pix.global.js", "utf8") + ";window.PIX = PIX;", ctx, { filename: "pix.global.js" });
 ok(typeof ctx.PIX?.Button === "function" && typeof ctx.PIX?.AIResponse === "function", "global: <script> bundle exposes window.PIX");
 
+// Tree-shaking: the ESM build ships one module per component, so importing
+// one component must not pull in the rest. Every module keeps "use client".
+const reactDist = "packages/react/dist";
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
+const esmModules = readdirSync(join(reactDist, "chunks")).filter((f) => f.endsWith(".js")).map((f) => join(reactDist, "chunks", f))
+  .concat(walk(join(reactDist, "components")).filter((f) => f.endsWith(".js")), join(reactDist, "index.js"));
+ok(esmModules.every((f) => readFileSync(f, "utf8").startsWith('"use client";')), `react: all ${esmModules.length} ESM modules start with "use client"`);
+const buttonOnly = await import("../packages/react/dist/components/Button/Button.js");
+ok(buttonOnly.Button === pixEsm.Button, "react: components/Button/Button.js is the same Button the index exports");
+const indexSrc = readFileSync(join(reactDist, "index.js"), "utf8");
+ok(indexSrc.length < 20000 && !/createElement/.test(indexSrc), "react: ESM index only re-exports per-component modules");
+
+const layered = readFileSync("packages/css/dist/pix.layered.css", "utf8");
+ok(/^@layer pix\.tokens, pix\.base, pix\.components;$/m.test(layered) && layered.includes("@layer pix.components {"), "css: pix.layered.css declares the layer order up front");
+const tokenCss = readFileSync("packages/tokens/dist/css/tokens.css", "utf8");
+ok(/color-scheme: light;/.test(tokenCss) && /color-scheme: dark;/.test(tokenCss), "tokens: light and dark themes set color-scheme");
+
 const adapters = await import("../packages/adapters/dist/index.js");
 const thread = adapters.applyEvents(adapters.createThread({ adapter: "ai-sdk" }), [
   { type: "text-start", id: "t" }, { type: "text-delta", id: "t", delta: "Hi" }, { type: "tool-input-available", toolCallId: "c", toolName: "x", input: {} }, { type: "tool-approval-request", approvalId: "a", toolCallId: "c" },
@@ -94,7 +111,6 @@ const adapterPkg = JSON.parse(readFileSync("packages/adapters/package.json", "ut
 ok(!adapterPkg.dependencies && !adapterPkg.peerDependencies, "adapters: zero runtime dependencies");
 
 const legacy = /PortfolioOSDesignSystem|Recon ?Bench|\bPACT\b|__rb_/;
-const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const leaks = ["packages/tokens/dist", "packages/css/dist", "packages/react/dist", "packages/react-native/dist", "packages/mcp/dist", "packages/adapters/dist", "packages/a2ui/dist"].flatMap(walk).filter((p) => !p.endsWith(".map") && legacy.test(readFileSync(p, "utf8")));
 ok(leaks.length === 0, `no legacy names in published output${leaks.length ? ": " + leaks.join(", ") : ""}`);
 
