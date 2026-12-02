@@ -1,5 +1,13 @@
 # @pix-ui/docs
 
+## 0.0.37
+
+### Patch Changes
+
+- Updated dependencies [5462b4c]
+  - @pix-ui/react@0.3.0
+  - @pix-ui/css@0.3.0
+
 ## 0.0.36
 
 ### Patch Changes
