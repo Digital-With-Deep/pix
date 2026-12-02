@@ -89,6 +89,7 @@ Every React component accepts `loading` to render a skeleton in its own footprin
 3. **Claim ≠ truth.** What a model said (`--claim`, red) and the verified answer (`--truth`, emerald) never share a colour; authored faults are amber (`--fault`).
 4. **Calm chrome.** Warm stone neutrals, one emerald accent used sparingly, sentence case, no emoji.
 5. **Accessible by default.** 4.5:1 text contrast in both themes, keyboard reachable, reduced-motion respected.
+6. **Light and modern.** PIX follows Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance): one ES module per component so apps ship only what they import, `color-scheme` on every theme, and opt-in cascade layers (`@pix-ui/css/layered.css`).
 
 ## Examples
 

@@ -8,3 +8,16 @@ description: The rules the system holds itself to.
 3. **Claim ≠ truth.** What a model said (`--claim`) and the verified answer (`--truth`) never share a colour.
 4. **Calm chrome.** Warm neutrals, one accent used sparingly, sentence case, no emoji.
 5. **Accessible by default.** 4.5:1 text contrast and 3:1 field borders and focus rings in both themes, checked by the test suite (see [Dark mode](/docs/dark-mode#accessibility)); keyboard reachable, reduced-motion respected.
+6. **Light and modern.** PIX follows Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance), so apps ship only the code they use and lean on the platform before JavaScript.
+
+## Modern Web Guidance
+
+PIX follows Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance). In practice that means:
+
+- **Only what you import.** Each React component is its own ES module, so your bundler keeps only the ones you use. `import { Button } from "@pix-ui/react"` adds about 3 KB minified.
+- **Server component ready.** Every module starts with `"use client"`, so Next.js apps using React Server Components can import PIX straight from a server file.
+- **Native controls match the theme.** Each theme sets `color-scheme`, so native scrollbars and form controls follow light or dark without extra CSS.
+- **Cascade layers when you want them.** Import `@pix-ui/css/layered.css` to get the same styles inside `@layer pix.tokens, pix.base, pix.components`, so your own unlayered CSS overrides PIX without specificity fights.
+- **Motion and contrast respected.** Animations honour `prefers-reduced-motion`, and contrast is checked in both themes by the test suite.
+
+The docs site follows it too: example code loads when you open the Code tab and search loads when you first open it, so pages ship 42 to 85 percent less JavaScript than before.
