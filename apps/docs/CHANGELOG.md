@@ -1,5 +1,14 @@
 # @pix-ui/docs
 
+## 0.0.39
+
+### Patch Changes
+
+- 9ff1b9b: Say in the design principles that PIX follows Chrome's Modern Web Guidance, with what that means in practice.
+- Updated dependencies [d298e26]
+  - @pix-ui/react@0.5.0
+  - @pix-ui/css@0.5.0
+
 ## 0.0.38
 
 ### Patch Changes
