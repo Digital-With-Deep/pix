@@ -65,4 +65,5 @@ export * from "./components/ThinkingTrace/ThinkingTrace.jsx";
 export * from "./components/Toast/Toast.jsx";
 export * from "./components/ToolCall/ToolCall.jsx";
 export * from "./components/Tooltip/Tooltip.jsx";
+export * from "./components/Tree/Tree.jsx";
 export * from "./components/UsageMeter/UsageMeter.jsx";

@@ -53,6 +53,7 @@ export const COMPONENTS = [
   ["checkbox"],
   ["card"],
   ["breadcrumb"],
+  ["tree", ["tree-overview", "tree-files", "tree-loading"]],
   ["page"],
 ];
 

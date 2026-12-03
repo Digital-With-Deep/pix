@@ -63,6 +63,11 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
   running step spins, a finished step's check pops in, the count ticks up and the list slides
   open and closed; reduced motion turns the animation off. A polite live region announces the
   running step.
+- **`Tree`** in `@pix-ui/react` and `pix-tree` classes in `@pix-ui/css`: a navigable tree of
+  nested items, such as projects and subprojects or groups of channels. Rows have icons, elbow
+  guides, a selected state, unread dots, counts, hover actions and an optional add row ("New
+  channel"). Parents collapse with an animated chevron. It follows the ARIA tree pattern, with
+  arrow keys, Home and End, and typeahead.
 
 ### Changed
 

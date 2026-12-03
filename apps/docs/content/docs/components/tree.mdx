@@ -1,0 +1,145 @@
+---
+title: Tree
+description: A navigable tree of nested items, such as projects and subprojects or groups of channels.
+---
+
+Tree shows nested items people move between: projects and their subprojects, groups of
+channels, folders and files. Each row has an icon and a label that truncates on one line, and
+children hang off their parent with a thin elbow guide. Rows can be selected, carry an unread
+dot or a count, show actions on hover, and a group can end with an add row such as "New
+channel". It follows the ARIA tree pattern, so the whole tree is one tab stop and the arrow keys
+move through it.
+
+<Preview title="CHANNELS AND GROUPS" name="tree-overview" />
+
+## When to use
+
+- In a sidebar for content people create and organize themselves: workspaces, projects,
+  channels, saved views, files.
+- For an app's fixed routes, use `Sidebar`; put a Tree in its `header` or beside it when part of
+  the navigation is people's own content.
+- To show a read-only hierarchy with codes and mappings, such as a control taxonomy, use
+  `TaxonomyTree`.
+
+## Parents and groups
+
+An item with `children` is a parent. By default a parent is collapsible: it has a chevron after
+its label, and clicking the row opens and closes it. Two other shapes cover the rest of a
+sidebar:
+
+- `collapsible: false` keeps the children always shown and makes the parent itself selectable,
+  like the "Everything" row above that opens a view of all channels.
+- `selectable: true` on a collapsible parent makes clicking the row select it, while the chevron
+  still toggles. Use it for a project that has its own page and subprojects under it.
+
+Opening and closing slides the group's height and turns the chevron; reduced motion makes it
+instant. Every parent starts open unless it sets `defaultExpanded: false` or you pass
+`defaultExpandedIds`. Use `expandedIds` and `onExpandedChange` to control it, for example to keep
+it in the URL or local storage.
+
+Top-level parents get a little space above them, so each group reads as its own section.
+
+## Selection, unread and counts
+
+The selected row has the muted fill and `fg1` text. Without `selectedId`, Tree tracks its own
+selection; pass `defaultSelectedId` to set the first one. `onSelect` reports the id and the item.
+Give an item `href` and its label becomes a link that clicking the row or pressing Enter follows,
+with `aria-current="page"` when selected; `linkAs` swaps in a router link.
+
+`unread` adds a blue dot at the end of the row and turns the label `fg1`, so new activity stands
+out without a count. `badge` shows a count or short text, monospace, and both are read out after
+the label ("launch-week, Unread").
+
+## Actions and the add row
+
+`actions` puts icon buttons at the end of a row, shown on hover and when the row has keyboard
+focus, and always on touch screens (or always everywhere with `showActions="always"`). Use
+`icon: "more"` for an overflow menu and `icon: "add"` to add inside the group. Every action needs
+a `label`, which is its accessible name and tooltip.
+
+`onAdd` with `addLabel` ends a group with an add row, like "New channel". It is reached with the
+arrow keys like any other row, and Enter calls `onAdd` with the parent item.
+
+## Files and identifiers
+
+Set `mono` for labels that are identifiers, such as file or table names. `size="sm"` makes the
+rows 28px for denser trees. Here folders start closed except the ones in `defaultExpandedIds`.
+
+<Preview title="FILES, SMALL" name="tree-files" />
+
+## Loading
+
+Pass `loading` while the items load. It renders placeholder rows, six by default
+(`loadingRows`), in the same footprint.
+
+<Preview title="LOADING" name="tree-loading" />
+
+## Accessibility
+
+- The tree is a `ul` with `role="tree"` and an accessible name (`label`, "Navigation" by
+  default). Rows are `treeitem`s with `aria-level`, `aria-expanded` on collapsible parents and
+  `aria-selected` on selectable rows; children sit in a `role="group"` list.
+- The tree is one tab stop. The focused row keeps it when you tab away and back.
+- **Down** and **Up** move between visible rows. **Right** opens a closed parent, or moves to
+  its first child. **Left** closes an open parent, or moves to the parent. **Home** and **End**
+  go to the first and last row. **Enter** or **Space** selects the row, follows its link, toggles
+  a parent that can't be selected, or runs the add row. **\*** opens every parent at the same
+  level. Typing a letter jumps to the next row starting with it; type quickly to match more
+  letters.
+- From a focused row, **Tab** reaches its action buttons, then leaves the tree.
+- A closed group is hidden from assistive tech and the tab order. Icons, guides and the dot are
+  decorative; the unread state is read as a word (`unreadLabel`).
+- Labels use `fg1` and `fg2`, 4.5:1 or better on every surface in light and dark. The focus ring
+  uses `focus-ring`, 3:1 or better.
+
+## Plain HTML
+
+`@pix-ui/css` has the same look as a navigation list, with native `details` for groups so they
+open and close without script. It is a list of links rather than an ARIA tree, because the tree
+pattern needs the arrow-key handling the React component provides.
+
+```html
+<ul class="pix-tree" aria-label="Channels">
+  <li class="pix-tree__item">
+    <a class="pix-tree__row" href="/all">
+      <span class="pix-tree__icon" aria-hidden="true"><!-- svg --></span>
+      <span class="pix-tree__label">Everything</span>
+    </a>
+    <ul class="pix-tree__group">
+      <li class="pix-tree__item">
+        <a class="pix-tree__row" href="/design-system" aria-current="page">
+          <span class="pix-tree__label">design-system</span>
+        </a>
+      </li>
+    </ul>
+  </li>
+  <li class="pix-tree__item">
+    <details class="pix-tree__details" open>
+      <summary class="pix-tree__row">
+        <span class="pix-tree__label">Launch plan</span>
+        <span class="pix-tree__chevron" aria-hidden="true"></span>
+      </summary>
+      <ul class="pix-tree__group">
+        <li class="pix-tree__item">
+          <a class="pix-tree__row" href="/launch-week">
+            <span class="pix-tree__label">launch-week</span>
+            <span class="pix-tree__dot"><span class="pix-tree__sr">Unread</span></span>
+          </a>
+        </li>
+        <li class="pix-tree__item pix-tree__item--add">
+          <button class="pix-tree__row" type="button">+ New channel</button>
+        </li>
+      </ul>
+    </details>
+  </li>
+</ul>
+```
+
+## React Native
+
+Not in `@pix-ui/react-native` yet, like `Sidebar` and `Breadcrumb`. It is planned to follow with
+the same item shape once the web version has settled.
+
+## Props
+
+<PropsTable component="Tree" />

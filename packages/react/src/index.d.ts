@@ -65,4 +65,5 @@ export * from "./components/ThinkingTrace/ThinkingTrace";
 export * from "./components/Toast/Toast";
 export * from "./components/ToolCall/ToolCall";
 export * from "./components/Tooltip/Tooltip";
+export * from "./components/Tree/Tree";
 export * from "./components/UsageMeter/UsageMeter";
