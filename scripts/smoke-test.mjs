@@ -62,6 +62,23 @@ ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page r
   const esClosed = renderToString(React.createElement(pixEsm.ExecutionSteps, { steps: esSteps, defaultOpen: false }));
   ok(/aria-expanded="false"/.test(esClosed) && /visibility:hidden/.test(esClosed), "react: ExecutionSteps collapses and hides the list from assistive tech");
 }
+{
+  const trItems = [
+    { id: "all", label: "Everything", collapsible: false, unread: true, children: [{ id: "a", label: "design-system" }, { id: "b", label: "billing-app", badge: 3 }] },
+    { id: "g", label: "Launch plan", actions: [{ label: "More options" }, { label: "New channel", icon: "add" }], addLabel: "New channel", onAdd() {},
+      children: [{ id: "c", label: "launch-week" }] },
+    { id: "h", label: "Archive", defaultExpanded: false, children: [{ id: "d", label: "old" }] },
+  ];
+  const tr = renderToString(React.createElement(pixEsm.Tree, { items: trItems, label: "Channels", defaultSelectedId: "b" }));
+  ok(/<ul[^>]*role="tree"[^>]*aria-label="Channels"/.test(tr) && (tr.match(/role="treeitem"/g) || []).length === 8 && (tr.match(/role="group"/g) || []).length === 3,
+    "react: Tree is a named tree of treeitems with nested groups, add row included");
+  ok((tr.match(/tabindex="0"/g) || []).length === 1 && /aria-selected="true"[^>]*tabindex="0"/.test(tr),
+    "react: Tree has one tab stop, on the selected row");
+  ok(/data-key="g"[^>]*aria-expanded="true"/.test(tr) && /data-key="h"[^>]*aria-expanded="false"/.test(tr) && !/data-key="all"[^>]*aria-expanded/.test(tr),
+    "react: Tree marks collapsible parents expanded or collapsed, not always-open ones");
+  ok(/data-key="all"[^>]*aria-level="1"/.test(tr) && /data-key="a"[^>]*aria-level="2"/.test(tr) && />Unread</.test(tr) && /aria-label="New channel"/.test(tr) && />New channel</.test(tr),
+    "react: Tree sets levels, reads the unread dot as a word, and names its actions and add row");
+}
 ok(renderToString(React.createElement(pixEsm.Button, { variant: "filled" }, "Run")).includes("Run"), "react: Button renders its label");
 {
   const md = renderToString(React.createElement(pixEsm.Markdown, { text: "A **bold** and *soft* [link](#x) with `code`.\n\n- one **two**" }));
