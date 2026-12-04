@@ -1,4 +1,5 @@
 import type React from "react";
+import type { ModelOption, ModelSelectorProps } from "../ModelSelector/ModelSelector";
 export interface PromptPlusItem {
   label: string;
   /** Built-in glyph: upload | drive | data | doc | spark. Defaults to a document. */
@@ -9,12 +10,11 @@ export interface PromptPlusItem {
   action?: "attach" | "screenshot" | string;
 }
 
-export interface PromptModel {
-  id: string;
-  name: string;
+/** A model in the composer's selector. Takes every `ModelOption` field: `group`, `tags`, `description`, `detail`, `tile` and more. */
+export interface PromptModel extends ModelOption {
   /** Short trade-off line — speed, depth, privacy. */
   meta?: string;
-  /** Tiny uppercase tag, e.g. "Default" or "Private". */
+  /** Small outlined tag after the name, e.g. "Default" or "Private". */
   badge?: string;
 }
 
@@ -77,6 +77,8 @@ export interface PromptInputProps {
   model?: string;
   defaultModel?: string;
   onModelChange?: (id: string) => void;
+  /** Passed to the composer's `ModelSelector`: `recent`, `searchThreshold`, `compact`, `footer`, `menuWidth` and the rest. Search turns on by itself past 8 models. */
+  modelSelectorProps?: Partial<Omit<ModelSelectorProps, "models" | "value" | "defaultValue" | "onChange" | "open" | "onOpenChange" | "size" | "disabled" | "loading">>;
 
   /** Enable attachment chips, the file picker, drag and drop and pasting files. @default true */
   allowFiles?: boolean;

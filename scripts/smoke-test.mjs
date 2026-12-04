@@ -39,6 +39,7 @@ const props = {
   RadioGroup: { options: [{ value: "a", label: "A" }] },
   Menu: { trigger: React.createElement("button", null, "open"), items: [{ label: "x" }] },
   Breadcrumb: { items: [{ label: "Home", href: "/" }, { label: "Here" }] },
+  ModelSelector: { models: [{ id: "a", name: "A" }] },
 };
 let rendered = 0, crashed = [];
 for (const n of names) {
@@ -56,6 +57,21 @@ ok(/aria-label="Show 2 more levels"/.test(crumbs) && !/>Evals</.test(crumbs) && 
   "react: Breadcrumb collapses the middle of a long trail behind an expand button");
 const pageCrumbs = renderToString(React.createElement(pixEsm.Page, { title: "Run", breadcrumb: [{ label: "Runs", href: "/runs" }, { label: "Run" }] }));
 ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page renders its breadcrumb above the title");
+{
+  const many = Array.from({ length: 12 }, (_, i) => ({ id: "m" + i, name: "Model " + i, group: i < 6 ? "Google" : "Anthropic", tags: ["Fast"], detail: "id-" + i, description: "A model" }));
+  const big = renderToString(React.createElement(pixEsm.ModelSelector, { models: many, inline: true, defaultValue: "m3", recent: ["m7"] }));
+  ok(/role="listbox"/.test(big) && /role="combobox"/.test(big) && /placeholder="Search 12 models"/.test(big) && (big.match(/role="option"/g) || []).length === 13
+    && /aria-selected="true"/.test(big) && />Recent</.test(big) && />Google</.test(big) && />Anthropic</.test(big),
+    "react: ModelSelector turns on search past 8 models, groups by provider and lists recent models first");
+  const few = renderToString(React.createElement(pixEsm.ModelSelector, { models: many.slice(0, 4), inline: true }));
+  ok(!/role="combobox"/.test(few) && /role="listbox"[^>]*tabindex="0"/.test(few), "react: ModelSelector leaves search off for a short list and makes the list focusable");
+  const trig = renderToString(React.createElement(pixEsm.ModelSelector, { models: many, defaultValue: "m2" }));
+  ok(/aria-haspopup="listbox"/.test(trig) && /aria-expanded="false"/.test(trig) && /aria-label="Model: Model 2"/.test(trig), "react: ModelSelector trigger names the chosen model and announces its listbox");
+  const off = renderToString(React.createElement(pixEsm.ModelSelector, { models: [{ id: "x", name: "X" }, { id: "y", name: "Y", disabled: true, disabledReason: "Needs the Pro plan", tags: ["Vision"] }], inline: true }));
+  ok(/aria-disabled="true"/.test(off) && /Needs the Pro plan/.test(off) && !/>Vision</.test(off), "react: ModelSelector shows the reason in place of tags on a disabled model");
+  const composer = renderToString(React.createElement(pixEsm.PromptInput, { models: many, defaultModel: "m5" }));
+  ok(/aria-label="Model: Model 5"/.test(composer), "react: PromptInput uses ModelSelector for its model picker");
+}
 {
   const esSteps = [
     { id: "a", status: "done", label: "Read the ticket", detail: "found 3" },
