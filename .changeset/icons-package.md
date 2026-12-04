@@ -1,0 +1,5 @@
+---
+"@pix-ui/icons": minor
+---
+
+Add `@pix-ui/icons`, the PIX icon set: 2,192 SVG icons for React and plain HTML. 2,177 come from Lucide (ISC, license included) and 15 are PIX originals for agent interfaces: `agent`, `agent-memory`, `thinking`, `tool-call`, `trace`, `context-window`, `grounded`, `claim`, `claim-verified`, `claim-refuted`, `fault`, `eval`, `guardrail`, `approval-gate` and `human-in-loop`. Each icon is its own ES module (`CheckIcon`, `AgentIcon`, …) with no side effects, so apps ship only what they import. Icons take `size`, `strokeWidth`, `color`, `title` (which makes them `role="img"`; otherwise they're `aria-hidden`) and `loading`. Eight opt-in animations (`spin`, `pulse`, `beat`, `bounce`, `wiggle`, `nudge`, `pop`, `draw`) play on `loop`, `once` or `hover` (including when the surrounding button or link is hovered or focused), with an optional `duration`; reduced motion turns them off. Also ships plain SVG files, `animations.css` for non-React use, a `catalog` entry for pickers and `createIcon` for custom icons.
