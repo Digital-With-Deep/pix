@@ -248,7 +248,7 @@ function TreeBase({
         aria-disabled={disabled || undefined}
         tabIndex={key === tabKey ? 0 : -1}
         onFocus={(e) => { if (e.target === e.currentTarget) setFocusKey(key); }}
-        style={{ position: "relative", marginTop: ctx.gapTop ? 8 : 0, listStyle: "none" }}>
+        style={{ position: "relative", marginTop: ctx.gapTop ? 8 : 0, marginBottom: 0, padding: 0, listStyle: "none" }}>
         <div className="pix-tree-row" onClick={onClick} style={{
           position: "relative", display: "flex", alignItems: "center", gap: 8, minHeight: s.row, boxSizing: "border-box",
           padding: "0 " + (s.pad - 2) + "px 0 " + pl + "px", borderRadius: "var(--radius-md, 4px)",
