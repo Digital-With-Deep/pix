@@ -164,6 +164,45 @@
 .pix-tree__sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .pix-tree__item--add > .pix-tree__row { color: var(--fg2); font-weight: 400; }
 
+/* ---------- NavRail and SecondaryNav (a two-level sidebar: <div class="pix-snav-shell"> holds <nav class="pix-rail" aria-label="Main"> and <nav class="pix-snav" aria-label="Workflows">. Rail: <ul class="pix-rail__list"><li><a class="pix-rail__item" href="…" aria-label="Inbox" aria-current="page"><svg aria-hidden="true">…</svg><span class="pix-rail__tip" aria-hidden="true">Inbox</span></a></li></ul>, a <div class="pix-rail__spacer"></div> before bottom items, <span class="pix-rail__dot" aria-hidden="true"></span> for new activity (add it to aria-label). Panel: <div class="pix-snav__header"><div class="pix-snav__heading-text"><div class="pix-snav__title">Workflows</div><div class="pix-snav__subtitle">Acme operations</div></div><button class="pix-snav__action" type="button" aria-label="Settings">svg</button></div>, <div class="pix-snav__body"> with <div class="pix-snav__section">Views</div> and <ul class="pix-snav__list"><li><a class="pix-snav__row" href="…" aria-current="page"><span class="pix-snav__icon" aria-hidden="true">svg</span><span class="pix-snav__label">My workflows</span><span class="pix-snav__tag">AI</span><span class="pix-snav__count">8</span></a></li></ul>, then <div class="pix-snav__footer">.) ---------- */
+.pix-snav-shell { display: flex; height: 100%; min-height: 0; }
+.pix-rail { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 56px; flex-shrink: 0; box-sizing: border-box; height: 100%; padding: 12px 0; background: var(--surface); border-right: 1px solid var(--border); font-family: var(--font-sans); }
+.pix-rail__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pix-rail__spacer { flex: 1; }
+.pix-rail__item { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-lg); background: transparent; color: var(--fg2); cursor: pointer; text-decoration: none; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.pix-rail__item svg { width: 20px; height: 20px; }
+.pix-rail__item:hover { background: var(--bg-subtle); color: var(--fg1); }
+.pix-rail__item[aria-current="page"] { background: var(--bg-muted); color: var(--fg1); }
+.pix-rail__item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.pix-rail__dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 999px; background: var(--blue-700); box-shadow: 0 0 0 2px var(--surface); }
+.pix-rail__tip { position: absolute; left: calc(100% + 8px); top: 50%; z-index: 20; padding: 4px 8px; border-radius: var(--radius-md); background: var(--fg1); color: var(--fg-inverse); font: 500 12px/18px var(--font-sans); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-4px, -50%); transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.pix-rail__item:hover > .pix-rail__tip, .pix-rail__item:focus-visible > .pix-rail__tip { opacity: 1; transform: translate(0, -50%); transition-delay: 250ms; }
+@media (hover: none) { .pix-rail__tip { display: none; } }
+.pix-snav { display: flex; flex-direction: column; width: 240px; flex-shrink: 0; box-sizing: border-box; height: 100%; background: var(--surface); border-right: 1px solid var(--border); font-family: var(--font-sans); }
+.pix-snav__header { display: flex; align-items: flex-start; gap: 8px; padding: 16px 12px 12px 18px; }
+.pix-snav__heading-text { flex: 1; min-width: 0; }
+.pix-snav__title { font: 600 16px/1.35 var(--font-sans); color: var(--fg1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pix-snav__subtitle { margin-top: 2px; font: 400 12px/1.4 var(--font-sans); color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pix-snav__action { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-top: -3px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--fg2); cursor: pointer; }
+.pix-snav__action svg { width: 18px; height: 18px; }
+.pix-snav__action:hover { background: var(--bg-muted); color: var(--fg1); }
+.pix-snav__action:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.pix-snav__body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 10px 10px; }
+.pix-snav__section { padding: 14px 10px 4px; font: 600 11px/1.4 var(--font-sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg2); }
+.pix-snav__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.pix-snav__row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; box-sizing: border-box; padding: 6px 8px 6px 10px; border: 0; border-radius: var(--radius-lg); background: transparent; color: var(--fg2); font: 500 14px/1.3 var(--font-sans); text-align: left; text-decoration: none; cursor: pointer; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.pix-snav__row:hover { background: var(--bg-subtle); color: var(--fg1); }
+.pix-snav__row[aria-current="page"] { background: var(--bg-muted); color: var(--fg1); font-weight: 600; }
+.pix-snav__row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.pix-snav__icon { display: inline-flex; flex-shrink: 0; width: 18px; height: 18px; color: var(--fg3); }
+.pix-snav__icon svg { width: 18px; height: 18px; }
+.pix-snav__row[aria-current="page"] .pix-snav__icon { color: var(--fg1); }
+.pix-snav__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pix-snav__tag { flex-shrink: 0; padding: 1px 6px; border-radius: 999px; background: var(--violet-50); color: var(--violet-700); font: 600 11px/16px var(--font-sans); }
+.pix-snav__count { flex-shrink: 0; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; text-align: center; background: var(--bg-muted); color: var(--fg2); font: 500 11px/18px var(--font-mono); }
+.pix-snav__row[aria-current="page"] .pix-snav__count { background: var(--surface); }
+.pix-snav__footer { flex-shrink: 0; padding: 10px; border-top: 1px solid var(--divider); }
+
 /* ---------- Avatar ---------- */
 .pix-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: var(--bg-muted); color: var(--fg2); font: 600 12px var(--font-sans); overflow: hidden; flex-shrink: 0; }
 .pix-avatar--sm { width: 24px; height: 24px; font-size: 10px; }

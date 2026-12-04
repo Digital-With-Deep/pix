@@ -18,7 +18,7 @@ AI interfaces have their own primitives: a response that streams, a trace of wha
 | --- | --- | --- |
 | [`@pix-ui/tokens`](packages/tokens) | Every platform: CSS vars, SCSS, JS/TS, JSON, **iOS** (Swift/SwiftUI), **Android** (XML + Compose), **Flutter**, React Native | `npm i @pix-ui/tokens` |
 | [`@pix-ui/css`](packages/css) | Any web framework or plain HTML — `pix-*` classes | `npm i @pix-ui/css` |
-| [`@pix-ui/react`](packages/react) | React 18+ / Next.js — 73 components | `npm i @pix-ui/react` |
+| [`@pix-ui/react`](packages/react) | React 18+ / Next.js — 75 components | `npm i @pix-ui/react` |
 | [`@pix-ui/react-native`](packages/react-native) | iOS & Android via React Native / Expo | `npm i @pix-ui/react-native` |
 | [`@pix-ui/mcp`](packages/mcp) | AI coding tools (Claude Code, Cursor) — an MCP server for the PIX docs | `npx @pix-ui/mcp` |
 | [`@pix-ui/adapters`](packages/adapters) | Agent event streams (Vercel AI SDK, AG-UI, Google ADK) to PIX props, no dependencies | `npm i @pix-ui/adapters` |
@@ -78,7 +78,7 @@ Dark mode everywhere: `data-theme="dark"` (web), device setting (native).
 | **Data** | `DataTable` `MetricCard` `BarChart` `RateBars` `CoverageMatrix` `StageFlow` `TaxonomyTree` `AuditLog` `ActionHistory` `UsageMeter` | `MetricCard` |
 | **Inputs** | `Button` `TextField` `Textarea` `Checkbox` `Select` `MultiSelect` `RadioGroup` `Slider` `DateField` `Switch` `SearchField` `SavedSearch` `FormActions` `ProviderConfig` | `Button` `Switch` `TextField` |
 | **Feedback** | `Alert` `AlertAction` `Callout` `Badge` `Toast` `ToastProvider` `Tooltip` `EmptyState` `Skeleton` `LicenseBanner` | `Callout` `Badge` `Skeleton` |
-| **Layout & navigation** | `Page` `Breadcrumb` `Stack` `Grid` `Split` `Card` `Dialog` `Popover` `Tabs` `Menu` `Sidebar` `Tree` `Stepper` `Disclosure` `NextSteps` `GettingStarted` `PlanCard` `Avatar` `AvatarGroup` | `Stack` `Card` `Avatar` `Text` |
+| **Layout & navigation** | `Page` `Breadcrumb` `Stack` `Grid` `Split` `Card` `Dialog` `Popover` `Tabs` `Menu` `Sidebar` `SecondaryNav` `NavRail` `Tree` `Stepper` `Disclosure` `NextSteps` `GettingStarted` `PlanCard` `Avatar` `AvatarGroup` | `Stack` `Card` `Avatar` `Text` |
 
 Every React component accepts `loading` to render a skeleton in its own footprint.
 

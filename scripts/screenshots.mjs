@@ -54,6 +54,7 @@ export const COMPONENTS = [
   ["card"],
   ["breadcrumb"],
   ["tree", ["tree-overview", "tree-files", "tree-loading"]],
+  ["secondary-nav", ["secondary-nav-overview", "secondary-nav-groups", "secondary-nav-loading"]],
   ["page"],
 ];
 
