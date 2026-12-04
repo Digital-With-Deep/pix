@@ -1,5 +1,15 @@
 # @pix-ui/docs
 
+## 0.0.40
+
+### Patch Changes
+
+- Updated dependencies [e2e24e3]
+- Updated dependencies [ff17110]
+  - @pix-ui/react@0.6.0
+  - @pix-ui/css@0.6.0
+  - @pix-ui/tokens@0.4.0
+
 ## 0.0.39
 
 ### Patch Changes
