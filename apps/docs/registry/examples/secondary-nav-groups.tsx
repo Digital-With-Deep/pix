@@ -36,7 +36,7 @@ export default function Example() {
   };
 
   return (
-    <div style={{ display: "flex", height: 520, border: "1px solid var(--border, #e7e5e4)", borderRadius: 10, overflow: "hidden", background: "var(--bg, #fff)" }}>
+    <div style={{ display: "flex", height: 520, border: "1px solid var(--border, #e4e4e7)", borderRadius: 10, overflow: "hidden", background: "var(--bg, #fff)" }}>
       <SecondaryNav
         title="Workflows"
         subtitle="Acme operations"
@@ -46,12 +46,12 @@ export default function Example() {
         onNavigate={setSelected}
         width={264}
       >
-        <div style={{ padding: "8px 10px 4px", font: "600 11px/1.4 var(--font-sans, ui-sans-serif, system-ui)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--fg2, #57534e)" }}>Groups</div>
+        <div style={{ padding: "8px 10px 4px", font: "600 11px/1.4 var(--font-sans, ui-sans-serif, system-ui)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--fg2, #52525b)" }}>Groups</div>
         <Tree label="Workflow groups" size="sm" items={groups}
           selectedId={VIEWS.some((v) => v.key === selected) ? null : selected}
           onSelect={(id) => setSelected(id)} />
       </SecondaryNav>
-      <div style={{ flex: 1, padding: 24, font: "400 13px var(--font-mono, ui-monospace, monospace)", color: "var(--fg2, #57534e)" }}>Selected: {selected}</div>
+      <div style={{ flex: 1, padding: 24, font: "400 13px var(--font-mono, ui-monospace, monospace)", color: "var(--fg2, #52525b)" }}>Selected: {selected}</div>
     </div>
   );
 }

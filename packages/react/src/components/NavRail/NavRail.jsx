@@ -4,9 +4,9 @@ import { Skeleton } from "../Skeleton/Skeleton.jsx";
 const nrSans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const nrMono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)";
 
-const NR_CSS = ".pix-rail-item{outline:none;background:transparent;color:var(--fg2, #57534e)}"
-  + ".pix-rail-item:hover:not([aria-disabled=\"true\"]){background:var(--bg-subtle, #fafaf9);color:var(--fg1, #1c1917)}"
-  + ".pix-rail-item[aria-current=\"page\"],.pix-rail-item[aria-current=\"page\"]:hover{background:var(--bg-muted, #f5f5f4);color:var(--fg1, #1c1917)}"
+const NR_CSS = ".pix-rail-item{outline:none;background:transparent;color:var(--fg2, #52525b)}"
+  + ".pix-rail-item:hover:not([aria-disabled=\"true\"]){background:var(--bg-subtle, #fafafa);color:var(--fg1, #18181b)}"
+  + ".pix-rail-item[aria-current=\"page\"],.pix-rail-item[aria-current=\"page\"]:hover{background:var(--bg-muted, #f4f4f5);color:var(--fg1, #18181b)}"
   + ".pix-rail-item:focus-visible{outline:2px solid var(--focus-ring, #047857);outline-offset:-2px}"
   + ".pix-rail-tip{opacity:0;transform:translateX(-4px);transition:opacity 120ms,transform 120ms;pointer-events:none}"
   + ".pix-rail-item:hover>.pix-rail-tip,.pix-rail-item:focus-visible>.pix-rail-tip{opacity:1;transform:none;transition-delay:250ms}"
@@ -54,11 +54,11 @@ function RailItem({ item, k, active, onPick, linkAs, dotLabel }) {
       <span aria-hidden="true" style={{ display: "inline-flex", width: 20, height: 20, alignItems: "center", justifyContent: "center" }}>{icon}</span>
       {dot && <span aria-hidden="true" style={{ position: "absolute", top: 7, right: 7, width: 8, height: 8, borderRadius: 999, background: "var(--blue-700, #1d4ed8)", boxShadow: "0 0 0 2px var(--surface, #fff)" }} />}
       {count != null && (
-        <span aria-hidden="true" style={{ position: "absolute", top: 2, right: 0, minWidth: 16, height: 16, padding: "0 4px", boxSizing: "border-box", borderRadius: 999, background: "var(--fg1, #1c1917)", color: "var(--fg-inverse, #fff)", font: "600 10px/16px " + nrMono, textAlign: "center", boxShadow: "0 0 0 2px var(--surface, #fff)" }}>{count}</span>
+        <span aria-hidden="true" style={{ position: "absolute", top: 2, right: 0, minWidth: 16, height: 16, padding: "0 4px", boxSizing: "border-box", borderRadius: 999, background: "var(--fg1, #18181b)", color: "var(--fg-inverse, #fff)", font: "600 10px/16px " + nrMono, textAlign: "center", boxShadow: "0 0 0 2px var(--surface, #fff)" }}>{count}</span>
       )}
       <span className="pix-rail-tip" aria-hidden="true" style={{
         position: "absolute", left: "calc(100% + 8px)", top: "50%", marginTop: -13, zIndex: 20, whiteSpace: "nowrap",
-        padding: "4px 8px", borderRadius: "var(--radius-md, 4px)", background: "var(--fg1, #1c1917)", color: "var(--fg-inverse, #fff)",
+        padding: "4px 8px", borderRadius: "var(--radius-md, 4px)", background: "var(--fg1, #18181b)", color: "var(--fg-inverse, #fff)",
         font: "500 12px/18px " + nrSans, boxShadow: "var(--shadow-md, 0 4px 12px rgba(0,0,0,.12))",
       }}>{item.label}</span>
     </>
@@ -94,7 +94,7 @@ function NavRailBase({
   return (
     <nav aria-label={label} className="pix-rail-root" style={{
       display: "flex", flexDirection: "column", alignItems: "center", gap: 12, width, flexShrink: 0, boxSizing: "border-box",
-      height: "100%", padding: "12px 0", background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e7e5e4)",
+      height: "100%", padding: "12px 0", background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e4e4e7)",
       fontFamily: nrSans, ...style,
     }}>
       {header != null && <div style={{ display: "flex", justifyContent: "center", flexShrink: 0 }}>{header}</div>}
@@ -111,7 +111,7 @@ export function NavRail(props) {
   if (props.loading) {
     const n = (props.items && props.items.length) || 6;
     return (
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, width: props.width || 56, flexShrink: 0, boxSizing: "border-box", height: "100%", padding: "12px 0", background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e7e5e4)", ...props.style }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, width: props.width || 56, flexShrink: 0, boxSizing: "border-box", height: "100%", padding: "12px 0", background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e4e4e7)", ...props.style }}>
         <Skeleton label="Loading navigation">
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
             {Array.from({ length: n }, (_, i) => <span key={i} className="ds-sk" style={{ display: "block", width: 28, height: 28, borderRadius: 8 }} />)}

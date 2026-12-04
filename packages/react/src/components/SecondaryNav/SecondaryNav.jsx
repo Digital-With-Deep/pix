@@ -5,14 +5,14 @@ import { NavRail } from "../NavRail/NavRail.jsx";
 const snSans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const snMono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)";
 
-const SN_CSS = ".pix-snav-row{outline:none;background:transparent;color:var(--fg2, #57534e);font-weight:500}"
-  + ".pix-snav-icon{color:var(--fg3, #78716c)}"
-  + ".pix-snav-action{background:transparent;color:var(--fg2, #57534e)}"
-  + ".pix-snav-row:hover:not([aria-disabled=\"true\"]){background:var(--bg-subtle, #fafaf9);color:var(--fg1, #1c1917)}"
-  + ".pix-snav-row[aria-current=\"page\"],.pix-snav-row[aria-current=\"page\"]:hover{background:var(--bg-muted, #f5f5f4);color:var(--fg1, #1c1917);font-weight:600}"
-  + ".pix-snav-row[aria-current=\"page\"] .pix-snav-icon{color:var(--fg1, #1c1917)}"
+const SN_CSS = ".pix-snav-row{outline:none;background:transparent;color:var(--fg2, #52525b);font-weight:500}"
+  + ".pix-snav-icon{color:var(--fg3, #71717a)}"
+  + ".pix-snav-action{background:transparent;color:var(--fg2, #52525b)}"
+  + ".pix-snav-row:hover:not([aria-disabled=\"true\"]){background:var(--bg-subtle, #fafafa);color:var(--fg1, #18181b)}"
+  + ".pix-snav-row[aria-current=\"page\"],.pix-snav-row[aria-current=\"page\"]:hover{background:var(--bg-muted, #f4f4f5);color:var(--fg1, #18181b);font-weight:600}"
+  + ".pix-snav-row[aria-current=\"page\"] .pix-snav-icon{color:var(--fg1, #18181b)}"
   + ".pix-snav-row:focus-visible,.pix-snav-action:focus-visible{outline:2px solid var(--focus-ring, #047857);outline-offset:-2px}"
-  + ".pix-snav-action:hover{background:var(--bg-muted, #f5f5f4);color:var(--fg1, #1c1917)}"
+  + ".pix-snav-action:hover{background:var(--bg-muted, #f4f4f5);color:var(--fg1, #18181b)}"
   + "@media (prefers-reduced-motion:reduce){.pix-snav-row,.pix-snav-action{transition:none!important}}";
 function snEnsureStyle() {
   if (typeof document === "undefined" || document.getElementById("__pix_snav")) return;
@@ -62,7 +62,7 @@ function SnRow({ item, k, active, onPick, linkAs }) {
         <span style={{ flexShrink: 0, padding: "1px 6px", borderRadius: 999, background: "var(--violet-50, #f5f3ff)", color: "var(--violet-700, #6d28d9)", font: "600 11px/16px " + snSans }}>{item.tag}</span>
       )}
       {item.badge != null && (
-        <span style={{ flexShrink: 0, minWidth: 20, padding: "0 6px", boxSizing: "border-box", borderRadius: 999, textAlign: "center", background: active ? "var(--surface, #fff)" : "var(--bg-muted, #f5f5f4)", color: "var(--fg2, #57534e)", font: "500 11px/18px " + snMono }}>{item.badge}</span>
+        <span style={{ flexShrink: 0, minWidth: 20, padding: "0 6px", boxSizing: "border-box", borderRadius: 999, textAlign: "center", background: active ? "var(--surface, #fff)" : "var(--bg-muted, #f4f4f5)", color: "var(--fg2, #52525b)", font: "500 11px/18px " + snMono }}>{item.badge}</span>
       )}
     </>
   );
@@ -107,13 +107,13 @@ function SecondaryNavPanel({
   return (
     <nav aria-label={name} style={{
       display: "flex", flexDirection: "column", width, flexShrink: 0, boxSizing: "border-box", height: "100%",
-      background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e7e5e4)", fontFamily: snSans, ...style,
+      background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e4e4e7)", fontFamily: snSans, ...style,
     }}>
       {(title != null || subtitle != null || (actions && actions.length)) && (
         <div style={{ display: "flex", alignItems: "flex-start", gap: 8, padding: "16px 12px 12px 18px", flexShrink: 0 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            {title != null && <div title={snText(title)} style={{ ...snClip, font: "600 16px/1.35 " + snSans, color: "var(--fg1, #1c1917)" }}>{title}</div>}
-            {subtitle != null && <div title={snText(subtitle)} style={{ ...snClip, marginTop: 2, font: "400 12px/1.4 " + snSans, color: "var(--fg2, #57534e)" }}>{subtitle}</div>}
+            {title != null && <div title={snText(title)} style={{ ...snClip, font: "600 16px/1.35 " + snSans, color: "var(--fg1, #18181b)" }}>{title}</div>}
+            {subtitle != null && <div title={snText(subtitle)} style={{ ...snClip, marginTop: 2, font: "400 12px/1.4 " + snSans, color: "var(--fg2, #52525b)" }}>{subtitle}</div>}
           </div>
           {actions && actions.length > 0 && (
             <div style={{ display: "inline-flex", gap: 2, flexShrink: 0, marginTop: -3 }}>
@@ -128,7 +128,7 @@ function SecondaryNavPanel({
           return (
             <div key={sec.key} style={{ marginTop: si && !sec.heading ? 8 : 0 }}>
               {sec.heading && (
-                <div id={headId} style={{ padding: si ? "14px 10px 4px" : "4px 10px", font: "600 11px/1.4 " + snSans, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg2, #57534e)" }}>{sec.heading.label}</div>
+                <div id={headId} style={{ padding: si ? "14px 10px 4px" : "4px 10px", font: "600 11px/1.4 " + snSans, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg2, #52525b)" }}>{sec.heading.label}</div>
               )}
               <ul aria-labelledby={headId} style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 2 }}>
                 {sec.rows.map(({ it, k }) => <li key={k} style={{ margin: 0, padding: 0 }}><SnRow item={it} k={k} active={active === k} onPick={pick} linkAs={linkAs} /></li>)}
@@ -138,7 +138,7 @@ function SecondaryNavPanel({
         })}
         {children != null && <div style={{ marginTop: items.length ? 12 : 0 }}>{children}</div>}
       </div>
-      {footer != null && <div style={{ flexShrink: 0, padding: 10, borderTop: "1px solid var(--divider, #f5f5f4)" }}>{footer}</div>}
+      {footer != null && <div style={{ flexShrink: 0, padding: 10, borderTop: "1px solid var(--divider, #f4f4f5)" }}>{footer}</div>}
     </nav>
   );
 }
@@ -146,7 +146,7 @@ function SecondaryNavPanel({
 function SnSkeleton({ width = 240, rows, style }) {
   const bar = (w, h, extra) => <span className="ds-sk" style={{ display: "block", width: w, height: h, ...extra }} />;
   return (
-    <div style={{ width, flexShrink: 0, boxSizing: "border-box", height: "100%", background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e7e5e4)", ...style }}>
+    <div style={{ width, flexShrink: 0, boxSizing: "border-box", height: "100%", background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e4e4e7)", ...style }}>
       <Skeleton label="Loading navigation">
         <div style={{ padding: "18px 18px 14px" }}>{bar(110, 14)}{bar(150, 10, { marginTop: 8 })}</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "6px 20px" }}>

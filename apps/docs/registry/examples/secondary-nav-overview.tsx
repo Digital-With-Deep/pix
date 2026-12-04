@@ -48,7 +48,7 @@ export default function Example() {
   const viewName = VIEWS.find((v) => v.key === view)?.label ?? "";
 
   return (
-    <div style={{ display: "flex", height: 520, maxWidth: "100%", border: "1px solid var(--border, #e7e5e4)", borderRadius: 10, overflow: "hidden", background: "var(--bg, #fff)" }}>
+    <div style={{ display: "flex", height: 520, maxWidth: "100%", border: "1px solid var(--border, #e4e4e7)", borderRadius: 10, overflow: "hidden", background: "var(--bg, #fff)" }}>
       <SecondaryNav
         rail={{
           items: AREAS,
@@ -68,10 +68,10 @@ export default function Example() {
         activeKey={view}
         onNavigate={(k) => { setView(k); setNote(""); }}
         footer={<SearchField placeholder="Quick find a flow" shortcut={null} width="100%" />}
-        style={{ borderRight: "1px solid var(--border, #e7e5e4)" }}
+        style={{ borderRight: "1px solid var(--border, #e4e4e7)" }}
       />
-      <div style={{ flex: 1, minWidth: 0, padding: 24, font: "400 14px/1.5 var(--font-sans, ui-sans-serif, system-ui)", color: "var(--fg2, #57534e)" }}>
-        <div style={{ font: "600 18px/1.3 var(--font-sans, ui-sans-serif, system-ui)", color: "var(--fg1, #1c1917)" }}>{viewName}</div>
+      <div style={{ flex: 1, minWidth: 0, padding: 24, font: "400 14px/1.5 var(--font-sans, ui-sans-serif, system-ui)", color: "var(--fg2, #52525b)" }}>
+        <div style={{ font: "600 18px/1.3 var(--font-sans, ui-sans-serif, system-ui)", color: "var(--fg1, #18181b)" }}>{viewName}</div>
         <p aria-live="polite" style={{ margin: "6px 0 0" }}>{note || areaName + " / " + viewName}</p>
       </div>
     </div>
