@@ -17,7 +17,12 @@ export type IconAnimation =
   /** Scales in with a small overshoot. For a check or a status that just arrived. */
   | "pop"
   /** Each stroke traces itself in turn. */
-  | "draw";
+  | "draw"
+  /**
+   * The icon's own motion, acting out what it means: a bell rings, a trash can lifts its lid, a
+   * lock opens, a chart's bars grow. Icons without one bounce instead. Plays on hover by default.
+   */
+  | "intent";
 
 /**
  * When the animation plays. `loop` repeats, `once` plays when the icon mounts (change its `key`
@@ -37,7 +42,7 @@ export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, "ref" | "
   title?: string;
   /** Opt-in animation. The stylesheet is added to the page the first time one renders. */
   animation?: IconAnimation;
-  /** When the animation plays. Defaults to `loop` for spin, pulse and beat, `hover` for bounce, wiggle and nudge, and `once` for pop and draw. */
+  /** When the animation plays. Defaults to `loop` for spin, pulse and beat, `hover` for bounce, wiggle, nudge and intent, and `once` for pop and draw. */
   trigger?: IconTrigger;
   /** Length of one cycle, in milliseconds or a CSS time such as `"1.2s"`. Each animation has its own default. */
   duration?: number | string;
@@ -51,8 +56,11 @@ export type PixIcon = React.ForwardRefExoticComponent<IconProps & React.RefAttri
 /** One SVG element of an icon: its tag and attributes, on a 24 by 24 grid. */
 export type IconNode = [tag: "path" | "circle" | "rect" | "line" | "ellipse" | "polyline" | "polygon", attributes: Record<string, string | number>];
 
-/** Make an icon component from SVG nodes drawn on a 24 by 24 grid, the way every PIX icon is made. */
-export declare function createIcon(name: string, nodes: IconNode[], displayName?: string): PixIcon;
+/**
+ * Make an icon component from SVG nodes drawn on a 24 by 24 grid, the way every PIX icon is made.
+ * `intent` is optional CSS for the icon's own animation, played by `animation="intent"`.
+ */
+export declare function createIcon(name: string, nodes: IconNode[], displayName?: string, intent?: string): PixIcon;
 
 /** Add the animation stylesheet to the page once. Icons do this themselves; no-op on the server. */
 export declare function ensureIconStyles(): void;

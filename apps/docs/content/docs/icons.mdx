@@ -6,7 +6,9 @@ description: 2,192 SVG icons for React and plain HTML, with subtle animations yo
 `@pix-ui/icons` is the PIX icon set: 2,177 icons from [Lucide](https://lucide.dev) and 15 PIX
 originals for agent interfaces, such as `claim`, `claim-verified`, `tool-call`, `trace` and
 `human-in-loop`. Every icon is drawn on the same 24 by 24 grid with round caps and joins, takes
-the text color, and can play one of eight short animations when you ask it to.
+the text color, and can play one of eight short animations when you ask it to. 70 of them also
+have an animation of their own that acts out what they mean: a bell rings, a lock opens, an
+approval gate raises its arm.
 
 <Preview title="A FEW OF THEM" name="icons-overview" />
 
@@ -15,17 +17,19 @@ npm i @pix-ui/icons
 ```
 
 ```tsx
-import { AgentIcon, ArrowRightIcon } from "@pix-ui/icons";
+import { AgentIcon, ArrowRightIcon, BellIcon } from "@pix-ui/icons";
 
 <AgentIcon />                                 // 20px, decorative
 <AgentIcon size={24} title="Agent" />         // named, for icons that carry meaning on their own
 <ArrowRightIcon size={16} animation="nudge" /> // slides when its button is hovered or focused
+<BellIcon animation="intent" />               // rings, the bell's own animation
 ```
 
 ## Find an icon
 
-Search by name or by what the icon is for. Pick an animation to see it on hover, and select an
-icon for its import, its JSX and its SVG.
+Search by name or by what the icon is for. Pick an animation to see it on hover, or choose
+"Its own" to see each icon act out its meaning, and select an icon for its import, its JSX and
+its SVG.
 
 <IconGallery />
 
@@ -33,7 +37,8 @@ icon for its import, its JSX and its SVG.
 
 Each icon is its own ES module, and the package is marked free of side effects, so a bundler
 keeps the icons you import and drops the rest. An app that uses ten icons ships those ten and a
-runtime of under 2 KB gzipped, animation styles included. Nothing loads a font or a sprite.
+runtime of about 2 KB gzipped, animation styles included. An icon's own animation travels with
+that icon, so you never download one you don't use. Nothing loads a font or a sprite.
 
 If your dev server is slow with large barrel files, import an icon from its own path instead:
 
@@ -77,8 +82,32 @@ something: work in progress, something that just arrived, or where a control wil
 | `nudge` | Slides a little and back | `hover` | Arrows and chevrons on links and buttons |
 | `pop` | Scales in with a small overshoot | `once` | A check or status that just arrived |
 | `draw` | Traces each stroke in turn | `once` | An empty state, a step that finished |
+| `intent` | The icon's own motion, acting out what it means | `hover` | Buttons and menu items whose icon names the action |
 
 <Preview title="EVERY ANIMATION, LOOPING" name="icons-animations" />
+
+### Icons that act out what they mean
+
+`animation="intent"` plays motion drawn for one icon, where the parts of the icon move the way
+the thing they stand for would. The trash can lifts its lid, the download arrow drops into its
+tray, the chart's bars grow in turn, the lock's shackle lifts open, a tool call runs between
+its brackets, a trace lights up step by step, and an approval gate raises its arm and ticks.
+
+<Preview title="EACH ICON'S OWN ANIMATION, LOOPING" name="icons-intent" />
+
+70 icons have one: the 15 PIX originals and 55 of the most used Lucide icons, such as `bell`,
+`mail`, `send`, `trash`, `download`, `upload`, `copy`, `save`, `link`, `search`, `menu`,
+`log-out`, `check`, `heart`, `star`, `eye`, `lock`, `settings`, `clock`, `chart-column` and
+`rocket`. The gallery above lists them all: choose **Show: With their own animation**. Any other
+icon given `intent` uses a gentle `bounce`, so you can set it on every icon in a menu.
+
+Like `bounce` and `nudge`, it plays on hover and when the control around the icon gets keyboard
+focus, which suits buttons whose icon names the action:
+
+<Preview title="THE ICON ACTS OUT THE ACTION" name="icons-intent-hover" />
+
+Every one starts and ends at rest, so stopping halfway never leaves the icon out of place, and
+reduced motion turns it off like the others.
 
 ### When it plays
 
@@ -117,7 +146,9 @@ import "@pix-ui/icons/animations.css";
 ## Plain HTML, Angular and other frameworks
 
 Every icon is also a plain SVG file in `@pix-ui/icons/svg/<name>.svg`. Paste its markup inline,
-then add `animations.css` and two classes to animate it: the animation and when it plays.
+then add `animations.css` and two classes to animate it: the animation and when it plays. For an
+icon's own animation, add `intents.css` as well and use `pix-icon--intent`; the SVG files already
+carry the `pix-icon-<name>` class it keys on.
 
 ```html
 <link rel="stylesheet" href="node_modules/@pix-ui/icons/dist/animations.css" />
@@ -132,8 +163,8 @@ then add `animations.css` and two classes to animate it: the animation and when 
 </button>
 ```
 
-The SVG files already carry `pathLength="1"` on each shape, which `draw` needs and nothing else
-notices.
+The SVG files already carry `pathLength="1"` on each shape, which `draw` and some intent
+animations need and nothing else notices.
 
 ## Accessibility
 
@@ -154,7 +185,8 @@ arrives.
 ## Your own icons
 
 `createIcon` turns SVG nodes drawn on a 24 by 24 grid into an icon that works like the rest,
-animations included.
+animations included. Pass CSS as its fourth argument to give the icon an `intent` of its own,
+keyed on `.pix-icon-<name>.pix-icon--intent`.
 
 ```tsx
 import { createIcon } from "@pix-ui/icons";
