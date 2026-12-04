@@ -175,8 +175,38 @@ ok(thread.messages.map((m) => m.kind).join() === "text,tool,approval", "adapters
 const adapterPkg = JSON.parse(readFileSync("packages/adapters/package.json", "utf8"));
 ok(!adapterPkg.dependencies && !adapterPkg.peerDependencies, "adapters: zero runtime dependencies");
 
+const iconsEsm = await import("../packages/icons/dist/index.js");
+const iconsCjs = require("../icons/dist/index.cjs");
+const iconNames = Object.keys(iconsEsm).filter((k) => /^[A-Z].*Icon$/.test(k));
+ok(iconNames.length >= 2000 && Object.keys(iconsCjs).length === Object.keys(iconsEsm).length, `icons: ${iconNames.length} icons exported from ESM and CJS`);
+{
+  const { icons: catalog } = await import("../packages/icons/dist/catalog.js");
+  const perIcon = readdirSync("packages/icons/dist/icons").filter((f) => f.endsWith(".js")).length;
+  const svgs = readdirSync("packages/icons/dist/svg").length;
+  ok(catalog.length === iconNames.length && perIcon === iconNames.length && svgs === iconNames.length && catalog.some((i) => i.source === "pix"),
+    "icons: every icon has its own module, an SVG file and a catalog entry, PIX originals included");
+  const deep = await import("../packages/icons/dist/icons/check.js");
+  ok(deep.CheckIcon === iconsEsm.CheckIcon && deep.default === iconsEsm.CheckIcon, "icons: a single icon can be imported on its own");
+  const plain = renderToString(React.createElement(iconsEsm.CheckIcon));
+  ok(/aria-hidden="true"/.test(plain) && /viewBox="0 0 24 24"/.test(plain) && /stroke="currentColor"/.test(plain) && !/pix-icon--/.test(plain),
+    "icons: an icon is decorative by default, uses currentColor and has no animation unless asked");
+  const named = renderToString(React.createElement(iconsEsm.LoaderCircleIcon, { title: "Loading", animation: "spin" }));
+  ok(/role="img"/.test(named) && /aria-label="Loading"/.test(named) && !/aria-hidden/.test(named) && /pix-icon--spin pix-icon--loop/.test(named),
+    "icons: title names the icon, and spin loops by default");
+  const drawn = renderToString(React.createElement(iconsEsm.AgentIcon, { animation: "draw", trigger: "hover", duration: 900 }));
+  ok((drawn.match(/pathLength="1"/g) || []).length === 2 && /pix-icon--draw pix-icon--hover/.test(drawn) && /--pix-icon-dur:900ms/.test(drawn),
+    "icons: draw gives every shape pathLength, trigger and duration are honoured");
+  const skeleton = renderToString(React.createElement(iconsEsm.BellIcon, { loading: true, size: 24 }));
+  ok(/<span[^>]*aria-hidden="true"[^>]*width:24px;height:24px/.test(skeleton) && !/<svg/.test(skeleton), "icons: loading renders a placeholder in the icon's footprint");
+  const anims = readFileSync("packages/icons/dist/animations.css", "utf8");
+  ok(/prefers-reduced-motion:reduce/.test(anims) && Object.keys(iconsEsm.ICON_ANIMATIONS).every((a) => anims.includes(`.pix-icon--${a}`)),
+    "icons: animations.css styles every animation and turns them off under reduced motion");
+  const lic = readFileSync("packages/icons/dist/LICENSE", "utf8");
+  ok(/ISC License/.test(lic) && /Lucide/.test(lic), "icons: the Lucide license ships with the package");
+}
+
 const legacy = /PortfolioOSDesignSystem|Recon ?Bench|\bPACT\b|__rb_/;
-const leaks = ["packages/tokens/dist", "packages/css/dist", "packages/react/dist", "packages/react-native/dist", "packages/mcp/dist", "packages/adapters/dist", "packages/a2ui/dist"].flatMap(walk).filter((p) => !p.endsWith(".map") && legacy.test(readFileSync(p, "utf8")));
+const leaks = ["packages/tokens/dist", "packages/css/dist", "packages/react/dist", "packages/react-native/dist", "packages/mcp/dist", "packages/adapters/dist", "packages/a2ui/dist", "packages/icons/dist"].flatMap(walk).filter((p) => !p.endsWith(".map") && legacy.test(readFileSync(p, "utf8")));
 ok(leaks.length === 0, `no legacy names in published output${leaks.length ? ": " + leaks.join(", ") : ""}`);
 
 const a2ui = await import("../packages/a2ui/dist/index.js");

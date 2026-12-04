@@ -1,0 +1,182 @@
+---
+title: Icons
+description: 2,192 SVG icons for React and plain HTML, with subtle animations you opt into one icon at a time.
+---
+
+`@pix-ui/icons` is the PIX icon set: 2,177 icons from [Lucide](https://lucide.dev) and 15 PIX
+originals for agent interfaces, such as `claim`, `claim-verified`, `tool-call`, `trace` and
+`human-in-loop`. Every icon is drawn on the same 24 by 24 grid with round caps and joins, takes
+the text color, and can play one of eight short animations when you ask it to.
+
+<Preview title="A FEW OF THEM" name="icons-overview" />
+
+```sh
+npm i @pix-ui/icons
+```
+
+```tsx
+import { AgentIcon, ArrowRightIcon } from "@pix-ui/icons";
+
+<AgentIcon />                                 // 20px, decorative
+<AgentIcon size={24} title="Agent" />         // named, for icons that carry meaning on their own
+<ArrowRightIcon size={16} animation="nudge" /> // slides when its button is hovered or focused
+```
+
+## Find an icon
+
+Search by name or by what the icon is for. Pick an animation to see it on hover, and select an
+icon for its import, its JSX and its SVG.
+
+<IconGallery />
+
+## Only what you import
+
+Each icon is its own ES module, and the package is marked free of side effects, so a bundler
+keeps the icons you import and drops the rest. An app that uses ten icons ships those ten and a
+runtime of under 2 KB gzipped, animation styles included. Nothing loads a font or a sprite.
+
+If your dev server is slow with large barrel files, import an icon from its own path instead:
+
+```tsx
+import { AgentIcon } from "@pix-ui/icons/icons/agent";
+```
+
+## Size and stroke
+
+`size` sets the width and height, in pixels or any CSS length. `size="1em"` follows the text
+around it. The default stroke is 1.75 on the 24px grid; go thinner at large sizes and a little
+heavier below 16px.
+
+<Preview title="SIZES AND STROKES" name="icons-sizes" />
+
+Icons use `currentColor`, so they take the color of the text they sit in. Set `color` or a
+`style` color to change it. Keep the PIX color rules: a model's claim in `--claim` red, a verified
+answer in `--truth` emerald, an authored fault in `--fault` amber.
+
+## PIX originals
+
+These cover ideas a general icon set doesn't have a word for: an agent, its thinking, a tool
+call, a trace of steps, a context window, the agent's memory, a grounded answer, a claim and its
+verified or refuted form, an injected fault, an eval, a guardrail, an approval gate and a human
+in the loop.
+
+<Preview title="PIX ORIGINALS" name="icons-originals" />
+
+## Animations
+
+Every animation is opt-in, short and quiet, so an icon moves only when the movement says
+something: work in progress, something that just arrived, or where a control will take you.
+
+| `animation` | What it does | Plays by default | Good for |
+| --- | --- | --- | --- |
+| `spin` | Turns continuously | `loop` | Loaders, refresh, syncing |
+| `pulse` | Fades out and back | `loop` | Live, listening, waiting |
+| `beat` | A soft heartbeat | `loop` | Something that wants attention |
+| `bounce` | Hops up and settles | `hover` | Download, drop here |
+| `wiggle` | Swings from the top | `hover` | Bells, alerts |
+| `nudge` | Slides a little and back | `hover` | Arrows and chevrons on links and buttons |
+| `pop` | Scales in with a small overshoot | `once` | A check or status that just arrived |
+| `draw` | Traces each stroke in turn | `once` | An empty state, a step that finished |
+
+<Preview title="EVERY ANIMATION, LOOPING" name="icons-animations" />
+
+### When it plays
+
+`trigger` overrides the default:
+
+- `loop` repeats for as long as the icon is on screen. Keep it to things that are actually in
+  progress, and stop it when they finish.
+- `once` plays when the icon mounts. Change the icon's `key` to play it again.
+- `hover` plays when the pointer is on the icon, or on the link, button, tab or menu item around
+  it, and when that control gets keyboard focus. Add the class `pix-icon-trigger` to any other
+  element to make it a trigger.
+
+<Preview title="ON HOVER AND FOCUS" name="icons-hover" />
+
+<Preview title="SPIN, THEN POP" name="icons-status" />
+
+`duration` changes the length of one cycle, in milliseconds or as a CSS time.
+
+### Reduced motion
+
+When someone asks their system for reduced motion, every icon animation stops and the icon
+shows its finished state. A looping `spin` becomes a slow fade instead, so a loader still says
+that work is going on without anything turning.
+
+### How the styles get there
+
+The first icon that renders with an `animation` adds one small stylesheet to the page. Icons
+without an animation add nothing. The icons use no hooks or context, so they also render in
+React Server Components; if the page that renders them never runs icon code in the browser,
+import the stylesheet yourself:
+
+```tsx
+import "@pix-ui/icons/animations.css";
+```
+
+## Plain HTML, Angular and other frameworks
+
+Every icon is also a plain SVG file in `@pix-ui/icons/svg/<name>.svg`. Paste its markup inline,
+then add `animations.css` and two classes to animate it: the animation and when it plays.
+
+```html
+<link rel="stylesheet" href="node_modules/@pix-ui/icons/dist/animations.css" />
+
+<button class="pix-btn">
+  Continue
+  <svg class="pix-icon pix-icon--nudge pix-icon--hover" width="16" height="16" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 12h14" pathLength="1" /><path d="m12 5 7 7-7 7" pathLength="1" />
+  </svg>
+</button>
+```
+
+The SVG files already carry `pathLength="1"` on each shape, which `draw` needs and nothing else
+notices.
+
+## Accessibility
+
+- An icon is decorative by default: `aria-hidden="true"` and `focusable="false"`. Next to a text
+  label, that's what you want.
+- Give an icon that stands alone a `title`. It becomes `role="img"` with that accessible name.
+  An icon-only button names the button instead, with `aria-label` on the button.
+- Animations never carry meaning on their own. Pair a spinning loader with text or a
+  `role="status"` region, as in the example above.
+
+## Loading
+
+`loading` renders a rounded placeholder in the icon's footprint, so nothing shifts when it
+arrives.
+
+<Preview title="LOADING" name="icons-loading" />
+
+## Your own icons
+
+`createIcon` turns SVG nodes drawn on a 24 by 24 grid into an icon that works like the rest,
+animations included.
+
+```tsx
+import { createIcon } from "@pix-ui/icons";
+
+export const LedgerIcon = createIcon("ledger", [
+  ["rect", { x: 4, y: 3, width: 16, height: 18, rx: 2 }],
+  ["path", { d: "M8 8h8M8 12h8M8 16h5" }],
+]);
+```
+
+## Props
+
+<PropsTable component="Icon" />
+
+## Catalog
+
+`@pix-ui/icons/catalog` lists every icon with its name, React export, tags and SVG markup, for
+building your own picker or search. It's a separate entry, so it never ends up in an app that
+only renders icons.
+
+## License
+
+PIX is MIT. The icons from Lucide are under the ISC license, and some of those come from Feather
+(MIT). Both licenses ship in the package's `LICENSE` file; keep it with the icons if you copy
+them elsewhere.

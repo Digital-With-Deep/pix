@@ -80,6 +80,12 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
   squeezing them beside a badge. It opens on the side with more room, has `compact` and `inline`
   forms, and follows the listbox pattern with arrow keys, Page Up and Down, Home, End and
   typeahead. `PromptInput` now uses it for its model picker.
+- **`@pix-ui/icons`**, a new package: 2,192 SVG icons, 2,177 from Lucide and 15 PIX originals for
+  agent interfaces (`agent`, `thinking`, `tool-call`, `trace`, `claim`, `claim-verified`,
+  `grounded`, `guardrail`, `human-in-loop` and more). One ES module per icon, so apps ship only
+  what they import. Eight opt-in animations (spin, pulse, beat, bounce, wiggle, nudge, pop, draw)
+  play on a loop, once, or on hover and focus, and stop under reduced motion. Plain SVG files and
+  `animations.css` cover non-React apps. New docs page with a searchable gallery.
 
 ### Changed
 

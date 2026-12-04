@@ -1,0 +1,46 @@
+/* @pix-ui/icons animations.
+   Opt in per icon with two classes: the animation (pix-icon--spin, --pulse, --beat, --bounce,
+   --wiggle, --nudge, --pop, --draw) and when it plays (pix-icon--loop, --once, --hover).
+   The React icons add these classes and inject this file for you when you pass `animation`.
+   Reduced motion turns every animation off, except that a looping spin becomes a slow fade. */
+@keyframes pix-icon-spin{to{transform:rotate(360deg)}}
+@keyframes pix-icon-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes pix-icon-beat{0%,100%{transform:scale(1)}28%{transform:scale(1.1)}46%{transform:scale(.97)}64%{transform:scale(1.03)}}
+@keyframes pix-icon-bounce{0%,100%{transform:translateY(0)}38%{transform:translateY(-14%)}68%{transform:translateY(3%)}}
+@keyframes pix-icon-wiggle{0%,100%{transform:rotate(0)}18%{transform:rotate(-12deg)}38%{transform:rotate(9deg)}58%{transform:rotate(-5deg)}78%{transform:rotate(2deg)}}
+@keyframes pix-icon-nudge{0%,100%{transform:translateX(0)}45%{transform:translateX(16%)}}
+@keyframes pix-icon-pop{0%{transform:scale(.4);opacity:0}55%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes pix-icon-draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+
+.pix-icon{flex-shrink:0;transform-origin:50% 50%;--pix-icon-ease:cubic-bezier(.65,0,.35,1);--pix-icon-stagger:90ms}
+.pix-icon--spin{--pix-icon-name:pix-icon-spin;--pix-icon-dur:1s;--pix-icon-ease:linear}
+.pix-icon--pulse{--pix-icon-name:pix-icon-pulse;--pix-icon-dur:1.8s}
+.pix-icon--beat{--pix-icon-name:pix-icon-beat;--pix-icon-dur:1.4s}
+.pix-icon--bounce{--pix-icon-name:pix-icon-bounce;--pix-icon-dur:.8s}
+.pix-icon--wiggle{--pix-icon-name:pix-icon-wiggle;--pix-icon-dur:.8s;transform-origin:50% 12%}
+.pix-icon--nudge{--pix-icon-name:pix-icon-nudge;--pix-icon-dur:.7s}
+.pix-icon--pop{--pix-icon-name:pix-icon-pop;--pix-icon-dur:.45s;--pix-icon-ease:cubic-bezier(.22,1,.36,1)}
+.pix-icon--draw{--pix-icon-dur:.7s}
+
+/* Whole-icon animations */
+.pix-icon--loop:not(.pix-icon--draw){animation:var(--pix-icon-name) var(--pix-icon-dur) var(--pix-icon-ease) infinite}
+.pix-icon--once:not(.pix-icon--draw){animation:var(--pix-icon-name) var(--pix-icon-dur) var(--pix-icon-ease) backwards}
+.pix-icon--hover:not(.pix-icon--draw):hover,
+:is(a,button,summary,label,[role=button],[role=link],[role=menuitem],[role=tab],[role=option],.pix-icon-trigger):is(:hover,:focus-visible) .pix-icon--hover:not(.pix-icon--draw){animation:var(--pix-icon-name) var(--pix-icon-dur) var(--pix-icon-ease)}
+
+/* Draw: each stroke traces itself in turn (the shapes carry pathLength="1") */
+.pix-icon--draw.pix-icon--once>*{animation:pix-icon-draw var(--pix-icon-dur) var(--pix-icon-ease) backwards}
+.pix-icon--draw.pix-icon--loop>*{animation:pix-icon-draw var(--pix-icon-dur) var(--pix-icon-ease) infinite alternate backwards}
+.pix-icon--draw.pix-icon--hover:hover>*,
+:is(a,button,summary,label,[role=button],[role=link],[role=menuitem],[role=tab],[role=option],.pix-icon-trigger):is(:hover,:focus-visible) .pix-icon--draw.pix-icon--hover>*{animation:pix-icon-draw var(--pix-icon-dur) var(--pix-icon-ease) backwards}
+.pix-icon--draw>:nth-child(2){animation-delay:var(--pix-icon-stagger)}
+.pix-icon--draw>:nth-child(3){animation-delay:calc(var(--pix-icon-stagger)*2)}
+.pix-icon--draw>:nth-child(4){animation-delay:calc(var(--pix-icon-stagger)*3)}
+.pix-icon--draw>:nth-child(5){animation-delay:calc(var(--pix-icon-stagger)*4)}
+.pix-icon--draw>:nth-child(6){animation-delay:calc(var(--pix-icon-stagger)*5)}
+.pix-icon--draw>:nth-child(n+7){animation-delay:calc(var(--pix-icon-stagger)*6)}
+
+@media (prefers-reduced-motion:reduce){
+  .pix-icon[class*="pix-icon--"],.pix-icon[class*="pix-icon--"]>*{animation:none!important}
+  .pix-icon--spin.pix-icon--loop{animation:pix-icon-pulse 2s ease-in-out infinite!important}
+}
