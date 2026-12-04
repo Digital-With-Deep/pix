@@ -1,6 +1,6 @@
 {
   "name": "@pix-ui/css",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "PIX (Primitives for Intelligent eXperiences) framework-agnostic CSS: tokens, base styles and pix-* component classes for Vue, Svelte, Angular or plain HTML.",
   "license": "MIT",
   "author": "Mandeep Sidhu (#digitalwithdeep)",
