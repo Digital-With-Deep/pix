@@ -61,88 +61,88 @@
       {
         "name": "zinc-50",
         "value": {
-          "light": "{stone-50}",
-          "dark": "{stone-900}"
+          "light": "#fafafa",
+          "dark": "#18181b"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-100",
         "value": {
-          "light": "{stone-100}",
-          "dark": "{stone-800}"
+          "light": "#f4f4f5",
+          "dark": "#27272a"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-200",
         "value": {
-          "light": "{stone-200}",
-          "dark": "#3a3533"
+          "light": "#e4e4e7",
+          "dark": "#323237"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-300",
         "value": {
-          "light": "{stone-300}",
-          "dark": "{stone-700}"
+          "light": "#d4d4d8",
+          "dark": "#3f3f46"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-400",
         "value": {
-          "light": "{stone-400}",
-          "dark": "{stone-600}"
+          "light": "#9f9fa9",
+          "dark": "#52525c"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-500",
         "value": {
-          "light": "{stone-500}",
-          "dark": "{stone-500}"
+          "light": "#71717b",
+          "dark": "#71717b"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-600",
         "value": {
-          "light": "{stone-600}",
-          "dark": "{stone-400}"
+          "light": "#52525c",
+          "dark": "#9f9fa9"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-700",
         "value": {
-          "light": "{stone-700}",
-          "dark": "{stone-300}"
+          "light": "#3f3f46",
+          "dark": "#d4d4d8"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-800",
         "value": {
-          "light": "{stone-800}",
-          "dark": "{stone-200}"
+          "light": "#27272a",
+          "dark": "#e4e4e7"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-900",
         "value": {
-          "light": "{stone-900}",
-          "dark": "{stone-100}"
+          "light": "#18181b",
+          "dark": "#f4f4f5"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
       {
         "name": "zinc-950",
         "value": {
-          "light": "{stone-950}",
-          "dark": "{stone-50}"
+          "light": "#09090b",
+          "dark": "#fafafa"
         },
         "usage": "Neutral step used by components. Inverts in the dark theme so a light step stays a quiet surface and a dark step stays strong ink; use stone-* for a fixed value."
       },
@@ -481,106 +481,106 @@
         "name": "bg",
         "value": {
           "light": "#ffffff",
-          "dark": "{stone-950}"
+          "dark": "#09090b"
         }
       },
       {
         "name": "bg-subtle",
         "value": {
           "light": "{zinc-50}",
-          "dark": "{stone-900}"
+          "dark": "#18181b"
         }
       },
       {
         "name": "bg-muted",
         "value": {
           "light": "{zinc-100}",
-          "dark": "{stone-800}"
+          "dark": "#27272a"
         }
       },
       {
         "name": "surface",
         "value": {
           "light": "#ffffff",
-          "dark": "{stone-900}"
+          "dark": "#18181b"
         }
       },
       {
         "name": "surface-alt",
         "value": {
           "light": "{zinc-50}",
-          "dark": "{stone-800}"
+          "dark": "#27272a"
         }
       },
       {
         "name": "fg1",
         "value": {
           "light": "{zinc-900}",
-          "dark": "{stone-100}"
+          "dark": "#f4f4f5"
         }
       },
       {
         "name": "fg2",
         "value": {
           "light": "{zinc-600}",
-          "dark": "{stone-400}"
+          "dark": "#9f9fa9"
         }
       },
       {
         "name": "fg3",
         "value": {
           "light": "{zinc-500}",
-          "dark": "{stone-500}"
+          "dark": "#71717b"
         }
       },
       {
         "name": "fg-muted",
         "value": {
           "light": "{zinc-400}",
-          "dark": "{stone-600}"
+          "dark": "#52525c"
         }
       },
       {
         "name": "fg-inverse",
         "value": {
           "light": "#ffffff",
-          "dark": "{stone-900}"
+          "dark": "#18181b"
         }
       },
       {
         "name": "border",
         "value": {
           "light": "{zinc-200}",
-          "dark": "{stone-800}"
+          "dark": "#27272a"
         }
       },
       {
         "name": "border-strong",
         "value": {
           "light": "{zinc-300}",
-          "dark": "{stone-700}"
+          "dark": "#3f3f46"
         }
       },
       {
         "name": "divider",
         "value": {
           "light": "{zinc-100}",
-          "dark": "{stone-800}"
+          "dark": "#27272a"
         }
       },
       {
         "name": "border-field",
         "value": {
-          "light": "#8b8580",
-          "dark": "#7d7671"
+          "light": "#8b8b95",
+          "dark": "#71717b"
         },
         "usage": "Resting border of form fields and the outline of unchecked controls (text fields, selects, checkboxes, radios, the off switch track, the prompt box). At least 3:1 against every surface in both themes (WCAG 2.1 success criterion 1.4.11). Keep cards and dividers on border."
       },
       {
         "name": "border-field-hover",
         "value": {
-          "light": "{stone-600}",
-          "dark": "{stone-400}"
+          "light": "{zinc-600}",
+          "dark": "#9f9fa9"
         },
         "usage": "Field border on hover: one clear step stronger than border-field."
       },
