@@ -2,7 +2,7 @@ import * as React from "react";
 const badgeTones = {
   neutral: { background: "var(--zinc-100, #f4f4f5)", color: "var(--zinc-700, #3f3f46)" },
   accent: { background: "var(--emerald-50, #ecfdf5)", color: "var(--emerald-700, #047857)" },
-  success: { background: "var(--emerald-50, #ecfdf5)", color: "var(--emerald-700, #047857)" },
+  success: { background: "var(--success-bg, #ecfdf5)", color: "var(--success-fg, #047857)" },
   warning: { background: "var(--amber-50, #fffbeb)", color: "var(--amber-700, #b45309)" },
   danger: { background: "var(--red-50, #fef2f2)", color: "var(--red-700, #b91c1c)" },
   info: { background: "var(--blue-50, #eff6ff)", color: "var(--blue-700, #1d4ed8)" },

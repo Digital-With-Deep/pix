@@ -1,8 +1,8 @@
 import * as React from "react";
 import { Skeleton } from "../Skeleton/Skeleton.jsx";
-const metricDeltaColors = { up: "var(--emerald-600, #059669)", down: "var(--red-600, #dc2626)", neutral: "var(--fg3, #71717a)" };
+const metricDeltaColors = { up: "var(--success-ink, #059669)", down: "var(--red-600, #dc2626)", neutral: "var(--fg3, #71717a)" };
 
-const metricValueColors = { default: "var(--fg1, #18181b)", danger: "var(--red-700, #b91c1c)", warning: "var(--amber-700, #b45309)", success: "var(--emerald-700, #047857)" };
+const metricValueColors = { default: "var(--fg1, #18181b)", danger: "var(--red-700, #b91c1c)", warning: "var(--amber-700, #b45309)", success: "var(--success-fg, #047857)" };
 
 function MetricCardBase({ label, value, delta, deltaType = "neutral", hint, valueTone = "default", progress, footer, style }) {
   const h = React.createElement;
@@ -14,7 +14,7 @@ function MetricCardBase({ label, value, delta, deltaType = "neutral", hint, valu
     ),
     h("div", { style: { fontSize: 30, fontWeight: 700, letterSpacing: "-0.02em", color: metricValueColors[valueTone] || metricValueColors.default, marginTop: 8, lineHeight: 1.1 } }, value),
     progress != null && h("div", { style: { marginTop: 10, height: 3, background: "var(--zinc-100, #f4f4f5)", borderRadius: 2, overflow: "hidden" } },
-      h("div", { style: { width: Math.max(0, Math.min(1, progress)) * 100 + "%", height: "100%", background: "var(--emerald-500, #10b981)" } })
+      h("div", { style: { width: Math.max(0, Math.min(1, progress)) * 100 + "%", height: "100%", background: "var(--success, #10b981)" } })
     ),
     delta && h("div", { style: { fontSize: 12, fontWeight: 600, marginTop: 4, color: metricDeltaColors[deltaType] || metricDeltaColors.neutral } }, arrow ? arrow + " " + delta : delta),
     footer && h("div", { style: { marginTop: 8 } }, footer)

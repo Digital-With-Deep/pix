@@ -4,7 +4,7 @@ import { Skeleton } from "../Skeleton/Skeleton.jsx";
 const cbSans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const cbMono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)";
 const CB_STATES = {
-  confident: { label: "Confident", ink: "var(--confidence-high, #047857)", bg: "var(--accent-bg, #ecfdf5)", border: "var(--emerald-200, #a7f3d0)", icon: "M8 12.5l2.5 2.5L16 9.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
+  confident: { label: "Confident", ink: "var(--confidence-high, #047857)", bg: "var(--success-bg, #ecfdf5)", border: "var(--truth-border, #a7f3d0)", icon: "M8 12.5l2.5 2.5L16 9.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
   low: { label: "Low confidence", ink: "var(--confidence-low, #b45309)", bg: "var(--confidence-low-bg, #fffbeb)", border: "var(--amber-200, #fde68a)", icon: "M12 8v5m0 3.5h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
   review: { label: "Needs review", ink: "var(--blue-700, #1d4ed8)", bg: "var(--blue-50, #eff6ff)", border: "var(--blue-100, #dbeafe)", icon: "M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12zM12 14.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" },
   failed: { label: "Check failed", ink: "var(--claim, #b91c1c)", bg: "var(--claim-bg, #fef2f2)", border: "var(--red-200, #fecaca)", icon: "M15 9l-6 6m0-6l6 6M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },

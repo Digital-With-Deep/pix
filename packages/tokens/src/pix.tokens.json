@@ -364,6 +364,22 @@
         "value": "{emerald-500}"
       },
       {
+        "name": "success-bg",
+        "value": "{emerald-50}"
+      },
+      {
+        "name": "success-bg-strong",
+        "value": "{emerald-100}"
+      },
+      {
+        "name": "success-ink",
+        "value": "{emerald-600}"
+      },
+      {
+        "name": "success-fg",
+        "value": "{emerald-700}"
+      },
+      {
         "name": "warning",
         "value": "{amber-500}"
       },
@@ -382,6 +398,14 @@
       {
         "name": "truth-bg",
         "value": "{emerald-50}"
+      },
+      {
+        "name": "truth-border",
+        "value": "{emerald-200}"
+      },
+      {
+        "name": "truth-ink",
+        "value": "{emerald-800}"
       },
       {
         "name": "claim",

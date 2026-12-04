@@ -331,14 +331,14 @@ function AuditLogBase({
               onClick={() => { if (!n) return; setCustom([Math.floor(result.from + b * result.step), Math.ceil(result.from + (b + 1) * result.step)]); setRange("custom"); }}
               title={n ? "Zoom to this bucket" : undefined}
               style={{ flex: 1, minWidth: 0, height: "100%", padding: 0, border: 0, background: hover === b ? "var(--zinc-100, #f4f4f5)" : "transparent", display: "flex", flexDirection: "column", justifyContent: "flex-end", cursor: n ? "zoom-in" : "default" }}>
-              {n > 0 && <span style={{ display: "block", height: Math.max(2, (n / maxB) * 100) + "%", borderRadius: "2px 2px 0 0", background: "var(--emerald-500, #10b981)", position: "relative", overflow: "hidden" }}>
+              {n > 0 && <span style={{ display: "block", height: Math.max(2, (n / maxB) * 100) + "%", borderRadius: "2px 2px 0 0", background: "var(--success, #10b981)", position: "relative", overflow: "hidden" }}>
                 {result.bad[b] > 0 && <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: (result.bad[b] / n) * 100 + "%", background: "var(--amber-500, #f59e0b)", borderTop: "2px solid var(--surface, #fff)" }} />}
               </span>}
             </button>
           ))}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 5, font: `400 10px ${alFont}`, color: "var(--fg3, #71717a)" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--emerald-500, #10b981)" }} />ok</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--success, #10b981)" }} />ok</span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--amber-500, #f59e0b)" }} />flagged, denied or error</span>
           <span style={{ marginLeft: "auto" }}>Click a bar to zoom</span>
         </div>
