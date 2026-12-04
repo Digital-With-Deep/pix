@@ -3,8 +3,12 @@
 // falls below its threshold, in the light or the dark theme.
 //
 //   - text (success criterion 1.4.3, 4.5:1): body text (fg1) and secondary text (fg2) on every surface
+//   - accent text (4.5:1): accent-fg on every surface and on the accent tint (accent-bg) laid over each surface
 //   - non-text (success criterion 1.4.11, 3:1): the field border at rest and on hover, the invalid
 //     field border and the focus ring on every surface
+//
+// The same checks run on every colour theme (dist/json/themes.json): each accent with each neutral,
+// in light and dark, merged over the base colours the way the CSS cascade applies them.
 //
 // Pure JavaScript, no dependencies. Run `pnpm build` first; `pnpm test` runs this script.
 import { readFileSync } from "node:fs";
@@ -13,6 +17,7 @@ const SURFACES = ["bg", "bg-subtle", "bg-muted", "surface", "surface-alt"];
 const CHECKS = [
   { token: "fg1", role: "body text", min: 4.5 },
   { token: "fg2", role: "secondary text", min: 4.5 },
+  { token: "accent-fg", role: "accent text", min: 4.5 },
   { token: "border-field", role: "field border", min: 3 },
   { token: "border-field-hover", role: "field border on hover", min: 3 },
   { token: "danger", role: "invalid field border", min: 3 },
@@ -54,6 +59,24 @@ export function contrast(fg, bg) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+/** A colour laid over an opaque background, as an opaque hex. */
+export function flatten(fg, bg) {
+  const f = parseColor(fg), b = parseColor(bg);
+  const ch = (x, y) => Math.round(x * f.a + y * (1 - f.a)).toString(16).padStart(2, "0");
+  return `#${ch(f.r, b.r)}${ch(f.g, b.g)}${ch(f.b, b.b)}`;
+}
+
+/** Every accent × neutral theme in light and dark, merged over the base colours as the CSS cascade applies them. */
+export function themeCombos(base, themes) {
+  const out = {};
+  for (const a of themes.accents) for (const n of themes.neutrals) {
+    const A = themes.accent[a], N = themes.neutral[n];
+    out[`${a}+${n} light`] = { ...base.light, ...N.light, ...A.light };
+    out[`${a}+${n} dark`] = { ...base.dark, ...N.light, ...N.dark, ...A.light, ...A.dark };
+  }
+  return out;
+}
+
 /** Every pair below its threshold, plus states that collapse into the resting border. */
 export function auditTokens(color) {
   const failures = [], rows = [];
@@ -70,6 +93,16 @@ export function auditTokens(color) {
         if (Math.floor(ratio * 100) / 100 < min) {
           failures.push(`${theme}: ${role} ${token} (${c[token]}) on ${surface} (${c[surface]}) is ${ratio.toFixed(2)}:1, needs ${min}:1`);
         }
+      }
+    }
+    // Accent text on the accent tint (badges, selected rows): the tint is translucent in dark, so lay it over each surface first.
+    if (c["accent-fg"] && c["accent-bg"]) {
+      for (const surface of SURFACES) {
+        if (!c[surface]) continue;
+        const tint = flatten(c["accent-bg"], c[surface]);
+        const ratio = contrast(c["accent-fg"], tint);
+        rows.push({ theme, token: "accent-fg", surface: `accent-bg over ${surface}`, ratio, min: 4.5 });
+        if (Math.floor(ratio * 100) / 100 < 4.5) failures.push(`${theme}: accent text accent-fg (${c["accent-fg"]}) on accent-bg over ${surface} is ${ratio.toFixed(2)}:1, needs 4.5:1`);
       }
     }
     for (const [a, b] of DISTINCT) {
@@ -90,6 +123,11 @@ if (isMain) {
     console.error("✗ contrast: the ratio formula disagrees with WCAG reference values"); process.exit(1);
   }
   const { failures, rows } = auditTokens(built.color);
+  let themed = null;
+  try { themed = JSON.parse(readFileSync(new URL("../packages/tokens/dist/json/themes.json", import.meta.url), "utf8")); }
+  catch (e) { console.error(`✗ contrast: cannot read the built colour themes (${e.message}); run pnpm build first`); process.exit(1); }
+  const themeAudit = auditTokens(themeCombos(built.color, themed));
+  failures.push(...themeAudit.failures);
   const lowest = (pred) => rows.filter(pred).reduce((m, r) => (r.ratio < m.ratio ? r : m), { ratio: Infinity });
   for (const theme of Object.keys(built.color)) {
     for (const { token, role, min } of CHECKS) {
@@ -101,5 +139,7 @@ if (isMain) {
     console.error(`✗ contrast: ${failures.length} pair(s) below the WCAG 2.1 threshold:\n   - ${failures.join("\n   - ")}`);
     process.exit(1);
   }
-  console.log(`✓ contrast: ${rows.length} token pairs meet WCAG 2.1 (text 4.5:1, field borders and focus ring 3:1) in ${Object.keys(built.color).join(" and ")}`);
+  const worst = themeAudit.rows.reduce((m, r) => (r.ratio / r.min < m.ratio / m.min ? r : m), { ratio: Infinity, min: 1 });
+  console.log(`  themes: ${themed.accents.length} accents × ${themed.neutrals.length} neutrals × 2 modes, closest to its threshold ${worst.theme} ${worst.token} on ${worst.surface} at ${worst.ratio.toFixed(2)}:1 (needs ${worst.min}:1)`);
+  console.log(`✓ contrast: ${rows.length} token pairs in ${Object.keys(built.color).join(" and ")}, plus ${themeAudit.rows.length} across every colour theme, meet WCAG 2.1 (text 4.5:1, field borders and focus ring 3:1)`);
 }

@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildThemes } from "./themes.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = JSON.parse(readFileSync(join(here, "src/pix.tokens.json"), "utf8"));
@@ -273,4 +274,74 @@ ${scalar.fontSize.map((t) => `  static const double ${camel(t.name.replace(/^tex
 }
 `);
 
-console.log(`@pix-ui/tokens: ${raw.size} colours × ${themes.length} themes, ${Object.keys(scalarCss).length} scalar tokens → dist/{css,scss,js,json,react-native,ios,android,compose,flutter}`);
+// ============ Colour themes (Tailwind CSS palette, MIT) ============
+// Accent and neutral themes, opt-in: set data-accent / data-neutral on any element.
+const paletteSrc = JSON.parse(readFileSync(join(here, "src/palette.json"), "utf8"));
+const th = buildThemes(paletteSrc);
+for (const kind of ["accent", "neutral"]) for (const [name, t] of Object.entries(th[kind])) for (const mode of ["light", "dark"]) for (const k of Object.keys(t[mode])) {
+  if (!raw.has(k)) throw new Error(`${kind} theme ${name} sets ${k}, which is not a PIX colour token`);
+}
+const THEMES_HEADER = `${HEADER}\n   Colour themes built from the Tailwind CSS palette v${paletteSrc.version} (MIT License, Copyright (c) Tailwind Labs, Inc.)`;
+const diffOf = (t) => Object.fromEntries(Object.entries(t.dark).filter(([k, v]) => v !== t.light[k]));
+// A themed element that sets data-theme="light" itself stays light inside a dark page.
+const sel = (attr, name, pre) => pre.flatMap((p) => [`${p}[${attr}="${name}"]`, `${p} [${attr}="${name}"]:not([data-theme="light"])`]).join(", ");
+function themeCss(attr, name, t, auto) {
+  const light = cssBlock(`[${attr}="${name}"]`, t.light);
+  const dark = cssBlock(sel(attr, name, ['[data-theme="dark"]', ".dark"]), diffOf(t));
+  if (!auto) return light + dark;
+  return light + `@media (prefers-color-scheme: dark) {\n${cssBlock(sel(attr, name, [':root:not([data-theme="light"])']), diffOf(t)).replace(/^/gm, "  ")}}\n` + dark;
+}
+const allThemesCss = (auto) => `/* ${THEMES_HEADER}\n   Use: <html data-accent="indigo" data-neutral="slate"> (or on any element). */\n` +
+  th.accents.map((n) => themeCss("data-accent", n, th.accent[n], auto)).join("") +
+  th.neutrals.map((n) => themeCss("data-neutral", n, th.neutral[n], auto)).join("");
+write("css/themes.css", allThemesCss(false));
+write("css/themes.auto-dark.css", allThemesCss(true));
+for (const [kind, attr] of [["accent", "data-accent"], ["neutral", "data-neutral"]]) for (const n of th[`${kind}s`]) {
+  write(`css/themes/${n}.css`, `/* ${THEMES_HEADER} */\n${themeCss(attr, n, th[kind][n], false)}`);
+  write(`css/themes/${n}.auto-dark.css`, `/* ${THEMES_HEADER} */\n${themeCss(attr, n, th[kind][n], true)}`);
+}
+
+const themesData = { version: paletteSrc.version, accents: th.accents, neutrals: th.neutrals, palette: th.palette, accent: th.accent, neutral: th.neutral };
+write("json/themes.json", JSON.stringify(themesData, null, 2));
+const themesJs = (data) => `export const ACCENTS = ${JSON.stringify(data.accents)};
+export const NEUTRALS = ${JSON.stringify(data.neutrals)};
+export const palette = ${JSON.stringify(data.palette)};
+export const accentThemes = ${JSON.stringify(data.accent)};
+export const neutralThemes = ${JSON.stringify(data.neutral)};
+/** The colour tokens a theme changes, for one mode. Merge over tokens.color[mode] (or set as --vars). */
+export function themeVars(accent, neutral, mode = "light") {
+  const a = accent ? accentThemes[accent] : undefined, n = neutral ? neutralThemes[neutral] : undefined;
+  if (accent && !a) throw new Error("Unknown PIX accent theme: " + accent);
+  if (neutral && !n) throw new Error("Unknown PIX neutral theme: " + neutral);
+  return Object.assign({}, n && n.light, n && mode === "dark" ? n.dark : undefined, a && a.light, a && mode === "dark" ? a.dark : undefined);
+}
+`;
+const toCjs = (body) => body.replace(/export const (\w+)/g, "const $1").replace(/export function (\w+)/g, "function $1");
+const themesDts = (rn) => `// ${HEADER}
+export type PixAccentTheme = ${th.accents.map((n) => JSON.stringify(n)).join(" | ")};
+export type PixNeutralTheme = ${th.neutrals.map((n) => JSON.stringify(n)).join(" | ")};
+export type PixPaletteFamily = PixAccentTheme | PixNeutralTheme;
+export type PixPaletteStep = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950;
+export interface PixThemeModes { light: Record<string, string>; dark: Record<string, string> }
+export declare const ACCENTS: PixAccentTheme[];
+export declare const NEUTRALS: PixNeutralTheme[];
+/** The Tailwind CSS palette: every family and step as OKLCH and the nearest sRGB hex. */
+export declare const palette: Record<PixPaletteFamily, Record<PixPaletteStep, { oklch: string; hex: string }>>;
+export declare const accentThemes: Record<PixAccentTheme, PixThemeModes>;
+export declare const neutralThemes: Record<PixNeutralTheme, PixThemeModes>;
+/** The colour tokens a theme changes in one mode${rn ? " (React Native colour strings)" : ""}. Merge them over the base colours for that mode. */
+export declare function themeVars(accent?: PixAccentTheme | null, neutral?: PixNeutralTheme | null, mode?: "light" | "dark"): Record<string, string>;
+`;
+const jsThemes = themesJs(themesData);
+write("js/themes.js", `/* ${THEMES_HEADER} */\n${jsThemes}`);
+write("js/themes.cjs", `/* ${THEMES_HEADER} */\n"use strict";\n${toCjs(jsThemes)}module.exports = { ACCENTS, NEUTRALS, palette, accentThemes, neutralThemes, themeVars };\n`);
+write("js/themes.d.ts", themesDts(false));
+write("js/themes.d.cts", themesDts(false));
+const rnModes = (group) => Object.fromEntries(Object.entries(group).map(([n, t]) => [n, { light: Object.fromEntries(Object.entries(t.light).map(([k, v]) => [k, rnColor(v)])), dark: Object.fromEntries(Object.entries(t.dark).map(([k, v]) => [k, rnColor(v)])) }]));
+const rnThemes = themesJs({ ...themesData, accent: rnModes(th.accent), neutral: rnModes(th.neutral) });
+write("react-native/themes.js", `/* ${THEMES_HEADER} */\n${rnThemes}`);
+write("react-native/themes.cjs", `/* ${THEMES_HEADER} */\n"use strict";\n${toCjs(rnThemes)}module.exports = { ACCENTS, NEUTRALS, palette, accentThemes, neutralThemes, themeVars };\n`);
+write("react-native/themes.d.ts", themesDts(true));
+write("react-native/themes.d.cts", themesDts(true));
+
+console.log(`@pix-ui/tokens: ${raw.size} colours × ${themes.length} themes, ${Object.keys(scalarCss).length} scalar tokens → dist/{css,scss,js,json,react-native,ios,android,compose,flutter}; ${th.accents.length} accent + ${th.neutrals.length} neutral themes`);

@@ -21,4 +21,7 @@ writeFileSync(
 );
 copyFileSync("src/base.css", "dist/base.css");
 copyFileSync("src/components.css", "dist/components.css");
-console.log("@pix-ui/css: dist/pix.css (tokens + base + components) and dist/pix.layered.css");
+// Opt-in colour themes (accent and neutral, built from the Tailwind CSS palette): load after pix.css.
+copyFileSync(require.resolve("@pix-ui/tokens/css/themes"), "dist/themes.css");
+copyFileSync(require.resolve("@pix-ui/tokens/css/themes/auto-dark"), "dist/themes.auto-dark.css");
+console.log("@pix-ui/css: dist/pix.css (tokens + base + components) dist/pix.layered.css and dist/themes.css");

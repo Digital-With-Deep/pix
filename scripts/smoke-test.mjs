@@ -14,6 +14,16 @@ const tokensEsm = await import("../packages/tokens/dist/js/index.js");
 const tokensCjs = require("../tokens/dist/js/index.cjs");
 ok(tokensEsm.tokens.color.light.accent && tokensCjs.tokens.color.dark.accent, "tokens: ESM + CJS load, light/dark accent resolved");
 ok(!Object.values(tokensEsm.tokens.color.light).some((v) => v.startsWith("{")), "tokens: no unresolved aliases");
+const themesEsm = await import("../packages/tokens/dist/js/themes.js");
+const themesCjs = require("../tokens/dist/js/themes.cjs");
+ok(themesEsm.ACCENTS.length + themesEsm.NEUTRALS.length === Object.keys(themesEsm.palette).length && themesCjs.palette.indigo[600].hex === themesEsm.palette.indigo[600].hex, `tokens/themes: ESM + CJS load, ${themesEsm.ACCENTS.length} accents and ${themesEsm.NEUTRALS.length} neutrals cover every palette family`);
+const tv = themesEsm.themeVars("indigo", "slate", "dark");
+ok(tv.accent === themesEsm.accentThemes.indigo.dark.accent && tv.bg === themesEsm.neutralThemes.slate.dark.bg && Object.keys(tv).every((k) => k in tokensEsm.tokens.color.dark), "tokens/themes: themeVars merges accent over neutral and only sets known colour tokens");
+const themeCss = readFileSync("packages/tokens/dist/css/themes.css", "utf8");
+ok(themesEsm.ACCENTS.every((a) => themeCss.includes(`[data-accent="${a}"]`)) && themesEsm.NEUTRALS.every((n) => themeCss.includes(`[data-neutral="${n}"]`)) && /Tailwind Labs/.test(themeCss), "tokens/themes: themes.css has every accent and neutral, with the Tailwind MIT notice");
+ok(!["truth", "claim", "fault", "control"].some((k) => [...Object.values(themesEsm.accentThemes), ...Object.values(themesEsm.neutralThemes)].some((t) => k in t.light || k in t.dark)), "tokens/themes: no theme changes the claim, truth, fault or control colours");
+const rnThemes = await import("../packages/tokens/dist/react-native/themes.js");
+ok(!JSON.stringify(rnThemes.accentThemes).includes(" / "), "react-native themes: translucent colours use rgba()");
 
 const pixEsm = await import("../packages/react/dist/index.js");
 const pixCjs = require("./dist/index.cjs");

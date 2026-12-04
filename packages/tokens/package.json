@@ -19,7 +19,8 @@
     "swift",
     "compose",
     "flutter",
-    "react-native"
+    "react-native",
+    "tailwind-colors"
   ],
   "type": "module",
   "sideEffects": [
@@ -49,11 +50,36 @@
         "default": "./dist/react-native/index.cjs"
       }
     },
+    "./themes": {
+      "import": {
+        "types": "./dist/js/themes.d.ts",
+        "default": "./dist/js/themes.js"
+      },
+      "require": {
+        "types": "./dist/js/themes.d.cts",
+        "default": "./dist/js/themes.cjs"
+      }
+    },
+    "./react-native/themes": {
+      "import": {
+        "types": "./dist/react-native/themes.d.ts",
+        "default": "./dist/react-native/themes.js"
+      },
+      "require": {
+        "types": "./dist/react-native/themes.d.cts",
+        "default": "./dist/react-native/themes.cjs"
+      }
+    },
     "./css": "./dist/css/tokens.css",
     "./css/auto-dark": "./dist/css/tokens.auto-dark.css",
+    "./css/themes": "./dist/css/themes.css",
+    "./css/themes/auto-dark": "./dist/css/themes.auto-dark.css",
+    "./css/themes/*": "./dist/css/themes/*.css",
     "./scss": "./dist/scss/_tokens.scss",
     "./json": "./dist/json/tokens.json",
+    "./json/themes": "./dist/json/themes.json",
     "./source": "./src/pix.tokens.json",
+    "./source/palette": "./src/palette.json",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
@@ -61,7 +87,9 @@
     "dist",
     "src",
     "build.mjs",
-    "README.md"
+    "README.md",
+    "themes.mjs",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "node build.mjs",

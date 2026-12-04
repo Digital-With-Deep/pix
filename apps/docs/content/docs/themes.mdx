@@ -1,0 +1,70 @@
+---
+title: Colour themes
+description: Every colour in Tailwind CSS's palette as a PIX theme, in light and dark.
+---
+
+import { ThemePicker, PaletteGrid } from '@/components/ColorThemes';
+
+PIX ships 26 colour themes built from the [Tailwind CSS palette](https://tailwindcss.com/docs/colors): 17 accents and 9 neutrals. Pick one of each. The accent is your brand colour (buttons, links, focus rings, selected states), and the neutral sets the grays (surfaces, text and borders). Both follow light and dark mode.
+
+<div id="theme-picker" />
+
+<ThemePicker />
+
+The meaning colours stay fixed under every theme: a model's claim is always red (`--claim`), the verified answer always emerald (`--truth`) and an authored fault always amber (`--fault`). A theme can't make a claim and the truth look alike.
+
+## Use a theme
+
+Load the themes after PIX's own stylesheet, then set `data-accent` and `data-neutral` on `<html>`, or on any element to theme just that part of the page.
+
+```tsx
+import "@pix-ui/react/styles.css"; // or "@pix-ui/css"
+import "@pix-ui/css/themes.css";
+```
+
+```html
+<html data-accent="indigo" data-neutral="slate">
+```
+
+Leave either attribute off to keep PIX's default (emerald and zinc). Dark mode works as before: `data-theme="dark"` or the `dark` class switches every theme to its dark values.
+
+| File | What it holds |
+| --- | --- |
+| `@pix-ui/css/themes.css` | Every theme, about 5 KB gzipped |
+| `@pix-ui/tokens/css/themes/<name>` | One theme, about 0.5 KB, for example `@pix-ui/tokens/css/themes/indigo` |
+| `@pix-ui/css/themes.auto-dark.css`, `@pix-ui/tokens/css/themes/<name>.auto-dark` | The same, following the OS setting (pair with `@pix-ui/tokens/css/auto-dark`) |
+
+Load one theme file per attribute you use to keep the page light.
+
+## Accents and neutrals
+
+| Kind | Themes |
+| --- | --- |
+| Accent | `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose` |
+| Neutral | `slate`, `gray`, `zinc`, `neutral`, `stone`, `taupe`, `mauve`, `mist`, `olive` |
+
+Red, rose and orange accents sit close to the claim colour. They're fine for brand moments, but pick another accent for screens that put a model's claim next to buttons and links.
+
+## In JavaScript and React Native
+
+`@pix-ui/tokens/themes` has the same themes as plain objects, plus the whole palette in OKLCH and hex.
+
+```ts
+import { tokens } from "@pix-ui/tokens";
+import { themeVars, palette, ACCENTS, NEUTRALS } from "@pix-ui/tokens/themes";
+
+const colors = { ...tokens.color.dark, ...themeVars("indigo", "slate", "dark") };
+palette.indigo[600]; // { oklch: "oklch(51.1% 0.262 276.966)", hex: "#4f39f6" }
+```
+
+React Native apps use `@pix-ui/tokens/react-native/themes`, which has the same API with colours React Native can read.
+
+## Accessibility
+
+Each theme picks its text and focus-ring steps by contrast, not by name, so every accent passes with every neutral, in light and dark: accent text 4.5:1 on every surface and on its own tint, body and secondary text 4.5:1, field borders and focus rings 3:1. `pnpm test` checks all 306 combinations from the built tokens. See [Dark mode](/docs/dark-mode) for the full list of checks.
+
+## The palette
+
+<PaletteGrid />
+
+The colour values are Tailwind CSS v4.3.5's, used under the MIT License, Copyright (c) Tailwind Labs, Inc. The hex values are the nearest sRGB colour to each OKLCH value, the same ones Tailwind's page copies. To try a theme together with a radius and a font, use the [theme designer](/themes).

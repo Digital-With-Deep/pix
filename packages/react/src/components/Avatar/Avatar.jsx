@@ -10,7 +10,7 @@ const avatarTones = {
   danger: { background: "var(--red-100, #fee2e2)", color: "var(--red-700, #b91c1c)" },
   solid: { background: "var(--zinc-900, #18181b)", color: "var(--fg-inverse, #fff)" },
 };
-const avatarStatusColors = { online: "var(--emerald-500, #10b981)", away: "var(--amber-500, #f59e0b)", busy: "var(--red-600, #dc2626)", offline: "var(--zinc-400, #a1a1aa)" };
+const avatarStatusColors = { online: "var(--success, #10b981)", away: "var(--amber-500, #f59e0b)", busy: "var(--red-600, #dc2626)", offline: "var(--zinc-400, #a1a1aa)" };
 
 function avatarInitials(name) {
   return String(name || "").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();

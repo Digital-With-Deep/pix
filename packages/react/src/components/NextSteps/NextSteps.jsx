@@ -6,7 +6,7 @@ const nsKindTone = {
   warning: { bg: "var(--amber-100, #fef3c7)", fg: "var(--amber-800, #92400e)" },
   danger: { bg: "var(--red-100, #fee2e2)", fg: "var(--red-700, #b91c1c)" },
   info: { bg: "var(--blue-100, #dbeafe)", fg: "var(--blue-700, #1d4ed8)" },
-  success: { bg: "var(--emerald-100, #d1fae5)", fg: "var(--emerald-800, #065f46)" },
+  success: { bg: "var(--success-bg-strong, #d1fae5)", fg: "var(--truth-ink, #065f46)" },
 };
 
 function NextStepsBase({ title = "Suggested next steps", subtitle, items = [], onDismiss, dismissLabel = "Dismiss all", style }) {

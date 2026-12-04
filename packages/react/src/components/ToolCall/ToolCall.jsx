@@ -7,7 +7,7 @@ const tMono = "var(--font-mono, ui-monospace, Menlo, monospace)";
 const STATUS = {
   queued: { label: "Queued", fg: "var(--fg3, #71717a)", dot: "var(--zinc-300, #d4d4d8)" },
   running: { label: "Running", fg: "var(--blue-800, #1e40af)", dot: "var(--blue-500, #3b82f6)" },
-  done: { label: "Done", fg: "var(--truth, #047857)", dot: "var(--emerald-500, #10b981)" },
+  done: { label: "Done", fg: "var(--truth, #047857)", dot: "var(--success, #10b981)" },
   failed: { label: "Failed", fg: "var(--claim, #b91c1c)", dot: "var(--claim, #b91c1c)" },
   approval: { label: "Needs approval", fg: "var(--amber-800, #92400e)", dot: "var(--fault, #d97706)" },
 };

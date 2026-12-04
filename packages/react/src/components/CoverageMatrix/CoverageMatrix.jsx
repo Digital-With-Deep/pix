@@ -2,7 +2,7 @@ import * as React from "react";
 import { Skeleton } from "../Skeleton/Skeleton.jsx";
 const cmFont = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const CM_STATE = {
-  tested: { bg: "var(--emerald-100, #d1fae5)", fg: "var(--emerald-800, #065f46)", glyph: "\u2713", label: "Tested this period" },
+  tested: { bg: "var(--success-bg-strong, #d1fae5)", fg: "var(--truth-ink, #065f46)", glyph: "\u2713", label: "Tested this period" },
   stale: { bg: "var(--amber-100, #fef3c7)", fg: "var(--amber-800, #92400e)", glyph: "!", label: "Stale \u2014 drift since test" },
   none: { bg: "var(--red-100, #fee2e2)", fg: "var(--red-700, #b91c1c)", glyph: "\u00d7", label: "No evidence" },
   na: { bg: "var(--zinc-100, #f4f4f5)", fg: "transparent", glyph: "\u00b7", label: "Not applicable" },
