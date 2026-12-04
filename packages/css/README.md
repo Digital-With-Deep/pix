@@ -27,4 +27,6 @@ Cascade layers: `import "@pix-ui/css/layered.css"` instead of `@pix-ui/css` to g
 
 Dark mode: set `data-theme="dark"` (or class `dark`) on `<html>`. Each theme also sets `color-scheme`, so native scrollbars and form controls follow it. To follow the OS setting, import `@pix-ui/tokens/css/auto-dark` before `@pix-ui/css/base.css` and `components.css`.
 
+Colour themes: add `import "@pix-ui/css/themes.css"` (or `themes.auto-dark.css`) and set `data-accent` and `data-neutral` on `<html>`, for example `<html data-accent="indigo" data-neutral="slate">`. There are 17 accents and 9 neutrals from the Tailwind CSS palette; see `@pix-ui/tokens` for the list.
+
 Classes: `pix-btn` (`--filled --secondary --outline --destructive --ghost --sm --lg`), `pix-badge` (`--accent --success --warning --danger --info --outline`), `pix-card`, `pix-metric`, `pix-callout` (`--note --warn --truth --claim`), `pix-field`, `pix-input`, `pix-select`, `pix-textarea`, `pix-switch`, `pix-tabs`/`pix-tab`, `pix-avatar`, `pix-table`, `pix-skeleton`, `pix-ask`, `pix-response`, `pix-citation`, `pix-thinking`, `pix-prompt`, `pix-claim`/`pix-truth`/`pix-fault`, `pix-stack`, `pix-row`, `pix-grid`.

@@ -20,7 +20,7 @@ function RateBarsBase({ rows = [], caption, hint, threshold = 90, style }) {
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
                 <span style={{ flex: "0 1 220px", minWidth: 0, fontFamily: "var(--font-mono, ui-monospace, monospace)", fontSize: 13, color: "var(--fg1, #18181b)" }}>{r.name}</span>
                 <span style={{ flex: "1 1 200px", minWidth: 80, height: 6, background: "var(--zinc-100, #f4f4f5)", borderRadius: 3, overflow: "hidden" }}>
-                  <span style={{ display: "block", width: `${Math.max(0, Math.min(100, r.value))}%`, height: "100%", background: bad ? "var(--red-600, #dc2626)" : "var(--emerald-500, #10b981)" }} />
+                  <span style={{ display: "block", width: `${Math.max(0, Math.min(100, r.value))}%`, height: "100%", background: bad ? "var(--red-600, #dc2626)" : "var(--success, #10b981)" }} />
                 </span>
                 <span style={{ flex: "0 0 48px", textAlign: "right", font: `700 13px ${pixFont}`, fontVariantNumeric: "tabular-nums", color: ink }}>{r.value}%</span>
               </div>

@@ -4,7 +4,7 @@ const CO_TONES = {
   info: { bg: "var(--blue-50, #eff6ff)", border: "var(--blue-100, #dbeafe)", fg: "var(--blue-800, #1e40af)", icon: "info" },
   note: { bg: "var(--zinc-50, #fafafa)", border: "var(--border, #e4e4e7)", fg: "var(--fg1, #18181b)", icon: "note" },
   warn: { bg: "var(--amber-50, #fffbeb)", border: "var(--amber-200, #fde68a)", fg: "var(--amber-800, #92400e)", icon: "warn" },
-  truth: { bg: "var(--truth-bg, #ecfdf5)", border: "var(--emerald-200, #a7f3d0)", fg: "var(--emerald-800, #065f46)", icon: "check" },
+  truth: { bg: "var(--truth-bg, #ecfdf5)", border: "var(--truth-border, #a7f3d0)", fg: "var(--truth-ink, #065f46)", icon: "check" },
   claim: { bg: "var(--claim-bg, #fef2f2)", border: "var(--red-200, #fecaca)", fg: "var(--red-700, #b91c1c)", icon: "warn" },
 };
 const CO_ICONS = {

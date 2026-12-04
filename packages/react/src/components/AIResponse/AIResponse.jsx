@@ -78,7 +78,7 @@ function AIResponseBase({
               const done = typeof s === "object" && s.done;
               return (
                 <li key={label} style={{ display: "flex", alignItems: "center", gap: 7, font: `400 11px ${rFont}`, color: done ? "var(--fg2, #52525b)" : "var(--fg3, #71717a)" }}>
-                  <span style={{ width: 5, height: 5, borderRadius: 999, flexShrink: 0, background: done ? "var(--emerald-500, #10b981)" : "var(--zinc-300, #d4d4d8)",
+                  <span style={{ width: 5, height: 5, borderRadius: 999, flexShrink: 0, background: done ? "var(--success, #10b981)" : "var(--zinc-300, #d4d4d8)",
                     animation: done ? "none" : "pixPulse 1.4s ease-in-out infinite" }} />
                   {label}
                 </li>

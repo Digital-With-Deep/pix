@@ -41,7 +41,7 @@ function show(v) {
 }
 const btn = (variant) => {
   const base = { display: "inline-flex", alignItems: "center", gap: 6, height: 30, padding: "0 12px", borderRadius: 4, font: `500 12px ${aSans}`, cursor: "pointer" };
-  if (variant === "approve") return { ...base, border: "1px solid var(--emerald-700, #047857)", background: "var(--emerald-700, #047857)", color: "var(--fg-inverse, #fff)" };
+  if (variant === "approve") return { ...base, border: "1px solid var(--success-fg, #047857)", background: "var(--success-fg, #047857)", color: "var(--fg-inverse, #fff)" };
   if (variant === "reject") return { ...base, border: "1px solid var(--red-200, #fecaca)", background: "var(--surface, #fff)", color: "var(--red-700, #b91c1c)" };
   return { ...base, border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)", color: "var(--fg2, #52525b)" };
 };

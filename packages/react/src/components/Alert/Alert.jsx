@@ -18,7 +18,7 @@ const A_TONES = {
   /** The agent's claim, a failed verdict. */
   claim: { bg: "var(--claim-bg, #fef2f2)", border: "var(--red-200, #fecaca)", title: "var(--red-700, #b91c1c)", body: "var(--red-700, #b91c1c)", mark: "var(--red-700, #b91c1c)", markInk: "var(--fg-inverse, #fff)", cite: "var(--red-700, #b91c1c)" },
   /** Ground truth, objective met. */
-  truth: { bg: "var(--truth-bg, #ecfdf5)", border: "var(--emerald-200, #a7f3d0)", title: "var(--emerald-800, #065f46)", body: "var(--emerald-800, #065f46)", mark: "var(--truth, #047857)", markInk: "var(--fg-inverse, #fff)", cite: "var(--truth, #047857)" },
+  truth: { bg: "var(--truth-bg, #ecfdf5)", border: "var(--truth-border, #a7f3d0)", title: "var(--truth-ink, #065f46)", body: "var(--truth-ink, #065f46)", mark: "var(--truth, #047857)", markInk: "var(--fg-inverse, #fff)", cite: "var(--truth, #047857)" },
   neutral: { bg: "var(--surface, #fff)", border: "var(--border, #e7e5e4)", title: "var(--fg1, #1c1917)", body: "var(--fg2, #57534e)", mark: "var(--zinc-100, #f5f5f4)", markInk: "var(--fg2, #57534e)", cite: "var(--fg3, #78716c)" },
 };
 

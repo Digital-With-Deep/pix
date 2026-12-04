@@ -26,6 +26,9 @@ importers:
       '@pix-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@pix-ui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       cn:
         specifier: ^0.3.0
         version: 0.3.3

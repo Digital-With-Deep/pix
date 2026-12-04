@@ -27,6 +27,8 @@
     "./layered.css": "./dist/pix.layered.css",
     "./base.css": "./dist/base.css",
     "./components.css": "./dist/components.css",
+    "./themes.css": "./dist/themes.css",
+    "./themes.auto-dark.css": "./dist/themes.auto-dark.css",
     "./package.json": "./package.json"
   },
   "files": [

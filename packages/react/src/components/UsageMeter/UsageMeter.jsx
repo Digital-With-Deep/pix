@@ -7,7 +7,7 @@ function UsageMeterBase({ label, used = 0, limit = null, nearAt = 0.8, note, div
   const unlimited = limit === null || limit === undefined;
   const pct = unlimited || !limit ? 0 : Math.min(100, (used / limit) * 100);
   const state = unlimited ? "ok" : used >= limit ? "full" : pct >= nearAt * 100 ? "near" : "ok";
-  const fill = { ok: "var(--emerald-500, #10b981)", near: "var(--amber-500, #f59e0b)", full: "var(--red-500, #ef4444)" }[state];
+  const fill = { ok: "var(--success, #10b981)", near: "var(--amber-500, #f59e0b)", full: "var(--red-500, #ef4444)" }[state];
   const noteColor = { ok: "var(--fg3, #71717a)", near: "var(--fault, #b45309)", full: "var(--claim, #b91c1c)" }[state];
   const auto = state === "full" ? "At the limit — adding more is blocked until the license is raised." : state === "near" ? `${(limit - used).toLocaleString()} left on this license.` : null;
   const text = note === undefined ? auto : note;
