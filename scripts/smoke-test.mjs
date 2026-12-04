@@ -201,6 +201,19 @@ ok(iconNames.length >= 2000 && Object.keys(iconsCjs).length === Object.keys(icon
   const anims = readFileSync("packages/icons/dist/animations.css", "utf8");
   ok(/prefers-reduced-motion:reduce/.test(anims) && Object.keys(iconsEsm.ICON_ANIMATIONS).every((a) => anims.includes(`.pix-icon--${a}`)),
     "icons: animations.css styles every animation and turns them off under reduced motion");
+  const rang = renderToString(React.createElement(iconsEsm.BellIcon, { animation: "intent" }));
+  ok(/pix-icon--intent pix-icon--hover/.test(rang) && (rang.match(/pathLength="1"/g) || []).length === 2,
+    "icons: intent plays the icon's own animation, on hover by default");
+  const fallback = renderToString(React.createElement(iconsEsm.AnchorIcon, { animation: "intent" }));
+  ok(/pix-icon--bounce pix-icon--hover/.test(fallback), "icons: an icon without an intent of its own bounces instead");
+  const intents = readFileSync("packages/icons/dist/intents.css", "utf8");
+  const withIntent = catalog.filter((i) => i.intent);
+  ok(withIntent.length >= 60 && withIntent.every((i) => intents.includes(`.pix-icon-${i.name}.pix-icon--intent`))
+    && readFileSync("packages/icons/dist/icons/bell.js", "utf8").includes("@keyframes pix-i-ring")
+    && !readFileSync("packages/icons/dist/icons/anchor.js", "utf8").includes("@keyframes"),
+    `icons: ${withIntent.length} icons have their own intent animation, shipped with the icon and in intents.css`);
+  ok([...intents.matchAll(/--pix-a:pix-i-([\w-]+)/g)].every(([, k]) => intents.includes(`@keyframes pix-i-${k}{`)),
+    "icons: every intent part plays keyframes that exist");
   const lic = readFileSync("packages/icons/dist/LICENSE", "utf8");
   ok(/ISC License/.test(lic) && /Lucide/.test(lic), "icons: the Lucide license ships with the package");
 }

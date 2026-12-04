@@ -8,18 +8,18 @@ const PAGE = 240;
 const sans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const mono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)";
 
-type Filter = "all" | "pix";
+type Filter = "all" | "pix" | "intent";
 type AnimChoice = "none" | IconAnimation;
 
 /** Rank: exact name, name prefix, name contains, then tags. Every word of the query must match. */
 function search(icons: IconEntry[], query: string, filter: Filter): IconEntry[] {
-  const pool = filter === "pix" ? icons.filter((i) => i.source === "pix") : icons;
+  const pool = filter === "pix" ? icons.filter((i) => i.source === "pix") : filter === "intent" ? icons.filter((i) => i.intent) : icons;
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return filter === "pix" ? pool : [...pool.filter((i) => i.source === "pix"), ...pool.filter((i) => i.source !== "pix")];
+  if (!words.length) return filter !== "all" ? pool : [...pool.filter((i) => i.source === "pix"), ...pool.filter((i) => i.source !== "pix")];
   const q = words.join("-");
   const scored: { i: IconEntry; s: number }[] = [];
   for (const i of pool) {
-    const hay = i.name + " " + i.tags.join(" ");
+    const hay = i.name + " " + i.tags.join(" ") + (i.intent ? " " + i.intent.toLowerCase() : "");
     if (!words.every((w) => hay.includes(w))) continue;
     const s = i.name === q ? 0 : i.name.startsWith(q) ? 1 : i.name.includes(q) ? 2 : words.every((w) => i.name.includes(w)) ? 3 : 4;
     scored.push({ i, s });
@@ -27,11 +27,13 @@ function search(icons: IconEntry[], query: string, filter: Filter): IconEntry[] 
   return scored.sort((a, b) => a.s - b.s || a.i.name.length - b.i.name.length || a.i.name.localeCompare(b.i.name)).map((x) => x.i);
 }
 
-function iconClass(name: string, anim: AnimChoice, trigger: string) {
-  return "pix-icon pix-icon-" + name + (anim === "none" ? "" : ` pix-icon--${anim} pix-icon--${trigger}`);
+function iconClass(entry: IconEntry, anim: AnimChoice, trigger: string) {
+  // Icons without an intent of their own bounce instead, as the React icons do.
+  const a = anim === "intent" && !entry.intent ? "bounce" : anim;
+  return "pix-icon pix-icon-" + entry.name + (a === "none" ? "" : ` pix-icon--${a} pix-icon--${trigger}`);
 }
 function innerSvg(entry: IconEntry, anim: AnimChoice) {
-  return anim === "draw" ? entry.svg.replace(/\/>/g, ' pathLength="1"/>') : entry.svg;
+  return anim === "draw" || anim === "intent" ? entry.svg.replace(/\/>/g, ' pathLength="1"/>') : entry.svg;
 }
 function fullSvg(entry: IconEntry, size: number, stroke: number) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${entry.svg}</svg>`;
@@ -41,7 +43,7 @@ function Glyph({ entry, size, stroke, anim, trigger, replay = 0 }: { entry: Icon
   return (
     <svg key={replay} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"
-      className={iconClass(entry.name, anim, trigger)} dangerouslySetInnerHTML={{ __html: innerSvg(entry, anim) }} />
+      className={iconClass(entry, anim, trigger)} dangerouslySetInnerHTML={{ __html: innerSvg(entry, anim) }} />
   );
 }
 
@@ -86,6 +88,14 @@ export function IconGallery() {
     let live = true;
     // The catalog is its own chunk, fetched after the page is up, so the docs page stays light.
     import("@pix-ui/icons/catalog").then((m) => { if (live) setIcons(m.icons); }, () => { if (live) setFailed(true); });
+    // Every icon's own animation, for the "Its own" choice. Loaded here, not on every docs page.
+    import("@pix-ui/icons/intents").then((m) => {
+      if (document.getElementById("pix-icon-gallery-intents")) return;
+      const s = document.createElement("style");
+      s.id = "pix-icon-gallery-intents";
+      s.textContent = Object.values(m.intentStyles).join("");
+      document.head.appendChild(s);
+    }, () => {});
     return () => { live = false; };
   }, []);
   React.useEffect(() => { setLimit(PAGE); }, [deferredQuery, filter]);
@@ -94,7 +104,7 @@ export function IconGallery() {
   const current = (selected && icons?.find((i) => i.name === selected)) || null;
   const gridTrigger = "hover";
 
-  const animOptions = [{ value: "none", label: "No animation" }, ...Object.keys(ICON_ANIMATIONS).map((a) => ({ value: a, label: a[0].toUpperCase() + a.slice(1), description: `Default: ${ICON_ANIMATIONS[a as IconAnimation]}` }))];
+  const animOptions = [{ value: "none", label: "No animation" }, ...Object.keys(ICON_ANIMATIONS).map((a) => ({ value: a, label: a === "intent" ? "Its own (intent)" : a[0].toUpperCase() + a.slice(1), description: a === "intent" ? "What the icon means, acted out" : `Default: ${ICON_ANIMATIONS[a as IconAnimation]}` }))];
   const jsxProps = [size !== 20 ? ` size={${size}}` : "", stroke !== 1.75 ? ` strokeWidth={${stroke}}` : "", anim !== "none" ? ` animation="${anim}"` : ""].join("");
 
   return (
@@ -102,7 +112,7 @@ export function IconGallery() {
       <style>{GALLERY_CSS}</style>
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) repeat(auto-fit, minmax(130px, 1fr))", gap: 12, padding: 16, borderBottom: "1px solid var(--border, #e4e4e7)", alignItems: "end" }}>
         <TextField label="Search icons" type="search" placeholder="Try arrow, agent, loader, chart" value={query} onChange={(v: string) => setQuery(v)} />
-        <Select label="Show" value={filter} onChange={(v) => setFilter(v as Filter)} options={[{ value: "all", label: "All icons" }, { value: "pix", label: "PIX originals" }]} />
+        <Select label="Show" value={filter} onChange={(v) => setFilter(v as Filter)} options={[{ value: "all", label: "All icons" }, { value: "pix", label: "PIX originals" }, { value: "intent", label: "With their own animation" }]} />
         <Select label="Animation on hover" value={anim} onChange={(v) => { setAnim(v as AnimChoice); setReplay((r) => r + 1); }} options={animOptions} />
         <Select label="Size" value={String(size)} onChange={(v) => setSize(Number(v))} options={[16, 20, 24, 32].map((s) => ({ value: String(s), label: `${s}px` }))} />
         <Select label="Stroke" value={String(stroke)} onChange={(v) => setStroke(Number(v))} options={[1.25, 1.5, 1.75, 2].map((s) => ({ value: String(s), label: String(s) }))} />
@@ -116,7 +126,7 @@ export function IconGallery() {
           <div style={{ flex: "1 1 260px", minWidth: 0 }}>
             <div style={{ font: `600 15px/1.3 ${mono}` }}>{current.component}</div>
             <div style={{ font: `400 13px/1.5 ${sans}`, color: "var(--fg2, #57534e)", marginTop: 2 }}>
-              <span style={{ fontFamily: mono }}>{current.name}</span> · {current.source === "pix" ? "PIX original" : "Lucide"}{current.tags.length ? " · " + current.tags.slice(0, 6).join(", ") : ""}
+              <span style={{ fontFamily: mono }}>{current.name}</span> · {current.source === "pix" ? "PIX original" : "Lucide"}{current.intent ? " · Its own animation: " + current.intent.toLowerCase() : ""}{current.tags.length ? " · " + current.tags.slice(0, 6).join(", ") : ""}
             </div>
             <code style={{ display: "block", marginTop: 10, font: `400 12px/1.5 ${mono}`, color: "var(--fg1, #1c1917)", overflowX: "auto", whiteSpace: "nowrap" }}>
               {`import { ${current.component} } from "@pix-ui/icons";`}<br />{`<${current.component}${jsxProps} />`}

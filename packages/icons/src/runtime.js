@@ -14,12 +14,26 @@ export const ICON_ANIMATIONS = {
   nudge: "hover",
   pop: "once",
   draw: "once",
+  intent: "hover",
 };
 const TRIGGERS = { loop: 1, once: 1, hover: 1 };
 
 // Replaced at build time with the minified contents of src/animations.css.
 const ICON_CSS = "__PIX_ICON_CSS__";
 let injected = false;
+const intentsInjected = {};
+
+// An icon's own intent CSS, added once per icon the first time it plays.
+function ensureIntentStyles(name, css) {
+  if (intentsInjected[name] || typeof document === "undefined") return;
+  intentsInjected[name] = true;
+  const id = "pix-icon-intent-" + name;
+  if (document.getElementById(id)) return;
+  const s = document.createElement("style");
+  s.id = id;
+  s.textContent = css;
+  document.head.appendChild(s);
+}
 
 /**
  * Add the animation stylesheet to the page once. The icons call this themselves the first time
@@ -36,7 +50,7 @@ export function ensureIconStyles() {
   document.head.appendChild(s);
 }
 
-function renderIcon(name, nodes, props, ref) {
+function renderIcon(name, nodes, intent, props, ref) {
   const {
     size = 20, strokeWidth = 1.75, color = "currentColor", title, animation, trigger, duration,
     loading = false, className, style, children, ...rest
@@ -56,10 +70,13 @@ function renderIcon(name, nodes, props, ref) {
     });
   }
 
-  const anim = animation && Object.prototype.hasOwnProperty.call(ICON_ANIMATIONS, animation) ? animation : null;
+  let anim = animation && Object.prototype.hasOwnProperty.call(ICON_ANIMATIONS, animation) ? animation : null;
+  // An icon without an intent of its own falls back to a gentle bounce.
+  if (anim === "intent" && !intent) anim = "bounce";
   const when = anim ? (trigger && TRIGGERS[trigger] ? trigger : ICON_ANIMATIONS[anim]) : null;
   if (anim) ensureIconStyles();
-  const draw = anim === "draw";
+  if (anim === "intent") ensureIntentStyles(name, intent);
+  const draw = anim === "draw" || anim === "intent";
 
   let cls = "pix-icon pix-icon-" + name;
   if (anim) cls += " pix-icon--" + anim + " pix-icon--" + when;
@@ -98,10 +115,11 @@ function renderIcon(name, nodes, props, ref) {
 /**
  * Make an icon component from SVG nodes drawn on a 24 by 24 grid, the way every PIX icon is made.
  * `nodes` is a list of `[tag, attributes]`, such as `[["path", { d: "M20 6 9 17l-5-5" }]]`.
+ * `intent` is optional CSS for the icon's own animation, played by `animation="intent"`.
  */
-export function createIcon(name, nodes, displayName) {
+export function createIcon(name, nodes, displayName, intent) {
   const Icon = React.forwardRef(function PixIcon(props, ref) {
-    return renderIcon(name, nodes, props, ref);
+    return renderIcon(name, nodes, intent || null, props, ref);
   });
   Icon.displayName = displayName || name.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase()) + "Icon";
   return Icon;

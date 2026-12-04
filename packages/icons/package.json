@@ -47,6 +47,11 @@
       "default": "./dist/catalog.js"
     },
     "./animations.css": "./dist/animations.css",
+    "./intents": {
+      "types": "./dist/intents.d.ts",
+      "default": "./dist/intents.js"
+    },
+    "./intents.css": "./dist/intents.css",
     "./svg/*": "./dist/svg/*",
     "./package.json": "./package.json"
   },

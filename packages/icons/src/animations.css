@@ -2,7 +2,8 @@
    Opt in per icon with two classes: the animation (pix-icon--spin, --pulse, --beat, --bounce,
    --wiggle, --nudge, --pop, --draw) and when it plays (pix-icon--loop, --once, --hover).
    The React icons add these classes and inject this file for you when you pass `animation`.
-   Reduced motion turns every animation off, except that a looping spin becomes a slow fade. */
+   Reduced motion turns every animation off, except that a looping spin becomes a slow fade.
+   pix-icon--intent plays the icon's own animation, defined per icon in intents.css. */
 @keyframes pix-icon-spin{to{transform:rotate(360deg)}}
 @keyframes pix-icon-pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes pix-icon-beat{0%,100%{transform:scale(1)}28%{transform:scale(1.1)}46%{transform:scale(.97)}64%{transform:scale(1.03)}}
@@ -21,6 +22,7 @@
 .pix-icon--nudge{--pix-icon-name:pix-icon-nudge;--pix-icon-dur:.7s}
 .pix-icon--pop{--pix-icon-name:pix-icon-pop;--pix-icon-dur:.45s;--pix-icon-ease:cubic-bezier(.22,1,.36,1)}
 .pix-icon--draw{--pix-icon-dur:.7s}
+.pix-icon--intent{--pix-icon-name:none;--pix-icon-dur:.9s}
 
 /* Whole-icon animations */
 .pix-icon--loop:not(.pix-icon--draw){animation:var(--pix-icon-name) var(--pix-icon-dur) var(--pix-icon-ease) infinite}
@@ -39,6 +41,14 @@
 .pix-icon--draw>:nth-child(5){animation-delay:calc(var(--pix-icon-stagger)*4)}
 .pix-icon--draw>:nth-child(6){animation-delay:calc(var(--pix-icon-stagger)*5)}
 .pix-icon--draw>:nth-child(n+7){animation-delay:calc(var(--pix-icon-stagger)*6)}
+
+/* Intent: each icon's own motion, acted out by its parts. intents.css sets, per icon, which
+   keyframes each part plays (--pix-a) and where it pivots. */
+.pix-icon--intent>*{--pix-a:none;--pix-e:var(--pix-icon-ease);transform-box:view-box}
+.pix-icon--intent.pix-icon--loop>*{animation:var(--pix-a) var(--pix-icon-dur) var(--pix-e) infinite}
+.pix-icon--intent.pix-icon--once>*{animation:var(--pix-a) var(--pix-icon-dur) var(--pix-e) backwards}
+.pix-icon--intent.pix-icon--hover:hover>*,
+:is(a,button,summary,label,[role=button],[role=link],[role=menuitem],[role=tab],[role=option],.pix-icon-trigger):is(:hover,:focus-visible) .pix-icon--intent.pix-icon--hover>*{animation:var(--pix-a) var(--pix-icon-dur) var(--pix-e)}
 
 @media (prefers-reduced-motion:reduce){
   .pix-icon[class*="pix-icon--"],.pix-icon[class*="pix-icon--"]>*{animation:none!important}
