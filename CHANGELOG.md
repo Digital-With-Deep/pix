@@ -68,6 +68,11 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
   guides, a selected state, unread dots, counts, hover actions and an optional add row ("New
   channel"). Parents collapse with an animated chevron. It follows the ARIA tree pattern, with
   arrow keys, Home and End, and typeahead.
+- **`SecondaryNav`** and **`NavRail`** in `@pix-ui/react`, and `pix-rail` and `pix-snav` classes in
+  `@pix-ui/css`: a two-level sidebar. The icon rail picks the app's area, with tooltips on hover
+  and focus and dots or counts for new activity; the titled panel lists the views inside it, with
+  icons, counts, tags, sections, header actions and a footer slot. A `Tree` goes in the panel for
+  groups people make.
 
 ### Changed
 

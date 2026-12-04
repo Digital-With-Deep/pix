@@ -1,0 +1,153 @@
+---
+title: Secondary nav
+description: A two-level sidebar, an icon rail for the app's areas and a panel for the views inside one area.
+---
+
+SecondaryNav is the second level of an app's navigation. A titled panel lists the views inside
+one area, such as "My workflows", "Assigned to me" and "Archived", with an icon, a count and an
+optional tag on each row. Pass `rail` and a `NavRail` of icon-only destinations for the app's
+top-level areas sits to its left, so the two read as one sidebar: the rail picks the area, the
+panel picks the view.
+
+<Preview title="RAIL AND PANEL" name="secondary-nav-overview" />
+
+## When to use
+
+- Use **SecondaryNav** when an app has several areas and each has its own set of views. The rail
+  stays the same everywhere; the panel's title and rows change with the area.
+- Use **NavRail** on its own for a compact app with only top-level destinations, or when the
+  second level lives somewhere else.
+- Use **Sidebar** for a single column of routes with nested, collapsible groups.
+- Use **Tree** for things people create and organize themselves, such as folders, groups and
+  channels. Put it in SecondaryNav's `children`, below the fixed views, as in the next example.
+
+## The panel
+
+`title` names the area and `subtitle` adds a line under it, such as the workspace or account.
+`actions` puts icon buttons at the top right; each needs a `label`, which is its accessible
+name and tooltip, and `icon` can be `"settings"`, `"add"`, `"more"`, an SVG path or any node.
+
+Each row in `items` takes an `iconPath` or `icon`, a `badge` for a count (monospace) and a
+`tag` for a short pill such as "AI", "New" or "Beta". A row with `heading: true` starts a new
+section with a label. The active row has the muted fill, `fg1` text and a bolder label. Without
+`activeKey`, SecondaryNav tracks its own; `onNavigate` reports the key and the item. Give a row
+`href` and it becomes a link, with `aria-current="page"` when active; `linkAs` swaps in a router
+link.
+
+`footer` is pinned to the bottom above a divider, for a quick find field or an account row.
+Everything between the header and footer scrolls.
+
+## The rail
+
+`rail` takes the same props as `NavRail`. Each item is a 40px icon button or link with a
+tooltip that shows on hover and on keyboard focus. `badge: true` adds a blue dot for new
+activity and a number adds a count in the corner; both are added to the accessible name, so a
+screen reader hears "Notifications, New activity". `footerItems` pin destinations such as
+notifications or sign out to the bottom, and `header` and `footer` hold a brand mark and an
+avatar.
+
+The rail and the panel keep separate active states, so the rail can stay on "Workflows" while the
+panel moves between views.
+
+## Groups with Tree
+
+Put a `Tree` in `children` for groups people make themselves. It scrolls with the rows, keeps
+its own keyboard model, and here a header action adds a group. Clear the panel's `activeKey` (pass
+`null`) when a tree row is selected, so only one item reads as current.
+
+<Preview title="VIEWS AND GROUPS" name="secondary-nav-groups" />
+
+## Loading
+
+Pass `loading` while the navigation loads. The panel and, with `rail`, the rail render
+placeholders in the same footprint; `loadingRows` sets the panel's row count.
+
+<Preview title="LOADING" name="secondary-nav-loading" />
+
+## Accessibility
+
+- The rail and the panel are separate `nav` landmarks. The rail is named "Main" by default
+  (`label`), the panel by its `title`, or by `label` when the title is not plain text.
+- Rows and rail items are native links and buttons, in tab order from top to bottom, with
+  `aria-current="page"` on the active one. A disabled row stays focusable with
+  `aria-disabled="true"`, so people can still find it.
+- Rail items are icon-only, so `label` is required and is their accessible name. The tooltip
+  is visual only and also shows on keyboard focus.
+- Sections are lists labelled by their heading. Icons are decorative and hidden from assistive
+  tech; counts and tags are read as part of the row.
+- Labels use `fg1` and `fg2`, 4.5:1 or better on every surface in light and dark. The tag uses
+  `violet-700` on `violet-50`. The focus ring uses `focus-ring`, 3:1 or better. Hover and tooltip
+  transitions turn off with reduced motion.
+
+## Plain HTML
+
+`@pix-ui/css` has the same look with `pix-rail` and `pix-snav` classes. Tooltips show with CSS on
+hover and focus, so no script is needed.
+
+```html
+<div class="pix-snav-shell">
+  <nav class="pix-rail" aria-label="Main">
+    <ul class="pix-rail__list">
+      <li>
+        <a class="pix-rail__item" href="/workflows" aria-label="Workflows" aria-current="page">
+          <svg aria-hidden="true"><!-- icon --></svg>
+          <span class="pix-rail__tip" aria-hidden="true">Workflows</span>
+        </a>
+      </li>
+    </ul>
+    <div class="pix-rail__spacer"></div>
+    <ul class="pix-rail__list">
+      <li>
+        <a class="pix-rail__item" href="/alerts" aria-label="Notifications, New activity">
+          <svg aria-hidden="true"><!-- icon --></svg>
+          <span class="pix-rail__dot" aria-hidden="true"></span>
+          <span class="pix-rail__tip" aria-hidden="true">Notifications</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <nav class="pix-snav" aria-label="Workflows">
+    <div class="pix-snav__header">
+      <div class="pix-snav__heading-text">
+        <div class="pix-snav__title">Workflows</div>
+        <div class="pix-snav__subtitle">Acme operations</div>
+      </div>
+      <button class="pix-snav__action" type="button" aria-label="Workspace settings"><svg aria-hidden="true"><!-- icon --></svg></button>
+    </div>
+    <div class="pix-snav__body">
+      <ul class="pix-snav__list">
+        <li>
+          <a class="pix-snav__row" href="/workflows/mine" aria-current="page">
+            <span class="pix-snav__icon" aria-hidden="true"><!-- svg --></span>
+            <span class="pix-snav__label">My workflows</span>
+            <span class="pix-snav__count">8</span>
+          </a>
+        </li>
+        <li>
+          <a class="pix-snav__row" href="/whiteboard">
+            <span class="pix-snav__icon" aria-hidden="true"><!-- svg --></span>
+            <span class="pix-snav__label">New whiteboard</span>
+            <span class="pix-snav__tag">AI</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="pix-snav__footer"><!-- search --></div>
+  </nav>
+</div>
+```
+
+## React Native
+
+Not in `@pix-ui/react-native` yet, like `Sidebar` and `Tree`. Mobile apps usually put the top
+level in a tab bar instead of a rail.
+
+## Props
+
+### SecondaryNav
+
+<PropsTable component="SecondaryNav" />
+
+### NavRail
+
+<PropsTable component="NavRail" />

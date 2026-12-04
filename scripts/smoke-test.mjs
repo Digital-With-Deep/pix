@@ -89,6 +89,28 @@ ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page r
   ok(/data-key="all"[^>]*aria-level="1"/.test(tr) && /data-key="a"[^>]*aria-level="2"/.test(tr) && />Unread</.test(tr) && /aria-label="New channel"/.test(tr) && />New channel</.test(tr),
     "react: Tree sets levels, reads the unread dot as a word, and names its actions and add row");
 }
+{
+  const snItems = [
+    { key: "mine", label: "My workflows", badge: 8, iconPath: "M4 6h16" },
+    { key: "chats", label: "Copilot chats", badge: 1 },
+    { key: "board", label: "New whiteboard", tag: "AI", href: "/board" },
+    { key: "h", label: "Status", heading: true },
+    { key: "done", label: "Closed", disabled: true },
+  ];
+  const rail = { items: [{ key: "home", label: "Home", iconPath: "M4 6h16", href: "/" }, { key: "flows", label: "Workflows", iconPath: "M4 6h16", badge: 3 }],
+    footerItems: [{ key: "bell", label: "Notifications", iconPath: "M4 6h16", badge: true }], activeKey: "flows" };
+  const sn = renderToString(React.createElement(pixEsm.SecondaryNav, { title: "Workflows", subtitle: "Acme", items: snItems, defaultActiveKey: "mine",
+    actions: [{ label: "Settings", icon: "settings" }], rail, footer: React.createElement("span", null, "find") }));
+  ok(/<nav[^>]*aria-label="Main"/.test(sn) && /<nav[^>]*aria-label="Workflows"/.test(sn) && sn.indexOf('aria-label="Main"') < sn.indexOf('aria-label="Workflows"'),
+    "react: SecondaryNav draws a named rail landmark, then a panel landmark named by its title");
+  ok((sn.match(/aria-current="page"/g) || []).length === 2 && /data-key="mine"[^>]*>|aria-current="page"[^>]*data-key="mine"/.test(sn) && /aria-label="Workflows, 3"[^>]*aria-current="page"/.test(sn),
+    "react: SecondaryNav and its rail each mark one current item");
+  ok(/aria-label="Notifications, New activity"/.test(sn) && /aria-label="Settings"/.test(sn) && /<a[^>]*href="\/board"/.test(sn) && />AI</.test(sn) && /aria-disabled="true"/.test(sn),
+    "react: SecondaryNav names icon-only controls, reads rail dots and counts, renders links, tags and disabled rows");
+  ok(/<ul[^>]*aria-labelledby="[^"]+-h-h"/.test(sn) && />Status</.test(sn), "react: SecondaryNav headings label their section's list");
+  const snLoading = renderToString(React.createElement(pixEsm.SecondaryNav, { items: snItems, rail, loading: true }));
+  ok((snLoading.match(/role="status"/g) || []).length === 2 && !snLoading.includes("My workflows"), "react: SecondaryNav loading renders skeletons for rail and panel");
+}
 ok(renderToString(React.createElement(pixEsm.Button, { variant: "filled" }, "Run")).includes("Run"), "react: Button renders its label");
 {
   const md = renderToString(React.createElement(pixEsm.Markdown, { text: "A **bold** and *soft* [link](#x) with `code`.\n\n- one **two**" }));
