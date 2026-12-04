@@ -4,7 +4,7 @@ import { Skeleton } from "../Skeleton/Skeleton.jsx";
 const nrSans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const nrMono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)";
 
-const NR_CSS = ".pix-rail-item{outline:none}"
+const NR_CSS = ".pix-rail-item{outline:none;background:transparent;color:var(--fg2, #57534e)}"
   + ".pix-rail-item:hover:not([aria-disabled=\"true\"]){background:var(--bg-subtle, #fafaf9);color:var(--fg1, #1c1917)}"
   + ".pix-rail-item[aria-current=\"page\"],.pix-rail-item[aria-current=\"page\"]:hover{background:var(--bg-muted, #f5f5f4);color:var(--fg1, #1c1917)}"
   + ".pix-rail-item:focus-visible{outline:2px solid var(--focus-ring, #047857);outline-offset:-2px}"
@@ -45,7 +45,6 @@ function RailItem({ item, k, active, onPick, linkAs, dotLabel }) {
     style: {
       position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center",
       width: 40, height: 40, padding: 0, border: 0, borderRadius: "var(--radius-lg, 6px)", boxSizing: "border-box",
-      background: "transparent", color: active ? "var(--fg1, #1c1917)" : "var(--fg2, #57534e)",
       cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.5 : 1, textDecoration: "none",
       transition: "background 120ms, color 120ms",
     },
@@ -73,7 +72,7 @@ function RailList({ items, prefix, active, onPick, linkAs, dotLabel }) {
     <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
       {items.map((it, i) => {
         const k = nrKey(it, prefix + i);
-        return <li key={k}><RailItem item={it} k={k} active={active === k} onPick={onPick} linkAs={linkAs} dotLabel={dotLabel} /></li>;
+        return <li key={k} style={{ margin: 0, padding: 0 }}><RailItem item={it} k={k} active={active === k} onPick={onPick} linkAs={linkAs} dotLabel={dotLabel} /></li>;
       })}
     </ul>
   );

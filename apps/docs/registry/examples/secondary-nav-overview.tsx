@@ -67,7 +67,7 @@ export default function Example() {
         items={VIEWS}
         activeKey={view}
         onNavigate={(k) => { setView(k); setNote(""); }}
-        footer={<SearchField placeholder="Quick find a flow" shortcut={null} />}
+        footer={<SearchField placeholder="Quick find a flow" shortcut={null} width="100%" />}
         style={{ borderRight: "1px solid var(--border, #e7e5e4)" }}
       />
       <div style={{ flex: 1, minWidth: 0, padding: 24, font: "400 14px/1.5 var(--font-sans, ui-sans-serif, system-ui)", color: "var(--fg2, #57534e)" }}>

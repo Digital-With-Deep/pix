@@ -5,7 +5,9 @@ import { NavRail } from "../NavRail/NavRail.jsx";
 const snSans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const snMono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)";
 
-const SN_CSS = ".pix-snav-row{outline:none}"
+const SN_CSS = ".pix-snav-row{outline:none;background:transparent;color:var(--fg2, #57534e);font-weight:500}"
+  + ".pix-snav-icon{color:var(--fg3, #78716c)}"
+  + ".pix-snav-action{background:transparent;color:var(--fg2, #57534e)}"
   + ".pix-snav-row:hover:not([aria-disabled=\"true\"]){background:var(--bg-subtle, #fafaf9);color:var(--fg1, #1c1917)}"
   + ".pix-snav-row[aria-current=\"page\"],.pix-snav-row[aria-current=\"page\"]:hover{background:var(--bg-muted, #f5f5f4);color:var(--fg1, #1c1917);font-weight:600}"
   + ".pix-snav-row[aria-current=\"page\"] .pix-snav-icon{color:var(--fg1, #1c1917)}"
@@ -48,14 +50,13 @@ function SnRow({ item, k, active, onPick, linkAs }) {
     style: {
       display: "flex", alignItems: "center", gap: 10, width: "100%", minHeight: 34, boxSizing: "border-box",
       padding: "6px 8px 6px 10px", border: 0, borderRadius: "var(--radius-lg, 6px)", textAlign: "left",
-      background: "transparent", color: active ? "var(--fg1, #1c1917)" : "var(--fg2, #57534e)",
-      font: "500 14px/1.3 " + snSans, cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.5 : 1,
+      fontSize: 14, lineHeight: 1.3, fontFamily: snSans, margin: 0, cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.5 : 1,
       textDecoration: "none", transition: "background 120ms, color 120ms",
     },
   };
   const inner = (
     <>
-      {icon != null && <span className="pix-snav-icon" aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0, width: 18, height: 18, alignItems: "center", justifyContent: "center", color: item.iconColor || "var(--fg3, #78716c)" }}>{icon}</span>}
+      {icon != null && <span className="pix-snav-icon" aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0, width: 18, height: 18, alignItems: "center", justifyContent: "center", color: item.iconColor }}>{icon}</span>}
       <span title={snText(item.label)} style={{ ...snClip, flex: 1 }}>{item.label}</span>
       {item.tag != null && (
         <span style={{ flexShrink: 0, padding: "1px 6px", borderRadius: 999, background: "var(--violet-50, #f5f3ff)", color: "var(--violet-700, #6d28d9)", font: "600 11px/16px " + snSans }}>{item.tag}</span>
@@ -75,7 +76,7 @@ function SnAction({ action }) {
   return (
     <button type="button" className="pix-snav-action" aria-label={action.label} title={action.label} disabled={action.disabled}
       onClick={action.onSelect}
-      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 30, height: 30, padding: 0, border: 0, borderRadius: "var(--radius-md, 4px)", background: "transparent", color: "var(--fg2, #57534e)", cursor: action.disabled ? "default" : "pointer", opacity: action.disabled ? 0.5 : 1, transition: "background 120ms, color 120ms" }}>
+      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 30, height: 30, padding: 0, border: 0, borderRadius: "var(--radius-md, 4px)", cursor: action.disabled ? "default" : "pointer", opacity: action.disabled ? 0.5 : 1, transition: "background 120ms, color 120ms" }}>
       {icon}
     </button>
   );
@@ -130,7 +131,7 @@ function SecondaryNavPanel({
                 <div id={headId} style={{ padding: si ? "14px 10px 4px" : "4px 10px", font: "600 11px/1.4 " + snSans, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg2, #57534e)" }}>{sec.heading.label}</div>
               )}
               <ul aria-labelledby={headId} style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 2 }}>
-                {sec.rows.map(({ it, k }) => <li key={k}><SnRow item={it} k={k} active={active === k} onPick={pick} linkAs={linkAs} /></li>)}
+                {sec.rows.map(({ it, k }) => <li key={k} style={{ margin: 0, padding: 0 }}><SnRow item={it} k={k} active={active === k} onPick={pick} linkAs={linkAs} /></li>)}
               </ul>
             </div>
           );
