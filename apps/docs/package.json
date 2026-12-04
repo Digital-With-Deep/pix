@@ -13,6 +13,7 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@pix-ui/a2ui": "workspace:*",
     "@pix-ui/css": "workspace:*",
     "@pix-ui/react": "workspace:*",
     "@pix-ui/tokens": "workspace:*",

@@ -95,6 +95,15 @@ export function readComponentPages(dir = componentPagesDir) {
     });
 }
 
+/**
+ * Every page whose previews become shadcn registry items: the component pages, then the top-level docs pages
+ * that preview a React example, such as the A2UI page.
+ */
+export function readExamplePages() {
+  const top = readComponentPages(join(docsRoot, "content", "docs")).filter((p) => p.previews.length);
+  return [...readComponentPages(), ...top];
+}
+
 /** React examples (`*.tsx`) only; the html/Angular `*.css.ts` examples are skipped. */
 export function readTsxExamples(dir = examplesDir) {
   return readdirSync(dir)

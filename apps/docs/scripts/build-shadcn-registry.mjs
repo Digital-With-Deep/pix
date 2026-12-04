@@ -10,7 +10,7 @@
 // (gitignored) and served as static files by the docs export.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { docsRoot, readComponentPages, readTsxExamples, sentenceCase, siteUrl } from "./docs-content.mjs";
+import { docsRoot, readExamplePages, readTsxExamples, sentenceCase, siteUrl } from "./docs-content.mjs";
 import { BLOCKS, blockKindInline, blockRegistryName, blockSourcePath, blockTarget, readBlockSource, standaloneBlockSource } from "./blocks-content.mjs";
 
 export const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
@@ -38,6 +38,13 @@ export function indexPagesByExample(pages) {
   return byExample;
 }
 
+/** The PIX packages an example imports, @pix-ui/react first, so `shadcn add` installs all of them. */
+export function exampleDependencies(source) {
+  const found = new Set(["@pix-ui/react"]);
+  for (const m of source.matchAll(/from\s+["'](@pix-ui\/[a-z0-9-]+)/g)) found.add(m[1]);
+  return [...found];
+}
+
 export function buildRegistryItem(example, ref) {
   const { page, preview } = ref ?? {};
   const variant = preview?.title ? sentenceCase(preview.title) : example.name.replace(page ? `${page.slug}-` : "", "").replace(/-/g, " ");
@@ -49,7 +56,7 @@ export function buildRegistryItem(example, ref) {
     type: "registry:block",
     title,
     description,
-    dependencies: ["@pix-ui/react"],
+    dependencies: exampleDependencies(example.source),
     ...(page ? { categories: [page.slug] } : {}),
     docs: INSTALL_NOTE,
     files: [
@@ -122,7 +129,7 @@ export function buildRegistry(examples, pages, blocks = []) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const outDir = join(docsRoot, "public", "r");
   const blocks = BLOCKS.map((block) => ({ block, source: readBlockSource(block.slug) }));
-  const { items, index } = buildRegistry(readTsxExamples(), readComponentPages(), blocks);
+  const { items, index } = buildRegistry(readTsxExamples(), readExamplePages(), blocks);
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
   for (const item of items) writeFileSync(join(outDir, `${item.name}.json`), JSON.stringify(item, null, 2) + "\n");
