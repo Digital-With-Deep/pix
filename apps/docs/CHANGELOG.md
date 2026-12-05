@@ -1,5 +1,19 @@
 # @pix-ui/docs
 
+## 0.0.40
+
+### Patch Changes
+
+- 90e52c0: Add long, realistic conversation examples: three 12 to 14 turn threads on the Conversation page (an agent working a task, a coding agent, a support hand-off), and two live A2UI conversations on the A2UI page (filing an expense, handling an incident) whose last card sends real action messages and streams the agent's reply.
+- Updated dependencies [155700c]
+- Updated dependencies [ed5c558]
+- Updated dependencies [e2e24e3]
+- Updated dependencies [ff17110]
+  - @pix-ui/icons@0.1.0
+  - @pix-ui/react@0.6.0
+  - @pix-ui/css@0.6.0
+  - @pix-ui/tokens@0.4.0
+
 ## 0.0.39
 
 ### Patch Changes

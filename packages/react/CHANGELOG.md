@@ -1,5 +1,25 @@
 # @pix-ui/react
 
+## 0.6.0
+
+### Minor Changes
+
+- ed5c558: Add the `ModelSelector` component, and use it for the model picker in `PromptInput`. Past eight models (`searchThreshold`) a search field turns on by itself (`searchable="auto"`); it matches the name, id, description, group, tags, detail and hidden `keywords`, word by word, and bolds the matched letters. Models with a `group` are listed under sticky provider headings, `recent` lists a few first, and each row puts its `description` and `tags` on their own lines so long labels no longer squeeze the text. A `detail` shows an API id or similar in monospace, `tile` or `icon` adds a provider mark, and `disabled` models show a `disabledReason`. The popover opens on the side with more room and shrinks to fit (`placement`, `align`, `menuWidth`, `maxHeight`). `compact` shows one line per model, `inline` renders the list as a panel, and `size="sm"` is the composer pill. Keyboard: arrow keys, Page Up and Down, Home, End, Enter, typeahead on short lists, Escape clears the search and then closes. `PromptInput` models accept every `ModelSelector` field, and `modelSelectorProps` passes the rest through; it also now closes the model menu on a click outside.
+- e2e24e3: Add `SecondaryNav` and `NavRail`, a two-level sidebar. `NavRail` is a narrow column of icon-only destinations for an app's top-level areas: each has a tooltip on hover and keyboard focus, an active state with `aria-current="page"`, and a `badge` that shows a dot (`true`) or a count, added to the accessible name. `footerItems`, `header` and `footer` hold bottom destinations, a brand mark and an avatar. `SecondaryNav` is the titled panel of views inside one area, with `subtitle`, icon `actions`, rows with an icon, a monospace count (`badge`) and a `tag` pill such as "AI", `heading` rows that start labelled sections, a `children` slot for a `Tree` of groups and a pinned `footer`. Pass `rail` to draw a `NavRail` beside it. Both are `nav` landmarks of native links and buttons, controlled or not, with `href`, `linkAs`, `disabled` and `loading`. `@pix-ui/css` adds matching `pix-rail` and `pix-snav` classes.
+
+  Also, `Tree` rows no longer pick up extra space from a surrounding prose style.
+
+### Patch Changes
+
+- ff17110: Add 26 colour themes from the Tailwind CSS palette: 17 accents and 9 neutrals, each in light and dark, picked by `data-accent` and `data-neutral`. Every combination meets WCAG 2.1 contrast. New exports: `@pix-ui/tokens/themes`, `@pix-ui/tokens/react-native/themes`, `@pix-ui/tokens/css/themes` (plus per-theme files) and `@pix-ui/css/themes.css`. New fixed tokens (`--truth-border`, `--truth-ink`, `--success-bg`, `--success-bg-strong`, `--success-ink`, `--success-fg`) keep truth and success colours the same under every theme; React components and CSS classes now use them.
+
+  PIX's default neutral is now Tailwind's zinc (cool gray) instead of warm stone, in light and dark: `--bg`, surfaces, text, borders and the `--zinc-*` scale take zinc's values. The `--stone-*` scale keeps Tailwind's stone values, and `data-neutral="stone"` brings the warm look back.
+
+- Updated dependencies [e2e24e3]
+- Updated dependencies [ff17110]
+  - @pix-ui/css@0.6.0
+  - @pix-ui/tokens@0.4.0
+
 ## 0.5.0
 
 ### Minor Changes
