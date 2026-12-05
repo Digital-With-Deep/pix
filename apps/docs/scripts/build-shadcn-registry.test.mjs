@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRegistry, withClientDirective, ITEM_SCHEMA, REGISTRY_SCHEMA } from "./build-shadcn-registry.mjs";
+import { buildRegistry, exampleDependencies, withClientDirective, ITEM_SCHEMA, REGISTRY_SCHEMA } from "./build-shadcn-registry.mjs";
 import { mdxToText, parseFrontmatter, findPreviews, readPreviewPages, readTsxExamples } from "./docs-content.mjs";
 
 const page = {
@@ -71,4 +71,10 @@ test("icon examples depend on the icons package", () => {
   const icons = items.find((item) => item.name === "icons-intent");
   assert.deepEqual(icons.categories, ["icons"]);
   assert.deepEqual(icons.dependencies, ["@pix-ui/react", "@pix-ui/icons"]);
+});
+
+test("an example's PIX imports become its dependencies", () => {
+  assert.deepEqual(exampleDependencies('import { Button } from "@pix-ui/react";\n'), ["@pix-ui/react"]);
+  const a2ui = 'import { Conversation } from "@pix-ui/react";\nimport { A2UISurface } from "@pix-ui/a2ui";\n';
+  assert.deepEqual(exampleDependencies(a2ui), ["@pix-ui/react", "@pix-ui/a2ui"]);
 });

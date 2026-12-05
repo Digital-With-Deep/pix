@@ -11,6 +11,24 @@ This package targets A2UI protocol version 1.0 (`"version": "1.0"` on every mess
 npm i @pix-ui/a2ui @pix-ui/react
 ```
 
+## In a real conversation
+
+In a chat, each agent turn can be an A2UI surface instead of text. Both conversations below are rendered by `A2UISurface` from the agent's JSON messages, which are in the code tab. One processor holds every surface in the thread, so a later message can update an earlier turn.
+
+The last card in each one is live. Approve or reject it, and the action message goes back to the agent, which answers with more A2UI. Start over resets the thread.
+
+### Filing an expense
+
+The agent finds the receipt with a tool, sends a form bound to its data model, checks the amount against policy with `MetricCard`s, then asks before it submits the report. The project picker has a search box because the list is long.
+
+<Preview title="EXPENSE AGENT" name="a2ui-expense-conversation" />
+
+### Handling an incident
+
+The agent answers with a live dashboard, the deploy that lines up with the spike and a table of who is affected. Approve the rollback and it streams `updateDataModel` messages into a new surface, so the progress and the error rate fill in as it runs.
+
+<Preview title="ON-CALL AGENT" name="a2ui-incident-conversation" />
+
 ## The PIX catalog
 
 A catalog is the list of components and functions an agent may use, written as JSON Schema. The PIX catalog id is:

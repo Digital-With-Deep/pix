@@ -19,6 +19,28 @@ Pass the text received so far as the assistant turn's `content`, with `streaming
 
 <Preview title="STREAMING" name="conversation-streaming" />
 
+## Rich conversations
+
+Real threads run longer than a question and an answer. These three show what a conversation looks like after a dozen turns, with other PIX components as the agent's turns. Scroll up inside each one to read it from the start.
+
+### An agent working through a task
+
+The agent shows its plan, the reasoning behind its finding and the tool it called. When the vendor's account disagrees with the ledger, the claim and the verified answer sit side by side in their own colours. The refund waits for an approval before the agent writes anything back.
+
+<Preview title="AGENT TASK" name="conversation-agent-task" />
+
+### A coding agent
+
+Code turns use the [`CodeEditor`](/docs/components/code-editor) with the changed lines highlighted. A failed tool call stays in the thread, so the reader can see why the agent tried again.
+
+<Preview title="CODING AGENT" name="conversation-coding-agent" />
+
+### A support hand-off
+
+The assistant cites its sources inline with [`InlineCitation`](/docs/components/inline-citation), corrects itself when a tool contradicts what it said, and hands the thread to a person. `system` turns mark who joined and when it was resolved.
+
+<Preview title="SUPPORT HAND-OFF" name="conversation-support-handoff" />
+
 ## Anatomy
 
 - `messages`: turns, oldest first, each with `role`, `content`, and optional `author`, `time` and `avatar`.

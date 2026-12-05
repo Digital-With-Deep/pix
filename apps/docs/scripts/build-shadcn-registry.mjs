@@ -29,9 +29,11 @@ export function withClientDirective(src) {
   return `"use client";\n\n${src}`;
 }
 
-/** The PIX packages an example needs: React always, icons when it imports them. */
+/** The PIX packages an example needs: React always, then every other @pix-ui package it imports (icons, a2ui). */
 export function exampleDependencies(src) {
-  return /from\s+["']@pix-ui\/icons/.test(src) ? ["@pix-ui/react", "@pix-ui/icons"] : ["@pix-ui/react"];
+  const found = new Set(["@pix-ui/react"]);
+  for (const m of src.matchAll(/from\s+["'](@pix-ui\/[a-z0-9-]+)/g)) found.add(m[1]);
+  return [...found];
 }
 
 /** Maps each example name to the component page that previews it. */
