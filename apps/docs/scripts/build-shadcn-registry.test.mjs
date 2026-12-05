@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildRegistry, exampleDependencies, withClientDirective, ITEM_SCHEMA, REGISTRY_SCHEMA } from "./build-shadcn-registry.mjs";
-import { mdxToText, parseFrontmatter, findPreviews, readExamplePages, readTsxExamples } from "./docs-content.mjs";
+import { mdxToText, parseFrontmatter, findPreviews, readPreviewPages, readTsxExamples } from "./docs-content.mjs";
 
 const page = {
   slug: "button",
@@ -47,8 +47,8 @@ test("examples that use hooks get the client directive once", () => {
   assert.equal(withClientDirective(example.source), example.source);
 });
 
-test("every tsx example in the repo maps to a component page", () => {
-  const { items } = buildRegistry(readTsxExamples(), readExamplePages());
+test("every tsx example in the repo maps to a docs page", () => {
+  const { items } = buildRegistry(readTsxExamples(), readPreviewPages());
   assert.ok(items.length > 100);
   for (const item of items) assert.ok(item.categories?.length, `${item.name} has no docs page`);
 });
@@ -66,8 +66,15 @@ test("mdx frontmatter and tags are parsed and stripped", () => {
   assert.equal(body.trim(), "Text.");
 });
 
+test("icon examples depend on the icons package", () => {
+  const { items } = buildRegistry(readTsxExamples(), readPreviewPages());
+  const icons = items.find((item) => item.name === "icons-intent");
+  assert.deepEqual(icons.categories, ["icons"]);
+  assert.deepEqual(icons.dependencies, ["@pix-ui/react", "@pix-ui/icons"]);
+});
+
 test("an example's PIX imports become its dependencies", () => {
-  assert.deepEqual(exampleDependencies(example.source), ["@pix-ui/react"]);
+  assert.deepEqual(exampleDependencies('import { Button } from "@pix-ui/react";\n'), ["@pix-ui/react"]);
   const a2ui = 'import { Conversation } from "@pix-ui/react";\nimport { A2UISurface } from "@pix-ui/a2ui";\n';
   assert.deepEqual(exampleDependencies(a2ui), ["@pix-ui/react", "@pix-ui/a2ui"]);
 });

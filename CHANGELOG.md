@@ -73,6 +73,21 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
   and focus and dots or counts for new activity; the titled panel lists the views inside it, with
   icons, counts, tags, sections, header actions and a footer slot. A `Tree` goes in the panel for
   groups people make.
+- **`ModelSelector`** in `@pix-ui/react`: a model picker for long lists. Past eight models a
+  search field turns on by itself and matches names, ids, providers, tags and keywords, with the
+  matched letters bolded. Models are grouped by provider under sticky headings, recent models can
+  be listed first, and each row gives its description and tags the full width instead of
+  squeezing them beside a badge. It opens on the side with more room, has `compact` and `inline`
+  forms, and follows the listbox pattern with arrow keys, Page Up and Down, Home, End and
+  typeahead. `PromptInput` now uses it for its model picker.
+- **`@pix-ui/icons`**, a new package: 2,192 SVG icons, 2,177 from Lucide and 15 PIX originals for
+  agent interfaces (`agent`, `thinking`, `tool-call`, `trace`, `claim`, `claim-verified`,
+  `grounded`, `guardrail`, `human-in-loop` and more). One ES module per icon, so apps ship only
+  what they import. Eight opt-in animations (spin, pulse, beat, bounce, wiggle, nudge, pop, draw)
+  play on a loop, once, or on hover and focus, and stop under reduced motion. 70 icons also act
+  out what they mean with `animation="intent"`: a bell rings, a lock opens, a chart's bars grow,
+  an approval gate raises its arm. Plain SVG files, `animations.css` and `intents.css` cover
+  non-React apps. New docs page with a searchable gallery.
 
 ### Changed
 

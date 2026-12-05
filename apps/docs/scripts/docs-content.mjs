@@ -96,12 +96,12 @@ export function readComponentPages(dir = componentPagesDir) {
 }
 
 /**
- * Every page whose previews become shadcn registry items: the component pages, then the top-level docs pages
- * that preview a React example, such as the A2UI page.
+ * Pages whose previews map examples to docs: every component page, then any
+ * top-level docs page that has previews of its own (such as Icons).
  */
-export function readExamplePages() {
-  const top = readComponentPages(join(docsRoot, "content", "docs")).filter((p) => p.previews.length);
-  return [...readComponentPages(), ...top];
+export function readPreviewPages() {
+  const topLevel = readComponentPages(join(docsRoot, "content", "docs")).filter((page) => page.previews.length);
+  return [...readComponentPages(), ...topLevel];
 }
 
 /** React examples (`*.tsx`) only; the html/Angular `*.css.ts` examples are skipped. */

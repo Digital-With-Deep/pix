@@ -24,6 +24,17 @@ Pass `tools` as a list of capability names to render them as pills next to the s
 
 <Preview title="WITH TOOLS" name="prompt-input-tools" />
 
+## Many models
+
+The model picker is a [`ModelSelector`](/docs/components/model-selector), so it scales from a
+handful of models to a whole catalog. Past eight models a search field turns on by itself, and
+models with a `group` are listed under their provider. Each model can carry a `description`,
+`tags`, a monospace `detail` such as the API id, and a `tile` or `icon` for the provider; the
+tags sit on their own line, so long labels no longer squeeze the description. Pass
+`modelSelectorProps` for the rest, such as `recent` to list the last few models used first.
+
+<Preview title="28 MODELS WITH SEARCH" name="model-selector-composer" />
+
 ## Attachments
 
 Files come in four ways: the paperclip button (`showAttachButton`), the "+" menu's Upload files item, dropping files onto the composer, and pasting an image or file into the text field. When the clipboard also holds text, as it does when copying cells from a spreadsheet, the text is pasted instead.
@@ -82,6 +93,7 @@ Set `loading` to render the component's skeleton in its own footprint instead of
 - `value` / `onChange` — controlled text. Omit both to let the composer manage its own draft.
 - `tools` — capability names rendered as toggle pills; pair with `activeTools` and `onToggleTool` to control which are on.
 - `models` / `model` / `onModelChange` — the model picker's options and controlled selection. Set `showModelSelector={false}` to hide it entirely.
+- `modelSelectorProps` — passed to the model picker: `recent`, `searchThreshold`, `compact`, `footer`, `menuWidth` and more (see Model selector).
 - `allowFiles` / `attachments` / `onAttachmentsChange` / `onAttach` / `onRemoveAttachment` — the attachment chips, the hidden file input, drag and drop and paste. The "+" menu's "Upload files" item opens the same picker.
 - `accept` / `multiple` / `maxFileSize` — which files are taken; the rest become error chips.
 - `showAttachButton` — a paperclip button for the picker, useful when the "+" menu is hidden.
@@ -96,7 +108,8 @@ Set `loading` to render the component's skeleton in its own footprint instead of
 - The composer is a native `<textarea>`, so it's reachable by keyboard and works with screen readers without extra wiring — pair `placeholder` with a visible label nearby if the surface doesn't already describe the field's purpose.
 - `Enter` submits and `Shift+Enter` inserts a new line; the default `hint` text states this so the behavior isn't only discoverable by trial.
 - Send is a disabled native `<button>` until there's text to submit, which keeps assistive technology from announcing an action that would do nothing.
-- Tool pills and the model selector are buttons, not checkboxes or a native `<select>` — if a tool's on/off state needs to be announced explicitly, pair `onToggleTool` with your own `aria-pressed` wrapper.
+- Tool pills are buttons, not checkboxes — if a tool's on/off state needs to be announced explicitly, pair `onToggleTool` with your own `aria-pressed` wrapper.
+- The model selector is a button that opens a listbox, named with the chosen model ("Model: Gemini 3 Flash"). Its keyboard support is on the Model selector page.
 - The text field is named by `label` ("Message" by default) and described by the hint or error line under it.
 - Attachments are a list named "Attachments". Each remove button is named "Remove" plus the file name; after a removal, focus moves to the next chip's remove button, or back to the text field when none are left.
 - Uploads are `progressbar`s named "Uploading" plus the file name. Added files, rejected files with their reason and removals are announced in a polite live region.

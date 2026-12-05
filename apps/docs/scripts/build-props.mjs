@@ -25,7 +25,7 @@ export const COMPONENTS = [
   // Data and charts
   "BarChart", "RateBars", "UsageMeter", "AuditLog",
   // Inputs
-  "MultiSelect", "RadioGroup", "Slider", "DateField", "Switch", "SearchField", "SavedSearch", "FormActions", "ProviderConfig", "Menu", "Sidebar", "SecondaryNav", "NavRail", "Tree",
+  "MultiSelect", "ModelSelector", "RadioGroup", "Slider", "DateField", "Switch", "SearchField", "SavedSearch", "FormActions", "ProviderConfig", "Menu", "Sidebar", "SecondaryNav", "NavRail", "Tree",
   // Feedback, content and onboarding
   "EmptyState", "Skeleton", "Disclosure", "LicenseBanner", "GettingStarted", "NextSteps", "PlanCard", "Stepper", "Page", "Breadcrumb",
   // Basics pack
@@ -80,6 +80,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!existsSync(dts)) throw new Error(`missing .d.ts for ${name}: ${dts}`);
     out[name] = parsePropsFromDts(dts, iface);
   }
+  // Prop tables for other packages' components. Kept off COMPONENTS, which also feeds the
+  // shadcn registry and the MCP bundle of @pix-ui/react components.
+  out.Icon = parsePropsFromDts(join(here, "..", "..", "..", "packages", "icons", "src", "runtime.d.ts"), "IconProps");
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "props.json"), JSON.stringify(out, null, 2));
   console.log(`@pix-ui/docs: props → ${Object.keys(out).length} prop tables`);

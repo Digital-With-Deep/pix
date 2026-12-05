@@ -39,6 +39,7 @@ const props = {
   RadioGroup: { options: [{ value: "a", label: "A" }] },
   Menu: { trigger: React.createElement("button", null, "open"), items: [{ label: "x" }] },
   Breadcrumb: { items: [{ label: "Home", href: "/" }, { label: "Here" }] },
+  ModelSelector: { models: [{ id: "a", name: "A" }] },
 };
 let rendered = 0, crashed = [];
 for (const n of names) {
@@ -56,6 +57,21 @@ ok(/aria-label="Show 2 more levels"/.test(crumbs) && !/>Evals</.test(crumbs) && 
   "react: Breadcrumb collapses the middle of a long trail behind an expand button");
 const pageCrumbs = renderToString(React.createElement(pixEsm.Page, { title: "Run", breadcrumb: [{ label: "Runs", href: "/runs" }, { label: "Run" }] }));
 ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page renders its breadcrumb above the title");
+{
+  const many = Array.from({ length: 12 }, (_, i) => ({ id: "m" + i, name: "Model " + i, group: i < 6 ? "Google" : "Anthropic", tags: ["Fast"], detail: "id-" + i, description: "A model" }));
+  const big = renderToString(React.createElement(pixEsm.ModelSelector, { models: many, inline: true, defaultValue: "m3", recent: ["m7"] }));
+  ok(/role="listbox"/.test(big) && /role="combobox"/.test(big) && /placeholder="Search 12 models"/.test(big) && (big.match(/role="option"/g) || []).length === 13
+    && /aria-selected="true"/.test(big) && />Recent</.test(big) && />Google</.test(big) && />Anthropic</.test(big),
+    "react: ModelSelector turns on search past 8 models, groups by provider and lists recent models first");
+  const few = renderToString(React.createElement(pixEsm.ModelSelector, { models: many.slice(0, 4), inline: true }));
+  ok(!/role="combobox"/.test(few) && /role="listbox"[^>]*tabindex="0"/.test(few), "react: ModelSelector leaves search off for a short list and makes the list focusable");
+  const trig = renderToString(React.createElement(pixEsm.ModelSelector, { models: many, defaultValue: "m2" }));
+  ok(/aria-haspopup="listbox"/.test(trig) && /aria-expanded="false"/.test(trig) && /aria-label="Model: Model 2"/.test(trig), "react: ModelSelector trigger names the chosen model and announces its listbox");
+  const off = renderToString(React.createElement(pixEsm.ModelSelector, { models: [{ id: "x", name: "X" }, { id: "y", name: "Y", disabled: true, disabledReason: "Needs the Pro plan", tags: ["Vision"] }], inline: true }));
+  ok(/aria-disabled="true"/.test(off) && /Needs the Pro plan/.test(off) && !/>Vision</.test(off), "react: ModelSelector shows the reason in place of tags on a disabled model");
+  const composer = renderToString(React.createElement(pixEsm.PromptInput, { models: many, defaultModel: "m5" }));
+  ok(/aria-label="Model: Model 5"/.test(composer), "react: PromptInput uses ModelSelector for its model picker");
+}
 {
   const esSteps = [
     { id: "a", status: "done", label: "Read the ticket", detail: "found 3" },
@@ -159,8 +175,51 @@ ok(thread.messages.map((m) => m.kind).join() === "text,tool,approval", "adapters
 const adapterPkg = JSON.parse(readFileSync("packages/adapters/package.json", "utf8"));
 ok(!adapterPkg.dependencies && !adapterPkg.peerDependencies, "adapters: zero runtime dependencies");
 
+const iconsEsm = await import("../packages/icons/dist/index.js");
+const iconsCjs = require("../icons/dist/index.cjs");
+const iconNames = Object.keys(iconsEsm).filter((k) => /^[A-Z].*Icon$/.test(k));
+ok(iconNames.length >= 2000 && Object.keys(iconsCjs).length === Object.keys(iconsEsm).length, `icons: ${iconNames.length} icons exported from ESM and CJS`);
+{
+  const { icons: catalog } = await import("../packages/icons/dist/catalog.js");
+  const perIcon = readdirSync("packages/icons/dist/icons").filter((f) => f.endsWith(".js")).length;
+  const svgs = readdirSync("packages/icons/dist/svg").length;
+  ok(catalog.length === iconNames.length && perIcon === iconNames.length && svgs === iconNames.length && catalog.some((i) => i.source === "pix"),
+    "icons: every icon has its own module, an SVG file and a catalog entry, PIX originals included");
+  const deep = await import("../packages/icons/dist/icons/check.js");
+  ok(deep.CheckIcon === iconsEsm.CheckIcon && deep.default === iconsEsm.CheckIcon, "icons: a single icon can be imported on its own");
+  const plain = renderToString(React.createElement(iconsEsm.CheckIcon));
+  ok(/aria-hidden="true"/.test(plain) && /viewBox="0 0 24 24"/.test(plain) && /stroke="currentColor"/.test(plain) && !/pix-icon--/.test(plain),
+    "icons: an icon is decorative by default, uses currentColor and has no animation unless asked");
+  const named = renderToString(React.createElement(iconsEsm.LoaderCircleIcon, { title: "Loading", animation: "spin" }));
+  ok(/role="img"/.test(named) && /aria-label="Loading"/.test(named) && !/aria-hidden/.test(named) && /pix-icon--spin pix-icon--loop/.test(named),
+    "icons: title names the icon, and spin loops by default");
+  const drawn = renderToString(React.createElement(iconsEsm.AgentIcon, { animation: "draw", trigger: "hover", duration: 900 }));
+  ok((drawn.match(/pathLength="1"/g) || []).length === 2 && /pix-icon--draw pix-icon--hover/.test(drawn) && /--pix-icon-dur:900ms/.test(drawn),
+    "icons: draw gives every shape pathLength, trigger and duration are honoured");
+  const skeleton = renderToString(React.createElement(iconsEsm.BellIcon, { loading: true, size: 24 }));
+  ok(/<span[^>]*aria-hidden="true"[^>]*width:24px;height:24px/.test(skeleton) && !/<svg/.test(skeleton), "icons: loading renders a placeholder in the icon's footprint");
+  const anims = readFileSync("packages/icons/dist/animations.css", "utf8");
+  ok(/prefers-reduced-motion:reduce/.test(anims) && Object.keys(iconsEsm.ICON_ANIMATIONS).every((a) => anims.includes(`.pix-icon--${a}`)),
+    "icons: animations.css styles every animation and turns them off under reduced motion");
+  const rang = renderToString(React.createElement(iconsEsm.BellIcon, { animation: "intent" }));
+  ok(/pix-icon--intent pix-icon--hover/.test(rang) && (rang.match(/pathLength="1"/g) || []).length === 2,
+    "icons: intent plays the icon's own animation, on hover by default");
+  const fallback = renderToString(React.createElement(iconsEsm.AnchorIcon, { animation: "intent" }));
+  ok(/pix-icon--bounce pix-icon--hover/.test(fallback), "icons: an icon without an intent of its own bounces instead");
+  const intents = readFileSync("packages/icons/dist/intents.css", "utf8");
+  const withIntent = catalog.filter((i) => i.intent);
+  ok(withIntent.length >= 60 && withIntent.every((i) => intents.includes(`.pix-icon-${i.name}.pix-icon--intent`))
+    && readFileSync("packages/icons/dist/icons/bell.js", "utf8").includes("@keyframes pix-i-ring")
+    && !readFileSync("packages/icons/dist/icons/anchor.js", "utf8").includes("@keyframes"),
+    `icons: ${withIntent.length} icons have their own intent animation, shipped with the icon and in intents.css`);
+  ok([...intents.matchAll(/--pix-a:pix-i-([\w-]+)/g)].every(([, k]) => intents.includes(`@keyframes pix-i-${k}{`)),
+    "icons: every intent part plays keyframes that exist");
+  const lic = readFileSync("packages/icons/dist/LICENSE", "utf8");
+  ok(/ISC License/.test(lic) && /Lucide/.test(lic), "icons: the Lucide license ships with the package");
+}
+
 const legacy = /PortfolioOSDesignSystem|Recon ?Bench|\bPACT\b|__rb_/;
-const leaks = ["packages/tokens/dist", "packages/css/dist", "packages/react/dist", "packages/react-native/dist", "packages/mcp/dist", "packages/adapters/dist", "packages/a2ui/dist"].flatMap(walk).filter((p) => !p.endsWith(".map") && legacy.test(readFileSync(p, "utf8")));
+const leaks = ["packages/tokens/dist", "packages/css/dist", "packages/react/dist", "packages/react-native/dist", "packages/mcp/dist", "packages/adapters/dist", "packages/a2ui/dist", "packages/icons/dist"].flatMap(walk).filter((p) => !p.endsWith(".map") && legacy.test(readFileSync(p, "utf8")));
 ok(leaks.length === 0, `no legacy names in published output${leaks.length ? ": " + leaks.join(", ") : ""}`);
 
 const a2ui = await import("../packages/a2ui/dist/index.js");

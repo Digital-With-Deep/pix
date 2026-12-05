@@ -15,6 +15,7 @@
   "dependencies": {
     "@pix-ui/a2ui": "workspace:*",
     "@pix-ui/css": "workspace:*",
+    "@pix-ui/icons": "workspace:*",
     "@pix-ui/react": "workspace:*",
     "@pix-ui/tokens": "workspace:*",
     "cn": "^0.3.0",

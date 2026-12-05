@@ -55,6 +55,7 @@ export const COMPONENTS = [
   ["breadcrumb"],
   ["tree", ["tree-overview", "tree-files", "tree-loading"]],
   ["secondary-nav", ["secondary-nav-overview", "secondary-nav-groups", "secondary-nav-loading"]],
+  ["model-selector", ["model-selector-overview", "model-selector-basic", "model-selector-compact", "model-selector-loading"]],
   ["page"],
 ];
 

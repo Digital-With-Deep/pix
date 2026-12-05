@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Skeleton } from "../Skeleton/Skeleton.jsx";
 import { Tooltip } from "../Tooltip/Tooltip.jsx";
+import { ModelSelector } from "../ModelSelector/ModelSelector.jsx";
 import { ensureBasicsStyle, srOnly, usePixId, useControllable } from "../../internal/basics.jsx";
 const { useState: usePromptState, useRef: usePromptRef } = React;
 
@@ -9,7 +10,6 @@ const P_PLUS = "M12 4v16m8-8H4";
 const P_SEND = "M5 12h14M13 6l6 6-6 6";
 const P_CHEVRON = "M19 9l-7 7-7-7";
 const P_CLOSE = "M6 18L18 6M6 6l12 12";
-const P_CHECK = "M5 13l4 4L19 7";
 const P_DOC = "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z";
 const P_UPLOAD = "M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4";
 const P_DRIVE = "M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z";
@@ -84,7 +84,7 @@ function acceptsFile(file, accept) {
 function PromptInputBase({
   value, defaultValue = "", onChange, onSubmit, placeholder = "Ask about a run, an agent, or a finding…", label = "Message",
   showPlusMenu = true, plusItems = DEFAULT_PLUS_ITEMS, onPlusAction,
-  showModelSelector = true, models = DEFAULT_MODELS, model, defaultModel, onModelChange,
+  showModelSelector = true, models = DEFAULT_MODELS, model, defaultModel, onModelChange, modelSelectorProps,
   allowFiles = true, attachments, defaultAttachments, onAttachmentsChange, onAttach, onRemoveAttachment,
   accept, multiple = true, maxFileSize, maxFileSizeError, unsupportedFileError = "File type not supported",
   showAttachButton = false, attachLabel = "Attach files", dropLabel = "Drop files to attach",
@@ -340,36 +340,11 @@ function PromptInputBase({
           <div style={{ flex: 1, minWidth: 0 }} />
 
           {showModelSelector && activeModel && (
-            <div style={{ position: "relative", flexShrink: 0 }}>
-              <button type="button" onClick={() => { setModelOpen(o => !o); setPlusOpen(false); }} disabled={disabled} aria-expanded={modelOpen}
-                style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 8px", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3,
-                  background: "var(--surface, #fff)", cursor: "pointer", font: `500 11px ${pFont}`, color: "var(--fg2, #52525b)", maxWidth: 200 }}>
-                <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{activeModel.name}</span>
-                <span style={{ color: "var(--fg-muted, #a1a1aa)", display: "flex" }}><PIcon path={P_CHEVRON} size={12} /></span>
-              </button>
-              {modelOpen && (
-                <div style={{ position: "absolute", right: 0, bottom: "calc(100% + 6px)", width: 248, background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)",
-                  borderRadius: 3, boxShadow: "var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.08))", zIndex: 50, padding: "4px 0" }}>
-                  <div style={{ padding: "6px 12px 4px", font: `600 10px ${pFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #71717a)" }}>Model</div>
-                  {models.map(m => {
-                    const on = m.id === activeModelId;
-                    return (
-                      <button type="button" key={m.id} onClick={() => { if (model === undefined) setModel(m.id); if (onModelChange) onModelChange(m.id); setModelOpen(false); }}
-                        style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "7px 12px", border: 0, cursor: "pointer", textAlign: "left",
-                          background: on ? "var(--zinc-50, #fafafa)" : "transparent" }}>
-                        <span style={{ flex: 1, minWidth: 0 }}>
-                          <span style={{ display: "block", font: `${on ? 600 : 500} 12px ${pFont}`, color: "var(--fg1, #18181b)" }}>{m.name}</span>
-                          {m.meta && <span style={{ display: "block", font: `400 10px ${pFont}`, color: "var(--fg3, #71717a)" }}>{m.meta}</span>}
-                        </span>
-                        {m.badge && <span style={{ font: `600 9px ${pFont}`, textTransform: "uppercase", letterSpacing: "0.06em", padding: "2px 5px", borderRadius: 2,
-                          background: "var(--zinc-100, #f4f4f5)", color: "var(--fg3, #71717a)", flexShrink: 0 }}>{m.badge}</span>}
-                        {on && <span style={{ color: "var(--emerald-600, #059669)", display: "flex", flexShrink: 0 }}><PIcon path={P_CHECK} size={13} /></span>}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            <ModelSelector size="sm" align="end" menuWidth={340} {...modelSelectorProps}
+              models={models} value={activeModel.id} disabled={disabled}
+              open={modelOpen} onOpenChange={o => { setModelOpen(o); if (o) setPlusOpen(false); }}
+              onChange={id => { if (model === undefined) setModel(id); if (onModelChange) onModelChange(id); }}
+              style={{ flexShrink: 0, ...(modelSelectorProps && modelSelectorProps.style) }} />
           )}
 
           <button type="button" onClick={send} disabled={!canSend} title={uploading ? "Waiting for uploads to finish" : undefined}
