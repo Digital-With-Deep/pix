@@ -9,7 +9,6 @@ export default function Example() {
   const [done, setDone] = React.useState(false);
   const [run, setRun] = React.useState(0);
   React.useEffect(() => {
-    setDone(false);
     const t = setTimeout(() => setDone(true), 1800);
     return () => clearTimeout(t);
   }, [run]);
@@ -21,7 +20,7 @@ export default function Example() {
           : <LoaderCircleIcon size={18} animation="spin" style={{ color: "var(--fg2, #57534e)" }} />}
         {done ? "Matched 214 invoices" : "Matching invoices…"}
       </div>
-      <Button variant="secondary" size="sm" onClick={() => setRun((r) => r + 1)}>Run again</Button>
+      <Button variant="secondary" size="sm" onClick={() => { setDone(false); setRun((r) => r + 1); }}>Run again</Button>
     </div>
   );
 }

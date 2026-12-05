@@ -98,7 +98,6 @@ export function IconGallery() {
     }, () => {});
     return () => { live = false; };
   }, []);
-  React.useEffect(() => { setLimit(PAGE); }, [deferredQuery, filter]);
 
   const results = React.useMemo(() => (icons ? search(icons, deferredQuery, filter) : []), [icons, deferredQuery, filter]);
   const current = (selected && icons?.find((i) => i.name === selected)) || null;
@@ -111,8 +110,8 @@ export function IconGallery() {
     <div style={{ fontFamily: sans, margin: "16px 0", border: "1px solid var(--border, #e4e4e7)", borderRadius: 8, background: "var(--surface, #fff)", color: "var(--fg1, #1c1917)" }}>
       <style>{GALLERY_CSS}</style>
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) repeat(auto-fit, minmax(130px, 1fr))", gap: 12, padding: 16, borderBottom: "1px solid var(--border, #e4e4e7)", alignItems: "end" }}>
-        <TextField label="Search icons" type="search" placeholder="Try arrow, agent, loader, chart" value={query} onChange={(v: string) => setQuery(v)} />
-        <Select label="Show" value={filter} onChange={(v) => setFilter(v as Filter)} options={[{ value: "all", label: "All icons" }, { value: "pix", label: "PIX originals" }, { value: "intent", label: "With their own animation" }]} />
+        <TextField label="Search icons" type="search" placeholder="Try arrow, agent, loader, chart" value={query} onChange={(v: string) => { setQuery(v); setLimit(PAGE); }} />
+        <Select label="Show" value={filter} onChange={(v) => { setFilter(v as Filter); setLimit(PAGE); }} options={[{ value: "all", label: "All icons" }, { value: "pix", label: "PIX originals" }, { value: "intent", label: "With their own animation" }]} />
         <Select label="Animation on hover" value={anim} onChange={(v) => { setAnim(v as AnimChoice); setReplay((r) => r + 1); }} options={animOptions} />
         <Select label="Size" value={String(size)} onChange={(v) => setSize(Number(v))} options={[16, 20, 24, 32].map((s) => ({ value: String(s), label: `${s}px` }))} />
         <Select label="Stroke" value={String(stroke)} onChange={(v) => setStroke(Number(v))} options={[1.25, 1.5, 1.75, 2].map((s) => ({ value: String(s), label: String(s) }))} />
