@@ -27,7 +27,8 @@ The packages form a strict chain — building out of order produces stale output
 2. **`@pix-ui/css`** — `build.mjs` reads `@pix-ui/tokens/css` from the tokens `dist/`, concatenates it with `src/base.css` + `src/components.css` into `dist/pix.css`.
 3. **`@pix-ui/react`** — `tsup` builds ESM as one module per component (`dist/components/<Dir>/<File>.js` + `dist/chunks/`, with `dist/index.js` only re-exporting, so apps tree-shake whole modules), a single-file CJS, and a minified `pix.global.js` IIFE (exposes `window.PIX`, maps `react`/`react-dom` to page globals), then copies hand-written `.d.ts` files and `cp ../css/dist/pix.css dist/styles.css`. **Depends on `@pix-ui/css` being built.**
 4. **`@pix-ui/react-native`** — plain `tsc`; consumes tokens only (unitless RN export).
-5. **`@pix-ui/adapters`** — independent of the chain: zero runtime dependencies, no React. `tsup` bundles ESM and copies the hand-written `src/index.d.ts`. Turns agent event streams (Vercel AI SDK, AG-UI, Google ADK) into plain props for `Conversation`, `ToolCall` and `ApprovalCard`.
+5. **`@pix-ui/icons`** — independent of the chain. `build.mjs` generates `dist/` (one ESM module per icon, CJS bundle, types, `catalog.js`, `svg/*.svg`, `animations.css`) from the pinned `lucide-static` dev dependency plus the PIX originals in `src/pix-icons.mjs` and the per-icon intent animations in `src/intents.mjs` (validated against each icon's shapes at build). The runtime (`src/runtime.js`) has no hooks; `src/runtime.d.ts` is the hand-written type source. Keep the Lucide ISC notice in `LICENSE`.
+6. **`@pix-ui/adapters`** — independent of the chain: zero runtime dependencies, no React. `tsup` bundles ESM and copies the hand-written `src/index.d.ts`. Turns agent event streams (Vercel AI SDK, AG-UI, Google ADK) into plain props for `Conversation`, `ToolCall` and `ApprovalCard`.
 
 ## Conventions
 

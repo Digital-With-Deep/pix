@@ -10,7 +10,7 @@
 // (gitignored) and served as static files by the docs export.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { docsRoot, readComponentPages, readTsxExamples, sentenceCase, siteUrl } from "./docs-content.mjs";
+import { docsRoot, readPreviewPages, readTsxExamples, sentenceCase, siteUrl } from "./docs-content.mjs";
 import { BLOCKS, blockKindInline, blockRegistryName, blockSourcePath, blockTarget, readBlockSource, standaloneBlockSource } from "./blocks-content.mjs";
 
 export const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
@@ -27,6 +27,11 @@ const usesHooks = (src) => /\bReact\.use[A-Z]\w*\(|\buse(State|Effect|Ref|Memo|C
 export function withClientDirective(src) {
   if (!usesHooks(src) || /^\s*["']use client["']/.test(src)) return src;
   return `"use client";\n\n${src}`;
+}
+
+/** The PIX packages an example needs: React always, icons when it imports them. */
+export function exampleDependencies(src) {
+  return /from\s+["']@pix-ui\/icons/.test(src) ? ["@pix-ui/react", "@pix-ui/icons"] : ["@pix-ui/react"];
 }
 
 /** Maps each example name to the component page that previews it. */
@@ -49,7 +54,7 @@ export function buildRegistryItem(example, ref) {
     type: "registry:block",
     title,
     description,
-    dependencies: ["@pix-ui/react"],
+    dependencies: exampleDependencies(example.source),
     ...(page ? { categories: [page.slug] } : {}),
     docs: INSTALL_NOTE,
     files: [
@@ -122,7 +127,7 @@ export function buildRegistry(examples, pages, blocks = []) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const outDir = join(docsRoot, "public", "r");
   const blocks = BLOCKS.map((block) => ({ block, source: readBlockSource(block.slug) }));
-  const { items, index } = buildRegistry(readTsxExamples(), readComponentPages(), blocks);
+  const { items, index } = buildRegistry(readTsxExamples(), readPreviewPages(), blocks);
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
   for (const item of items) writeFileSync(join(outDir, `${item.name}.json`), JSON.stringify(item, null, 2) + "\n");
