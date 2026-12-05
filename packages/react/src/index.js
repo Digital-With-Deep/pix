@@ -37,6 +37,7 @@ export * from "./components/Markdown/Markdown.jsx";
 export * from "./components/Menu/Menu.jsx";
 export * from "./components/MessageActions/MessageActions.jsx";
 export * from "./components/MetricCard/MetricCard.jsx";
+export * from "./components/ModelSelector/ModelSelector.jsx";
 export * from "./components/MultiSelect/MultiSelect.jsx";
 export * from "./components/NavRail/NavRail.jsx";
 export * from "./components/NextSteps/NextSteps.jsx";

@@ -1,0 +1,107 @@
+---
+title: Model selector
+description: A model picker that stays easy to scan from four models to a hundred, with search that turns on by itself.
+---
+
+Model selector lets people choose which model answers. Short lists show as a plain menu. Once a
+list passes eight models, a search field appears at the top, models are grouped by provider
+under sticky headings, and the last few models someone used can sit in a Recent section. Each
+row gives the name, a one or two line description, tags and a monospace detail such as the API
+id, and the description gets the full width of the row instead of being squeezed by the tags.
+
+<Preview title="28 MODELS, GROUPED, WITH SEARCH" name="model-selector-overview" />
+
+## When to use
+
+- Wherever people pick a model: a chat composer, an agent's settings, a "Choose a model" step.
+- `PromptInput` uses it for its model picker, so a composer gets the same search and grouping.
+- For a list of things that aren't models, use `Select`, or `MultiSelect` to pick several.
+
+## A short list
+
+With eight models or fewer there is no search field: the list is short enough to read, and
+typing a letter jumps to the next model whose name starts with it. A `badge` sits right after
+the name for one-word labels such as "Default" or "Private".
+
+<Preview title="FOUR MODELS" name="model-selector-basic" />
+
+## A long list
+
+`searchable` is `"auto"` by default and turns search on past `searchThreshold` models (8).
+Search matches the name, id, description, group, tags, detail and hidden `keywords`; each word
+can match a different field, so "anthropic fast" or "open coding" narrow the list, and matched
+letters in the name are bolded. Typing on the closed trigger opens it with that letter already
+in the search.
+
+Give each model a `group`, usually its provider, and the groups appear in the order they first
+occur, each under a heading that stays in view while it scrolls. Pass `recent` with a few model
+ids to list them first while nothing is typed. `footer` pins a line under the list.
+
+<Preview title="POPOVER WITH RECENT MODELS" name="model-selector-long" />
+
+The popover opens on whichever side of the trigger has more room and shrinks to fit it, so in
+a composer at the bottom of the screen it opens upward. Set `placement` to fix the side and
+`align="end"` to line it up with the trigger's right edge.
+
+## Compact rows
+
+For lists where descriptions add nothing, such as an admin's full catalog, `compact` shows one
+line per model: the provider mark, the name and the badge.
+
+<Preview title="COMPACT" name="model-selector-compact" />
+
+## In a composer
+
+`PromptInput` passes its `models` straight through, so `group`, `tags`, `description`,
+`detail` and `tile` all work there. Use `modelSelectorProps` for the rest, such as `recent`,
+`searchThreshold` or `compact`.
+
+<Preview title="PROMPT INPUT WITH 28 MODELS" name="model-selector-composer" />
+
+## Disabled models
+
+A model with `disabled` stays in the list, dimmed and not selectable, so people can see it
+exists. `disabledReason` replaces its tags with the reason, such as "Needs the Pro plan" or
+"Training, ready in about an hour". The Private group in the examples above has one.
+
+## Loading
+
+`loading` renders a skeleton in the trigger's footprint, or a list skeleton with `inline`.
+
+<Preview title="LOADING" name="model-selector-loading" />
+
+## Anatomy
+
+- `models` — each with `id` and `name`, plus optional `description`, `badge`, `tags`, `detail`,
+  `group`, `tile` or `icon`, `keywords`, `disabled` and `disabledReason`.
+- `value` / `defaultValue` / `onChange` — the chosen model's id, controlled or not.
+- `open` / `defaultOpen` / `onOpenChange` — the popover, controlled or not.
+- `searchable` / `searchThreshold` / `searchPlaceholder` / `emptyMessage` — when search shows
+  and what it says.
+- `recent` / `recentLabel` / `allLabel` — the Recent section and the heading for ungrouped
+  models under it.
+- `placement` / `align` / `menuWidth` / `maxHeight` — where the popover opens and how big it
+  can get.
+- `size` — `"md"` is a form field; `"sm"` is the compact pill used inside `PromptInput`.
+- `inline` — the list as a panel in the page, with no trigger.
+- `compact` — one line per model.
+
+## Accessibility
+
+- The trigger is a button with `aria-haspopup="listbox"` and an accessible name that includes
+  the chosen model ("Model: Gemini 3 Flash"). Arrow Down or Up opens it.
+- With search, focus goes to the search field, a `combobox` that points at the active option
+  with `aria-activedescendant`, so screen readers follow the highlight while typing. Without
+  search, focus goes to the `listbox` itself.
+- Arrow keys move through models and skip disabled ones; Page Up and Page Down jump eight;
+  Home and End go to the first and last; Enter chooses. Escape clears the search, then closes
+  and returns focus to the trigger. Tab or a click outside closes it.
+- Each group is a `group` named by its heading, and each model is an `option` with
+  `aria-selected` and `aria-disabled`. The number of matches is announced politely as you type.
+- Provider tiles and icons are decorative and hidden from assistive tech; the name carries the
+  meaning. Tile colours in the examples keep white text at 4.5:1 or better.
+- The popover's fade is turned off when reduced motion is requested.
+
+## Props
+
+<PropsTable component="ModelSelector" />

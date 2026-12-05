@@ -25,7 +25,7 @@ export const COMPONENTS = [
   // Data and charts
   "BarChart", "RateBars", "UsageMeter", "AuditLog",
   // Inputs
-  "MultiSelect", "RadioGroup", "Slider", "DateField", "Switch", "SearchField", "SavedSearch", "FormActions", "ProviderConfig", "Menu", "Sidebar", "SecondaryNav", "NavRail", "Tree",
+  "MultiSelect", "ModelSelector", "RadioGroup", "Slider", "DateField", "Switch", "SearchField", "SavedSearch", "FormActions", "ProviderConfig", "Menu", "Sidebar", "SecondaryNav", "NavRail", "Tree",
   // Feedback, content and onboarding
   "EmptyState", "Skeleton", "Disclosure", "LicenseBanner", "GettingStarted", "NextSteps", "PlanCard", "Stepper", "Page", "Breadcrumb",
   // Basics pack

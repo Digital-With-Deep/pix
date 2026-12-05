@@ -73,6 +73,13 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
   and focus and dots or counts for new activity; the titled panel lists the views inside it, with
   icons, counts, tags, sections, header actions and a footer slot. A `Tree` goes in the panel for
   groups people make.
+- **`ModelSelector`** in `@pix-ui/react`: a model picker for long lists. Past eight models a
+  search field turns on by itself and matches names, ids, providers, tags and keywords, with the
+  matched letters bolded. Models are grouped by provider under sticky headings, recent models can
+  be listed first, and each row gives its description and tags the full width instead of
+  squeezing them beside a badge. It opens on the side with more room, has `compact` and `inline`
+  forms, and follows the listbox pattern with arrow keys, Page Up and Down, Home, End and
+  typeahead. `PromptInput` now uses it for its model picker.
 
 ### Changed
 

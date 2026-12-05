@@ -37,6 +37,7 @@ export * from "./components/Markdown/Markdown";
 export * from "./components/Menu/Menu";
 export * from "./components/MessageActions/MessageActions";
 export * from "./components/MetricCard/MetricCard";
+export * from "./components/ModelSelector/ModelSelector";
 export * from "./components/MultiSelect/MultiSelect";
 export * from "./components/NavRail/NavRail";
 export * from "./components/NextSteps/NextSteps";
