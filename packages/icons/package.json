@@ -1,6 +1,6 @@
 {
   "name": "@pix-ui/icons",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "PIX (Primitives for Intelligent eXperiences) icons: 2,000+ SVG icons for React and plain HTML, with subtle opt-in animations that respect reduced motion. Tree-shakable, one module per icon.",
   "license": "MIT AND ISC",
   "author": "Mandeep Sidhu (#digitalwithdeep)",
