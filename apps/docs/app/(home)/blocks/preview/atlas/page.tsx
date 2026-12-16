@@ -141,9 +141,11 @@ function SourceCard({ chunk }: { chunk: SourceChunk }) {
         variant="row"
         title={
           <span className="flex min-w-0 items-center gap-2">
-            <Badge tone={tone} size="sm">
-              {chunk.score.toFixed(2)}
-            </Badge>
+            <span className="shrink-0">
+              <Badge tone={tone} size="sm">
+                {chunk.score.toFixed(2)}
+              </Badge>
+            </span>
             <span
               className="truncate"
               style={{

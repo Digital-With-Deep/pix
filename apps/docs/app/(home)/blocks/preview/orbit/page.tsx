@@ -152,7 +152,6 @@ function channelRow(c: Channel): TreeItem {
     label: c.name,
     icon: <HashIcon size={16} />,
     unread: c.status === 'review',
-    badge: c.status === 'running' ? 'live' : undefined,
   };
 }
 
@@ -359,7 +358,7 @@ export default function OrbitPage() {
               <Field label="Started"><span style={{ fontFamily: mono }}>{channel.started}</span></Field>
               <Field label="People"><span>{channel.people.join(', ')}</span></Field>
               <div style={{ borderTop: `1px solid ${line}`, paddingTop: 16 }}>
-                <UsageMeter label="Tool calls today" used={channel.calls} limit={500} />
+                <UsageMeter label="Tool calls today" used={channel.calls} limit={500} note={`${500 - channel.calls} left today`} />
               </div>
               <div style={{ display: 'grid', gap: 8 }}>
                 <div style={{ fontSize: 12, color: faint }}>Other channels</div>

@@ -384,16 +384,6 @@ function ExampleInner() {
                 alignItems: 'start',
               }}
             >
-              <ExecutionTrace
-                title="Execution trace"
-                steps={run.steps}
-                calls={run.calls}
-                duration={run.duration}
-                tokens={run.tokens}
-                cost={run.cost}
-                missing={run.missing}
-              />
-
               <Stack direction="col" gap={24}>
                 <ExecutionSteps
                   key={run.id}
@@ -402,6 +392,18 @@ function ExampleInner() {
                   steps={run.plan}
                 />
 
+                <ExecutionTrace
+                  title="Execution trace"
+                  steps={run.steps}
+                  calls={run.calls}
+                  duration={run.duration}
+                  tokens={run.tokens}
+                  cost={run.cost}
+                  missing={run.missing}
+                />
+              </Stack>
+
+              <Stack direction="col" gap={24}>
                 <InvariantPanel
                   title="Process invariants"
                   invariants={run.invariants}

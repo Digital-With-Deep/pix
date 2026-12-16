@@ -65,7 +65,7 @@ function Tile({ eyebrow, title, body, href, cta, wide, children }: {
         <h3 style={{ font: `650 17px/1.3 ${sans}`, margin: '8px 0 6px', color: ink }}>{title}</h3>
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>{body}</p>
       </div>
-      <div style={{ flex: 1, padding: 18, display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0 }}>{children}</div>
+      <div style={{ flex: 1, padding: 18, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', minWidth: 0 }}>{children}</div>
       <div style={{ borderTop: `1px solid ${line}`, padding: '10px 18px' }}>
         <Link href={href} style={{ font: `500 13px ${sans}`, color: ink, textDecoration: 'none' }}>{cta} <span aria-hidden>→</span></Link>
       </div>
@@ -180,8 +180,8 @@ function ThemesDemo() {
     <div>
       <div role="group" aria-label="Accent colour" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {ACCENT_SWATCHES.map((n) => (
-          <button key={n} type="button" title={n} aria-label={n} aria-pressed={accent === n} onClick={() => setAccent(n)}
-            style={{ width: 24, height: 24, borderRadius: 999, padding: 0, cursor: 'pointer', background: `var(--${n}-500)`, border: accent === n ? `2px solid ${ink}` : '2px solid transparent', boxShadow: accent === n ? '0 0 0 2px var(--bg, #fff)' : 'inset 0 0 0 1px rgb(0 0 0 / 0.12)' }} />
+          <button key={n} type="button" title={n} aria-label={n} aria-pressed={accent === n} onClick={() => setAccent(n)} data-accent={n}
+            style={{ width: 24, height: 24, borderRadius: 999, padding: 0, cursor: 'pointer', background: 'var(--emerald-500, #10b981)', border: accent === n ? `2px solid ${ink}` : '2px solid transparent', boxShadow: accent === n ? '0 0 0 2px var(--bg, #fff)' : 'inset 0 0 0 1px rgb(0 0 0 / 0.12)' }} />
         ))}
       </div>
       <div data-accent={accent} data-neutral="zinc" style={{ display: 'grid', gap: 12, padding: 14, borderRadius: 10, border: `1px solid ${line}`, background: 'var(--bg, #fff)', color: ink }}>
