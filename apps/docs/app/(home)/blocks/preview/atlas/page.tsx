@@ -12,9 +12,9 @@ import {
   InferenceChain,
   Menu,
   SearchField,
-  TaxonomyTree,
+  Tree,
 } from '@pix-ui/react';
-import type { TaxonomyNode, ChainRung } from '@pix-ui/react';
+import type { TreeItem, ChainRung } from '@pix-ui/react';
 
 // ---------------------------------------------------------------------------
 // Icons (Heroicons outline paths — passed straight to `iconPath` props)
@@ -25,6 +25,11 @@ const ICON = {
   export:
     'M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3',
   flag: 'M3 3v18M3 4.5h15l-2.25 4.5L18 13.5H3',
+  folder:
+    'M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z',
+  doc: 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z',
+  stack:
+    'M6 6.878V6a2.25 2.25 0 012.25-2.25h7.5A2.25 2.25 0 0118 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 004.5 9v.878m13.5-3A2.25 2.25 0 0119.5 9v.878m0 0a2.246 2.246 0 00-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0121 12v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6c0-.98.626-1.813 1.5-2.122',
   refresh:
     'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99',
 };
@@ -33,18 +38,43 @@ const ICON = {
 // Static demo data
 // ---------------------------------------------------------------------------
 
-const COLLECTIONS: TaxonomyNode[] = [
-  { label: 'Knowledge base', depth: 0, code: 'all', objective: '2,148 docs' },
-  { label: 'Product docs', depth: 1, code: 'kb-prod', objective: '612' },
-  { label: 'Data handling', depth: 2, code: 'kb-prod-data', objective: '84' },
-  { label: 'Billing and plans', depth: 2, code: 'kb-prod-bill', objective: '71' },
-  { label: 'Engineering', depth: 1, code: 'kb-eng', objective: '940' },
-  { label: 'Runbooks', depth: 2, code: 'kb-eng-run', objective: '203' },
-  { label: 'Architecture decisions', depth: 2, code: 'kb-eng-adr', objective: '158' },
-  { label: 'Policies', depth: 1, code: 'kb-pol', objective: '318', ext: 'ext · legal-01' },
-  { label: 'Retention and privacy', depth: 2, code: 'kb-pol-ret', objective: '46' },
-  { label: 'Changelog', depth: 1, code: 'kb-chg', objective: '278' },
+// The collection tree scopes the search. Retrieved sources (below) come from
+// the collections marked with a count of hits.
+const COLLECTIONS: TreeItem[] = [
+  {
+    id: 'all', label: 'Knowledge base', iconPath: ICON.stack, collapsible: false, badge: '2,148', selectable: true,
+    children: [
+      {
+        id: 'kb-prod', label: 'Product docs', iconPath: ICON.folder, badge: 612, selectable: true,
+        children: [
+          { id: 'kb-prod-data', label: 'Data handling', iconPath: ICON.doc, badge: 84, unread: true },
+          { id: 'kb-prod-bill', label: 'Billing and plans', iconPath: ICON.doc, badge: 71 },
+        ],
+      },
+      {
+        id: 'kb-eng', label: 'Engineering', iconPath: ICON.folder, badge: 940, selectable: true, defaultExpanded: false,
+        children: [
+          { id: 'kb-eng-run', label: 'Runbooks', iconPath: ICON.doc, badge: 203 },
+          { id: 'kb-eng-adr', label: 'Architecture decisions', iconPath: ICON.doc, badge: 158 },
+        ],
+      },
+      {
+        id: 'kb-pol', label: 'Policies', iconPath: ICON.folder, badge: 318, selectable: true,
+        children: [{ id: 'kb-pol-ret', label: 'Retention and privacy', iconPath: ICON.doc, badge: 46, unread: true }],
+      },
+      { id: 'kb-chg', label: 'Changelog', iconPath: ICON.doc, badge: 278 },
+    ],
+  },
 ];
+
+function findCollection(items: TreeItem[], id: string): TreeItem | undefined {
+  for (const item of items) {
+    if (item.id === id) return item;
+    const hit = item.children ? findCollection(item.children, id) : undefined;
+    if (hit) return hit;
+  }
+  return undefined;
+}
 
 interface SourceChunk {
   id: string;
@@ -111,9 +141,11 @@ function SourceCard({ chunk }: { chunk: SourceChunk }) {
         variant="row"
         title={
           <span className="flex min-w-0 items-center gap-2">
-            <Badge tone={tone} size="sm">
-              {chunk.score.toFixed(2)}
-            </Badge>
+            <span className="shrink-0">
+              <Badge tone={tone} size="sm">
+                {chunk.score.toFixed(2)}
+              </Badge>
+            </span>
             <span
               className="truncate"
               style={{
@@ -151,6 +183,8 @@ function SourceCard({ chunk }: { chunk: SourceChunk }) {
 // ---------------------------------------------------------------------------
 
 function AtlasPageInner() {
+  const [scope, setScope] = React.useState('all');
+  const scopeName = String(findCollection(COLLECTIONS, scope)?.label ?? 'Knowledge base');
   return (
     <div
       className="flex w-full flex-col"
@@ -206,7 +240,14 @@ function AtlasPageInner() {
             borderRight: '1px solid var(--border, #e7e5e4)',
           }}
         >
-          <TaxonomyTree caption="Collections" hint="2,148 docs" nodes={COLLECTIONS} />
+          <div
+            className="flex items-baseline justify-between px-2 pt-1"
+            style={{ font: '600 10px var(--font-mono, ui-monospace, monospace)', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--fg3, #78716c)' }}
+          >
+            <span>Collections</span>
+            <span style={{ letterSpacing: 0, textTransform: 'none' }}>Search scope</span>
+          </div>
+          <Tree items={COLLECTIONS} label="Collections" size="sm" selectedId={scope} onSelect={(id) => setScope(id)} />
         </aside>
 
         {/* Center — answer column */}
@@ -217,7 +258,9 @@ function AtlasPageInner() {
                 What&apos;s our data retention window for customer uploads?
               </p>
               <p className="mt-1 text-xs" style={{ color: 'var(--fg3, #78716c)' }}>
-                Searched 2,148 documents across 4 collections · 230ms
+                {scope === 'all'
+                  ? 'Searched 2,148 documents across 4 collections · 230ms'
+                  : `Searched all 4 collections · 230ms. Your next question searches ${scopeName} only.`}
               </p>
             </div>
 

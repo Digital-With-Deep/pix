@@ -6,6 +6,7 @@ import {
   AutonomySetting,
   Badge,
   Button,
+  ExecutionSteps,
   StageFlow,
   ExecutionTrace,
   AuditLog,
@@ -22,6 +23,7 @@ import {
   type TaxonomyNode,
   type AgentAction,
   type AutonomyLevel,
+  type ExecutionStep,
 } from '@pix-ui/react';
 
 // Sentinel dogfoods PIX: every surface below is a real @pix-ui/react
@@ -41,6 +43,8 @@ interface RunDef {
   status: RunStatus;
   statusLabel: string;
   stages: StageFlowStage[];
+  /** The agent's plan in plain words, shown live as ExecutionSteps. */
+  plan: ExecutionStep[];
   steps: ExecutionTraceStep[];
   calls: number;
   duration: string;
@@ -65,6 +69,13 @@ const RUNS: RunDef[] = [
       { label: 'RETRIEVE', value: '14 docs', note: 'Invoice, PO, goods receipt, vendor master', progress: 1 },
       { label: 'ACT', value: '6 calls', note: 'Three-way match, hold release, payment post', progress: 1 },
       { label: 'VERIFY', value: '5 of 5', note: 'All invariants held before close', progress: 1 },
+    ],
+    plan: [
+      { id: 'read', label: 'Read the invoice, purchase order and goods receipt', detail: '3 documents', status: 'done' },
+      { id: 'match', label: 'Match the three documents', detail: 'variance $0.00', status: 'done' },
+      { id: 'release', label: 'Release the payment block', status: 'done' },
+      { id: 'pay', label: 'Schedule the payment', detail: 'AP-batch-0917', status: 'done' },
+      { id: 'verify', label: 'Check every invariant before closing', detail: '5 of 5 held', status: 'done' },
     ],
     steps: [
       { name: 'sap.fetch_invoice', args: { invoice: 'INV-88213', vendor: 'Meridian Supply Co' }, duration: '184ms', result: '$42,318.00 · net 30 · received 2026-10-04' },
@@ -108,6 +119,13 @@ const RUNS: RunDef[] = [
       { label: 'ACT', value: '3 calls', note: 'Three-way match in progress', progress: 0.5, tone: 'alert' },
       { label: 'VERIFY', value: 'pending', note: 'Awaiting ACT completion', progress: 0, tone: 'idle' },
     ],
+    plan: [
+      { id: 'read', label: 'Read the invoice, purchase order and goods receipt', detail: '3 documents', status: 'done' },
+      { id: 'match', label: 'Match the three documents', status: 'running' },
+      { id: 'release', label: 'Release the payment block if they match', status: 'pending' },
+      { id: 'pay', label: 'Schedule the payment', status: 'pending' },
+      { id: 'verify', label: 'Check every invariant before closing', status: 'pending' },
+    ],
     steps: [
       { name: 'sap.fetch_invoice', args: { invoice: 'INV-88344', vendor: 'Atlas Freight' }, duration: '171ms', result: '$18,902.50 · net 45 · received 2026-10-07' },
       { name: 'sap.fetch_purchase_order', args: { po: '4500-19355' }, duration: '103ms', result: 'PO total $17,640.00 · 2 line items' },
@@ -144,6 +162,14 @@ const RUNS: RunDef[] = [
       { label: 'RETRIEVE', value: '11 docs', note: 'Invoice, PO, goods receipt, vendor master', progress: 1 },
       { label: 'ACT', value: '7 calls', note: 'Price variance exceeded tolerance', progress: 1, tone: 'alert' },
       { label: 'VERIFY', value: '4 of 5', note: 'Escalation routed outside SLA', progress: 1, tone: 'alert' },
+    ],
+    plan: [
+      { id: 'read', label: 'Read the invoice, purchase order and goods receipt', detail: '3 documents', status: 'done' },
+      { id: 'match', label: 'Match the three documents', detail: 'variance worked out in-process, not by the ledger check', status: 'failed' },
+      { id: 'hold', label: 'Post a payment hold', status: 'done' },
+      { id: 'notify', label: 'Tell the AP lead', detail: '37 min after the hold', status: 'done' },
+      { id: 'price', label: 'Check the vendor price list', detail: 'last updated 2026-08-12', status: 'done' },
+      { id: 'release', label: 'Release the payment block', status: 'skipped' },
     ],
     steps: [
       { name: 'sap.fetch_invoice', args: { invoice: 'INV-87990', vendor: 'Nordlight Components' }, duration: '166ms', result: '$61,204.00 · net 30 · received 2026-10-06' },
@@ -251,6 +277,12 @@ function ExampleInner() {
 
   return (
     <Page
+      breadcrumb={[
+        { label: 'Finance', href: '#' },
+        { label: 'AP automation', href: '#' },
+        { label: 'Agent runs', href: '#' },
+        { label: run.label, mono: true },
+      ]}
       title="Sentinel"
       secondary="Agent run observability — accounts-payable reconciliation"
       maxWidth={1440}
@@ -352,15 +384,24 @@ function ExampleInner() {
                 alignItems: 'start',
               }}
             >
-              <ExecutionTrace
-                title="Execution trace"
-                steps={run.steps}
-                calls={run.calls}
-                duration={run.duration}
-                tokens={run.tokens}
-                cost={run.cost}
-                missing={run.missing}
-              />
+              <Stack direction="col" gap={24}>
+                <ExecutionSteps
+                  key={run.id}
+                  meta={run.duration}
+                  label={`${run.label} plan`}
+                  steps={run.plan}
+                />
+
+                <ExecutionTrace
+                  title="Execution trace"
+                  steps={run.steps}
+                  calls={run.calls}
+                  duration={run.duration}
+                  tokens={run.tokens}
+                  cost={run.cost}
+                  missing={run.missing}
+                />
+              </Stack>
 
               <Stack direction="col" gap={24}>
                 <InvariantPanel
