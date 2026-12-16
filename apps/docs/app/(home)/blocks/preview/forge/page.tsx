@@ -8,14 +8,14 @@ import {
   Button,
   EmptyState,
   FingerprintDiff,
+  ModelSelector,
   PromptInput,
   RadioGroup,
-  Select,
   Switch,
   Tabs,
   type FingerprintComponent,
+  type ModelOption,
   type RadioOption,
-  type SelectOption,
 } from '@pix-ui/react';
 
 // ---------------------------------------------------------------------------
@@ -46,11 +46,21 @@ Body: We were charged twice on the 3rd for our Team plan renewal. I can see two 
 const DEFAULT_SYSTEM_PROMPT =
   'You are a support assistant for Northwind. Be concise, confirm the refund amount, and never promise a timeline you cannot guarantee.';
 
-const MODEL_OPTIONS: SelectOption[] = [
-  { value: 'gpt-4o-mini', label: 'gpt-4o-mini', meta: 'Fast' },
-  { value: 'gpt-4o', label: 'gpt-4o', meta: 'Balanced' },
-  { value: 'claude-sonnet', label: 'claude-sonnet', meta: 'Reasoning' },
-  { value: 'claude-haiku', label: 'claude-haiku', meta: 'Fast' },
+// Grouped by provider; past eight models ModelSelector adds its own search.
+const OPENAI = 'O';
+const ANTHROPIC = { text: 'A', color: 'var(--orange-700, #c2410c)' };
+const GOOGLE = { text: 'G', color: 'var(--blue-700, #1d4ed8)' };
+const MISTRAL = { text: 'Mi', color: 'var(--amber-700, #b45309)' };
+const MODEL_OPTIONS: ModelOption[] = [
+  { id: 'gpt-4o-mini', name: 'gpt-4o-mini', group: 'OpenAI', tile: OPENAI, description: 'Cheap and quick for short replies.', tags: ['Fast'], detail: '$0.15 / 1M in' },
+  { id: 'gpt-4o', name: 'gpt-4o', group: 'OpenAI', tile: OPENAI, description: 'Balanced quality for support drafts.', tags: ['Balanced'], detail: '$2.50 / 1M in' },
+  { id: 'o4-mini', name: 'o4-mini', group: 'OpenAI', tile: OPENAI, description: 'Reasons before answering on harder tickets.', tags: ['Reasoning'], detail: '$1.10 / 1M in' },
+  { id: 'claude-sonnet', name: 'claude-sonnet', group: 'Anthropic', tile: ANTHROPIC, description: 'Careful with policy wording and refunds.', tags: ['Reasoning'], detail: '$3.00 / 1M in' },
+  { id: 'claude-haiku', name: 'claude-haiku', group: 'Anthropic', tile: ANTHROPIC, description: 'Fast first drafts at volume.', tags: ['Fast'], detail: '$0.80 / 1M in' },
+  { id: 'gemini-flash', name: 'gemini-flash', group: 'Google', tile: GOOGLE, description: 'Low latency with a long context.', tags: ['Fast', 'Long context'], detail: '$0.30 / 1M in' },
+  { id: 'gemini-pro', name: 'gemini-pro', group: 'Google', tile: GOOGLE, description: 'Deep reasoning over long ticket threads.', tags: ['Reasoning'], detail: '$1.25 / 1M in' },
+  { id: 'mistral-medium', name: 'mistral-medium', group: 'Mistral', tile: MISTRAL, description: 'Multilingual replies for EU customers.', tags: ['Multilingual'], detail: '$0.40 / 1M in' },
+  { id: 'ministral-8b', name: 'ministral-8b', group: 'Mistral', tile: MISTRAL, description: 'Small enough to run at the edge.', tags: ['Lightweight'], detail: '$0.10 / 1M in' },
 ];
 
 const TEMP_PRESETS: RadioOption[] = [
@@ -149,13 +159,20 @@ function ParamsPanel({
         </Badge>
       </div>
 
-      <Select
-        label="Model"
-        options={MODEL_OPTIONS}
-        value={model}
-        onChange={(value) => onModelChange(value)}
-        searchable={false}
-      />
+      <div>
+        <div aria-hidden className="text-sm font-medium" style={{ color: 'var(--fg1, #1c1917)', marginBottom: 6 }}>
+          Model
+        </div>
+        <ModelSelector
+          label={`${run} model`}
+          models={MODEL_OPTIONS}
+          value={model}
+          onChange={(value) => onModelChange(value)}
+          recent={['gpt-4o-mini', 'claude-sonnet']}
+          width="100%"
+          menuWidth={320}
+        />
+      </div>
 
       <RadioGroup
         label="Temperature"
