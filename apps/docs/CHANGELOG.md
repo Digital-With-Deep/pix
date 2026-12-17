@@ -1,5 +1,18 @@
 # @pix-ui/docs
 
+## 0.0.41
+
+### Patch Changes
+
+- 80b98a3: Show the new features on the home page and in blocks. The home page's What's new section now has live demos of two-level navigation (NavRail, SecondaryNav and Tree), intent icons, the colour themes, ModelSelector and Breadcrumb, next to the running ExecutionSteps panel. A new Orbit block (agent workspace) uses them all together; Sentinel adds the agent's plan as ExecutionSteps under a Breadcrumb, Forge picks models with ModelSelector, and Atlas scopes search with a Tree of collections. Blocks that import @pix-ui/icons now list it as a dependency in the registry and in the "Use this template" prompt.
+- cbb0460: ModelSelector: the open list now renders in the browser's top layer (popover API) with fixed
+  coordinates taken from the trigger, so a parent with `overflow: hidden`, a scroll area or a
+  stacking context no longer cuts it off. It follows the trigger on scroll and resize, stays inside
+  the viewport, and keyboard movement scrolls only the list, never the page or a card around it.
+  The home page's What's new demo now opens on whichever side has more room.
+- Updated dependencies [cbb0460]
+  - @pix-ui/react@0.6.1
+
 ## 0.0.40
 
 ### Patch Changes
