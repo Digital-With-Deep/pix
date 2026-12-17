@@ -213,9 +213,9 @@ function ModelSelectorBase({
   const showPanel = inline || isOpen;
   const [q, setQ] = React.useState("");
   const [active, setActive] = React.useState(0);
-  const [side, setSide] = React.useState(placement === "top" ? "top" : "bottom");
-  const [room, setRoom] = React.useState(null);
-  const host = React.useRef(null), trigger = React.useRef(null), inputRef = React.useRef(null), listRef = React.useRef(null);
+  const [pos, setPos] = React.useState(null);
+  const room = pos ? pos.room : null;
+  const host = React.useRef(null), trigger = React.useRef(null), pop = React.useRef(null), inputRef = React.useRef(null), listRef = React.useRef(null);
   const userOpened = React.useRef(false);
   const typed = React.useRef({ text: "", at: 0 });
 
@@ -244,18 +244,33 @@ function ModelSelectorBase({
     if (!inline) close(true);
   };
 
-  // When the popover opens: pick the side with more room, size the list to fit, and move focus in.
+  // The open list sits in the top layer (the popover API) with fixed coordinates taken from the trigger,
+  // so a card with overflow: hidden, a scroll area or a z-index stack around it can never clip it.
+  // Pick the side with more room, shrink the list to fit it, and keep the list inside the viewport.
+  const place = () => {
+    if (typeof window === "undefined" || !trigger.current) return;
+    const r = trigger.current.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth || window.innerWidth, vh = window.innerHeight;
+    const below = vh - r.bottom - 12, above = r.top - 12;
+    const want = maxHeight + (canSearch ? 50 : 34) + (footer ? 36 : 0);
+    const s = placement === "top" || placement === "bottom" ? placement : below >= Math.min(want, 280) || below >= above ? "bottom" : "top";
+    const w = (pop.current && pop.current.offsetWidth) || 0;
+    const next = {
+      side: s, room: s === "bottom" ? below : above,
+      left: Math.round(Math.max(16, Math.min(align === "end" ? r.right - w : r.left, vw - w - 16))),
+      top: s === "bottom" ? Math.round(r.bottom + 6) : "auto", bottom: s === "top" ? Math.round(vh - r.top + 6) : "auto",
+    };
+    setPos((p) => (p && p.side === next.side && p.room === next.room && p.left === next.left && p.top === next.top && p.bottom === next.bottom ? p : next));
+  };
+
+  // When the popover opens: lift it into the top layer, place it, and move focus in.
   useIsoLayoutEffect(() => {
-    if (inline || !isOpen) return;
+    if (inline) return;
+    if (!isOpen) { setPos(null); return; }
     setActive(startIndex());
-    if (typeof window !== "undefined" && host.current) {
-      const r = host.current.getBoundingClientRect();
-      const below = window.innerHeight - r.bottom - 12, above = r.top - 12;
-      const want = maxHeight + (canSearch ? 50 : 34);
-      const s = placement === "top" || placement === "bottom" ? placement : below >= Math.min(want, 280) || below >= above ? "bottom" : "top";
-      setSide(s);
-      setRoom(s === "bottom" ? below : above);
-    }
+    const el = pop.current;
+    if (el && typeof el.showPopover === "function") try { if (!el.matches(":popover-open")) el.showPopover(); } catch (e) { /* not connected yet, or no top layer: fixed position still applies */ }
+    place();
     if (userOpened.current) {
       userOpened.current = false;
       const target = canSearch ? inputRef.current : listRef.current;
@@ -265,14 +280,31 @@ function ModelSelectorBase({
   React.useEffect(() => {
     if (inline || !isOpen) return;
     const away = (e) => { if (host.current && !host.current.contains(e.target)) close(false); };
+    // Follow the trigger when anything scrolls or the window resizes, once per frame.
+    let frame = 0;
+    const follow = (e) => {
+      if (e && e.type === "scroll" && pop.current && e.target instanceof Node && pop.current.contains(e.target)) return;
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; place(); });
+    };
     document.addEventListener("pointerdown", away);
-    return () => document.removeEventListener("pointerdown", away);
+    window.addEventListener("scroll", follow, { capture: true, passive: true });
+    window.addEventListener("resize", follow, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      window.removeEventListener("scroll", follow, { capture: true });
+      window.removeEventListener("resize", follow);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [isOpen, inline]);
   React.useEffect(() => { if (showPanel) setActive(q ? Math.max(0, firstEnabled(0, 1)) : startIndex()); }, [q]);
   React.useEffect(() => {
     if (!showPanel || !listRef.current) return;
-    const el = listRef.current.querySelector(`[data-i="${active}"]`);
-    if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+    // Scroll only the list (never the page or a card around it), keeping the row clear of the sticky group heading.
+    const list = listRef.current, el = list.querySelector(`[data-i="${active}"]`);
+    if (!el) return;
+    const lr = list.getBoundingClientRect(), er = el.getBoundingClientRect();
+    if (er.top < lr.top + 30) list.scrollTop -= lr.top + 30 - er.top;
+    else if (er.bottom > lr.bottom - 6) list.scrollTop += er.bottom - (lr.bottom - 6);
   }, [active, showPanel]);
 
   const move = (to) => { if (to >= 0) setActive(to); };
@@ -343,8 +375,9 @@ function ModelSelectorBase({
         <span style={{ color: C.muted, display: "flex", transform: isOpen ? "rotate(180deg)" : "none", transition: "transform 150ms" }}><Chevron size={sm ? 12 : 14} /></span>
       </button>
       {isOpen && (
-        <div className="pix-o-fade" style={{ position: "absolute", zIndex: 50, [side === "top" ? "bottom" : "top"]: "calc(100% + 6px)", [align === "end" ? "right" : "left"]: 0,
-          width: menuWidth, maxWidth: "calc(100vw - 32px)", boxSizing: "border-box", background: C.surface, border: `1px solid ${C.border}`, borderRadius: 6, boxShadow: C.shadow, overflow: "hidden" }}>
+        <div ref={pop} popover="manual" className="pix-o-fade" style={{ position: "fixed", zIndex: 1000, top: pos ? pos.top : 0, bottom: pos ? pos.bottom : "auto", left: pos ? pos.left : 0, right: "auto",
+          margin: 0, padding: 0, width: menuWidth, height: "auto", maxWidth: "calc(100vw - 32px)", boxSizing: "border-box", color: C.fg1, background: C.surface,
+          border: `1px solid ${C.border}`, borderRadius: 6, boxShadow: C.shadow, overflow: "hidden" }}>
           <Panel {...panelProps} listMax={listMax} autoFocusTarget={canSearch ? "input" : "list"} />
         </div>
       )}

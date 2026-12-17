@@ -43,6 +43,11 @@ The popover opens on whichever side of the trigger has more room and shrinks to 
 a composer at the bottom of the screen it opens upward. Set `placement` to fix the side and
 `align="end"` to line it up with the trigger's right edge.
 
+The open list renders in the browser's top layer through the popover API, so a card with
+`overflow: hidden`, a scroll area or a stacking context around the trigger never cuts it off.
+It follows the trigger when the page scrolls and stays inside the viewport, and only the list
+itself scrolls as you move through it with the keyboard.
+
 ## Compact rows
 
 For lists where descriptions add nothing, such as an admin's full catalog, `compact` shows one

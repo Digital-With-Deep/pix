@@ -87,7 +87,8 @@ export interface ModelSelectorProps {
 /**
  * A model picker that stays easy to scan from four models to a hundred. Models are grouped by
  * provider under sticky headings, descriptions and tags get the full width of the row, and a
- * search field turns on by itself once the list is long. Keyboard: arrow keys, Page Up/Down,
+ * search field turns on by itself once the list is long. The open popover sits in the top layer
+ * (popover API), so no `overflow: hidden` parent clips it. Keyboard: arrow keys, Page Up/Down,
  * Home/End, Enter to choose and Escape to clear the search or close.
  */
 export declare function ModelSelector(props: ModelSelectorProps): React.JSX.Element | null;

@@ -66,7 +66,13 @@ const OPEN_SHOTS = { dialog: "click", popover: "click", tooltip: "focus" };
 
 export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", "relay", "lumen", "orbit", "sentinel", "forge", "atlas"];
 // Marketing sections of the home page, captured as one element each.
-export const SECTIONS = [{ slug: "home-whats-new", path: "/", selector: "#whats-new" }];
+// With `open`, the trigger it names is clicked first and the viewport is captured, so a popover
+// that reaches past its card shows in full.
+export const SECTIONS = [
+  { slug: "home-whats-new", path: "/", selector: "#whats-new" },
+  { slug: "home-model-selector-open", path: "/", selector: "#whats-new", open: "#whats-new button[aria-haspopup='listbox']" },
+  { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
+];
 export const THEMES = ["light", "dark"];
 const WIDTH = 1600;
 const HEIGHT = 1000;
@@ -298,6 +304,17 @@ async function captureSection(page, origin, section, theme, outDir) {
   await openPage(page, `${origin}${section.path}`, theme);
   const el = await page.$(section.selector);
   if (!el) throw new Error(`no ${section.selector} on ${section.path}`);
+  if (section.open) {
+    const trigger = await page.$(section.open);
+    if (!trigger) throw new Error(`no ${section.open} on ${section.path}`);
+    // Put the trigger in the upper third so there is room for the list below it, then open it.
+    await trigger.evaluate((t) => window.scrollTo(0, window.scrollY + t.getBoundingClientRect().top - window.innerHeight / 3));
+    await settle(page, 300);
+    await trigger.click();
+    await settle(page, 500);
+    await page.screenshot({ path: join(outDir, file), animations: "disabled" });
+    return file;
+  }
   await el.scrollIntoViewIfNeeded();
   await settle(page, 800);
   await el.screenshot({ path: join(outDir, file), animations: "disabled" });

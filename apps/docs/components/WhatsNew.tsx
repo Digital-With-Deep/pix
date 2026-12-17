@@ -220,7 +220,7 @@ function ModelDemo() {
   const [model, setModel] = React.useState('gemini-3-flash');
   return (
     <div>
-      <ModelSelector models={MODELS} value={model} onChange={setModel} recent={['gemini-3-flash', 'claude-sonnet']} width="100%" placement="bottom" />
+      <ModelSelector models={MODELS} value={model} onChange={setModel} recent={['gemini-3-flash', 'claude-sonnet']} width="100%" />
       <div style={{ font: `500 12px ${mono}`, color: faint, marginTop: 10 }}>model: {model}</div>
     </div>
   );
