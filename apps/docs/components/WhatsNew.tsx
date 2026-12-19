@@ -136,6 +136,9 @@ function NavDemo() {
             <div key={i} style={{ height: 10, width: `${w}%`, borderRadius: 999, background: 'var(--surface-alt, #f4f4f5)' }} />
           ))}
         </div>
+        <Link href="#starter" style={{ display: 'inline-block', marginTop: 16, font: `500 13px ${sans}`, color: ink }}>
+          See it as a whole app in the Starter template <span aria-hidden>↑</span>
+        </Link>
       </div>
     </div>
   );
@@ -247,6 +250,7 @@ function BreadcrumbDemo() {
 
 // Blocks that put the new pieces to work.
 export const BLOCK_SHOWCASE = [
+  { slug: 'starter', title: 'Starter', note: 'New template: a whole app on the two-level sidebar, with a working page for every area, view, project and channel.', isNew: true },
   { slug: 'orbit', title: 'Orbit', note: 'New block: an agent workspace with NavRail, SecondaryNav, Tree, Breadcrumb, ExecutionSteps, ModelSelector and PIX icons.', isNew: true },
   { slug: 'sentinel', title: 'Sentinel', note: 'The agent run console now shows each run as live ExecutionSteps under a Breadcrumb.' },
   { slug: 'forge', title: 'Forge', note: 'The prompt playground picks each run’s model with ModelSelector.' },
@@ -325,7 +329,7 @@ export function WhatsNew() {
           </div>
           <Button variant="outline" size="sm" onClick={() => router.push('/blocks')}>Browse all blocks</Button>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {BLOCK_SHOWCASE.map((b) => (
             <li key={b.slug}>
               <Link href={`/blocks/${b.slug}/`} style={{ display: 'block', height: '100%', padding: 14, borderRadius: 10, border: `1px solid ${line}`, background: 'var(--surface-alt, #fafaf9)', color: ink, textDecoration: 'none' }}>

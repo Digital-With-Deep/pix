@@ -1,0 +1,66 @@
+---
+title: Global search
+description: One search for the whole app, opened from the header or with Cmd+K, with grouped results and recent items first.
+---
+
+Global search lets people jump anywhere in an app by typing: a page, a project, a channel, a
+task. The trigger looks like a search field and shows its keyboard shortcut. Clicking it, or
+pressing Cmd+K on a Mac and Ctrl+K elsewhere, opens a panel over the page with a search box and
+results grouped under headings, with recent items first while nothing is typed.
+
+<Preview title="PAGES, PROJECTS, CHANNELS AND TASKS" name="global-search-overview" />
+
+## When to use
+
+- In an app's header, so every screen has the same way to find things.
+- For filtering one list or table in place, use `SearchField` or `DataTable`'s search instead.
+- For choosing a value in a form, use `Select` or `ModelSelector`.
+
+## Results
+
+Each item has an `id` and a `label`, and can have a `description`, a `group`, an `icon`, a
+monospace label (`mono`, for channel and run ids), a `shortcut` hint and hidden `keywords`.
+Search matches the label, description, group, id and keywords word by word, so "finance close"
+finds `#month-end-close` in Finance ops, and the matched letters are bolded. Groups appear in
+the order they first occur in `items`.
+
+When a result is chosen the panel closes and `onSelect` fires with the item. An item can have
+its own `onSelect`, or an `href` that opens when no handler is given. To search on a server,
+listen to `onQueryChange` and pass the new results as `items`.
+
+## In a narrow header
+
+`variant="icon"` draws an icon-only button for tight headers and phones. Set `shortcut` to
+another letter, or to `false` to turn the shortcut off when the page already uses Cmd+K.
+
+<Preview title="ICON TRIGGER" name="global-search-icon" />
+
+## Loading
+
+<Preview title="LOADING" name="global-search-loading" />
+
+## Anatomy
+
+- `items` — what the search can find, each with `id` and `label`.
+- `onSelect` / `onQueryChange` — when a result is chosen, and as the text changes.
+- `recent` / `recentLabel` — ids listed first while the box is empty.
+- `placeholder` / `label` / `emptyMessage` — what it says.
+- `shortcut` — the letter that opens it with Cmd or Ctrl, or `false`.
+- `open` / `defaultOpen` / `onOpenChange` — the panel, controlled or not.
+- `variant` / `width` — a field-like trigger or an icon button.
+- `footer` — replaces the keyboard hints at the bottom of the panel.
+
+## Accessibility
+
+- The panel is a native modal `dialog`: it sits in the top layer, the page behind it is inert,
+  and focus stays inside until it closes. Focus returns to the trigger afterwards.
+- The search box is a `combobox` that points at the active result with
+  `aria-activedescendant`. Arrow keys move, Enter opens the result, and Escape clears the text,
+  then closes. Clicking the backdrop closes it too.
+- Results are `option`s inside `group`s named by their headings. The number of results is
+  announced politely as you type.
+- The trigger names its shortcut with `aria-keyshortcuts`. Icons are decorative.
+
+## Props
+
+<PropsTable component="GlobalSearch" />

@@ -1,4 +1,1 @@
-{
-  "title": "Docs",
-  "pages": ["index", "installation", "use-with-claude", "guides", "dark-mode", "themes", "principles", "ai-tools", "components", "icons", "a2ui", "css-classes", "changelog"]
-}
+{"title": "Docs", "pages": ["index", "installation", "use-with-claude", "guides", "dark-mode", "themes", "principles", "ai-tools", "presets", "components", "icons", "a2ui", "css-classes", "changelog"]}

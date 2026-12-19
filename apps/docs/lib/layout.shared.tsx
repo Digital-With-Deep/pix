@@ -16,6 +16,7 @@ export function baseOptions(): BaseLayoutProps {
     links: [
       { text: 'Docs', url: '/docs' },
       { text: 'Blocks', url: '/blocks' },
+      { text: 'Presets', url: '/presets' },
       { text: 'Themes', url: '/themes' },
     ],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,

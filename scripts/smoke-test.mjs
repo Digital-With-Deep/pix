@@ -40,6 +40,8 @@ const props = {
   Menu: { trigger: React.createElement("button", null, "open"), items: [{ label: "x" }] },
   Breadcrumb: { items: [{ label: "Home", href: "/" }, { label: "Here" }] },
   ModelSelector: { models: [{ id: "a", name: "A" }] },
+  GlobalSearch: { items: [{ id: "a", label: "A" }] },
+  WorkspaceSwitcher: { workspaces: [{ id: "a", name: "A" }] },
 };
 let rendered = 0, crashed = [];
 for (const n of names) {
@@ -126,6 +128,22 @@ ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page r
   ok(/<ul[^>]*aria-labelledby="[^"]+-h-h"/.test(sn) && />Status</.test(sn), "react: SecondaryNav headings label their section's list");
   const snLoading = renderToString(React.createElement(pixEsm.SecondaryNav, { items: snItems, rail, loading: true }));
   ok((snLoading.match(/role="status"/g) || []).length === 2 && !snLoading.includes("My workflows"), "react: SecondaryNav loading renders skeletons for rail and panel");
+}
+{
+  const gs = renderToString(React.createElement(pixEsm.GlobalSearch, { items: [{ id: "a", label: "Alpha", group: "Pages" }], placeholder: "Search pages" }));
+  ok(/aria-haspopup="dialog"/.test(gs) && /aria-keyshortcuts="Command\+K"/.test(gs) && /<dialog[^>]*aria-label="Search"/.test(gs) && !/role="option"/.test(gs) && gs.includes("Search pages"),
+    "react: GlobalSearch renders a field-like trigger with its shortcut and a closed modal dialog");
+  const gsOpen = renderToString(React.createElement(pixEsm.GlobalSearch, { items: [{ id: "a", label: "Alpha", group: "Pages" }, { id: "b", label: "Beta", group: "Projects" }], defaultOpen: true }));
+  ok(/role="combobox"/.test(gsOpen) && (gsOpen.match(/role="option"/g) || []).length === 2 && />Pages</.test(gsOpen) && />Projects</.test(gsOpen),
+    "react: GlobalSearch open lists grouped options under a combobox");
+  ok(/aria-label="Search"/.test(renderToString(React.createElement(pixEsm.GlobalSearch, { items: [], variant: "icon" }))), "react: GlobalSearch icon trigger has an accessible name");
+  ok(/role="status"/.test(renderToString(React.createElement(pixEsm.GlobalSearch, { items: [], loading: true }))), "react: GlobalSearch loading renders a skeleton");
+  const ws = [{ id: "n", name: "Northwind", description: "Pro plan" }, { id: "a", name: "Acme Labs" }];
+  const sw = renderToString(React.createElement(pixEsm.WorkspaceSwitcher, { workspaces: ws, defaultValue: "a" }));
+  ok(/aria-haspopup="listbox"/.test(sw) && /aria-label="Workspace: Acme Labs"/.test(sw) && !/role="option"/.test(sw), "react: WorkspaceSwitcher names the current workspace on its trigger");
+  const swOpen = renderToString(React.createElement(pixEsm.WorkspaceSwitcher, { workspaces: ws, defaultOpen: true, onCreate: () => {} }));
+  ok((swOpen.match(/role="option"/g) || []).length === 2 && /aria-selected="true"/.test(swOpen) && swOpen.includes("Create workspace"), "react: WorkspaceSwitcher open lists workspaces, marks the current one and shows its actions");
+  ok(/title="Northwind"/.test(renderToString(React.createElement(pixEsm.WorkspaceSwitcher, { workspaces: ws, compact: true }))), "react: WorkspaceSwitcher compact trigger shows the name as its tooltip");
 }
 ok(renderToString(React.createElement(pixEsm.Button, { variant: "filled" }, "Run")).includes("Run"), "react: Button renders its label");
 {

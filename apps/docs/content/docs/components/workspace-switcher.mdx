@@ -1,0 +1,61 @@
+---
+title: Workspace switcher
+description: Switch between the workspaces, teams or organizations someone belongs to, with actions such as creating a new one.
+---
+
+Workspace switcher shows which workspace someone is in and lets them move to another. The
+trigger shows the current workspace's logo or initials, its name and a line under it, such as
+the plan. The menu lists every workspace with a check on the current one, then actions such as
+creating a workspace or opening its settings.
+
+<Preview title="THREE WORKSPACES" name="workspace-switcher-overview" />
+
+## When to use
+
+- At the top of a `Sidebar`, `SecondaryNav` or app header, in apps where people belong to more
+  than one workspace, team or organization.
+- For switching between projects inside one workspace, use a `Tree` or `Select`.
+
+## In a rail
+
+`compact` shows only the logo, sized for a `NavRail`'s `header` slot, and opens the menu to its
+right. The current workspace's name is its tooltip and is read with its accessible name.
+
+<Preview title="IN A NAVRAIL" name="workspace-switcher-rail" />
+
+## Workspaces and actions
+
+Each workspace has an `id` and a `name`, and can have a `description`, a `logo` image URL,
+`initials` and a `tone` for the tile when there is no logo, a `badge` such as an unread count,
+and `disabled`. `onCreate` adds a "Create workspace" action (renamed with `createLabel`), and
+`actions` adds more under the list. The menu opens in the top layer, so a rail or panel with
+`overflow: hidden` never cuts it off.
+
+## Loading
+
+<Preview title="LOADING" name="workspace-switcher-loading" />
+
+## Anatomy
+
+- `workspaces` — each with `id` and `name`.
+- `value` / `defaultValue` / `onChange` — the current workspace, controlled or not.
+- `onCreate` / `createLabel` / `actions` — actions under the list.
+- `label` / `heading` — the trigger's accessible name and the heading above the list.
+- `compact` — the logo-only trigger for a rail.
+- `open` / `defaultOpen` / `onOpenChange` — the menu, controlled or not.
+- `align` / `menuWidth` / `width` — placement and size.
+
+## Accessibility
+
+- The trigger is a button with `aria-haspopup="listbox"` and a name that includes the current
+  workspace ("Workspace: Northwind"). Arrow Down or Up opens it.
+- Focus moves to the `listbox`, which points at the active workspace with
+  `aria-activedescendant`. Arrow keys, Home and End move, Enter or Space chooses, and Escape
+  closes and returns focus to the trigger. Tab moves on to the actions; tabbing past them or
+  clicking outside closes the menu.
+- Each workspace is an `option` with `aria-selected`. Logos are decorative; the name carries the
+  meaning.
+
+## Props
+
+<PropsTable component="WorkspaceSwitcher" />
