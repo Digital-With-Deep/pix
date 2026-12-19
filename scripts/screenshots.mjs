@@ -58,6 +58,8 @@ export const COMPONENTS = [
   ["tree", ["tree-overview", "tree-files", "tree-loading"]],
   ["secondary-nav", ["secondary-nav-overview", "secondary-nav-groups", "secondary-nav-loading"]],
   ["model-selector", ["model-selector-overview", "model-selector-basic", "model-selector-compact", "model-selector-loading"]],
+  ["global-search", ["global-search-overview", "global-search-icon", "global-search-loading"]],
+  ["workspace-switcher", ["workspace-switcher-overview", "workspace-switcher-rail", "workspace-switcher-loading"]],
   ["page"],
 ];
 
@@ -69,6 +71,8 @@ export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", 
 // With `open`, the trigger it names is clicked first and the viewport is captured, so a popover
 // that reaches past its card shows in full.
 export const SECTIONS = [
+  { slug: "home-hero", path: "/", selector: "main > section:first-of-type" },
+  { slug: "home-starter", path: "/", selector: "#starter" },
   { slug: "home-whats-new", path: "/", selector: "#whats-new" },
   { slug: "home-model-selector-open", path: "/", selector: "#whats-new", open: "#whats-new button[aria-haspopup='listbox']" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },

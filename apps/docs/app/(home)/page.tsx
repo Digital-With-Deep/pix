@@ -8,6 +8,8 @@ import {
   AvatarGroup, UsageMeter, InferenceChain,
 } from '@pix-ui/react';
 import { WhatsNew } from '@/components/WhatsNew';
+import { HeroStarter } from '@/components/HeroStarter';
+import { PromptStarter } from '@/components/PromptStarter';
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
@@ -88,6 +90,7 @@ export default function HomePage() {
           claimed and what is true — next to the buttons, tables and forms every product needs.
           Copy, customize, make them yours.
         </p>
+        <PromptStarter />
         <div className="flex flex-wrap items-center justify-center gap-3" style={{ marginTop: 28 }}>
           <Button variant="primary" size="lg" onClick={() => router.push('/docs')}>Get started</Button>
           <Button variant="outline" size="lg" onClick={() => router.push('/docs/components/button')}>Browse components</Button>
@@ -96,6 +99,9 @@ export default function HomePage() {
           <span style={{ color: faint }}>$</span> npm i @pix-ui/react
         </div>
       </section>
+
+      {/* The Starter template, live, under the Get started buttons */}
+      <HeroStarter />
 
       {/* What's new — every recent addition, live, and the blocks that use them */}
       <WhatsNew />

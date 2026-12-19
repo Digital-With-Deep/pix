@@ -29,6 +29,7 @@
     "fingerprint-diff",
     "form-actions",
     "getting-started",
+    "global-search",
     "inference-chain",
     "inline-citation",
     "invariant-panel",
@@ -69,6 +70,7 @@
     "tool-call",
     "tooltip",
     "tree",
-    "usage-meter"
+    "usage-meter",
+    "workspace-switcher"
   ]
 }

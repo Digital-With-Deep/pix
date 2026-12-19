@@ -10,6 +10,7 @@ import {
   Checkbox,
   EmptyState,
   ExecutionSteps,
+  GlobalSearch,
   MetricCard,
   PromptInput,
   RadioGroup,
@@ -21,12 +22,16 @@ import {
   Tree,
   UsageMeter,
   useToast,
+  WorkspaceSwitcher,
+  type AvatarProps,
   type BadgeProps,
   type BreadcrumbItem,
   type ExecutionStep,
+  type GlobalSearchItem,
   type NavRailItem,
   type SecondaryNavItem,
   type TreeItem,
+  type Workspace,
 } from '@pix-ui/react';
 import {
   AgentIcon,
@@ -44,6 +49,7 @@ import {
   PaletteIcon,
   RefreshCwIcon,
   SettingsIcon,
+  UserPlusIcon,
   SparklesIcon,
   TraceIcon,
   UserIcon,
@@ -75,8 +81,39 @@ const line = 'var(--border, #e4e4e7)';
 const surface = 'var(--surface, #ffffff)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
 
-const WORKSPACE = 'Northwind';
 const ME = 'Ana Ruiz';
+
+// Workspaces for the switcher at the top of the rail. The demo data is the same in each.
+const WORKSPACES: Workspace[] = [
+  { id: 'northwind', name: 'Northwind', description: 'Pro plan · 24 members', initials: 'N' },
+  { id: 'acme', name: 'Acme Labs', description: 'Team plan · 8 members', initials: 'AL', tone: 'info' },
+  { id: 'globex', name: 'Globex', description: 'Free plan · 3 members', initials: 'G', tone: 'warning', badge: 2 },
+];
+
+// Photos of the people in the demo, from Unsplash (free to use under the Unsplash License,
+// unsplash.com/license). Swap them for your users' own pictures. If a photo can't load, the
+// Avatar shows the person's initials instead.
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&crop=faces&w=96&h=96&q=80`;
+const PHOTOS: Record<string, string> = {
+  'Ana Ruiz': unsplash('1494790108377-be9c29b29330'),
+  'Kenji Mori': unsplash('1500648767791-00dcc994a43e'),
+  'Lea Park': unsplash('1438761681033-6461ffad8d80'),
+  'Sam Okafor': unsplash('1506794778202-cad84cf45f1d'),
+  'Maya Chen': unsplash('1534528741775-53994a69daeb'),
+  'Tom Becker': unsplash('1472099645785-5658abf4ff4e'),
+};
+const AGENTS = new Set(['Ledger', 'Matcher', 'Concierge']);
+/** Avatar props for anyone in the workspace: a photo for people, a square tile for agents. */
+const face = (name: string): AvatarProps =>
+  AGENTS.has(name) ? { name, square: true, tone: 'accent' } : { name, src: PHOTOS[name] };
+
+const TEAM: { name: string; role: string; status: 'online' | 'away' | 'busy' | 'offline'; on: string }[] = [
+  { name: 'Kenji Mori', role: 'Controller', status: 'online', on: '#month-end-close' },
+  { name: 'Lea Park', role: 'Support lead', status: 'online', on: '#refunds' },
+  { name: 'Sam Okafor', role: 'AP manager', status: 'busy', on: '#invoice-exceptions' },
+  { name: 'Maya Chen', role: 'FP&A analyst', status: 'away', on: '#month-end-close' },
+  { name: 'Tom Becker', role: 'Support engineer', status: 'offline', on: '#escalations' },
+];
 
 // --- data ------------------------------------------------------------------
 type Status = 'running' | 'review' | 'done';
@@ -378,11 +415,13 @@ type PageProps = {
   theme: Theme;
   setTheme: (t: Theme) => void;
   route: Route;
+  workspace: Workspace;
 };
 
 const channelRoute = (c: ChannelWithProject, area: AreaKey): Route => ({ area, project: c.project.id, channel: c.id });
 
-function HomeOverview({ go, headingRef, inbox, tasks, decided }: PageProps) {
+function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace }: PageProps) {
+  const { toast } = useToast();
   const [tipOpen, setTipOpen] = React.useState(true);
   const running = CHANNELS.filter((c) => c.status === 'running');
   const waiting = inbox.filter((m) => m.kind === 'approval' && !decided[m.id]);
@@ -390,7 +429,8 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided }: PageProps) {
   const calls = CHANNELS.reduce((n, c) => n + c.calls, 0);
   return (
     <>
-      <PageHeader headingRef={headingRef} title="Good morning, Ana" lead={`Here is what your agents did in ${WORKSPACE} today, and what is waiting on you.`} />
+      <PageHeader headingRef={headingRef} title="Good morning, Ana" lead={`Here is what your agents did in ${workspace.name} today, and what is waiting on you.`}
+        side={<AvatarGroup avatars={[ME, ...TEAM.map((t) => t.name)].map(face)} size="sm" max={5} />} />
       {tipOpen ? (
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: 14, marginBottom: 16, border: `1px solid ${line}`, borderRadius: 12, background: surfaceAlt }}>
           <span style={{ color: muted, marginTop: 2 }}><SparklesIcon size={18} animation="intent" /></span>
@@ -413,7 +453,7 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided }: PageProps) {
               const c = findChannel(m.channel)!;
               return (
                 <Row key={m.id} onClick={() => go({ area: 'inbox', view: 'approvals' })}>
-                  <span style={{ color: muted, flexShrink: 0 }}><ApprovalGateIcon size={18} /></span>
+                  <Avatar {...face(m.from)} size="sm" />
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: 'block', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.subject}</span>
                     <span style={{ display: 'block', fontSize: 13, color: faint }}><span style={{ fontFamily: mono }}>{m.from}</span> in <span style={{ fontFamily: mono }}>#{c.name}</span></span>
@@ -428,8 +468,9 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided }: PageProps) {
               const c = findChannel(a.channel)!;
               return (
                 <Row key={i} onClick={() => go(channelRoute(c, 'home'))}>
-                  <span style={{ font: `500 12px ${mono}`, color: faint, width: 40, flexShrink: 0 }}>{a.at}</span>
+                  <Avatar {...face(a.who)} size="sm" />
                   <span style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.5, color: muted }}><Who name={a.who} agent={a.agent} /> {a.text}</span>
+                  <span style={{ font: `500 12px ${mono}`, color: faint, flexShrink: 0 }}>{a.at}</span>
                 </Row>
               );
             })}
@@ -444,10 +485,22 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided }: PageProps) {
           <Panel title="Due soon" pad={false} action={<Button variant="ghost" size="sm" onClick={() => go({ area: 'tasks', view: 'mine' })}>All tasks</Button>}>
             {mine.slice(0, 3).map((t) => (
               <Row key={t.id} onClick={() => go({ area: 'tasks', view: 'mine' })}>
-                <span style={{ color: muted, flexShrink: 0 }}><ListTodoIcon size={18} /></span>
+                <Avatar {...face(t.owner)} size="xs" />
                 <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.title}</span>
                 <Badge tone={t.due === 'Today' ? 'warning' : 'neutral'} size="sm">{t.due}</Badge>
               </Row>
+            ))}
+          </Panel>
+          <Panel title="Your team" pad={false} action={<Button variant="ghost" size="sm" onClick={() => toast({ title: 'Connect this to your API', description: 'Invite is where your invite flow goes.' })}>Invite</Button>}>
+            {TEAM.map((p, i) => (
+              <div key={p.name} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px', borderTop: i ? `1px solid ${line}` : 'none' }}>
+                <Avatar {...face(p.name)} size="md" status={p.status} />
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: 'block', fontWeight: 600 }}>{p.name}</span>
+                  <span style={{ display: 'block', fontSize: 13, color: faint }}>{p.role}</span>
+                </span>
+                <span style={{ font: `500 12px ${mono}`, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 140 }}>{p.on}</span>
+              </div>
             ))}
           </Panel>
         </div>
@@ -467,7 +520,7 @@ function HomeActivity({ go, headingRef }: PageProps) {
             return (
               <li key={i} style={{ display: 'flex', gap: 14, padding: '14px 16px', borderTop: i ? `1px solid ${line}` : 'none' }}>
                 <span style={{ font: `500 12px ${mono}`, color: faint, width: 40, flexShrink: 0, paddingTop: 2 }}>{a.at}</span>
-                <span style={{ flexShrink: 0 }}><Avatar name={a.who} size="sm" tone={a.agent ? 'accent' : 'neutral'} square={a.agent} /></span>
+                <span style={{ flexShrink: 0 }}><Avatar {...face(a.who)} size="sm" /></span>
                 <span style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>
                   <Who name={a.who} agent={a.agent} /> {a.text}
                   <span style={{ display: 'block', marginTop: 2 }}>
@@ -555,7 +608,9 @@ function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: 
                 return (
                   <li key={m.id}>
                     <button type="button" onClick={() => setOpenId(m.id)} aria-current={active ? 'true' : undefined}
-                      style={{ display: 'grid', gap: 4, width: '100%', padding: '12px 16px', border: 'none', borderTop: i ? `1px solid ${line}` : 'none', background: active ? surfaceAlt : 'transparent', color: ink, cursor: 'pointer', textAlign: 'left', font: `14px ${sans}`, boxShadow: active ? 'inset 3px 0 0 var(--fg1, #1c1917)' : 'none' }}>
+                      style={{ display: 'flex', alignItems: 'flex-start', gap: 12, width: '100%', padding: '12px 16px', border: 'none', borderTop: i ? `1px solid ${line}` : 'none', background: active ? surfaceAlt : 'transparent', color: ink, cursor: 'pointer', textAlign: 'left', font: `14px ${sans}`, boxShadow: active ? 'inset 3px 0 0 var(--fg1, #1c1917)' : 'none' }}>
+                      <Avatar {...face(m.from)} size="sm" />
+                      <span style={{ flex: 1, minWidth: 0, display: 'grid', gap: 4 }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         {m.unread ? <span aria-label="Unread" style={{ width: 8, height: 8, borderRadius: 999, background: 'var(--blue-600, #2563eb)', flexShrink: 0 }} /> : null}
                         <span style={{ fontFamily: m.agent ? mono : sans, fontWeight: m.unread ? 650 : 500, fontSize: 13 }}>{m.from}</span>
@@ -564,6 +619,7 @@ function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: 
                       </span>
                       <span style={{ fontWeight: m.unread ? 650 : 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.subject}</span>
                       <span style={{ fontSize: 13, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.body}</span>
+                      </span>
                     </button>
                   </li>
                 );
@@ -573,7 +629,7 @@ function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: 
           {open ? (
             <Panel>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                <Avatar name={open.from} size="md" tone={open.agent ? 'accent' : 'neutral'} square={open.agent} />
+                <Avatar {...face(open.from)} size="md" />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontFamily: open.agent ? mono : sans, fontWeight: 600 }}>{open.from}</div>
                   <div style={{ fontSize: 13, color: faint }}>in <span style={{ fontFamily: mono }}>#{findChannel(open.channel)!.name}</span> at <span style={{ fontFamily: mono }}>{open.at}</span></div>
@@ -647,6 +703,7 @@ function TasksView({ headingRef, route, tasks, setTasks }: PageProps) {
                       description={<>{t.owner === ME ? 'You' : t.owner}{c ? <> · <span style={{ fontFamily: mono }}>#{c.name}</span></> : null}</>} />
                   </div>
                   {!t.done ? <Badge tone={t.due === 'Today' ? 'warning' : 'neutral'} size="sm">{t.due}</Badge> : null}
+                  <Avatar {...face(t.owner)} size="sm" />
                 </li>
               );
             })}
@@ -702,7 +759,7 @@ function SettingsView({ headingRef, route, theme, setTheme }: PageProps) {
       <Panel>
         <form onSubmit={(e) => { e.preventDefault(); save(); }} style={{ display: 'grid', gap: 16, maxWidth: 440 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <Avatar name={name || ME} size="lg" status="online" />
+            <Avatar name={name || ME} src={PHOTOS[ME]} size="lg" status="online" />
             <div style={{ fontSize: 13, color: muted }}>Your initials stand in until you add a photo.</div>
           </div>
           <TextField label="Name" value={name} onChange={setName} required />
@@ -721,7 +778,7 @@ function ProjectPage({ go, headingRef, route }: PageProps) {
   return (
     <>
       <PageHeader headingRef={headingRef} title={project.name} lead={project.about}
-        side={<><AvatarGroup avatars={people} size="sm" max={4} /><Button variant="outline" size="sm" onClick={() => toast({ title: 'Connect this to your API', description: 'New channel is where your create flow goes.' })}>New channel</Button></>} />
+        side={<><AvatarGroup avatars={people.map(face)} size="sm" max={4} /><Button variant="outline" size="sm" onClick={() => toast({ title: 'Connect this to your API', description: 'New channel is where your create flow goes.' })}>New channel</Button></>} />
       <div className="pxs-grid2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
         {project.channels.map((c) => (
           <button key={c.id} type="button" onClick={() => go({ area: route.area, project: project.id, channel: c.id })} className="pxs-card"
@@ -749,7 +806,7 @@ function ChannelPage({ headingRef, route }: PageProps) {
   return (
     <>
       <PageHeader headingRef={headingRef} title={<span style={{ fontFamily: mono }}>#{c.name}</span>} lead={c.goal}
-        side={<><Badge tone={status.tone} dot>{status.label}</Badge><AvatarGroup avatars={c.people} size="sm" max={3} /></>} />
+        side={<><Badge tone={status.tone} dot>{status.label}</Badge><AvatarGroup avatars={c.people.map(face)} size="sm" max={3} /></>} />
       <Tabs tabs={[{ value: 'plan', label: 'Plan' }, { value: 'messages', label: 'Messages', count: messages.length }, { value: 'details', label: 'Details' }]} value={tab} onChange={setTab} style={{ marginBottom: 16 }} />
       {tab === 'plan' ? (
         <div style={{ display: 'grid', gap: 16, maxWidth: 760 }}>
@@ -767,7 +824,7 @@ function ChannelPage({ headingRef, route }: PageProps) {
         <div style={{ display: 'grid', gap: 12, maxWidth: 760 }}>
           {messages.map((m, i) => (
             <div key={i} style={{ display: 'flex', gap: 10 }}>
-              <Avatar name={m.who} size="sm" tone={m.agent ? 'accent' : 'neutral'} square={m.agent} />
+              <Avatar {...face(m.who)} size="sm" />
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 13 }}><Who name={m.who} agent={m.agent} /> <span style={{ font: `500 12px ${mono}`, color: faint }}>{m.at}</span></div>
                 <p style={{ margin: '2px 0 0', fontSize: 14, lineHeight: 1.55, color: muted }}>{m.text}</p>
@@ -820,6 +877,8 @@ function StarterApp() {
   const [tasks, setTasks] = React.useState(TASKS);
   const [decided, setDecided] = React.useState<Record<string, 'approved' | 'rejected'>>({});
   const [theme, setTheme] = React.useState<Theme>('system');
+  const [workspaceId, setWorkspaceId] = React.useState(WORKSPACES[0].id);
+  const workspace = WORKSPACES.find((w) => w.id === workspaceId) ?? WORKSPACES[0];
   const [drawer, setNavOpen] = React.useState(false);
   const mobile = useMedia('(max-width: 767px)');
   // The drawer only exists on narrow screens; widening the window closes it.
@@ -934,7 +993,7 @@ function StarterApp() {
 
   const project = findProject(route.project);
   const channel = findChannel(route.channel);
-  const crumbs: BreadcrumbItem[] = [{ label: WORKSPACE, onClick: () => go(HOME) }];
+  const crumbs: BreadcrumbItem[] = [{ label: workspace.name, onClick: () => go(HOME) }];
   if (project) {
     crumbs.push({ label: project.name, ...(channel ? { onClick: () => go({ area: route.area, project: project.id }) } : {}) });
     if (channel) crumbs.push({ label: `#${channel.name}`, mono: true });
@@ -943,7 +1002,32 @@ function StarterApp() {
     crumbs.push({ label: VIEWS[route.area].find((v) => v.key === route.view)?.label ?? '' });
   }
 
-  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, decided, decide, theme, setTheme, route };
+  // The breadcrumb is left off Home, where you already are at the top.
+  const showCrumbs = !(route.area === 'home' && route.view === 'overview' && !project);
+
+  // Everything the global search finds: every view, project, channel and open task.
+  const searchItems: GlobalSearchItem[] = [
+    ...AREA_KEYS.flatMap((area) => VIEWS[area].map((v) => ({
+      id: `v:${area}:${v.key}`, label: `${AREA_LABEL[area]}: ${String(v.label)}`, group: 'Pages', icon: v.icon,
+      onSelect: () => go({ area, view: v.key }),
+    }))),
+    ...PROJECTS.map((p) => ({
+      id: `p:${p.id}`, label: p.name, description: `${p.channels.length} channels`, group: 'Projects', icon: <FolderIcon size={16} />,
+      onSelect: () => go({ area: route.area === 'settings' ? 'agents' : route.area, project: p.id }),
+    })),
+    ...CHANNELS.map((c) => ({
+      id: `c:${c.id}`, label: `#${c.name}`, mono: true, description: `${c.project.name} · ${c.goal}`, group: 'Channels', icon: <HashIcon size={16} />,
+      keywords: [c.agent, c.model, STATUS[c.status].label],
+      onSelect: () => go(channelRoute(c, route.area === 'settings' ? 'agents' : route.area)),
+    })),
+    ...tasks.filter((t) => !t.done).map((t) => ({
+      id: `t:${t.id}`, label: t.title, description: `${t.owner === ME ? 'You' : t.owner} · due ${t.due}`, group: 'Tasks', icon: <ListTodoIcon size={16} />,
+      keywords: [t.owner],
+      onSelect: () => go({ area: 'tasks', view: t.owner === ME ? 'mine' : 'team' }),
+    })),
+  ];
+
+  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, decided, decide, theme, setTheme, route, workspace };
   let page: React.ReactNode;
   if (channel) page = <ChannelPage key={channel.id} {...props} />;
   else if (project) page = <ProjectPage {...props} />;
@@ -967,11 +1051,16 @@ function StarterApp() {
             activeKey: route.area,
             onNavigate: (key) => go(firstView(key as AreaKey)),
             label: 'Areas',
-            header: <Avatar initials="N" name={WORKSPACE} size="sm" square tone="solid" title={WORKSPACE} />,
-            footer: <Avatar name={ME} size="sm" status="online" title={ME} />,
+            header: (
+              <WorkspaceSwitcher compact workspaces={WORKSPACES} value={workspace.id}
+                onChange={(id, ws) => { setWorkspaceId(id); toast({ title: `Switched to ${ws.name}`, description: 'The demo data is the same in every workspace.' }); }}
+                onCreate={() => toast({ title: 'Connect this to your API', description: 'Create workspace is where your sign-up flow goes.' })}
+                actions={[{ id: 'invite', label: 'Invite people', icon: <UserPlusIcon size={16} />, onSelect: () => toast({ title: 'Connect this to your API', description: 'Invite is where your invite flow goes.' }) }]} />
+            ),
+            footer: <Avatar name={ME} src={PHOTOS[ME]} size="sm" status="online" title={ME} />,
           }}
           title={AREA_LABEL[route.area]}
-          subtitle={`${WORKSPACE} workspace`}
+          subtitle={`${workspace.name} workspace`}
           items={views}
           activeKey={route.project ? null : route.view ?? null}
           onNavigate={(key) => go({ area: route.area, view: key })}
@@ -989,13 +1078,18 @@ function StarterApp() {
       <div className="pxs-scrim" aria-hidden onClick={() => setNavOpen(false)} />
 
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-        <header style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 52, padding: '8px 20px', borderBottom: `1px solid ${line}` }}>
+        <header style={{ borderBottom: `1px solid ${line}` }}>
+          {/* The header row shares the content's column, so the breadcrumb lines up with the page below it. */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, maxWidth: 1080, minHeight: 56, margin: '0 auto', padding: '8px clamp(16px, 3vw, 28px)', boxSizing: 'border-box' }}>
           <button ref={menuRef} type="button" className="pxs-menu" aria-label="Open menu" aria-expanded={navOpen} onClick={() => setNavOpen(true)}
             style={{ display: 'none', placeItems: 'center', width: 36, height: 36, marginLeft: -8, borderRadius: 8, border: 'none', background: 'transparent', color: ink, cursor: 'pointer' }}>
             <MenuIcon size={20} />
           </button>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <Breadcrumb size="sm" items={crumbs} maxItems={mobile ? 2 : undefined} />
+          <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>
+            {showCrumbs ? <Breadcrumb size="sm" items={crumbs} maxItems={mobile ? 2 : undefined} /> : null}
+          </div>
+          <GlobalSearch items={searchItems} variant={mobile ? 'icon' : 'field'} width={260} placeholder="Search pages, projects, channels"
+            label="Search the workspace" recent={['c:month-end-close', 'c:invoice-exceptions', 'v:inbox:approvals']} recentLabel="Recent" />
           </div>
         </header>
         <main id="pxs-content" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>

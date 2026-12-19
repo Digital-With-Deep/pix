@@ -21,6 +21,9 @@ function AvatarBase({ src, name, initials, iconPath, size = "md", tone = "neutra
   const px = typeof size === "number" ? size : avatarSizes[size] || avatarSizes.md;
   const t = avatarTones[tone] || avatarTones.neutral;
   const label = initials || avatarInitials(name);
+  // A photo that fails to load (offline, blocked, moved) falls back to the initials.
+  const [failedSrc, setFailedSrc] = React.useState(null);
+  const failed = !!src && failedSrc === src;
   const inner = {
     width: px, height: px, borderRadius: square ? Math.max(3, Math.round(px * 0.22)) : 999, overflow: "hidden",
     display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
@@ -28,8 +31,8 @@ function AvatarBase({ src, name, initials, iconPath, size = "md", tone = "neutra
     boxShadow: (ring ? "0 0 0 2px var(--surface, #fff), 0 0 0 3px var(--emerald-500, #10b981)" : "inset 0 0 0 1px rgba(24,24,27,0.08)"),
     ...t,
   };
-  const face = src
-    ? h("img", { src, alt: name || "", style: { width: "100%", height: "100%", objectFit: "cover" } })
+  const face = src && !failed
+    ? h("img", { src, alt: name || "", loading: "lazy", decoding: "async", referrerPolicy: "no-referrer", onError: () => setFailedSrc(src), style: { width: "100%", height: "100%", objectFit: "cover" } })
     : iconPath
       ? h("svg", { viewBox: "0 0 24 24", width: Math.round(px * 0.5), height: Math.round(px * 0.5), fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }, h("path", { d: iconPath }))
       : label;
