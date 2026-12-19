@@ -74,6 +74,8 @@ export const SECTIONS = [
   { slug: "home-hero", path: "/", selector: "main > section:first-of-type" },
   { slug: "home-starter", path: "/", selector: "#starter" },
   { slug: "home-whats-new", path: "/", selector: "#whats-new" },
+  { slug: "presets-composer", path: "/presets/", selector: "#composer" },
+  { slug: "presets-page", path: "/presets/", selector: "main" },
   { slug: "home-model-selector-open", path: "/", selector: "#whats-new", open: "#whats-new button[aria-haspopup='listbox']" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
 ];

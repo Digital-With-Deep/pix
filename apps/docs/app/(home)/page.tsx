@@ -9,6 +9,7 @@ import {
 } from '@pix-ui/react';
 import { WhatsNew } from '@/components/WhatsNew';
 import { HeroStarter } from '@/components/HeroStarter';
+import { PRESETS } from '@/scripts/presets-content.mjs';
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
@@ -100,6 +101,25 @@ export default function HomePage() {
 
       {/* The Starter template, live, under the Get started buttons */}
       <HeroStarter />
+
+      {/* Presets: common screens for coding agents, and the app composer */}
+      <section aria-labelledby="presets-title" className="mx-auto w-full max-w-6xl px-6" style={{ paddingBottom: 64 }}>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center" style={{ border: `1px solid ${line}`, borderRadius: 12, padding: 'clamp(20px, 3vw, 28px)', background: 'var(--surface, #fff)' }}>
+          <div style={{ minWidth: 0 }}>
+            <h2 id="presets-title" style={{ font: '700 22px/1.25 var(--font-sans, ui-sans-serif, system-ui)', margin: 0 }}>Presets for your coding agent</h2>
+            <p style={{ margin: '6px 0 14px', fontSize: 15, lineHeight: 1.55, color: muted }}>Common screens built from PIX, each one a prompt away in Claude Code, Codex or Cursor. Or describe your app and compose it from the Starter and the screens it needs.</p>
+            <div className="flex flex-wrap gap-2">
+              {PRESETS.map((p) => (
+                <Link key={p.slug} href={`/presets/#${p.slug}`} style={{ padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, color: ink, textDecoration: 'none', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)' }}>{p.title}</Link>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="primary" onClick={() => router.push('/presets/#composer')}>Compose an app</Button>
+            <Button variant="outline" onClick={() => router.push('/presets/')}>Browse presets</Button>
+          </div>
+        </div>
+      </section>
 
       {/* What's new — every recent addition, live, and the blocks that use them */}
       <WhatsNew />

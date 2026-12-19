@@ -1,0 +1,64 @@
+---
+title: Presets
+description: Common screens built from PIX, such as sign in, sign up, settings, billing and dashboards, each installable in one command or one prompt.
+---
+
+Presets are whole screens that most apps need, built only from PIX components and tokens. Each one is a single file with demo data and stubbed actions, so a coding agent can drop it in and wire it to your app. The [Presets page](/presets) lets you try them, copy a prompt for Claude Code, Codex or Cursor, and compose a whole app from the [Starter template](/blocks/starter) and the screens it needs.
+
+## Install one
+
+Every preset is a shadcn registry item named `preset-<name>`:
+
+```sh
+npx shadcn@latest add https://pixui.digitalwithdeep.com/r/preset-sign-in.json
+```
+
+That installs `@pix-ui/react` and writes `components/pix/preset-sign-in.tsx`. Import `@pix-ui/react/styles.css` once at the app root and render the default export on a route.
+
+## Sign in
+
+Email and password, single sign-on, keep me signed in and a link to sign up.
+
+<Preview title="SIGN IN" name="preset-sign-in" />
+
+## Sign up
+
+A two-step sign-up: the account, then the workspace, with a password strength hint.
+
+<Preview title="SIGN UP" name="preset-sign-up" />
+
+## Onboarding
+
+First run in three steps: name the workspace, invite people, choose what to set up.
+
+<Preview title="ONBOARDING" name="preset-onboarding" />
+
+## Settings
+
+Profile, notifications and two-step sign-in in tabs, with a save toast.
+
+<Preview title="SETTINGS" name="preset-settings" />
+
+## Plans and billing
+
+The current plan, usage against its limits, plans to switch to and past invoices.
+
+<Preview title="PLANS AND BILLING" name="preset-billing" />
+
+## Dashboard overview
+
+A range switch, four KPI cards, a trend chart and what needs attention.
+
+<Preview title="DASHBOARD OVERVIEW" name="preset-dashboard-overview" />
+
+## Analytics dashboard
+
+Filters in a side panel, a budget meter, charts and a breakdown by service.
+
+<Preview title="ANALYTICS DASHBOARD" name="preset-dashboard-analytics" />
+
+## Table dashboard
+
+A searchable, filterable, sortable table of records with row selection and actions.
+
+<Preview title="TABLE DASHBOARD" name="preset-dashboard-table" />

@@ -89,7 +89,7 @@ const ME = 'Ana Ruiz';
 const WORKSPACES: Workspace[] = [
   { id: 'northwind', name: 'Northwind', description: 'Pro plan · 24 members', initials: 'N' },
   { id: 'acme', name: 'Acme Labs', description: 'Team plan · 8 members', initials: 'AL', tone: 'info' },
-  { id: 'globex', name: 'Globex', description: 'Free plan · 3 members', initials: 'G', tone: 'warning', badge: 2 },
+  { id: 'bluefin', name: 'Bluefin', description: 'Free plan · 3 members', initials: 'B', tone: 'warning', badge: 2 },
 ];
 
 // Photos of the people in the demo, from Unsplash (free to use under the Unsplash License,
