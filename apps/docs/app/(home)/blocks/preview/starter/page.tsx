@@ -847,8 +847,12 @@ function StarterApp() {
     if (window.location.hash !== hash) {
       // Embedded in another page (an iframe), replace instead of push so the
       // host page's Back button isn't filled with this app's history.
-      if (window.self !== window.top) window.history.replaceState(null, '', hash);
-      else window.history.pushState(null, '', hash);
+      try {
+        if (window.self !== window.top) window.history.replaceState(null, '', hash);
+        else window.history.pushState(null, '', hash);
+      } catch {
+        // Some sandboxed frames refuse history changes; the app still works without the URL.
+      }
     }
     setArrived((n) => n + 1);
     setRoute(r);
