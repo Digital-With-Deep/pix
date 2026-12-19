@@ -64,7 +64,7 @@ export const COMPONENTS = [
 // Overlay components: also capture the first preview with its overlay open.
 const OPEN_SHOTS = { dialog: "click", popover: "click", tooltip: "focus" };
 
-export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", "relay", "lumen", "orbit", "sentinel", "forge", "atlas"];
+export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", "relay", "lumen", "starter", "orbit", "sentinel", "forge", "atlas"];
 // Marketing sections of the home page, captured as one element each.
 // With `open`, the trigger it names is clicked first and the viewport is captured, so a popover
 // that reaches past its card shows in full.

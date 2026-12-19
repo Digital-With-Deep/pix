@@ -136,6 +136,9 @@ function NavDemo() {
             <div key={i} style={{ height: 10, width: `${w}%`, borderRadius: 999, background: 'var(--surface-alt, #f4f4f5)' }} />
           ))}
         </div>
+        <Link href="#starter" style={{ display: 'inline-block', marginTop: 16, font: `500 13px ${sans}`, color: ink }}>
+          See it as a whole app in the Starter template <span aria-hidden>↑</span>
+        </Link>
       </div>
     </div>
   );
@@ -247,11 +250,52 @@ function BreadcrumbDemo() {
 
 // Blocks that put the new pieces to work.
 export const BLOCK_SHOWCASE = [
+  { slug: 'starter', title: 'Starter', note: 'New template: a whole app on the two-level sidebar, with a working page for every area, view, project and channel.', isNew: true },
   { slug: 'orbit', title: 'Orbit', note: 'New block: an agent workspace with NavRail, SecondaryNav, Tree, Breadcrumb, ExecutionSteps, ModelSelector and PIX icons.', isNew: true },
   { slug: 'sentinel', title: 'Sentinel', note: 'The agent run console now shows each run as live ExecutionSteps under a Breadcrumb.' },
   { slug: 'forge', title: 'Forge', note: 'The prompt playground picks each run’s model with ModelSelector.' },
   { slug: 'atlas', title: 'Atlas', note: 'The knowledge assistant browses its collections in a Tree.' },
 ];
+
+// The Starter template, live: the real block page in a frame, with the site
+// nav cropped off the top. Lazy, so it costs the home page nothing until it
+// scrolls into view.
+const STARTER_H = 600;
+const STARTER_NAV_CROP = 56;
+
+function StarterShowcase() {
+  const router = useRouter();
+  return (
+    <div id="starter" style={{ border: `1px solid ${line}`, borderRadius: 12, background: 'var(--surface-alt, #fafaf9)', padding: 'clamp(20px, 3vw, 32px)', marginBottom: 16, scrollMarginTop: 80 }}>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end" style={{ marginBottom: 20 }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <Badge tone="success" size="sm">New template</Badge>
+            <span style={{ font: `600 11px ${mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: faint }}>Starter · NavRail · SecondaryNav · Tree · Breadcrumb</span>
+          </div>
+          <h3 style={{ font: `700 clamp(22px, 2.6vw, 28px)/1.2 ${sans}`, letterSpacing: '-0.01em', margin: '12px 0 8px' }}>Start from a working app, not a blank page.</h3>
+          <p style={{ color: muted, lineHeight: 1.6, margin: 0, maxWidth: 680 }}>
+            The two-level sidebar as a whole app. Every area, view, project and channel opens a real
+            page, the breadcrumb follows you, links and the Back button work, and the sidebar turns into
+            a drawer on phones. Click around below, then take it into your project with one prompt.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="primary" size="sm" onClick={() => router.push('/blocks/starter/')}>Get this template</Button>
+          <Button variant="outline" size="sm" onClick={() => window.open('/blocks/preview/starter/', '_blank', 'noopener')}>Open full screen</Button>
+        </div>
+      </div>
+      <div style={{ height: STARTER_H, overflow: 'hidden', borderRadius: 10, border: `1px solid ${line}`, background: 'var(--bg, #fff)' }}>
+        <iframe
+          src="/blocks/preview/starter/"
+          title="Starter template, live"
+          loading="lazy"
+          style={{ width: '100%', height: STARTER_H + STARTER_NAV_CROP, marginTop: -STARTER_NAV_CROP, border: 0, display: 'block' }}
+        />
+      </div>
+    </div>
+  );
+}
 
 export function WhatsNew() {
   const router = useRouter();
@@ -263,12 +307,15 @@ export function WhatsNew() {
           Navigation, icons, themes and live agent progress.
         </h2>
         <p style={{ maxWidth: 620, margin: '0 auto', fontSize: 16, lineHeight: 1.6, color: muted }}>
-          Everything below is the real component, running on this page. Try it, then see the same
-          pieces working together in the blocks.
+          Everything below is the real component, running on this page, starting with a whole app
+          you can take as your starting point.
         </p>
       </div>
 
-      {/* Lead feature: ExecutionSteps */}
+      {/* Lead feature: the Starter template, live */}
+      <StarterShowcase />
+
+      {/* ExecutionSteps */}
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center" style={{ border: `1px solid ${line}`, borderRadius: 12, background: 'var(--surface-alt, #fafaf9)', padding: 'clamp(20px, 3vw, 32px)', marginBottom: 16 }}>
         <div style={{ minWidth: 0 }}>
           <LiveExecution />
@@ -325,7 +372,7 @@ export function WhatsNew() {
           </div>
           <Button variant="outline" size="sm" onClick={() => router.push('/blocks')}>Browse all blocks</Button>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {BLOCK_SHOWCASE.map((b) => (
             <li key={b.slug}>
               <Link href={`/blocks/${b.slug}/`} style={{ display: 'block', height: '100%', padding: 14, borderRadius: 10, border: `1px solid ${line}`, background: 'var(--surface-alt, #fafaf9)', color: ink, textDecoration: 'none' }}>

@@ -43,7 +43,7 @@ test("the handoff prompt names the registry item and fits in a single-quoted she
     assert.ok(h.prompt.includes(h.registryUrl));
     assert.equal(h.shadcn, `npx shadcn@latest add https://pixui.digitalwithdeep.com/r/block-${b.slug}.json`);
     assert.ok(!h.prompt.includes("'"));
-    assert.ok(h.prompt.includes(b.slug === "orbit" ? "adds @pix-ui/react and @pix-ui/icons" : "adds @pix-ui/react and writes"));
+    assert.ok(h.prompt.includes(b.slug === "orbit" || b.slug === "starter" ? "adds @pix-ui/react and @pix-ui/icons" : "adds @pix-ui/react and writes"));
     assert.equal(h.claude, `claude '${h.prompt}'`);
     assert.equal(h.codex, `codex '${h.prompt}'`);
     const url = new URL(h.cursor);
@@ -56,9 +56,9 @@ test("the handoff prompt names the registry item and fits in a single-quoted she
 test("each block is a registry item named block-<slug> with one standalone file", () => {
   const blocks = BLOCKS.slice(0, 2).map((block) => ({ block, source: readBlockSource(block.slug) }));
   const { items, index } = buildRegistry([], [], blocks);
-  assert.deepEqual(items.map((i) => i.name), ["block-lynx", "block-orbit"]);
-  const [lynx, orbit] = items;
-  assert.deepEqual(orbit.dependencies, ["@pix-ui/react", "@pix-ui/icons"]);
+  assert.deepEqual(items.map((i) => i.name), ["block-lynx", "block-starter"]);
+  const [lynx, starter] = items;
+  assert.deepEqual(starter.dependencies, ["@pix-ui/react", "@pix-ui/icons"]);
   assert.equal(lynx.type, "registry:block");
   assert.deepEqual(lynx.dependencies, ["@pix-ui/react"]);
   assert.equal(lynx.files.length, 1);
