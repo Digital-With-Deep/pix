@@ -915,6 +915,8 @@ function StarterApp() {
     id: `p:${p.id}`,
     label: p.name,
     icon: <FolderIcon size={16} />,
+    // A project opens its own page; its chevron still folds the channels away.
+    selectable: true,
     defaultExpanded: true,
     children: p.channels.map((c) => ({
       id: `c:${c.id}`,
