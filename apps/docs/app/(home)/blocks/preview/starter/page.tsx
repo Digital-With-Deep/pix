@@ -46,6 +46,8 @@ import {
   ListChecksIcon,
   ListTodoIcon,
   MenuIcon,
+  MicIcon,
+  SendIcon,
   PaletteIcon,
   RefreshCwIcon,
   SettingsIcon,
@@ -402,6 +404,193 @@ function Plan({ channel, title = 'Plan' }: { channel: Channel; title?: string })
 
 const progressOf = (c: Channel) => (c.status === 'running' ? 'In progress' : `${c.at ?? c.steps.length} of ${c.steps.length} steps`);
 
+// --- ask bar -----------------------------------------------------------------
+// A conversation starter on Home: type or say a question, or tap a starter
+// prompt. The demo answers from the workspace data with ANSWERS below; to answer
+// anything, pass your model call as `onAsk` (it gets the question and returns
+// the answer text). Voice uses the browser's own speech recognition (Chrome,
+// Edge and Safari); where there is none, the mic is disabled and says why.
+
+type Answer = { text: string; actions?: { label: string; route: Route }[] };
+type Turn = { q: string; a: Answer; shown: number };
+
+const STARTER_PROMPTS = [
+  'What needs me today?',
+  'How is the month-end close going?',
+  'Which jobs stopped on a check?',
+  'Who is working on what?',
+];
+
+function demoAnswer(q: string, inbox: InboxItem[], tasks: Task[], decided: Record<string, string>): Answer {
+  const s = q.toLowerCase();
+  const waiting = inbox.filter((m) => m.kind === 'approval' && !decided[m.id]);
+  const today = tasks.filter((t) => t.owner === ME && !t.done && t.due === 'Today');
+  if (/need|waiting|today|me\b|approv/.test(s)) {
+    return {
+      text: [
+        `You have ${waiting.length} ${waiting.length === 1 ? 'approval' : 'approvals'} waiting and ${today.length} ${today.length === 1 ? 'task' : 'tasks'} due today.`,
+        ...waiting.map((m) => `${m.from}: ${m.subject}.`),
+        today.length ? `Due today: ${today.map((t) => t.title.charAt(0).toLowerCase() + t.title.slice(1)).join(', and ')}.` : '',
+      ].filter(Boolean).join(' '),
+      actions: [{ label: 'Open approvals', route: { area: 'inbox', view: 'approvals' } }, { label: 'My tasks', route: { area: 'tasks', view: 'mine' } }],
+    };
+  }
+  if (/close|month|ledger|finance/.test(s)) {
+    const c = findChannel('month-end-close')!;
+    return {
+      text: `Ledger is closing November for the 4 EU entities on claude-sonnet. Trial balances, intercompany matching and accruals are done, and it is checking FX revaluation now. Kenji asked it to hold the Dublin accruals until the late invoices land, so Dublin comes last.`,
+      actions: [{ label: `Open #${c.name}`, route: channelRoute(c, 'home') }],
+    };
+  }
+  if (/fail|check|stop|block|polic/.test(s)) {
+    const c = findChannel('escalations')!;
+    return {
+      text: 'One job stopped: in #escalations, Concierge drafted a late-delivery macro that offers a refund above the $50 limit, so it stopped before sending. Approve it as written or reject it and Concierge redrafts within policy.',
+      actions: [{ label: `Open #${c.name}`, route: channelRoute(c, 'home') }, { label: 'Open approvals', route: { area: 'inbox', view: 'approvals' } }],
+    };
+  }
+  if (/who|team|people|working/.test(s)) {
+    return {
+      text: TEAM.map((p) => `${p.name} (${p.role.toLowerCase()}) is on ${p.on}`).join('. ') + '.',
+      actions: [{ label: 'See activity', route: { area: 'home', view: 'activity' } }],
+    };
+  }
+  return { text: 'In this demo I can answer from the workspace: what needs you, how a job is going, which jobs stopped and who is working on what. Connect your model to answer anything else.' };
+}
+
+type Recognition = {
+  lang: string; interimResults: boolean; continuous: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void; stop: () => void; abort: () => void;
+};
+function speechRecognition(): (new () => Recognition) | null {
+  if (typeof window === 'undefined') return null;
+  const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+const noSubscribe = () => () => {};
+
+function AskBar({ go, inbox, tasks, decided, onAsk }: Pick<PageProps, 'go' | 'inbox' | 'tasks' | 'decided'> & { onAsk?: (question: string) => Promise<string> }) {
+  const [text, setText] = React.useState('');
+  const [turns, setTurns] = React.useState<Turn[]>([]);
+  const [listening, setListening] = React.useState(false);
+  const [note, setNote] = React.useState('');
+  const voiceOk = React.useSyncExternalStore(noSubscribe, () => !!speechRecognition(), () => true);
+  const rec = React.useRef<Recognition | null>(null);
+  const base = React.useRef('');
+  const field = React.useRef<HTMLTextAreaElement>(null);
+  React.useEffect(() => () => rec.current?.abort(), []);
+
+  // The newest answer appears a few words at a time, like a model streaming; at once with reduced motion.
+  const last = turns[turns.length - 1];
+  React.useEffect(() => {
+    if (!last) return;
+    const words = last.a.text.split(' ').length;
+    if (last.shown >= words) return;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const t = setTimeout(() => setTurns((all) => all.map((x, i) => (i === all.length - 1 ? { ...x, shown: still ? words : x.shown + 3 } : x))), still ? 0 : 45);
+    return () => clearTimeout(t);
+  }, [last]);
+
+  const ask = async (q: string) => {
+    const question = q.trim();
+    if (!question) return;
+    rec.current?.stop();
+    setText('');
+    const a: Answer = onAsk ? { text: await onAsk(question) } : demoAnswer(question, inbox, tasks, decided);
+    setTurns((all) => [...all.slice(-2).map((x) => ({ ...x, shown: Infinity })), { q: question, a, shown: 0 }]);
+  };
+
+  const startVoice = () => {
+    const R = speechRecognition();
+    if (!R) return;
+    const r = new R();
+    r.lang = navigator.language || 'en-US';
+    r.interimResults = true;
+    r.continuous = false;
+    base.current = text ? text.replace(/\s*$/, ' ') : '';
+    r.onresult = (e) => {
+      let said = '';
+      for (let i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
+      setText(base.current + said);
+    };
+    r.onerror = (e) => setNote(e.error === 'not-allowed' || e.error === 'service-not-allowed'
+      ? 'Allow microphone access in your browser to ask by voice.'
+      : e.error === 'no-speech' ? 'I didn’t hear anything. Try again.' : 'Voice input stopped. You can type instead.');
+    r.onend = () => { setListening(false); rec.current = null; field.current?.focus(); };
+    rec.current = r;
+    setNote('');
+    setListening(true);
+    try { r.start(); } catch { setListening(false); }
+  };
+
+  return (
+    <section aria-label="Ask your workspace" style={{ marginBottom: 16 }}>
+      {turns.length ? (
+        <div aria-live="polite" style={{ display: 'grid', gap: 12, marginBottom: 12 }}>
+          {turns.map((t, i) => (
+            <div key={i} style={{ display: 'grid', gap: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, justifyContent: 'flex-end' }}>
+                <div style={{ maxWidth: '80%', padding: '8px 12px', borderRadius: 12, background: surfaceAlt, border: `1px solid ${line}`, fontSize: 14, lineHeight: 1.5 }}>{t.q}</div>
+                <Avatar {...face(ME)} size="sm" />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                <Avatar name="Assistant" square tone="accent" size="sm" />
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: ink }}>{t.a.text.split(' ').slice(0, t.shown).join(' ')}</p>
+                  {t.a.actions && t.shown >= t.a.text.split(' ').length ? (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                      {t.a.actions.map((x) => <Button key={x.label} variant="outline" size="sm" onClick={() => go(x.route)}>{x.label}</Button>)}
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      <form onSubmit={(e) => { e.preventDefault(); ask(text); }} className="pxs-ask"
+        style={{ display: 'flex', alignItems: 'flex-end', gap: 8, padding: 6, borderRadius: 14, border: '1px solid var(--border-field, #8b8580)', background: surface }}>
+        <span aria-hidden style={{ display: 'grid', placeItems: 'center', width: 32, height: 36, color: faint, flexShrink: 0 }}><SparklesIcon size={18} animation="intent" /></span>
+        <label htmlFor="pxs-ask" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>Ask your workspace</label>
+        <textarea id="pxs-ask" ref={field} value={text} rows={1} onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(text); } }}
+          placeholder={listening ? 'Listening…' : 'Ask about your agents, tasks or team'}
+          style={{ flex: 1, minWidth: 0, minHeight: 36, maxHeight: 140, resize: 'none', border: 0, outline: 'none', background: 'transparent', padding: '8px 0', font: `400 15px/1.35 ${sans}`, color: ink, fieldSizing: 'content' } as React.CSSProperties} />
+        <button type="button" onClick={() => (listening ? rec.current?.stop() : startVoice())} disabled={!voiceOk} className="pxs-icon-btn"
+          aria-pressed={listening} aria-label={listening ? 'Stop voice input' : 'Ask by voice'}
+          title={voiceOk ? (listening ? 'Stop voice input' : 'Ask by voice') : 'Voice input isn’t available in this browser'}
+          style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, borderRadius: 999, flexShrink: 0, border: `1px solid ${listening ? 'transparent' : line}`,
+            background: listening ? 'var(--red-600, #dc2626)' : 'transparent', color: listening ? '#fff' : muted, cursor: voiceOk ? 'pointer' : 'not-allowed', opacity: voiceOk ? 1 : 0.5 }}>
+          <MicIcon size={17} animation={listening ? 'pulse' : undefined} />
+        </button>
+        <button type="submit" disabled={!text.trim()} aria-label="Ask" title="Ask" className="pxs-icon-btn"
+          style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, borderRadius: 999, border: 0, flexShrink: 0,
+            background: text.trim() ? 'var(--fg1, #18181b)' : 'var(--bg-muted, #f4f4f5)', color: text.trim() ? 'var(--fg-inverse, #fff)' : faint, cursor: text.trim() ? 'pointer' : 'default' }}>
+          <SendIcon size={17} />
+        </button>
+      </form>
+      {listening || note ? (
+        <p aria-live="polite" style={{ margin: '6px 4px 0', fontSize: 13, color: muted }}>{listening ? 'Listening. Tap the mic again when you’re done.' : note}</p>
+      ) : null}
+      {!turns.length ? (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+          {STARTER_PROMPTS.map((p) => (
+            <button key={p} type="button" onClick={() => ask(p)} className="pxs-chip"
+              style={{ padding: '6px 12px', borderRadius: 999, border: `1px solid ${line}`, background: surface, color: muted, font: `500 13px ${sans}`, cursor: 'pointer' }}>
+              {p}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div style={{ marginTop: 8 }}><Button variant="ghost" size="sm" onClick={() => { setTurns([]); field.current?.focus(); }}>Clear conversation</Button></div>
+      )}
+    </section>
+  );
+}
+
 // --- pages -------------------------------------------------------------------
 type PageProps = {
   go: (r: Route) => void;
@@ -431,6 +620,7 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace }: Page
     <>
       <PageHeader headingRef={headingRef} title="Good morning, Ana" lead={`Here is what your agents did in ${workspace.name} today, and what is waiting on you.`}
         side={<AvatarGroup avatars={[ME, ...TEAM.map((t) => t.name)].map(face)} size="sm" max={5} />} />
+      <AskBar go={go} inbox={inbox} tasks={tasks} decided={decided} />
       {tipOpen ? (
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: 14, marginBottom: 16, border: `1px solid ${line}`, borderRadius: 12, background: surfaceAlt }}>
           <span style={{ color: muted, marginTop: 2 }}><SparklesIcon size={18} animation="intent" /></span>
@@ -1101,7 +1291,9 @@ function StarterApp() {
 
       <style>{`
         .pxs-row:hover, .pxs-card:hover { background: var(--surface-alt, #fafaf9) !important; }
-        .pxs-row:focus-visible, .pxs-card:focus-visible, .pxs-link:focus-visible, .pxs-menu:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: -2px; }
+        .pxs-chip:hover { color: var(--fg1, #1c1917) !important; border-color: var(--fg3, #78716c) !important; }
+        .pxs-ask:has(textarea:focus-visible) { box-shadow: 0 0 0 2px var(--focus-ring, #2563eb); }
+        .pxs-row:focus-visible, .pxs-card:focus-visible, .pxs-link:focus-visible, .pxs-menu:focus-visible, .pxs-chip:focus-visible, .pxs-icon-btn:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: -2px; }
         .pxs-link:hover { color: var(--fg1, #1c1917) !important; text-decoration: underline; }
         .pxs-scrim { display: none; }
         @media (max-width: 1023px) {
