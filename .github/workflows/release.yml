@@ -13,17 +13,23 @@ jobs:
     permissions:
       contents: write # create the version PR and tags
       pull-requests: write # open/update the "Version Packages" PR
-      id-token: write # npm provenance
+      id-token: write # npm trusted publishing (OIDC) and provenance
     steps:
       - uses: actions/checkout@v4
 
       - uses: pnpm/action-setup@v4 # version comes from the root packageManager field
 
+      # npm trusted publishing needs Node 22.14+ and npm 11.5.1+.
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
           registry-url: https://registry.npmjs.org
+
+      # Node 22 ships npm 10; pnpm hands the actual publish to this npm.
+      - run: npm install -g npm@^11.5.1
+
+      - run: npm --version
 
       - run: pnpm install --frozen-lockfile
 
@@ -39,6 +45,11 @@ jobs:
           publish: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Publishing uses npm trusted publishing: npm trades this run's GitHub
+          # identity for a short-lived token, so no long-lived npm token is needed
+          # once every @pix-ui package has a trusted publisher (docs/PUBLISHING.md).
+          # NPM_TOKEN stays as a fallback until the first trusted publish succeeds;
+          # then remove these two lines and delete the repo secret.
           # changesets/action reads NPM_TOKEN; setup-node's .npmrc reads NODE_AUTH_TOKEN.
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
