@@ -17,7 +17,7 @@ export function LineChart({ data = [], series = [], area = false, height = 220, 
   if (loading) return <Skeleton.Chart bars={12} height={height} style={style} />;
   const list = series.length ? series : [{ label: "Value" }];
   const all = data.flatMap((d) => d.values || []).filter((v) => v != null);
-  const ticks = niceTicks(min != null ? min : Math.min(0, ...all), max != null ? max : Math.max(0, ...all, reference ? reference.value : 0));
+  const ticks = niceTicks(min != null ? min : Math.min(0, ...all), max != null ? max : Math.max(0, ...all, reference ? reference.value * 1.08 : 0));
   const lo = ticks[0], hi = ticks[ticks.length - 1];
   const names = ticks.map((t) => formatValue(t));
   const padL = Math.max(...names.map((t) => String(t).length)) * 6.6 + 12, padR = 14, padT = 10, padB = 24;

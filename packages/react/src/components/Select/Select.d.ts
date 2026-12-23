@@ -30,6 +30,8 @@ export interface SelectProps {
   searchable?: boolean;
   /** Uppercase field label, wired to the control. */
   label?: string;
+  /** Accessible name when there is no visible `label`, such as "Team" in a toolbar. */
+  "aria-label"?: string;
   hint?: React.ReactNode;
   /** Replaces the hint and turns the border red. */
   error?: React.ReactNode;

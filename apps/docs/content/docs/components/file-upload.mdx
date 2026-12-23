@@ -1,0 +1,34 @@
+---
+title: File upload
+description: Drop files or choose them, then follow each one from upload, through reading, to ready.
+---
+
+File upload adds documents an agent will use. After a file arrives it still has to be split and
+indexed, so between uploading and ready there is `reading`, and a file that failed says why.
+
+<Preview title="SOURCES FOR AN AGENT" name="file-upload-overview" />
+
+## When to use
+
+- For adding sources, test cases or attachments outside a chat.
+- Inside a chat, `PromptInput` takes files itself.
+
+## One low row
+
+`compact` fits a form or a side panel. The component shows files and checks their type and size; your app
+does the uploading.
+
+<Preview title="ONE LOW ROW" name="file-upload-compact" />
+
+## Loading
+
+<Preview title="LOADING" name="file-upload-loading" />
+
+## Accessibility
+
+- The zone is the label of a real file input, so it works with a keyboard and any assistive technology.
+- Refused files are announced with the reason, and each file reads its state.
+
+## Props
+
+<PropsTable component="FileUpload" />

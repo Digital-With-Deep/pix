@@ -1,0 +1,27 @@
+---
+title: Drawer
+description: A panel that slides in from an edge, for looking into one item without leaving the list.
+---
+
+Drawer opens beside the page, so people can look into a run, a source or a record and come straight
+back. It is modal: focus stays inside until it closes.
+
+<Preview title="LOOK INTO A RUN" name="drawer-overview" />
+
+## When to use
+
+- For details about one item in a list, or a form that needs the page kept in mind.
+- For a short question that needs an answer, use a `Dialog`.
+
+## Sides and sizes
+
+<Preview title="FROM OTHER EDGES" name="drawer-sides" />
+
+## Accessibility
+
+- A modal dialog named by its title. Tab stays inside, Escape closes, and focus goes back to what opened it.
+- It fades instead of sliding when someone asks for reduced motion.
+
+## Props
+
+<PropsTable component="Drawer" />

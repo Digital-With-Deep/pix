@@ -30,7 +30,14 @@ export const COMPONENTS = [
   "EmptyState", "Skeleton", "Disclosure", "LicenseBanner", "GettingStarted", "NextSteps", "PlanCard", "Stepper", "Page", "Breadcrumb",
   // Basics pack
   "Card", "Checkbox", "Dialog", "Popover", "TextField", "Textarea", "Tooltip", "Toast",
+  // Core parts
+  "BadgeGroup", "ButtonGroup", "ContextMenu", "FeaturedIcon", "IconButton", "Illustration", "MarkdownEditor", "PaymentCard", "Progress", "QRCode", "Rating", "SocialButton", "TagsInput", "VerificationCodeInput", "VideoPlayer",
+  // Application UI
+  "ActivityFeed", "ActivityGauge", "Calendar", "Carousel", "ColorPicker", "DatePicker", "Divider", "Drawer", "FileUpload", "GradientPicker", "HeaderNav", "ImagePicker", "InlineCTA", "LineChart", "Pagination", "PieChart", "RadarChart", "SectionHeader", "Spinner",
   // Multi-export directories
+  { name: "CopyButton", file: "IconButton/IconButton.d.ts", iface: "CopyButtonProps" },
+  { name: "CloseButton", file: "IconButton/IconButton.d.ts", iface: "CloseButtonProps" },
+  { name: "Sparkline", file: "LineChart/LineChart.d.ts", iface: "SparklineProps" },
   { name: "Avatar", file: "Avatar/Avatar.d.ts", iface: "AvatarProps" },
   { name: "AvatarGroup", file: "Avatar/Avatar.d.ts", iface: "AvatarGroupProps" },
   { name: "CodeEditor", file: "CodeEditor/CodeEditor.d.ts", iface: "CodeEditorProps" },

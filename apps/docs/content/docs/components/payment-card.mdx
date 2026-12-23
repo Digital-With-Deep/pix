@@ -1,0 +1,33 @@
+---
+title: Payment card
+description: A payment card shown by its last four digits, with an optional spending limit.
+---
+
+Payment card shows which card pays, on a billing page or for an agent that may spend. It only ever
+shows four digits, and with `spent` and `limit` it carries its own meter.
+
+<Preview title="A CARD FOR ONE AGENT" name="payment-card-overview" />
+
+## When to use
+
+- On billing pages, and wherever an agent is allowed to spend, next to the limit it has.
+- Never as a form. Collect card details in your payment provider's own fields.
+
+## Looks and states
+
+`frozen` and `canceled` say so on the card. The meter turns amber from 90% of the limit.
+
+<Preview title="LOOKS AND STATES" name="payment-card-looks" />
+
+## Loading
+
+<Preview title="LOADING" name="payment-card-loading" />
+
+## Accessibility
+
+- The card is a group named by its label, its last four digits and its status.
+- The meter is a `progressbar` that reads the amounts in full.
+
+## Props
+
+<PropsTable component="PaymentCard" />

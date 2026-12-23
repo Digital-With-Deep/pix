@@ -16,7 +16,8 @@ export function VerificationCodeInput({ length = 6, value, defaultValue = "", on
   if (loading) return <FieldSkeleton label={!!label} height={h} style={{ width: length * (w + 8), maxWidth: "100%", ...style }} />;
   const clean = (s) => String(s || "").replace(type === "numeric" ? /\D/g : /[^a-z0-9]/gi, "").toUpperCase().slice(0, length);
   const code = clean(current);
-  const set = (raw) => { const next = clean(raw); if (next === code) return; setCurrent(next); if (next.length === length && onComplete) onComplete(next); };
+  // After a wrong code, typing starts a new one instead of being dropped by the full field.
+  const set = (raw) => { const all = String(raw || ""), next = clean(error && code.length === length && all.length > length && all.toUpperCase().startsWith(code) ? all.slice(length) : all); if (next === code) return; setCurrent(next); if (next.length === length && onComplete) onComplete(next); };
   const at = Math.min(code.length, length - 1);
   return (
     <div style={{ fontFamily: pixSans, ...style }}>

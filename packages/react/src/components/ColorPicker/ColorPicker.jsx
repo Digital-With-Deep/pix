@@ -57,7 +57,7 @@ export function ColorPicker({ value, defaultValue = "#3b82f6", onChange, swatche
         <div role="group" aria-label="Swatches" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
           {swatches.map((s) => { const v = typeof s === "string" ? s : s.value, h = toHex(v), on = h === hex; return (
             <button key={v} type="button" aria-label={typeof s === "string" ? h : s.label} title={typeof s === "string" ? h : s.label} aria-pressed={on} onClick={() => { setHsv(toHsv(h)); setText(null); setCurrent(h); }} className="pix-o-focus"
-              style={{ width: 26, height: 26, padding: 0, boxSizing: "border-box", borderRadius: 999, background: h, border: "1px solid rgba(0,0,0,0.15)", boxShadow: on ? "0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--fg1, #18181b)" : "none", cursor: "pointer" }} />); })}
+              style={{ width: 26, height: 26, padding: 0, boxSizing: "border-box", borderRadius: 999, background: h, border: "1px solid var(--border-strong, #d4d4d8)", boxShadow: on ? "0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--fg1, #18181b)" : "none", cursor: "pointer" }} />); })}
         </div>
       ) : null}
     </fieldset>

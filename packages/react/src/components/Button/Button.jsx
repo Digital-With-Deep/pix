@@ -1,5 +1,5 @@
 import * as React from "react";
-const btnBase = { font: "600 14px var(--font-sans, ui-sans-serif, system-ui, sans-serif)", borderRadius: 3, padding: "9px 16px", cursor: "pointer", transition: "all 160ms var(--ease, cubic-bezier(0.4,0,0.2,1))", display: "inline-flex", alignItems: "center", gap: 7, border: "1px solid transparent", lineHeight: 1, whiteSpace: "nowrap" };
+const btnBase = { font: "600 14px var(--font-sans, ui-sans-serif, system-ui, sans-serif)", borderRadius: 3, padding: "9px 16px", cursor: "pointer", transition: "all 160ms var(--ease, cubic-bezier(0.4,0,0.2,1))", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, border: "1px solid transparent", lineHeight: 1, whiteSpace: "nowrap" };
 const btnVariants = {
   primary: { background: "var(--zinc-900, #18181b)", color: "var(--fg-inverse, #fff)", borderColor: "var(--zinc-900, #18181b)" },
   filled: { background: "var(--emerald-500, #10b981)", color: "#fff", borderColor: "var(--emerald-500, #10b981)" },

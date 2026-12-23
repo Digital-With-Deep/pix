@@ -1,0 +1,44 @@
+---
+title: Icon button
+description: Square buttons with only an icon, plus ready-made copy and close buttons.
+---
+
+Icon button is for actions people already know by their icon. Its `label` is required: it is the
+accessible name and the tooltip. `CopyButton` and `CloseButton` cover the two most common ones.
+
+<Preview title="VARIANTS" name="icon-button-overview" />
+
+## When to use
+
+- For tool rows, table rows and corners where words don't fit.
+- When an action is rare or hard to guess, use a `Button` with words.
+
+## Copy
+
+`CopyButton` writes `text` to the clipboard, shows a check for two seconds and says so to screen
+readers. When the browser blocks the clipboard it says that instead.
+
+<Preview title="COPY A PROMPT OR AN ID" name="icon-button-copy" />
+
+## Loading
+
+<Preview title="LOADING" name="icon-button-loading" />
+
+## Accessibility
+
+- `label` names the button. The icon is hidden from assistive technology.
+- `pressed` sets `aria-pressed`, and `busy` sets `aria-busy`.
+
+## Props
+
+### IconButton
+
+<PropsTable component="IconButton" />
+
+### CopyButton
+
+<PropsTable component="CopyButton" />
+
+### CloseButton
+
+<PropsTable component="CloseButton" />

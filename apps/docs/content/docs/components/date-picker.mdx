@@ -1,0 +1,34 @@
+---
+title: Date picker
+description: Pick one day, or a range with ready-made choices such as Last 30 days.
+---
+
+Date picker opens a month in a panel. In range mode it leads with ready-made choices, because most
+people looking at runs or spend want the last week or month.
+
+<Preview title="THE PERIOD OF A REPORT" name="date-picker-overview" />
+
+## When to use
+
+- For choosing a period, or a date near today.
+- For a birth date or a date people know by heart, use a `DateField`: typing is faster.
+
+## On the page
+
+`inline` shows the month without a panel, for a form about one date. `min` and `max` dim days that can't
+be chosen, and `weekStart={1}` starts on Monday.
+
+<Preview title="ONE DAY, ON THE PAGE" name="date-picker-inline" />
+
+## Loading
+
+<Preview title="LOADING" name="date-picker-loading" />
+
+## Accessibility
+
+- The month is a grid. Arrow keys move by day and week, Page Up and Page Down by month, with Shift by year, and Home and End to the ends of the week.
+- Each day reads its full date. Escape closes and gives focus back.
+
+## Props
+
+<PropsTable component="DatePicker" />

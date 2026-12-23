@@ -1,0 +1,33 @@
+---
+title: Verification pages
+description: Verify an email address, and turn on two-step sign-in with a QR code.
+full: true
+---
+
+People who approve what agents do need accounts that are hard to take over. These two flows set that up.
+
+## Verify an email address
+
+Three screens: check your email, enter the code, done, with a timer on sending it again.
+
+<Preview title="VERIFY AN EMAIL ADDRESS" name="preset-verify-email" />
+
+```sh
+npx shadcn@latest add https://pixui.digitalwithdeep.com/r/preset-verify-email.json
+```
+
+## Turn on two-step sign-in
+
+Scan a QR code, confirm with a code, and save the recovery codes.
+
+<Preview title="TURN ON TWO-STEP SIGN-IN" name="preset-two-factor" />
+
+```sh
+npx shadcn@latest add https://pixui.digitalwithdeep.com/r/preset-two-factor.json
+```
+
+## Good to know
+
+- The code checks itself on the last digit, and a wrong one says so in words.
+- Sending again waits 30 seconds and counts down.
+- Recovery codes are shown once, in monospace, with one button that copies them all.

@@ -1,0 +1,26 @@
+---
+title: Header navigation
+description: An app header with the main places across the top, for apps with few areas.
+---
+
+Header navigation suits an app with up to seven places. On a narrow screen the links move into a drawer
+behind a menu button. For more places, or places with children, use `Sidebar` or `SecondaryNav`.
+
+<Preview title="WITH A SECOND ROW" name="header-nav-overview" />
+
+## When to use
+
+- For apps with a few equal areas, and for pages outside the app such as docs.
+
+## Loading
+
+<Preview title="LOADING" name="header-nav-loading" />
+
+## Accessibility
+
+- A `nav` landmark with `aria-current` on the current place. The second row is a landmark of its own.
+- In the drawer, focus stays inside and Escape closes it.
+
+## Props
+
+<PropsTable component="HeaderNav" />

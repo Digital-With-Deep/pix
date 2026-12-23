@@ -1,0 +1,40 @@
+---
+title: Button group
+description: Related buttons joined into one control, or a toggle where one choice stays pressed.
+---
+
+Button group joins two to five related buttons. Give it `value` or `defaultValue` and it becomes a
+toggle: one choice stays pressed, or several with `multiple`.
+
+<Preview title="CHOOSE A VIEW" name="button-group-overview" />
+
+## When to use
+
+- For two to five choices that change what is on screen now. For more, use `Select`.
+- For moving between sections of a page, use `Tabs`, which also tell assistive technology about the panel.
+
+## Actions
+
+Without a value each button only fires its `onSelect`, and nothing stays pressed.
+
+<Preview title="ACTIONS ON A RUN" name="button-group-actions" />
+
+## Several at once
+
+`multiple` lets more than one button stay pressed, for filters. `iconOnly` hides the words and keeps
+them as the name and tooltip.
+
+<Preview title="SEVERAL AT ONCE, ICONS ONLY" name="button-group-multiple" />
+
+## Loading
+
+<Preview title="LOADING" name="button-group-loading" />
+
+## Accessibility
+
+- The group has `role="group"` and its `label`. In a toggle, each button has `aria-pressed`.
+- Each button is its own tab stop and works with Enter and Space.
+
+## Props
+
+<PropsTable component="ButtonGroup" />

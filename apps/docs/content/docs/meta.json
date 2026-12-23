@@ -1,1 +1,25 @@
-{"title": "Docs", "pages": ["index", "installation", "use-with-claude", "guides", "dark-mode", "themes", "principles", "ai-tools", "presets", "components", "icons", "a2ui", "css-classes", "changelog"]}
+{
+  "title": "Docs",
+  "pages": [
+    "index",
+    "installation",
+    "use-with-claude",
+    "guides",
+    "dark-mode",
+    "themes",
+    "principles",
+    "ai-tools",
+    "presets",
+    "icons",
+    "a2ui",
+    "css-classes",
+    "changelog",
+    "core-components",
+    "ai-components",
+    "application-ui",
+    "application-ui-examples",
+    "shared-page-examples",
+    "components",
+    "examples"
+  ]
+}

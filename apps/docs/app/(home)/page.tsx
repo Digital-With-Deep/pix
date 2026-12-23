@@ -92,7 +92,7 @@ export default function HomePage() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3" style={{ marginTop: 28 }}>
           <Button variant="primary" size="lg" onClick={() => router.push('/docs')}>Get started</Button>
-          <Button variant="outline" size="lg" onClick={() => router.push('/docs/components/button')}>Browse components</Button>
+          <Button variant="outline" size="lg" onClick={() => router.push('/docs/core-components/')}>Browse components</Button>
         </div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 20, padding: '8px 14px', borderRadius: 8, border: `1px solid ${line}`, background: 'var(--surface-alt, #fafaf9)', font: `13px ${mono}`, color: ink }}>
           <span style={{ color: faint }}>$</span> npm i @pix-ui/react

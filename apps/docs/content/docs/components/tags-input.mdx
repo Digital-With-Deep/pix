@@ -1,0 +1,33 @@
+---
+title: Tags input
+description: A field that holds a list of short values, such as allowed tools, labels or email addresses.
+---
+
+Type a value and press Enter or a comma to add it, or paste a whole list. Each value can be checked
+as it goes in, and `suggestions` offers likely ones with one press.
+
+<Preview title="TOOLS AN AGENT MAY USE" name="tags-input-overview" />
+
+## When to use
+
+- For a list people type themselves. To choose from a fixed list, use `MultiSelect`.
+
+## Checking values
+
+`validate` returns a message to refuse a value, which shows under the field. Duplicates and lists over
+`max` are refused for you.
+
+<Preview title="INVITE BY EMAIL" name="tags-input-invite" />
+
+## Loading
+
+<Preview title="LOADING" name="tags-input-loading" />
+
+## Accessibility
+
+- One labelled text field. Adding and removing is announced, and each value has a named remove button.
+- Backspace in an empty field takes the last value back.
+
+## Props
+
+<PropsTable component="TagsInput" />

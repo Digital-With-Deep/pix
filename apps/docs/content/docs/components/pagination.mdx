@@ -1,0 +1,33 @@
+---
+title: Pagination
+description: Moves through a long list in pages, with page numbers, the current range and page size.
+---
+
+Pagination sits under a table or a list. It says which items are showing, such as 21 to 40 of 312, and
+keeps the first and last page in reach.
+
+<Preview title="UNDER A LIST OF RUNS" name="pagination-overview" />
+
+## When to use
+
+- For lists people come back to a place in, such as an audit log.
+- For a feed people skim, a Show more button keeps their place better.
+
+## Previous and next
+
+`simple` leaves out the numbers, for a narrow panel or a list with few pages.
+
+<Preview title="PREVIOUS AND NEXT" name="pagination-simple" />
+
+## Loading
+
+<Preview title="LOADING" name="pagination-loading" />
+
+## Accessibility
+
+- A `nav` landmark named by `label`, with `aria-current` on the current page.
+- The range is announced as it changes.
+
+## Props
+
+<PropsTable component="Pagination" />

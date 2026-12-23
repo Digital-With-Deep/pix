@@ -1,0 +1,35 @@
+---
+title: Social button
+description: Sign in, sign up or connect through another service, with that service's own mark.
+---
+
+Social button gives every provider the same shape and wording. PIX ships no brand logos: pass the
+provider's own mark as `icon`, from its brand page and under its rules. Without one, the provider's
+initial stands in.
+
+<Preview title="SIGN IN WITH A PROVIDER" name="social-button-overview" />
+
+## When to use
+
+- On sign-in and sign-up pages, and where people connect the tools an agent works with.
+- Two or three providers at most in full width. For more, use `iconOnly` in a row.
+
+## Other wording
+
+`action` picks between continue, sign in, sign up and connect, so the same button also links an app an
+agent may use.
+
+<Preview title="CONNECT A TOOL" name="social-button-connect" />
+
+## Loading
+
+<Preview title="LOADING" name="social-button-loading" />
+
+## Accessibility
+
+- The words are the name. With `iconOnly` they become the label and the tooltip.
+- `busy` disables the button while the provider's window is open.
+
+## Props
+
+<PropsTable component="SocialButton" />

@@ -1,0 +1,13 @@
+{
+  "title": "Page examples",
+  "pages": [
+    "dashboards",
+    "settings-pages",
+    "detail-pages",
+    "log-in-pages",
+    "sign-up-pages",
+    "verification-pages",
+    "forgot-password-pages",
+    "not-found-pages"
+  ]
+}

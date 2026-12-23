@@ -66,12 +66,18 @@ export const GROUPS = [
   },
 ];
 
+/** Documentation pages that come after the groups, in folders of their own. */
+export const AFTER = [
+  { title: "Foundations", slugs: ["principles", "themes", "dark-mode", "icons", "css-classes"] },
+  { title: "Tools and updates", slugs: ["presets", "ai-tools", "a2ui", "changelog"] },
+];
+
 export const groupOf = (slug, base = "components") => GROUPS.find((g) => g.base === base && g.slugs.includes(slug)) ?? null;
 
 /**
  * Turns the docs page tree (documentation pages plus the flat Components and
- * Examples folders) into the grouped sidebar: documentation first, then one
- * folder per group with its overview on top. A page no group lists stays in
+ * Examples folders) into the grouped sidebar: getting started first, then one
+ * folder per group with its overview on top, then the other documentation. A page no group lists stays in
  * its original folder, so it is never lost from the sidebar.
  * @template {{ children: any[] }} T
  * @param {T} tree
@@ -97,9 +103,9 @@ export function groupTree(tree) {
     type: "folder",
     $id: `group-${g.id}`,
     name: g.title,
-    defaultOpen: true,
     children: [...take(`/docs/${g.overview}`, "Overview"), ...g.slugs.flatMap((s) => take(`/docs/${g.base}/${s}`))],
   })).filter((f) => f.children.length);
+  const after = AFTER.map((a) => ({ type: "folder", $id: `after-${a.title}`, name: a.title, children: a.slugs.flatMap((s) => take(`/docs/${s}`)) })).filter((f) => f.children.length);
   const prune = (nodes) => nodes.flatMap((n) => {
     if (n.type === "page") return taken.has(n.url) ? [] : [n];
     if (n.type === "folder") {
@@ -112,6 +118,6 @@ export function groupTree(tree) {
   const bases = new Set(GROUPS.map((g) => g.base));
   // Leftovers of the flat folders go after the groups; everything else is documentation and stays on top.
   const isBase = (n) => n.type === "folder" && n.children.length > 0 && n.children.every((c) => c.type === "page" && bases.has(c.url.replace(/\/+$/, "").split("/").at(-2)));
-  return { ...tree, children: [...rest.filter((n) => !isBase(n)), ...folders, ...rest.filter(isBase)] };
+  return { ...tree, children: [...rest.filter((n) => !isBase(n)), ...folders, ...after, ...rest.filter(isBase)] };
 }
 

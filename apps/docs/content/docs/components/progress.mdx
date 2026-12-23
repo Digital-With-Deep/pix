@@ -1,0 +1,33 @@
+---
+title: Progress
+description: How far one task has got, as a bar or a ring, with a moving state for when the length is unknown.
+---
+
+Progress shows one task with a known end: files indexed, cases scored, rows read. Leave `value` out
+and it moves without a number.
+
+<Preview title="INDEXING A KNOWLEDGE BASE" name="progress-overview" />
+
+## When to use
+
+- When you know how much there is. When you don't and it will be short, use a `Spinner`.
+- For usage against a plan limit, use `UsageMeter`. For the steps an agent takes, use `ExecutionSteps`.
+
+## Rings
+
+A ring takes less width and suits a card or a table cell. Rings of 56px and up show the number inside.
+
+<Preview title="RINGS" name="progress-ring" />
+
+## Loading
+
+<Preview title="LOADING" name="progress-loading" />
+
+## Accessibility
+
+- A `progressbar` with its value in words. Without a value it reads as in progress.
+- Movement slows down when someone asks for reduced motion.
+
+## Props
+
+<PropsTable component="Progress" />
