@@ -9,7 +9,7 @@
 export const SITE = "https://pixui.digitalwithdeep.com";
 
 export const PRESETS = [
-  { slug: "sign-in-split", title: "Log in, split", group: "Log in", page: "log-in-pages", blurb: "The form on one side and your product at work on the other. The picture is a real conversation, not a screenshot.", words: /sign.?in|log.?in|auth|account|login/i },
+  { slug: "sign-in-split", title: "Log in, split", group: "Log in", page: "log-in-pages", blurb: "The form on one side and your product at work on the other. The panel is a live conversation, not a screenshot.", words: /sign.?in|log.?in|auth|account|login/i },
   { slug: "sign-in", title: "Log in, card", group: "Log in", page: "log-in-pages", blurb: "Email and password, single sign-on, keep me signed in and a link to sign up.", words: /sign.?in|log.?in|auth|account|login/i },
   { slug: "sign-in-code", title: "Log in without a password", group: "Log in", page: "log-in-pages", blurb: "A provider or a passkey first, then a six-digit code by email.", words: /passwordless|passkey|magic|code|sso/i },
   { slug: "sign-up-split", title: "Sign up, split", group: "Sign up", page: "sign-up-pages", blurb: "A short form with live password rules, beside three things the product does in the first week.", words: /sign.?up|register|account|auth|trial/i },
