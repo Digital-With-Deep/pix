@@ -1,3 +1,4 @@
+import { groupTree } from '@/scripts/component-groups.mjs';
 import { llms, loader } from 'fumadocs-core/source';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
@@ -28,3 +29,6 @@ export const docsLlms = llms(source, {
 
 ${await page.data.getText('processed')}`,
 });
+
+/** The sidebar: documentation pages, then the component and page-example groups. */
+export const docsTree = groupTree(source.getPageTree());

@@ -1,4 +1,4 @@
-import { source } from '@/lib/source';
+import { docsTree, source } from '@/lib/source';
 import {
   DocsBody,
   DocsDescription,
@@ -50,7 +50,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
-  const neighbours = findNeighbour(source.getPageTree(), page.url);
+  const neighbours = findNeighbour(docsTree, page.url);
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
