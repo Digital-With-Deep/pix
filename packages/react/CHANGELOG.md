@@ -1,5 +1,26 @@
 # @pix-ui/react
 
+## 0.8.0
+
+### Minor Changes
+
+- 2c35748: 34 new components for the screens around an agent.
+
+  - **Charts:** LineChart and Sparkline, PieChart, RadarChart, ActivityGauge, each with a table for screen readers and six chart colors (`--chart-1` to `--chart-6`) that work in light, dark and for color-blind people.
+  - **Dates and files:** Calendar, DatePicker with ranges, FileUpload, ImagePicker, ColorPicker, GradientPicker.
+  - **Navigation and structure:** HeaderNav, Drawer, Pagination, SectionHeader, Divider, Carousel, ContextMenu, InlineCTA.
+  - **Activity and state:** ActivityFeed for people and agents together, Progress, Spinner, BadgeGroup, Illustration, FeaturedIcon.
+  - **Forms and sign-in:** MarkdownEditor with prompt variables, TagsInput, VerificationCodeInput, Rating, SocialButton, QRCode (encoded on the device), PaymentCard, ButtonGroup, IconButton with CopyButton and CloseButton, VideoPlayer.
+
+  RadioGroup takes `variant="cards"` with icons and columns. Button types `type`, so `type="submit"` works in TypeScript, and centers its label when it is stretched. AuditLog no longer warns on hydration. Select takes `aria-label`, and DataTable names its filters.
+
+### Patch Changes
+
+- 0cf8817: DatePicker fills the chosen days, and VideoPlayer the current chapter, when they first render in the browser. Days and presets show a hover color.
+- Updated dependencies [2c35748]
+  - @pix-ui/tokens@0.5.0
+  - @pix-ui/css@0.7.0
+
 ## 0.7.0
 
 ### Minor Changes
