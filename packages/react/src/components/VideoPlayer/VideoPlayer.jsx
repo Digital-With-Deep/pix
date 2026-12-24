@@ -8,7 +8,7 @@ const CSS = `.pix-vp input[type=range]{-webkit-appearance:none;appearance:none;h
 .pix-vp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:var(--pix-vp-ink,#fff)}
 .pix-vp input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--pix-vp-ink,#fff)}
 .pix-vp-bar :focus-visible,.pix-vp-big:focus-visible{outline:2px solid var(--pix-vp-ink,#fff);outline-offset:2px}
-.pix-vp-ch:hover{background:var(--bg-subtle,#fafafa)}`;
+.pix-vp-ch:not([aria-current]):hover{background:var(--bg-subtle,#fafafa)!important}`;
 const time = (s) => { const n = Math.max(0, Math.floor(s || 0)), h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), r = String(n % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${r}` : `${m}:${r}`; };
 const I = ({ d, fill }) => <svg viewBox="0 0 24 24" width="18" height="18" fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth={fill ? 0 : 2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={d} /></svg>;
 const RATES = [1, 1.5, 2, 0.5];
@@ -67,7 +67,7 @@ export function VideoPlayer({ src, sources, poster, title, captions = [], chapte
           {chapters.map((c, i) => (
             <li key={c.at}>
               <button type="button" onClick={() => seek(c.at, true)} aria-current={i === now && started ? "true" : undefined} className="pix-vp-ch pix-o-focus"
-                style={{ display: "flex", alignItems: "baseline", gap: 12, width: "100%", padding: "7px 10px", border: 0, borderRadius: 4, textAlign: "left", background: i === now && started ? "var(--bg-muted, #f4f4f5)" : undefined, backgroundColor: i === now && started ? undefined : "transparent", color: "var(--fg1, #18181b)", cursor: "pointer" }}>
+                style={{ display: "flex", alignItems: "baseline", gap: 12, width: "100%", padding: "7px 10px", border: 0, borderRadius: 4, textAlign: "left", background: i === now && started ? "var(--bg-muted, #f4f4f5)" : "transparent", color: "var(--fg1, #18181b)", cursor: "pointer" }}>
                 <span style={{ font: `500 12px/1.5 ${pixMono}`, color: "var(--fg2, #52525b)" }}>{time(c.at)}</span>
                 <span style={{ minWidth: 0 }}><span style={{ font: `500 13px/1.5 ${pixSans}` }}>{c.label}</span>{c.description ? <span style={{ display: "block", font: `400 12px/1.5 ${pixSans}`, color: "var(--fg2, #52525b)" }}>{c.description}</span> : null}</span>
               </button>

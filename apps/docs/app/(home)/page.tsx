@@ -9,6 +9,7 @@ import {
 } from '@pix-ui/react';
 import { WhatsNew } from '@/components/WhatsNew';
 import { HeroStarter } from '@/components/HeroStarter';
+import { ThemedShell } from '@/components/ThemedShell';
 import { HomeGroups } from '@/components/HomeGroups';
 import { PRESETS } from '@/scripts/presets-content.mjs';
 
@@ -82,7 +83,8 @@ function TabsCard() {
 export default function HomePage() {
   const router = useRouter();
   return (
-    <main style={{ color: ink }}>
+    <ThemedShell>
+    <main style={{ color: ink, background: 'var(--bg, #fff)', fontFamily: 'var(--font-sans, ui-sans-serif, system-ui)' }}>
       {/* Hero — monochrome */}
       <section className="mx-auto w-full max-w-5xl px-6" style={{ paddingTop: 72, paddingBottom: 48, textAlign: 'center' }}>
         <Link href="#whats-new" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
@@ -260,5 +262,6 @@ export default function HomePage() {
         </div>
       </section>
     </main>
+    </ThemedShell>
   );
 }

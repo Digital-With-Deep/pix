@@ -5,7 +5,7 @@ import { Button } from "../Button/Button.jsx";
 import { ensureBasicsStyle, ensureStyle, pixSans, usePixId, useControllable, refocus } from "../../internal/basics.jsx";
 import { addDays, addMonths, dayNames, fmt, localToday, monthGrid, monthStart, parts, weekStartOf } from "../../internal/month.js";
 
-const CSS = `.pix-dp-day:not(:disabled):not([data-on]):hover{background:var(--bg-muted,#f4f4f5)}.pix-dp-preset:hover{background:var(--bg-muted,#f4f4f5)}`;
+const CSS = `.pix-dp-day:not(:disabled):not([data-on]):hover{background:var(--bg-muted,#f4f4f5)!important}.pix-dp-preset:hover{background:var(--bg-muted,#f4f4f5)!important}`;
 
 /** Ready-made ranges ending today. */
 export const DATE_RANGE_PRESETS = [
@@ -69,7 +69,7 @@ export function DatePicker({ mode = "single", value, defaultValue, onChange, lab
         <div role="group" aria-label="Quick choices" style={{ flex: "1 0 132px", display: "flex", flexDirection: "column", gap: 1, padding: 8, borderRight: "1px solid var(--border, #e4e4e7)" }}>
           {list.map((p) => { const on = same(p); return (
             <button key={p.label} type="button" aria-pressed={!!on} disabled={!today} onClick={() => { const r = p.range(today); setCurrent(range ? r : r[1]); setCursor(r[1]); close(); }} className="pix-dp-preset pix-o-focus"
-              style={{ padding: "7px 9px", border: 0, borderRadius: 4, background: on ? "var(--bg-muted, #f4f4f5)" : undefined, backgroundColor: on ? undefined : "transparent", textAlign: "left", color: "var(--fg1, #18181b)", font: `${on ? 600 : 400} 13px/1.3 ${pixSans}`, cursor: "pointer" }}>{p.label}</button>); })}
+              style={{ padding: "7px 9px", border: 0, borderRadius: 4, background: on ? "var(--bg-muted, #f4f4f5)" : "transparent", textAlign: "left", color: "var(--fg1, #18181b)", font: `${on ? 600 : 400} 13px/1.3 ${pixSans}`, cursor: "pointer" }}>{p.label}</button>); })}
         </div>
       ) : null}
       <div style={{ padding: 12 }}>
@@ -86,7 +86,7 @@ export function DatePicker({ mode = "single", value, defaultValue, onChange, lab
               return (
                 <td key={d} role="gridcell" aria-selected={!!(end || mid)} style={{ padding: "1px 0", background: mid ? "var(--bg-muted, #f4f4f5)" : range && end && a !== b ? `linear-gradient(to ${d === a ? "right" : "left"}, transparent 50%, var(--bg-muted, #f4f4f5) 50%)` : undefined }}>
                   <button type="button" data-day={d} data-on={end || undefined} tabIndex={d === at ? 0 : -1} disabled={!!off(d)} onClick={() => choose(d)} onPointerEnter={() => draft && setHover(d)} aria-label={fmt(d, locale, { weekday: "long", month: "long", day: "numeric", year: "numeric" })} aria-current={d === today ? "date" : undefined} className="pix-dp-day pix-o-focus"
-                    style={{ position: "relative", width: 36, height: 34, padding: 0, border: 0, borderRadius: 6, background: end ? "var(--zinc-900, #18181b)" : undefined, backgroundColor: end ? undefined : "transparent", color: end ? "var(--fg-inverse, #fff)" : off(d) || out ? "var(--fg3, #71717a)" : "var(--fg1, #18181b)", opacity: off(d) ? 0.4 : 1, font: `${end || d === today ? 600 : 400} 13px/1 ${pixSans}`, cursor: off(d) ? "not-allowed" : "pointer" }}>
+                    style={{ position: "relative", width: 36, height: 34, padding: 0, border: 0, borderRadius: 6, background: end ? "var(--zinc-900, #18181b)" : "transparent", color: end ? "var(--fg-inverse, #fff)" : off(d) || out ? "var(--fg3, #71717a)" : "var(--fg1, #18181b)", opacity: off(d) ? 0.4 : 1, font: `${end || d === today ? 600 : 400} 13px/1 ${pixSans}`, cursor: off(d) ? "not-allowed" : "pointer" }}>
                     {parts(d).d}{d === today ? <span aria-hidden="true" style={{ position: "absolute", left: "50%", bottom: 4, width: 4, height: 4, marginLeft: -2, borderRadius: 999, background: "currentColor" }} /> : null}
                   </button>
                 </td>

@@ -1,7 +1,9 @@
 'use client';
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Button, ButtonGroup } from '@pix-ui/react';
+import { ThemeChips } from './ThemeChips';
 
 const line = 'var(--border, #e4e4e7)';
 const muted = 'var(--fg2, #52525b)';
@@ -91,7 +93,13 @@ export function HeroStarter({ src = SRC, navCrop = NAV_CROP }: { src?: string; n
           </div>
         </div>
       </div>
-      <p style={{ margin: '12px 0 0', textAlign: 'center', fontSize: 14, color: muted }}>
+      <div style={{ display: 'grid', justifyItems: 'center', justifyContent: 'center', gap: 12, marginTop: 22 }}>
+        <p style={{ margin: 0, textAlign: 'center', fontSize: 14, color: muted }}>
+          Try a theme. This page and the Starter follow. Or <Link href="/themes/" style={{ color: 'var(--fg1, #18181b)', fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 3 }}>build your own</Link>.
+        </p>
+        <ThemeChips />
+      </div>
+      <p style={{ margin: '18px 0 0', textAlign: 'center', fontSize: 14, color: muted }}>
         The Starter template: every area, project and account page is real and has its own address.
       </p>
       <style>{`

@@ -2,7 +2,6 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import '@pix-ui/css/themes.css';
 import {
   ActivityFeed, Badge, Breadcrumb, Button, DatePicker, Divider, FileUpload, LineChart, ModelSelector, PieChart,
   SecondaryNav, SocialButton, Switch, Tabs, Tree, VerificationCodeInput,
@@ -13,6 +12,9 @@ import {
   GuardrailIcon, HashIcon, HouseIcon, InboxIcon, LockIcon, RefreshCwIcon, SearchIcon, SendIcon,
   SettingsIcon, SparklesIcon, ThinkingIcon, TraceIcon, ZapIcon, type IconTrigger, type PixIcon,
 } from '@pix-ui/icons';
+import { palette } from '@/lib/tailwind-palette';
+import { DEFAULT_THEME } from '@/lib/theme-compute';
+import { saveTheme, useThemeChoice } from '@/lib/use-pix-theme';
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
@@ -207,22 +209,23 @@ function IconsDemo() {
   );
 }
 
-// Colour themes: the real @pix-ui/css theme stylesheet, scoped to one element.
+// Colour themes: a swatch themes the whole page, the Starter above included.
 const ACCENT_SWATCHES = ['emerald', 'blue', 'violet', 'rose', 'orange', 'teal', 'indigo', 'amber'];
 
 function ThemesDemo() {
-  const [accent, setAccent] = React.useState('violet');
+  const theme = useThemeChoice() ?? DEFAULT_THEME;
+  const accent = theme.accent;
   const [tab, setTab] = React.useState('runs');
   const [on, setOn] = React.useState(true);
   return (
     <div>
       <div role="group" aria-label="Accent colour" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {ACCENT_SWATCHES.map((n) => (
-          <button key={n} type="button" title={n} aria-label={n} aria-pressed={accent === n} onClick={() => setAccent(n)} data-accent={n}
-            style={{ width: 24, height: 24, borderRadius: 999, padding: 0, cursor: 'pointer', background: 'var(--emerald-500, #10b981)', border: accent === n ? `2px solid ${ink}` : '2px solid transparent', boxShadow: accent === n ? '0 0 0 2px var(--bg, #fff)' : 'inset 0 0 0 1px rgb(0 0 0 / 0.12)' }} />
+          <button key={n} type="button" title={n} aria-label={n} aria-pressed={accent === n} onClick={() => saveTheme({ ...theme, accent: n })}
+            style={{ width: 24, height: 24, borderRadius: 999, padding: 0, cursor: 'pointer', background: palette[n][500], border: accent === n ? `2px solid ${ink}` : '2px solid transparent', boxShadow: accent === n ? '0 0 0 2px var(--bg, #fff)' : 'inset 0 0 0 1px rgb(0 0 0 / 0.12)' }} />
         ))}
       </div>
-      <div data-accent={accent} data-neutral="zinc" style={{ display: 'grid', gap: 12, padding: 14, borderRadius: 10, border: `1px solid ${line}`, background: 'var(--bg, #fff)', color: ink }}>
+      <div style={{ display: 'grid', gap: 12, padding: 14, borderRadius: 10, border: `1px solid ${line}`, background: 'var(--bg, #fff)', color: ink }}>
         <Tabs tabs={[{ value: 'runs', label: 'Runs', count: 12 }, { value: 'findings', label: 'Findings', count: 3 }]} value={tab} onChange={setTab} />
         <Switch checked={on} onChange={setOn} label="Auto-retry on rate limit" />
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
@@ -348,7 +351,7 @@ export function WhatsNew() {
           <IconsDemo />
         </Tile>
         <Tile eyebrow="Themes" title="26 color themes, zinc by default."
-          body="The full Tailwind palette as accent and neutral themes. Set one attribute and every component follows, in light and dark."
+          body="The full Tailwind palette as accent and neutral themes. Pick one and this whole page follows, in light and dark."
           href="/themes" cta="Design your theme">
           <ThemesDemo />
         </Tile>

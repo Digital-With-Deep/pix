@@ -1,6 +1,7 @@
 'use client';
 import { ThemedShell } from '@/components/ThemedShell';
 import * as React from 'react';
+import '@pix-ui/css/themes.css';
 import {
   AutonomySetting,
   Avatar,
@@ -97,7 +98,8 @@ import {
 // Breadcrumb follows wherever you are, and the place is kept in the URL hash
 // (#/agents/running, #/agents/p/finance/month-end-close) so links, refresh and
 // the Back button work. Under 768px the sidebar becomes a drawer behind a menu
-// button. Settings > Appearance switches light, dark or the system theme.
+// button. Settings > Appearance switches light, dark or the system theme, and
+// the accent and gray colours.
 //
 // Around the app are the pages every product needs: sign in (#/sign-in), a code
 // by email, two-step sign-in, sign up, verify, set up a workspace, accept an
@@ -683,6 +685,8 @@ type PageProps = {
   decide: (id: string, verdict: 'approved' | 'rejected') => void;
   theme: Theme;
   setTheme: (t: Theme) => void;
+  look: Look;
+  setLook: (look: Look) => void;
   route: AppRoute;
   workspace: Workspace;
   me: Me;
@@ -1001,8 +1005,34 @@ function TasksView({ headingRef, route, tasks, setTasks }: PageProps) {
 
 type Theme = 'system' | 'light' | 'dark';
 
+// Colour themes from @pix-ui/css/themes.css, set with data-accent and
+// data-neutral. The full list is at pixui.digitalwithdeep.com/docs/themes.
+// Every accent keeps readable contrast on every neutral, in light and dark.
+type Look = { accent?: string; neutral?: string };
+const ACCENTS: [string, string][] = [
+  ['emerald', '#00bc7d'], ['teal', '#00bba7'], ['sky', '#00a6f4'], ['blue', '#2b7fff'], ['indigo', '#615fff'], ['violet', '#8e51ff'],
+  ['fuchsia', '#e12afb'], ['pink', '#f6339a'], ['rose', '#ff2056'], ['orange', '#ff6900'], ['amber', '#fe9a00'], ['green', '#00c950'],
+];
+const NEUTRALS: [string, string][] = [
+  ['zinc', '#9f9fa9'], ['slate', '#90a1b9'], ['gray', '#99a1af'], ['stone', '#a6a09b'], ['taupe', '#aba09c'], ['mauve', '#a89ea9'], ['mist', '#9ca8ab'], ['olive', '#abab9c'],
+];
+
+function Swatches({ label, options, value, onPick }: { label: string; options: [string, string][]; value?: string; onPick: (name?: string) => void }) {
+  return (
+    <div role="group" aria-label={label} style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+      {options.map(([name, color]) => {
+        const on = value === name;
+        return (
+          <button key={name} type="button" className="pxs-menu-btn" title={name} aria-label={name} aria-pressed={on} onClick={() => onPick(on ? undefined : name)}
+            style={{ width: 28, height: 28, padding: 0, borderRadius: 999, border: on ? `2px solid ${ink}` : '2px solid transparent', boxShadow: on ? `inset 0 0 0 2px ${surface}` : 'none', background: color, cursor: 'pointer' }} />
+        );
+      })}
+    </div>
+  );
+}
+
 function SettingsView(props: PageProps) {
-  const { headingRef, route, theme, setTheme, me, setMe } = props;
+  const { headingRef, route, theme, setTheme, look, setLook, me, setMe } = props;
   const view = route.view ?? 'profile';
   const { toast } = useToast();
   const [name, setName] = React.useState(me.name);
@@ -1022,11 +1052,24 @@ function SettingsView(props: PageProps) {
       <>
         <PageHeader headingRef={headingRef} title="Appearance" lead="Choose how the app looks on this device." />
         <Panel>
-          <RadioGroup label="Theme" value={theme} onChange={(v) => setTheme(v as Theme)} options={[
+          <div style={{ margin: '-20px 0' }}>
+          <Setting first title="Mode" text="Light, dark, or whatever your device uses.">
+          <RadioGroup aria-label="Mode" value={theme} onChange={(v) => setTheme(v as Theme)} options={[
             { value: 'system', label: 'Match the system', description: 'Follows your device setting.' },
             { value: 'light', label: 'Light' },
             { value: 'dark', label: 'Dark' },
           ]} />
+          </Setting>
+          <Setting title="Accent" text="Switches, checks, links and the parts that say something is on."><Swatches label="Accent" options={ACCENTS} value={look.accent} onPick={(accent) => setLook({ ...look, accent })} /></Setting>
+          <Setting title="Grays" text="Surfaces, borders and text, from cool to warm."><Swatches label="Grays" options={NEUTRALS} value={look.neutral} onPick={(neutral) => setLook({ ...look, neutral })} /></Setting>
+          <Setting title="Preview" text="What it looks like together.">
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
+              <Button variant="filled" size="sm">Approve</Button><Button variant="outline" size="sm">Reject</Button>
+              <Badge tone="accent" dot>Running</Badge><Checkbox label="Tell the owner" defaultChecked /><Avatar {...face('Ledger')} size="sm" />
+              {look.accent || look.neutral ? <Button variant="ghost" size="sm" onClick={() => setLook({})}>Back to the default</Button> : null}
+            </div>
+          </Setting>
+          </div>
         </Panel>
       </>
     );
@@ -1892,6 +1935,7 @@ function StarterApp() {
   const [tasks, setTasks] = React.useState(TASKS);
   const [decided, setDecided] = React.useState<Record<string, 'approved' | 'rejected'>>({});
   const [theme, setTheme] = React.useState<Theme>('system');
+  const [look, setLook] = React.useState<Look>({});
   const [workspaces, setWorkspaces] = React.useState(WORKSPACES);
   const [workspaceId, setWorkspaceId] = React.useState(WORKSPACES[0].id);
   const workspace = workspaces.find((w) => w.id === workspaceId) ?? workspaces[0];
@@ -1916,6 +1960,20 @@ function StarterApp() {
       window.removeEventListener('hashchange', sync);
     };
   }, []);
+
+  // Dialogs, menus and toasts are drawn in <body>, so the colours go on the page as well.
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const before = { accent: root.dataset.accent, neutral: root.dataset.neutral };
+    if (look.accent) root.dataset.accent = look.accent;
+    if (look.neutral) root.dataset.neutral = look.neutral;
+    return () => {
+      for (const key of ['accent', 'neutral'] as const) {
+        if (before[key]) root.dataset[key] = before[key];
+        else delete root.dataset[key];
+      }
+    };
+  }, [look]);
 
   const go = React.useCallback((r: Route) => {
     const hash = formatRoute(r);
@@ -2084,7 +2142,7 @@ function StarterApp() {
     })),
   ];
 
-  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, decided, decide, theme, setTheme, route, workspace, me, setMe, twoStep, setTwoStep, members, setMembers, inviting, setInviting, invite, ai, setAi, search: () => setSearching(true) };
+  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, decided, decide, theme, setTheme, look, setLook, route, workspace, me, setMe, twoStep, setTwoStep, members, setMembers, inviting, setInviting, invite, ai, setAi, search: () => setSearching(true) };
   let page: React.ReactNode;
   if (route.missing) page = <NotFoundPage {...props} />;
   else if (locked) page = <NoAccessPage key={locked.id} {...props} />;
@@ -2100,7 +2158,7 @@ function StarterApp() {
 
   if (accountPage) {
     return (
-      <div className="pxs" data-theme={theme === 'system' ? undefined : theme}
+      <div className="pxs" data-theme={theme === 'system' ? undefined : theme} data-accent={look.accent} data-neutral={look.neutral}
         style={{ display: 'flex', height: 'calc(100dvh - 3.5rem)', minHeight: 560, overflow: 'hidden', background: surface, color: ink, font: `14px ${sans}` }}>
         <AccountPages page={accountPage} go={go} headingRef={headingRef} me={me} setMe={setMe} twoStep={twoStep} enter={enter} createWorkspace={createWorkspace} cancel={signedIn ? () => go(HOME) : undefined} />
         <style>{CSS}</style>
@@ -2109,7 +2167,7 @@ function StarterApp() {
   }
 
   return (
-    <div className="pxs" data-theme={theme === 'system' ? undefined : theme} data-nav-open={navOpen || undefined}
+    <div className="pxs" data-theme={theme === 'system' ? undefined : theme} data-accent={look.accent} data-neutral={look.neutral} data-nav-open={navOpen || undefined}
       style={{ position: 'relative', display: 'flex', height: 'calc(100dvh - 3.5rem)', minHeight: 560, overflow: 'hidden', background: 'var(--bg, #ffffff)', color: ink, font: `14px ${sans}` }}>
       <div ref={navRef} className="pxs-nav" inert={drawerHidden || undefined} aria-hidden={drawerHidden || undefined}
         style={{ display: 'flex', flexShrink: 0, background: 'var(--bg, #ffffff)', borderRight: `1px solid ${line}` }}>
