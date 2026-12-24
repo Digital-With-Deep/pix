@@ -1,5 +1,12 @@
 # @pix-ui/react-native
 
+## 0.2.3
+
+### Patch Changes
+
+- Updated dependencies [2c35748]
+  - @pix-ui/tokens@0.5.0
+
 ## 0.2.2
 
 ### Patch Changes
