@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import '@pix-ui/css/themes.css';
 import {
-  Badge, Breadcrumb, Button, ExecutionSteps, ModelSelector, SecondaryNav, Switch, Tabs, Tree,
-  type ExecutionStep, type ModelOption, type NavRailItem, type SecondaryNavItem, type TreeItem,
+  ActivityFeed, Badge, Breadcrumb, Button, DatePicker, Divider, FileUpload, LineChart, ModelSelector, PieChart,
+  SecondaryNav, SocialButton, Switch, Tabs, Tree, VerificationCodeInput,
+  type DateRange, type ModelOption, type NavRailItem, type SecondaryNavItem, type TreeItem, type UploadFile,
 } from '@pix-ui/react';
 import {
   AgentIcon, ApprovalGateIcon, BellIcon, ChartColumnIcon, CircleCheckIcon, ClockIcon, FolderIcon,
@@ -19,36 +20,6 @@ const faint = 'var(--fg3, #78716c)';
 const line = 'var(--border, #e4e4e7)';
 const sans = 'var(--font-sans, ui-sans-serif, system-ui)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
-
-// ---------------------------------------------------------------------------
-// ExecutionSteps, looping a simulated agent run. With reduced motion it shows
-// the run part-way through and stays still.
-// ---------------------------------------------------------------------------
-
-const RUN: { label: string; detail?: string; ms: number }[] = [
-  { label: 'Pull open invoices from the ERP', detail: '214 found', ms: 1100 },
-  { label: 'Match each invoice to its purchase order', ms: 1500 },
-  { label: 'Flag price differences over 2%', detail: '9 invoices', ms: 1300 },
-  { label: 'Check the flagged invoices against supplier contracts', ms: 1700 },
-  { label: 'Draft credit requests for the 2 overcharges', ms: 1400 },
-  { label: 'Log each request in the audit trail', ms: 1000 },
-];
-
-function LiveExecution() {
-  const [at, setAt] = React.useState(0);
-  React.useEffect(() => {
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (still && at === 4) return;
-    const done = at >= RUN.length;
-    const t = setTimeout(() => setAt(still ? 4 : done ? 0 : at + 1), still ? 0 : done ? 3200 : RUN[at].ms);
-    return () => clearTimeout(t);
-  }, [at]);
-  const steps: ExecutionStep[] = RUN.map((s, i) => ({
-    id: String(i), label: s.label, detail: i < at ? s.detail : undefined,
-    status: i < at ? 'done' : i === at ? 'running' : 'pending',
-  }));
-  return <ExecutionSteps steps={steps} />;
-}
 
 // ---------------------------------------------------------------------------
 // Feature tiles
@@ -71,6 +42,70 @@ function Tile({ eyebrow, title, body, href, cta, wide, children }: {
       </div>
     </article>
   );
+}
+
+// Charts, with the same six colors in light and dark.
+const WEEKS = ['W45', 'W46', 'W47', 'W48', 'W49', 'W50', 'W51'];
+const SOLVED = [[71, 74, 78, 80, 84, 86, 88], [82, 81, 83, 79, 80, 82, 83]];
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+function ChartsDemo() {
+  return (
+    <div className="grid gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <LineChart bare caption="Solved without a person" hint="Share of conversations" height={210} min={0} max={100} formatValue={(n) => `${n}%`}
+        series={[{ label: 'Support agent' }, { label: 'Billing agent' }]} data={WEEKS.map((label, i) => ({ label, values: SOLVED.map((x) => x[i]) }))} />
+      <PieChart bare caption="Spend by agent" center={usd(2390)} centerLabel="December" formatValue={usd}
+        data={[{ label: 'Support', value: 1180 }, { label: 'Research', value: 742 }, { label: 'Invoices', value: 468 }]} />
+    </div>
+  );
+}
+
+// The parts a sign-in page is made of.
+function SignInDemo() {
+  const [state, setState] = React.useState<'idle' | 'wrong' | 'in'>('idle');
+  return (
+    <div style={{ display: 'grid', gap: 16 }}>
+      <SocialButton provider="Google" action="sign-in" fullWidth onClick={() => setState('in')} />
+      <Divider label="or" />
+      <VerificationCodeInput label="Code from your email" size="sm" groupSize={3} hint={state === 'in' ? 'You’re in.' : 'Try 123456.'} error={state === 'wrong' ? 'That code isn’t right.' : undefined}
+        onChange={() => setState('idle')} onComplete={(code) => setState(code === '123456' ? 'in' : 'wrong')} />
+    </div>
+  );
+}
+
+// People and agents in one feed, with the decision in the row.
+function FeedDemo() {
+  const [verdict, setVerdict] = React.useState('');
+  return (
+    <ActivityFeed label="Activity on the November close" items={[
+      { actor: 'Invoice agent', agent: true, action: 'asked to write off', target: 'INV-2291', time: '4 min ago', tone: 'fault',
+        quote: 'The amount is $12.40. Policy allows write-offs under $25.',
+        actions: verdict ? <Badge tone={verdict === 'Approved' ? 'success' : 'neutral'} dot>{verdict}</Badge> : <><Button size="sm" onClick={() => setVerdict('Approved')}>Approve</Button><Button size="sm" variant="outline" onClick={() => setVerdict('Rejected')}>Reject</Button></> },
+      { actor: 'Dana Ortiz', action: 'added a file to', target: 'November close', time: '1 h ago' },
+      { actor: 'Invoice agent', agent: true, action: 'matched 214 invoices to orders', time: '2 h ago', tone: 'truth' },
+    ]} />
+  );
+}
+
+const SOURCES: UploadFile[] = [
+  { id: '1', name: 'refund-policy.pdf', size: 482000, status: 'ready', detail: '24 pages' },
+  { id: '2', name: 'vendor-contracts.pdf', size: 9120000, status: 'reading', progress: 62 },
+  { id: '3', name: 'scan-0093.pdf', size: 5400000, status: 'failed', statusText: 'No text found' },
+];
+
+function FilesDemo() {
+  const [files, setFiles] = React.useState(SOURCES);
+  return (
+    <FileUpload compact files={files} accept=".pdf,.docx,.md"
+      onAdd={(added) => setFiles((all) => [...all, ...added.map((f, i) => ({ id: `${f.name}-${all.length + i}`, name: f.name, size: f.size, status: 'ready' as const }))])}
+      onRemove={(f) => setFiles((all) => all.filter((x) => x.id !== f.id))}
+      onRetry={(f) => setFiles((all) => all.map((x) => (x.id === f.id ? { ...x, status: 'reading', statusText: undefined } : x)))} />
+  );
+}
+
+function DatesDemo() {
+  const [range, setRange] = React.useState<DateRange | null>(['2026-12-07', '2026-12-18']);
+  return <DatePicker inline presets={[]} mode="range" label="Period" today="2026-12-23" value={range} onChange={setRange} weekStart={1} />;
 }
 
 // Two-level navigation: NavRail areas beside a SecondaryNav panel with a Tree
@@ -250,8 +285,8 @@ function BreadcrumbDemo() {
 
 // Blocks that put the new pieces to work.
 export const BLOCK_SHOWCASE = [
-  { slug: 'starter', title: 'Starter', note: 'New template: a whole app on the two-level sidebar, with a working page for every area, view, project and channel.', isNew: true },
-  { slug: 'orbit', title: 'Orbit', note: 'New block: an agent workspace with NavRail, SecondaryNav, Tree, Breadcrumb, ExecutionSteps, ModelSelector and PIX icons.', isNew: true },
+  { slug: 'starter', title: 'Starter', note: 'Now with sign in, sign up, two-step sign-in, a first run, invites, password reset, team, usage and not found.' },
+  { slug: 'orbit', title: 'Orbit', note: 'An agent workspace with NavRail, SecondaryNav, Tree, Breadcrumb, ExecutionSteps, ModelSelector and PIX icons.' },
   { slug: 'sentinel', title: 'Sentinel', note: 'The agent run console now shows each run as live ExecutionSteps under a Breadcrumb.' },
   { slug: 'forge', title: 'Forge', note: 'The prompt playground picks each run’s model with ModelSelector.' },
   { slug: 'atlas', title: 'Atlas', note: 'The knowledge assistant browses its collections in a Tree.' },
@@ -262,36 +297,45 @@ export function WhatsNew() {
   return (
     <section id="whats-new" aria-labelledby="whats-new-title" className="mx-auto w-full max-w-6xl px-6" style={{ paddingBottom: 64, scrollMarginTop: 80 }}>
       <div style={{ textAlign: 'center', marginBottom: 28 }}>
-        <Badge tone="success" dot>New in PIX 0.6</Badge>
+        <Badge tone="success" dot>New in PIX</Badge>
         <h2 id="whats-new-title" style={{ font: `700 clamp(26px, 3.4vw, 36px)/1.15 ${sans}`, letterSpacing: '-0.02em', margin: '14px auto 10px', maxWidth: 720 }}>
-          Navigation, icons, themes and live agent progress.
+          34 new components for the app around your agent.
         </h2>
         <p style={{ maxWidth: 620, margin: '0 auto', fontSize: 16, lineHeight: 1.6, color: muted }}>
           Everything below is the real component, running on this page. Try it, then see the same
-          pieces working together in the blocks.
+          pieces at work in the screens and blocks.
         </p>
       </div>
 
-      {/* Lead feature: ExecutionSteps */}
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center" style={{ border: `1px solid ${line}`, borderRadius: 12, background: 'var(--surface-alt, #fafaf9)', padding: 'clamp(20px, 3vw, 32px)', marginBottom: 16 }}>
-        <div style={{ minWidth: 0 }}>
-          <LiveExecution />
-        </div>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ font: `600 11px ${mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: faint }}>ExecutionSteps</div>
-          <h3 style={{ font: `700 24px/1.2 ${sans}`, letterSpacing: '-0.01em', margin: '10px 0 8px' }}>Watch an agent work.</h3>
-          <p style={{ color: muted, lineHeight: 1.6, margin: 0 }}>
-            A collapsible checklist of the steps an agent is running, headed by how many are done.
-            The running step spins, finished steps check off and the count ticks up, with reduced
-            motion respected and progress announced to screen readers.
-          </p>
-          <div className="flex flex-wrap gap-3" style={{ marginTop: 16 }}>
-            <Button variant="primary" size="sm" onClick={() => router.push('/docs/components/execution-steps')}>See ExecutionSteps</Button>
-            <Button variant="outline" size="sm" onClick={() => router.push('/docs/changelog')}>Changelog</Button>
-          </div>
-        </div>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Tile wide eyebrow="LineChart · PieChart · RadarChart" title="Charts that match the rest of the app."
+          body="Six chart colors that hold up in light, in dark and for color-blind people, a readout by mouse or keyboard, and a table for screen readers."
+          href="/docs/components/line-chart/" cta="See the charts">
+          <ChartsDemo />
+        </Tile>
+        <Tile eyebrow="SocialButton · VerificationCodeInput" title="Everything a sign-in page needs."
+          body="Providers, passkeys, one-time codes that take a paste, and a QR code drawn on the device."
+          href="/docs/examples/log-in-pages/" cta="See the log in pages">
+          <SignInDemo />
+        </Tile>
+        <Tile eyebrow="ActivityFeed" title="People and agents in one feed."
+          body="Who did what, in order, with the decision right in the row."
+          href="/docs/components/activity-feed/" cta="See ActivityFeed">
+          <FeedDemo />
+        </Tile>
+        <Tile eyebrow="FileUpload" title="Files an agent can answer from."
+          body="Each file says whether it is uploading, being read, ready or unreadable."
+          href="/docs/components/file-upload/" cta="See FileUpload">
+          <FilesDemo />
+        </Tile>
+        <Tile eyebrow="Calendar · DatePicker" title="Dates and periods."
+          body="One day or a range, typed or picked, with every key you would expect."
+          href="/docs/components/date-picker/" cta="See DatePicker">
+          <DatesDemo />
+        </Tile>
       </div>
 
+      <h3 style={{ font: `700 20px/1.25 ${sans}`, margin: '40px 0 16px' }}>From the releases before</h3>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Tile wide eyebrow="SecondaryNav · NavRail · Tree" title="A two-level sidebar for real apps."
           body="Icon-only areas in a rail, the views of the current area in a panel, and a Tree for the projects and channels people make themselves."
@@ -303,7 +347,7 @@ export function WhatsNew() {
           href="/docs/icons" cta="Browse the icons">
           <IconsDemo />
         </Tile>
-        <Tile eyebrow="Themes" title="26 colour themes, zinc by default."
+        <Tile eyebrow="Themes" title="26 color themes, zinc by default."
           body="The full Tailwind palette as accent and neutral themes. Set one attribute and every component follows, in light and dark."
           href="/themes" cta="Design your theme">
           <ThemesDemo />
@@ -327,14 +371,17 @@ export function WhatsNew() {
             <h3 style={{ font: `700 20px/1.25 ${sans}`, margin: 0 }}>See them in real screens.</h3>
             <p style={{ margin: '6px 0 0', fontSize: 14, color: muted }}>Full product UIs built only from PIX, ready to copy with Use this template.</p>
           </div>
-          <Button variant="outline" size="sm" onClick={() => router.push('/blocks')}>Browse all blocks</Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" onClick={() => router.push('/blocks')}>Browse all blocks</Button>
+            <Button variant="ghost" size="sm" onClick={() => router.push('/docs/changelog')}>Changelog</Button>
+          </div>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {BLOCK_SHOWCASE.map((b) => (
             <li key={b.slug}>
               <Link href={`/blocks/${b.slug}/`} style={{ display: 'block', height: '100%', padding: 14, borderRadius: 10, border: `1px solid ${line}`, background: 'var(--surface-alt, #fafaf9)', color: ink, textDecoration: 'none' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 8, font: `650 15px ${sans}` }}>
-                  {b.title} {b.isNew ? <Badge tone="success" size="sm">New</Badge> : <Badge tone="outline" size="sm">Updated</Badge>}
+                  {b.title} {b.slug === 'starter' ? <Badge tone="success" size="sm">New pages</Badge> : null}
                 </span>
                 <span style={{ display: 'block', marginTop: 6, fontSize: 13, lineHeight: 1.5, color: muted }}>{b.note}</span>
               </Link>

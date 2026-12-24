@@ -126,4 +126,4 @@ html.dark .pix-code .shiki span {
 [data-preview^="preset-"] [data-preview-pane] { padding: 0 !important; display: block !important; }
 [data-preview^="preset-"] [data-preview-pane] > * { border-radius: 0 0 8px 8px; }
 /* No reserved gutter beside a screen that fills the window. */
-html:has(.preset-screen) { scrollbar-gutter: auto; }
+html:has(.preset-screen), html:has(.pxs) { scrollbar-gutter: auto; }

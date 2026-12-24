@@ -9,6 +9,7 @@ import {
 } from '@pix-ui/react';
 import { WhatsNew } from '@/components/WhatsNew';
 import { HeroStarter } from '@/components/HeroStarter';
+import { HomeGroups } from '@/components/HomeGroups';
 import { PRESETS } from '@/scripts/presets-content.mjs';
 
 const ink = 'var(--fg1, #1c1917)';
@@ -16,6 +17,11 @@ const muted = 'var(--fg2, #52525b)';
 const faint = 'var(--fg3, #78716c)';
 const line = 'var(--border, #e4e4e7)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
+
+const PRESET_GROUPS = [...new Set(PRESETS.map((p) => p.group))].map((name) => {
+  const all = PRESETS.filter((p) => p.group === name);
+  return { name, first: all[0].slug, count: all.length };
+});
 
 function Card({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
@@ -79,8 +85,8 @@ export default function HomePage() {
     <main style={{ color: ink }}>
       {/* Hero — monochrome */}
       <section className="mx-auto w-full max-w-5xl px-6" style={{ paddingTop: 72, paddingBottom: 48, textAlign: 'center' }}>
-        <Link href="#starter" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
-          New: the Starter app template, plus icons and 26 themes <span aria-hidden>→</span>
+        <Link href="#whats-new" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
+          New: 34 components, 17 screens, and sign in and sign up in the Starter <span aria-hidden>→</span>
         </Link>
         <h1 style={{ font: '700 clamp(36px, 6vw, 60px)/1.03 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.03em', margin: '0 auto', maxWidth: 820 }}>
           The foundation for AI product interfaces.
@@ -92,7 +98,7 @@ export default function HomePage() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3" style={{ marginTop: 28 }}>
           <Button variant="primary" size="lg" onClick={() => router.push('/docs')}>Get started</Button>
-          <Button variant="outline" size="lg" onClick={() => router.push('/docs/core-components/')}>Browse components</Button>
+          <Button variant="outline" size="lg" onClick={() => document.getElementById('components')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Browse components</Button>
         </div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 20, padding: '8px 14px', borderRadius: 8, border: `1px solid ${line}`, background: 'var(--surface-alt, #fafaf9)', font: `13px ${mono}`, color: ink }}>
           <span style={{ color: faint }}>$</span> npm i @pix-ui/react
@@ -102,15 +108,23 @@ export default function HomePage() {
       {/* The Starter template, live, under the Get started buttons */}
       <HeroStarter />
 
+      {/* The five groups of the docs, each with something live from it */}
+      <HomeGroups />
+
+      {/* What's new — every recent addition, live, and the blocks that use them */}
+      <WhatsNew />
+
       {/* Presets: common screens for coding agents, and the app composer */}
       <section aria-labelledby="presets-title" className="mx-auto w-full max-w-6xl px-6" style={{ paddingBottom: 64 }}>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center" style={{ border: `1px solid ${line}`, borderRadius: 12, padding: 'clamp(20px, 3vw, 28px)', background: 'var(--surface, #fff)' }}>
           <div style={{ minWidth: 0 }}>
-            <h2 id="presets-title" style={{ font: '700 22px/1.25 var(--font-sans, ui-sans-serif, system-ui)', margin: 0 }}>Presets for your coding agent</h2>
-            <p style={{ margin: '6px 0 14px', fontSize: 15, lineHeight: 1.55, color: muted }}>Common screens built from PIX, each one a prompt away in Claude Code, Codex or Cursor. Or describe your app and compose it from the Starter and the screens it needs.</p>
+            <h2 id="presets-title" style={{ font: '700 22px/1.25 var(--font-sans, ui-sans-serif, system-ui)', margin: 0 }}>{PRESETS.length} screens for your coding agent</h2>
+            <p style={{ margin: '6px 0 14px', fontSize: 15, lineHeight: 1.55, color: muted }}>Whole screens built from PIX, each one a prompt away in Claude Code, Codex or Cursor. Or describe your app and compose it from the Starter and the screens it needs.</p>
             <div className="flex flex-wrap gap-2">
-              {PRESETS.map((p) => (
-                <Link key={p.slug} href={`/presets/#${p.slug}`} style={{ padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, color: ink, textDecoration: 'none', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)' }}>{p.title}</Link>
+              {PRESET_GROUPS.map((g) => (
+                <Link key={g.name} href={`/presets/#${g.first}`} style={{ display: 'inline-flex', gap: 7, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, color: ink, textDecoration: 'none', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)' }}>
+                  {g.name} <span style={{ font: `500 12px/1.6 ${mono}`, color: faint }}>{g.count}</span>
+                </Link>
               ))}
             </div>
           </div>
@@ -120,9 +134,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* What's new — every recent addition, live, and the blocks that use them */}
-      <WhatsNew />
 
       {/* Bento — a masonry of live PIX component cards */}
       <section className="mx-auto w-full max-w-6xl px-6" style={{ paddingBottom: 80 }}>
