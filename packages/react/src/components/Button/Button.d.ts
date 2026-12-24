@@ -14,6 +14,8 @@ export interface ButtonProps {
   loadingLabel?: React.ReactNode;
   /** @default false */
   disabled?: boolean;
+  /** `submit` sends the form the button is in, so Enter works in its fields. @default "button" */
+  type?: "button" | "submit" | "reset";
   onClick?: () => void;
   style?: React.CSSProperties;
 }

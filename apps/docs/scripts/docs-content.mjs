@@ -96,12 +96,13 @@ export function readComponentPages(dir = componentPagesDir) {
 }
 
 /**
- * Pages whose previews map examples to docs: every component page, then any
+ * Pages whose previews map examples to docs: every component page, the page examples, then any
  * top-level docs page that has previews of its own (such as Icons).
  */
 export function readPreviewPages() {
   const topLevel = readComponentPages(join(docsRoot, "content", "docs")).filter((page) => page.previews.length);
-  return [...readComponentPages(), ...topLevel];
+  const examples = readComponentPages(join(docsRoot, "content", "docs", "examples"));
+  return [...readComponentPages(), ...examples, ...topLevel];
 }
 
 /** React examples (`*.tsx`) only; the html/Angular `*.css.ts` examples are skipped. */

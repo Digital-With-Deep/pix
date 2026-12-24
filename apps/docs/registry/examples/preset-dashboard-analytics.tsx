@@ -35,7 +35,7 @@ export default function DashboardAnalytics() {
         </div>
         <div style={{ padding: 16, borderRadius: 12, border: "1px solid var(--border, #e4e4e7)" }}>
           <RateBars caption="Budget used by service" rows={[
-            { name: "Compute", value: 0.82 }, { name: "Model inference", value: 0.91, tone: "danger", note: "over plan" }, { name: "Storage", value: 0.44 },
+            { name: "Compute", value: 82 }, { name: "Model inference", value: 91, tone: "danger", note: "over plan" }, { name: "Storage", value: 44 },
           ]} />
         </div>
       </main>

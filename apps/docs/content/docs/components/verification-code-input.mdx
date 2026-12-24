@@ -1,0 +1,31 @@
+---
+title: Verification code input
+description: Boxes for a one-time code over one real input, so paste and autofill work.
+---
+
+Verification code input takes the code from an email, a text message or an authenticator app. The
+boxes are drawn; under them is a single input, so pasting, filling from a text message and screen
+readers behave as people expect.
+
+<Preview title="SIX DIGITS" name="verification-code-input-overview" />
+
+## When to use
+
+- For codes of four to eight characters that people read off another screen.
+
+## Letters, sizes and errors
+
+<Preview title="LETTERS, SIZES AND ERRORS" name="verification-code-input-sizes" />
+
+## Loading
+
+<Preview title="LOADING" name="verification-code-input-loading" />
+
+## Accessibility
+
+- One input with `autocomplete="one-time-code"` and a number keyboard for digits.
+- The error is announced as it appears.
+
+## Props
+
+<PropsTable component="VerificationCodeInput" />

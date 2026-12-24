@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Page-level accessibility check: opens every component page of the static docs export in
+// Page-level accessibility check: opens every component and example page of the static docs export in
 // Chromium and fails when a live example (each `[data-preview-pane]`) has
 //   - a form control or button with no accessible name, or
 //   - an <img> with no alt attribute (alt="" is fine for a decorative image), or an element with
@@ -46,9 +46,9 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const site = resolve(root, opts.site);
   if (!existsSync(join(site, "index.html"))) throw new Error(`no static export at ${site}. Run \`pnpm build && pnpm --filter docs build\` first.`);
-  const slugs = readdirSync(join(root, "apps/docs/content/docs/components"))
-    .filter((f) => f.endsWith(".mdx")).map((f) => f.slice(0, -4))
-    .filter((s) => !opts.only || opts.only.has(s)).sort();
+  const slugs = ["components", "examples"].flatMap((base) => readdirSync(join(root, "apps/docs/content/docs", base))
+    .filter((f) => f.endsWith(".mdx")).map((f) => `${base}/${f.slice(0, -4)}`))
+    .filter((s) => !opts.only || opts.only.has(s.split("/")[1])).sort();
 
   const { chromium } = await import("playwright");
   const { server, origin } = await serveStatic(site);
@@ -60,7 +60,7 @@ async function main() {
     for (const slug of slugs) {
       const page = await context.newPage();
       try {
-        const res = await page.goto(`${origin}/docs/components/${slug}/`, { waitUntil: "networkidle", timeout: 60_000 });
+        const res = await page.goto(`${origin}/docs/${slug}/`, { waitUntil: "networkidle", timeout: 60_000 });
         if (!res || !res.ok()) { problems.push(`${slug}: HTTP ${res ? res.status() : "no response"}`); continue; }
         await page.waitForTimeout(500); // hydration
         const wrappers = page.locator("[data-preview]");
@@ -92,10 +92,10 @@ async function main() {
   }
 
   if (problems.length) {
-    console.error(`✗ a11y: ${problems.length} problem(s) in ${panes} examples on ${slugs.length} component pages:\n   - ${problems.join("\n   - ")}`);
+    console.error(`✗ a11y: ${problems.length} problem(s) in ${panes} examples on ${slugs.length} pages:\n   - ${problems.join("\n   - ")}`);
     process.exit(1);
   }
-  console.log(`✓ a11y: ${panes} examples on ${slugs.length} component pages: every control and image has an accessible name`);
+  console.log(`✓ a11y: ${panes} examples on ${slugs.length} pages: every control and image has an accessible name`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

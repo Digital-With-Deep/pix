@@ -1,0 +1,34 @@
+---
+title: Rating
+description: Stars for rating an answer or a run, or for showing an average.
+---
+
+Rating collects a score from 1 to 5, or shows an average with part stars. With `descriptions` each
+star has a meaning, so reviewers score the same way and the results work as eval data.
+
+<Preview title="RATE AN ANSWER" name="rating-overview" />
+
+## When to use
+
+- For human review of answers, drafts and runs, with a word for each star.
+- For a quick yes or no under a chat message, use the thumbs in `MessageActions`.
+
+## An average
+
+`readOnly` takes a fraction and fills part of a star. Show the `count`, since an average of three
+ratings means little.
+
+<Preview title="AN AVERAGE" name="rating-average" />
+
+## Loading
+
+<Preview title="LOADING" name="rating-loading" />
+
+## Accessibility
+
+- Real radio buttons in a named group: arrow keys move, and each star reads its number and meaning.
+- An average is one image that reads the score out of five and the number of ratings.
+
+## Props
+
+<PropsTable component="Rating" />

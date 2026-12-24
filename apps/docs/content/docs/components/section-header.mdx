@@ -1,0 +1,30 @@
+---
+title: Section header
+description: "The heading of one part of a page: title, description, badge, actions, and tabs or filters."
+---
+
+Section header starts a part of a page. The heading of the page itself comes from `Page`.
+
+<Preview title="OVER A LIST OF AGENTS" name="section-header-overview" />
+
+## When to use
+
+- Over each part of a long page. Give the section `aria-labelledby` with this heading's `id`.
+
+## With tabs
+
+Anything passed as children sits under the title: `Tabs`, a `SearchField` or a `ButtonGroup`.
+
+<Preview title="WITH TABS" name="section-header-tabs" />
+
+## Loading
+
+<Preview title="LOADING" name="section-header-loading" />
+
+## Accessibility
+
+- Renders a real heading. Set `headingLevel` so levels follow the page.
+
+## Props
+
+<PropsTable component="SectionHeader" />

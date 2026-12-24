@@ -1,0 +1,33 @@
+---
+title: Pie chart
+description: Parts of one whole, as a ring or a pie, with every part named, valued and given its share.
+---
+
+Pie chart answers what something is made of: which models the money goes to, which topics fill the
+queue. Every part is listed beside it with its value and share, so nothing depends on comparing slices.
+
+<Preview title="SPEND BY AGENT" name="pie-chart-overview" />
+
+## When to use
+
+- For two to six parts of one total, where the message is that one or two dominate.
+- To compare parts closely, use a `BarChart`. For change over time, use a `LineChart`.
+
+## Many parts
+
+Past `maxSlices` the smallest parts are added up as Other, so put the largest first. `onSelect` makes each
+part a button, to filter a page by it.
+
+<Preview title="MANY PARTS, AS A PIE" name="pie-chart-other" />
+
+## Loading
+
+<Preview title="LOADING" name="pie-chart-loading" />
+
+## Accessibility
+
+- The drawing is decorative. The list beside it holds each name, value and share as text.
+
+## Props
+
+<PropsTable component="PieChart" />

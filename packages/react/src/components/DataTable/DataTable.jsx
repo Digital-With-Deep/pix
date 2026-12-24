@@ -93,7 +93,7 @@ function DataTableBase({
           {filters.map(f => (
             <label key={f.key} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 8px", background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3 }}>
               <span style={{ color: "var(--fg-muted, #a1a1aa)", display: "flex" }}><TIcon path={T_FILTER} size={12} /></span>
-              <select value={picked[f.key] ?? f.allLabel ?? "All"} onChange={e => setPicked(p => ({ ...p, [f.key]: e.target.value }))}
+              <select aria-label={"Filter by " + String((columns.find(c => c.key === f.key) || {}).label || f.key).toLowerCase()} value={picked[f.key] ?? f.allLabel ?? "All"} onChange={e => setPicked(p => ({ ...p, [f.key]: e.target.value }))}
                 style={{ border: 0, outline: "none", background: "transparent", font: `500 12px ${tblFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
                 {[f.allLabel ?? "All", ...f.options].map(o => <option key={o} value={o}>{o}</option>)}
               </select>

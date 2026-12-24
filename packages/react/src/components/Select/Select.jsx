@@ -16,7 +16,7 @@ function SelGlyph({ option, size = 20 }) {
 }
 const SelCheck = ({ on }) => <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: "var(--fg1, #18181b)", visibility: on ? "visible" : "hidden" }}><path d="M5 13l4 4L19 7" /></svg>;
 
-function SelectBase({ options = [], value, onChange, placeholder = "Select…", searchPlaceholder = "Search…", searchable = true, label, hint, error,
+function SelectBase({ options = [], value, onChange, placeholder = "Select…", searchPlaceholder = "Search…", searchable = true, label, "aria-label": ariaLabel, hint, error,
   disabled = false, emptyMessage = "Nothing matches", menuWidth, maxHeight = 280, footer, style }) {
   const [open, setOpen] = React.useState(false);
   const [q, setQ] = React.useState("");
@@ -60,7 +60,7 @@ function SelectBase({ options = [], value, onChange, placeholder = "Select…", 
     <div style={{ fontFamily: selSans, ...style }}>
       {label && <label id={id + "-l"} htmlFor={id + "-t"} style={{ display: "block", marginBottom: 6, font: `600 11px ${selSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #71717a)" }}>{label}</label>}
       <div ref={host} style={{ position: "relative" }}>
-      <button ref={trigger} id={id + "-t"} type="button" disabled={disabled} role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={id + "-list"} aria-invalid={error ? true : undefined}
+      <button ref={trigger} id={id + "-t"} type="button" disabled={disabled} role="combobox" aria-label={label ? undefined : ariaLabel} aria-haspopup="listbox" aria-expanded={open} aria-controls={id + "-list"} aria-invalid={error ? true : undefined}
         onClick={() => (open ? close(false) : openMenu())} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
         onKeyDown={(e) => { if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); openMenu(); } }}
         style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", boxSizing: "border-box", padding: "8px 12px", borderRadius: 3, border: `1px solid ${borderColor}`,
@@ -83,7 +83,7 @@ function SelectBase({ options = [], value, onChange, placeholder = "Select…", 
               {q && <span style={{ font: `400 11px ${selMono}`, color: "var(--fg-muted, #a1a1aa)" }}>{shown.length}</span>}
             </div>
           )}
-          <div ref={list} id={id + "-list"} role="listbox" tabIndex={-1} aria-labelledby={label ? id + "-l" : undefined} style={{ maxHeight, overflowY: "auto", padding: 4, outline: "none" }}>
+          <div ref={list} id={id + "-list"} role="listbox" tabIndex={-1} aria-labelledby={label ? id + "-l" : undefined} aria-label={label ? undefined : ariaLabel} style={{ maxHeight, overflowY: "auto", padding: 4, outline: "none" }}>
             {shown.length === 0 && <div style={{ padding: "14px 12px", font: `400 12px ${selSans}`, color: "var(--fg3, #71717a)" }}>{emptyMessage}{q ? ` “${q}”` : ""}.</div>}
             {shown.map((o, i) => {
               const head = o.group && o.group !== lastGroup ? o.group : null; lastGroup = o.group;

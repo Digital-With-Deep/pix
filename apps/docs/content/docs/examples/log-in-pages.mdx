@@ -1,0 +1,44 @@
+---
+title: Log in pages
+description: "Three ways to log in: split with your product beside the form, a plain card, and no password at all."
+full: true
+---
+
+Offer the quickest way in first and keep the form short. Each one works with a keyboard and a password manager.
+
+## Log in, split
+
+The form on one side and your product at work on the other. The panel is a live conversation, not a screenshot.
+
+<Preview title="LOG IN, SPLIT" name="preset-sign-in-split" />
+
+```sh
+npx shadcn@latest add https://pixui.digitalwithdeep.com/r/preset-sign-in-split.json
+```
+
+## Log in, card
+
+Email and password, single sign-on, keep me signed in and a link to sign up.
+
+<Preview title="LOG IN, CARD" name="preset-sign-in" />
+
+```sh
+npx shadcn@latest add https://pixui.digitalwithdeep.com/r/preset-sign-in.json
+```
+
+## Log in without a password
+
+A provider or a passkey first, then a six-digit code by email.
+
+<Preview title="LOG IN WITHOUT A PASSWORD" name="preset-sign-in-code" />
+
+```sh
+npx shadcn@latest add https://pixui.digitalwithdeep.com/r/preset-sign-in-code.json
+```
+
+## Good to know
+
+- Fields set `autoComplete`, so browsers and password managers fill them.
+- Errors say what to do next and never which half was wrong.
+- The code field takes a pasted code and offers the one from a text message on phones.
+- [SocialButton](/docs/components/social-button) uses the names of providers. Add each provider's own mark as its brand rules ask.

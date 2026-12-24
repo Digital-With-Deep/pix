@@ -1,0 +1,35 @@
+---
+title: Calendar
+description: A month or a week of events, for scheduled agent runs beside what people have on.
+---
+
+Calendar shows when things happen. Events with an `agent` carry the agent mark, so a scheduled run is
+easy to tell from a meeting. On a narrow screen the month shows dots and the chosen day lists its
+events.
+
+<Preview title="SCHEDULED RUNS IN A MONTH" name="calendar-overview" />
+
+## When to use
+
+- For schedules people look over and adjust.
+- To choose a date in a form, use a `DatePicker`.
+
+## By week
+
+The week view places timed events by the hour, side by side when they overlap, with all-day events on
+top. `startHour` and `endHour` trim the day.
+
+<Preview title="A WEEK BY THE HOUR" name="calendar-week" />
+
+## Loading
+
+<Preview title="LOADING" name="calendar-loading" />
+
+## Accessibility
+
+- The month is a table with full weekday names. Each day is a button that says its date and how many events it has.
+- Each event reads its title, time and agent.
+
+## Props
+
+<PropsTable component="Calendar" />

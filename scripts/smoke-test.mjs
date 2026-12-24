@@ -251,5 +251,27 @@ ok(typeof rn.rnTokens.space["space-4"] === "number", "react-native tokens: unitl
 const mcpData = JSON.parse(readFileSync("packages/mcp/dist/data.json", "utf8"));
 ok(mcpData.components.length >= 45 && mcpData.components.every((c) => c.props.length && c.docs), `mcp: data bundle covers ${mcpData.components.length} components with props and docs`);
 
+// Components for the screens around an agent.
+const ssr = (name, p, ...kids) => renderToString(React.createElement(pixEsm[name], p, ...kids));
+const line = ssr("LineChart", { caption: "Spend", data: [{ label: "Mon", values: [4] }, { label: "Tue", values: [null] }, { label: "Wed", values: [9] }], series: [{ label: "Spend" }] });
+ok(/<table/.test(line) && /Mon/.test(line) && !/NaN/.test(line), "react: LineChart has a table for screen readers and survives a gap in the data");
+const pie = ssr("PieChart", { caption: "Reasons", maxSlices: 3, data: [5, 4, 3, 2, 1].map((value, i) => ({ label: "R" + i, value })) });
+ok(/Other/.test(pie) && !/>R4</.test(pie), "react: PieChart adds up the smallest parts as Other");
+ok(["PieChart", "LineChart", "RadarChart", "ActivityGauge"].every((n) => !/NaN|Infinity/.test(ssr(n, { data: [], series: [], items: [], axes: [] }))), "react: charts render with no data");
+ok(!/4242424242424242|42424242/.test(ssr("PaymentCard", { name: "Agent", last4: "4242424242424242" })), "react: PaymentCard never prints more than four digits");
+const qr = ssr("QRCode", { value: "https://example.com/pair", label: "Pair a phone" });
+ok(/aria-label="Pair a phone"/.test(qr) && qr === ssr("QRCode", { value: "https://example.com/pair", label: "Pair a phone" }) && qr !== ssr("QRCode", { value: "https://example.com/pair2", label: "Pair a phone" }), "react: QRCode is named, repeatable and depends on its value");
+const pager = ssr("Pagination", { total: 312, pageSize: 20, page: 4 });
+ok(/<nav/.test(pager) && (pager.match(/aria-current="page"/g) || []).length === 1 && /61/.test(pager) && /312/.test(pager), "react: Pagination marks one current page and says the range");
+const feed = ssr("ActivityFeed", { items: [{ actor: "Support", agent: true, action: "answered", target: "Order 7" }, { actor: "Priya Nair", action: "commented on", target: "Order 7" }] });
+ok((feed.match(/>Agent</g) || []).length === 1, "react: ActivityFeed says in words which actor is an agent");
+ok(/aria-label="Role"/.test(ssr("Select", { "aria-label": "Role", options: [{ value: "a", label: "A" }], value: "a" })), "react: Select without a label takes an aria-label");
+ok(/one-time-code/.test(ssr("VerificationCodeInput", { label: "Code" })), "react: VerificationCodeInput asks for the code from a text message");
+const cards = ssr("RadioGroup", { variant: "cards", label: "Level", value: "a", options: [{ value: "a", label: "Ask first", description: "Waits" }, { value: "b", label: "Alone" }] });
+ok((cards.match(/type="radio"/g) || []).length === 2, "react: RadioGroup cards are still radio buttons");
+const cssDist = readFileSync("packages/css/dist/pix.css", "utf8");
+const count = (n) => (cssDist.match(new RegExp(`--chart-${n}:`, "g")) || []).length;
+ok([1, 2, 3, 4, 5, 6].every((n) => count(n) >= 1) && [4, 5, 6].every((n) => count(n) >= 2), "css: six chart colours, with their own steps in dark where they need them");
+
 if (fail) { console.error(`\n${fail} check(s) failed`); process.exit(1); }
 console.log("\nall checks passed");

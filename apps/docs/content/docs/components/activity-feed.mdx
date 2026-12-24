@@ -1,0 +1,34 @@
+---
+title: Activity feed
+description: What people and agents did, newest first, with files, quotes and replies in place.
+---
+
+Activity feed tells the story of a project, a customer or an agent as short sentences. Agents get a
+square mark and the word Agent, so nobody mistakes one for a person.
+
+<Preview title="PEOPLE AND AGENTS" name="activity-feed-overview" />
+
+## When to use
+
+- For a mixed story of people and agents that someone reads.
+- For a filterable record for auditors, use `AuditLog`. For undoing what an agent did, use `ActionHistory`.
+
+## One line each
+
+Leave out quotes, files and actions for a short list on a dashboard. The dot on the mark is a status:
+emerald for verified, amber for waiting, red for failed.
+
+<Preview title="ONE LINE EACH" name="activity-feed-compact" />
+
+## Loading
+
+<Preview title="LOADING" name="activity-feed-loading" />
+
+## Accessibility
+
+- An ordered story in a named list per group. The word Agent is text, not only a shape.
+- The status dot repeats what the sentence says, so nothing depends on its colour.
+
+## Props
+
+<PropsTable component="ActivityFeed" />

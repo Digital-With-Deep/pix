@@ -1,0 +1,34 @@
+---
+title: Markdown editor
+description: A text editor for instructions and prompts stored as Markdown, with a toolbar, a preview and variables.
+---
+
+Agent instructions, prompt templates and notes are text that people edit and models read. Markdown
+editor keeps them as plain Markdown: the toolbar writes the marks, Preview renders them, and
+`variables` inserts placeholders such as `{{customer_name}}`.
+
+<Preview title="INSTRUCTIONS FOR AN AGENT" name="markdown-editor-overview" />
+
+## When to use
+
+- For agent instructions, prompt templates, policies and replies that end up as Markdown.
+- For one or two plain sentences, use a `Textarea`. For talking to an agent, use `PromptInput`.
+
+## Fewer tools
+
+`tools` picks which buttons show, in order. Leave it empty for a plain editor with a preview.
+
+<Preview title="FEWER TOOLS" name="markdown-editor-simple" />
+
+## Loading
+
+<Preview title="LOADING" name="markdown-editor-loading" />
+
+## Accessibility
+
+- The toolbar is one tab stop with arrow keys between tools. Ctrl or Cmd with B, I and K also work in the text.
+- The label, hint and error are linked to the text area.
+
+## Props
+
+<PropsTable component="MarkdownEditor" />

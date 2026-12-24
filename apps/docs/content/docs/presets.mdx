@@ -15,50 +15,55 @@ npx shadcn@latest add https://pixui.digitalwithdeep.com/r/preset-sign-in.json
 
 That installs `@pix-ui/react` and writes `components/pix/preset-sign-in.tsx`. Import `@pix-ui/react/styles.css` once at the app root and render the default export on a route.
 
-## Sign in
+## Every screen
 
-Email and password, single sign-on, keep me signed in and a link to sign up.
+Each link opens the page with the live screen, its code and its install command.
 
-<Preview title="SIGN IN" name="preset-sign-in" />
+### Log in
 
-## Sign up
+- [Log in, split](/docs/examples/log-in-pages#log-in-split): The form on one side and your product at work on the other. The panel is a live conversation, not a screenshot.
+- [Log in, card](/docs/examples/log-in-pages#log-in-card): Email and password, single sign-on, keep me signed in and a link to sign up.
+- [Log in without a password](/docs/examples/log-in-pages#log-in-without-a-password): A provider or a passkey first, then a six-digit code by email.
 
-A two-step sign-up: the account, then the workspace, with a password strength hint.
+### Sign up
 
-<Preview title="SIGN UP" name="preset-sign-up" />
+- [Sign up, split](/docs/examples/sign-up-pages#sign-up-split): A short form with live password rules, beside three things the product does in the first week.
+- [Sign up, card](/docs/examples/sign-up-pages#sign-up-card): A two-step sign-up: the account, then the workspace, with a password strength hint.
+- [Sign up with a first agent](/docs/examples/sign-up-pages#sign-up-with-a-first-agent): Progress in a sidebar: the workspace, what the first agent helps with, what it may do alone and what it reads.
+- [Onboarding](/docs/examples/sign-up-pages#onboarding): First run in three steps: name the workspace, invite people, choose what to set up.
 
-## Onboarding
+### Verification
 
-First run in three steps: name the workspace, invite people, choose what to set up.
+- [Verify an email address](/docs/examples/verification-pages#verify-an-email-address): Three screens: check your email, enter the code, done, with a timer on sending it again.
+- [Turn on two-step sign-in](/docs/examples/verification-pages#turn-on-two-step-sign-in): Scan a QR code, confirm with a code, and save the recovery codes.
 
-<Preview title="ONBOARDING" name="preset-onboarding" />
+### Forgot password
 
-## Settings
+- [Forgot password](/docs/examples/forgot-password-pages#forgot-password): Four screens: ask, check your email, choose a new password, done.
 
-Profile, notifications and two-step sign-in in tabs, with a save toast.
+### Not found
 
-<Preview title="SETTINGS" name="preset-settings" />
+- [Page not found](/docs/examples/not-found-pages#page-not-found): Ask the assistant for what you were looking for, or go to a likely place.
+- [No access](/docs/examples/not-found-pages#no-access): Who can give access, and a request that says why.
 
-## Plans and billing
+### Dashboards
 
-The current plan, usage against its limits, plans to switch to and past invoices.
+- [Agent operations](/docs/examples/dashboards#agent-operations): A sidebar app: runs, cost, what waits for a person and what just happened, all on one range switch.
+- [Usage and cost](/docs/examples/dashboards#usage-and-cost): A top-bar app: spend against the budget, by model and by team.
+- [Evaluations](/docs/examples/dashboards#evaluations): Two versions of an agent compared check by check, and the cases it still gets wrong.
+- [Dashboard overview](/docs/examples/dashboards#dashboard-overview): A range switch, four KPI cards, a trend chart and what needs attention.
+- [Analytics dashboard](/docs/examples/dashboards#analytics-dashboard): Filters in a side panel, a budget meter, charts and a breakdown by service.
+- [Table dashboard](/docs/examples/dashboards#table-dashboard): A searchable, filterable, sortable table of records with row selection and actions.
 
-<Preview title="PLANS AND BILLING" name="preset-billing" />
+### Settings
 
-## Dashboard overview
+- [AI and data settings](/docs/examples/settings-pages#ai-and-data-settings): The model, how much agents may do, spending limits, house rules and what happens to data.
+- [Team settings](/docs/examples/settings-pages#team-settings): People and agents in one list, with roles, invites and removal.
+- [Account settings](/docs/examples/settings-pages#account-settings): Profile, notifications and two-step sign-in in tabs, with a save toast.
+- [Plans and billing](/docs/examples/settings-pages#plans-and-billing): The current plan, usage against its limits, plans to switch to and past invoices.
 
-A range switch, four KPI cards, a trend chart and what needs attention.
+### Detail pages
 
-<Preview title="DASHBOARD OVERVIEW" name="preset-dashboard-overview" />
-
-## Analytics dashboard
-
-Filters in a side panel, a budget meter, charts and a breakdown by service.
-
-<Preview title="ANALYTICS DASHBOARD" name="preset-dashboard-analytics" />
-
-## Table dashboard
-
-A searchable, filterable, sortable table of records with row selection and actions.
-
-<Preview title="TABLE DASHBOARD" name="preset-dashboard-table" />
+- [Agent detail](/docs/examples/detail-pages#agent-detail): One agent: how it is doing, its instructions, the tools it may use and who answers for it.
+- [Run detail](/docs/examples/detail-pages#run-detail): One run from question to answer, with every step, the sources and the approval it waits for.
+- [Knowledge base](/docs/examples/detail-pages#knowledge-base): The sources agents answer from, how fresh they are, and a box to test them.

@@ -1,0 +1,47 @@
+---
+title: Line chart
+description: Change over time for up to six series on one scale, with a readout, plus a word-sized sparkline.
+---
+
+Line chart shows how something moves: cost, latency, pass rate. Point at it, or focus it and use the
+arrow keys, to read every value at that moment. The same numbers are in a table for screen readers.
+
+<Preview title="COST AGAINST A BUDGET" name="line-chart-overview" />
+
+## When to use
+
+- For change over time. To compare amounts across categories, use a `BarChart`.
+- One scale only. For two measures with different units, use two charts.
+
+## Several series
+
+Colours come from `--chart-1` to `--chart-6` in a fixed order that stays apart for colour-blind readers.
+Keep a series in the same place when others are filtered out, so its colour never changes. `null` leaves
+a gap instead of drawing a zero.
+
+<Preview title="THREE AGENTS" name="line-chart-series" />
+
+## Sparkline
+
+A line the size of a word, with no axes, to sit beside a number. Its `label` says what the trend is.
+
+<Preview title="SPARKLINES" name="line-chart-sparkline" />
+
+## Loading
+
+<Preview title="LOADING" name="line-chart-loading" />
+
+## Accessibility
+
+- The chart takes focus once. Left and right arrows move through the points, Home and End jump, and each point is announced.
+- A table with the same numbers follows it for screen readers.
+
+## Props
+
+### LineChart
+
+<PropsTable component="LineChart" />
+
+### Sparkline
+
+<PropsTable component="Sparkline" />

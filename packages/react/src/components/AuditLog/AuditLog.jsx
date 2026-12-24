@@ -319,7 +319,7 @@ function AuditLogBase({
       <div style={{ padding: "10px 12px 6px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
           <span style={{ font: `700 15px ${alFont}`, letterSpacing: "-0.01em" }}>{result.hits.length.toLocaleString()} <span style={{ font: `400 12px ${alFont}`, color: "var(--fg3, #71717a)" }}>{result.hits.length === 1 ? "event" : "events"} of {index.length.toLocaleString()}</span></span>
-          <span style={{ font: `400 11px ${alMono}`, color: "var(--fg-muted, #a1a1aa)" }}>{loading ? "loading…" : result.ms.toFixed(1) + " ms"}</span>
+          <span suppressHydrationWarning style={{ font: `400 11px ${alMono}`, color: "var(--fg-muted, #a1a1aa)" }}>{loading ? "loading…" : result.ms.toFixed(1) + " ms"}</span>
           <span style={{ marginLeft: "auto", font: `400 11px ${alMono}`, color: "var(--fg3, #71717a)" }}>
             {hover !== null ? alFmtBucket(result.from + hover * result.step, result.step) + " · " + result.buckets[hover] + " events" + (result.bad[hover] ? " · " + result.bad[hover] + " not ok" : "") : alFmtTime(result.from).slice(0, 11) + " → " + alFmtTime(result.to).slice(0, 11) + " UTC"}
           </span>

@@ -1,0 +1,32 @@
+---
+title: Color picker
+description: Pick a colour from swatches, by dragging, or by hex, with a contrast check.
+---
+
+Color picker is for the few places people choose a colour, such as the look of a chat widget. With
+`contrastWith` it says whether text on that colour can be read, before anyone ships it.
+
+<Preview title="THE COLOUR OF A CHAT WIDGET" name="color-picker-overview" />
+
+## When to use
+
+- For one or two brand colours in a settings screen. Offer swatches first; most people take one.
+
+## Swatches only
+
+Turn off `showArea` for a short list with a hex field, such as the colour of a label or a chart series.
+
+<Preview title="SWATCHES ONLY" name="color-picker-swatches" />
+
+## Loading
+
+<Preview title="LOADING" name="color-picker-loading" />
+
+## Accessibility
+
+- The area is a slider moved with the arrow keys, faster with Shift. Hue is a native range input.
+- The contrast line is text, and is announced as it changes.
+
+## Props
+
+<PropsTable component="ColorPicker" />

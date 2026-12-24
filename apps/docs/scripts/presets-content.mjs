@@ -4,17 +4,36 @@
 //
 // Each preset is a docs example, registry/examples/preset-<slug>.tsx, so it is
 // also a shadcn registry item at /r/preset-<slug>.json and renders in <Preview>.
+// `page` is the docs page that shows it, content/docs/examples/<page>.mdx, and
+// /presets/preview/<slug> shows it on its own at full width.
 export const SITE = "https://pixui.digitalwithdeep.com";
 
 export const PRESETS = [
-  { slug: "sign-in", title: "Sign in", group: "Auth", blurb: "Email and password, single sign-on, keep me signed in and a link to sign up.", words: /sign.?in|log.?in|auth|account|login/i },
-  { slug: "sign-up", title: "Sign up", group: "Auth", blurb: "A two-step sign-up: the account, then the workspace, with a password strength hint.", words: /sign.?up|register|account|auth|trial|onboard/i },
-  { slug: "onboarding", title: "Onboarding", group: "Auth", blurb: "First run in three steps: name the workspace, invite people, choose what to set up.", words: /onboard|first run|invite|welcome|workspace/i },
-  { slug: "settings", title: "Settings", group: "Account", blurb: "Profile, notifications and two-step sign-in in tabs, with a save toast.", words: /setting|profile|preference|notification|account/i },
-  { slug: "billing", title: "Plans and billing", group: "Account", blurb: "The current plan, usage against its limits, plans to switch to and past invoices.", words: /billing|plan|pricing|subscription|invoice|payment|saas/i },
-  { slug: "dashboard-overview", title: "Dashboard overview", group: "Dashboards", blurb: "A range switch, four KPI cards, a trend chart and what needs attention.", words: /dashboard|kpi|overview|metric|analytics|report/i },
-  { slug: "dashboard-analytics", title: "Analytics dashboard", group: "Dashboards", blurb: "Filters in a side panel, a budget meter, charts and a breakdown by service.", words: /analytic|finops|spend|cost|budget|cloud|chart|report/i },
-  { slug: "dashboard-table", title: "Table dashboard", group: "Dashboards", blurb: "A searchable, filterable, sortable table of records with row selection and actions.", words: /table|list|admin|crm|customer|record|inventory|manage/i },
+  { slug: "sign-in-split", title: "Log in, split", group: "Log in", page: "log-in-pages", blurb: "The form on one side and your product at work on the other. The panel is a live conversation, not a screenshot.", words: /sign.?in|log.?in|auth|account|login/i },
+  { slug: "sign-in", title: "Log in, card", group: "Log in", page: "log-in-pages", blurb: "Email and password, single sign-on, keep me signed in and a link to sign up.", words: /sign.?in|log.?in|auth|account|login/i },
+  { slug: "sign-in-code", title: "Log in without a password", group: "Log in", page: "log-in-pages", blurb: "A provider or a passkey first, then a six-digit code by email.", words: /passwordless|passkey|magic|code|sso/i },
+  { slug: "sign-up-split", title: "Sign up, split", group: "Sign up", page: "sign-up-pages", blurb: "A short form with live password rules, beside three things the product does in the first week.", words: /sign.?up|register|account|auth|trial/i },
+  { slug: "sign-up", title: "Sign up, card", group: "Sign up", page: "sign-up-pages", blurb: "A two-step sign-up: the account, then the workspace, with a password strength hint.", words: /sign.?up|register|account|auth|trial|onboard/i },
+  { slug: "sign-up-steps", title: "Sign up with a first agent", group: "Sign up", page: "sign-up-pages", blurb: "Progress in a sidebar: the workspace, what the first agent helps with, what it may do alone and what it reads.", words: /agent|assistant|copilot|onboard/i },
+  { slug: "onboarding", title: "Onboarding", group: "Sign up", page: "sign-up-pages", blurb: "First run in three steps: name the workspace, invite people, choose what to set up.", words: /onboard|first run|invite|welcome|workspace/i },
+  { slug: "verify-email", title: "Verify an email address", group: "Verification", page: "verification-pages", blurb: "Three screens: check your email, enter the code, done, with a timer on sending it again.", words: /verif|confirm|otp|code/i },
+  { slug: "two-factor", title: "Turn on two-step sign-in", group: "Verification", page: "verification-pages", blurb: "Scan a QR code, confirm with a code, and save the recovery codes.", words: /two.?factor|2fa|mfa|two.?step|security|compliance|bank|finance/i },
+  { slug: "forgot-password", title: "Forgot password", group: "Forgot password", page: "forgot-password-pages", blurb: "Four screens: ask, check your email, choose a new password, done.", words: /password|reset|account|login|auth/i },
+  { slug: "not-found", title: "Page not found", group: "Not found", page: "not-found-pages", blurb: "Ask the assistant for what you were looking for, or go to a likely place.", words: /404|not found|error page/i },
+  { slug: "no-access", title: "No access", group: "Not found", page: "not-found-pages", blurb: "Who can give access, and a request that says why.", words: /403|permission|access|role|admin/i },
+  { slug: "dashboard-agents", title: "Agent operations", group: "Dashboards", page: "dashboards", blurb: "A sidebar app: runs, cost, what waits for a person and what just happened, all on one range switch.", words: /agent|operations|automation|copilot|run/i },
+  { slug: "dashboard-usage", title: "Usage and cost", group: "Dashboards", page: "dashboards", blurb: "A top-bar app: spend against the budget, by model and by team.", words: /usage|cost|spend|token|billing|budget/i },
+  { slug: "dashboard-evals", title: "Evaluations", group: "Dashboards", page: "dashboards", blurb: "Two versions of an agent compared check by check, and the cases it still gets wrong.", words: /eval|quality|test|benchmark|agent/i },
+  { slug: "dashboard-overview", title: "Dashboard overview", group: "Dashboards", page: "dashboards", blurb: "A range switch, four KPI cards, a trend chart and what needs attention.", words: /dashboard|kpi|overview|metric|analytics|report/i },
+  { slug: "dashboard-analytics", title: "Analytics dashboard", group: "Dashboards", page: "dashboards", blurb: "Filters in a side panel, a budget meter, charts and a breakdown by service.", words: /analytic|finops|spend|cost|budget|cloud|chart|report/i },
+  { slug: "dashboard-table", title: "Table dashboard", group: "Dashboards", page: "dashboards", blurb: "A searchable, filterable, sortable table of records with row selection and actions.", words: /table|list|admin|crm|customer|record|inventory|manage/i },
+  { slug: "settings-ai", title: "AI and data settings", group: "Settings", page: "settings-pages", blurb: "The model, how much agents may do, spending limits, house rules and what happens to data.", words: /agent|model|assistant|copilot|privacy|llm|\bai\b/i },
+  { slug: "settings-team", title: "Team settings", group: "Settings", page: "settings-pages", blurb: "People and agents in one list, with roles, invites and removal.", words: /team|member|role|invite|people|admin/i },
+  { slug: "settings", title: "Account settings", group: "Settings", page: "settings-pages", blurb: "Profile, notifications and two-step sign-in in tabs, with a save toast.", words: /setting|profile|preference|notification|account/i },
+  { slug: "billing", title: "Plans and billing", group: "Settings", page: "settings-pages", blurb: "The current plan, usage against its limits, plans to switch to and past invoices.", words: /billing|plan|pricing|subscription|invoice|payment|saas/i },
+  { slug: "agent-detail", title: "Agent detail", group: "Detail pages", page: "detail-pages", blurb: "One agent: how it is doing, its instructions, the tools it may use and who answers for it.", words: /agent|assistant|copilot|bot/i },
+  { slug: "run-detail", title: "Run detail", group: "Detail pages", page: "detail-pages", blurb: "One run from question to answer, with every step, the sources and the approval it waits for.", words: /run|trace|audit|approval|observab/i },
+  { slug: "knowledge-base", title: "Knowledge base", group: "Detail pages", page: "detail-pages", blurb: "The sources agents answer from, how fresh they are, and a box to test them.", words: /knowledge|document|source|rag|search|wiki/i },
 ];
 
 export const presetName = (slug) => `preset-${slug}`;

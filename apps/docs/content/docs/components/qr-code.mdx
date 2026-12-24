@@ -1,0 +1,33 @@
+---
+title: QR code
+description: A QR code encoded on the device, for passkeys, authenticator setup and moving to a phone.
+---
+
+QR code draws a link or a secret as one SVG, with no request to any service, so a setup key never
+leaves the page. It stays dark on light in both themes because many scanners fail on inverted codes.
+
+<Preview title="CONTINUE ON A PHONE" name="qr-code-overview" />
+
+## When to use
+
+- For a step that has to happen on another device.
+- Always show the link or the key as text too, for anyone who can't scan.
+
+## With a mark
+
+A `logo` covers part of the code, so the correction level goes up to H by itself. Keep the logo under a
+quarter of the side, and test it with a phone.
+
+<Preview title="WITH A MARK" name="qr-code-logo" />
+
+## Loading
+
+<Preview title="LOADING" name="qr-code-loading" />
+
+## Accessibility
+
+- An image named by `label`. Say what the code opens, not "QR code".
+
+## Props
+
+<PropsTable component="QRCode" />

@@ -1,0 +1,26 @@
+---
+title: Spinner
+description: Work under way with no known length, as a ring, dots or bars.
+---
+
+Spinner says something is happening. Its `label` says what, and is read out even when it isn't shown.
+"Reading 3 files" calms people more than "Loading".
+
+<Preview title="THREE MARKS" name="spinner-overview" />
+
+## When to use
+
+- For a short wait with an unknown length.
+- When you know the shape of what is coming, use `Skeleton`. When you know how much there is, use `Progress`. For an agent's steps, use `ExecutionSteps`.
+
+## With words
+
+<Preview title="SAY WHAT IS HAPPENING" name="spinner-label" />
+
+## Accessibility
+
+- A `status` that reads its label. The mark is decorative and slows down for reduced motion.
+
+## Props
+
+<PropsTable component="Spinner" />
