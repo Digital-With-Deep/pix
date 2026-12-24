@@ -85,7 +85,7 @@ export function composePrompt({ description, slugs = [], starter = true }) {
   const chosen = PRESETS.filter((p) => slugs.includes(p.slug));
   const parts = [`Build this app with PIX, the design system for AI products: ${app.replace(/[.!?]+$/, "")}.`];
   if (starter) {
-    parts.push(`Start from the PIX Starter template (npx shadcn@latest add ${STARTER_URL}): a two-level sidebar app with workspaces, global search, settings and a page for every area. Rename its areas, projects and demo data to fit this app.`);
+    parts.push(`Start from the PIX Starter template (npx shadcn@latest add ${STARTER_URL}): a two-level sidebar app with workspaces, global search, settings, a page for every area, and sign in, sign up, first run, invite and password reset pages. Connect the auth object in it to the auth provider of this app. Rename its areas, projects and demo data to fit this app.`);
   }
   if (chosen.length) {
     parts.push(`Add these PIX preset screens as their own routes: ${listInline(chosen.map((p) => `${p.title} (npx shadcn@latest add ${presetRegistryUrl(p.slug)})`))}.`);

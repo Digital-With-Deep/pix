@@ -21,8 +21,17 @@
   --accent-fg: #18181b;
   --accent-bg: #f4f4f5;
 }
+:root[data-accent],
+:root[data-theme='light'][data-accent] {
+  --accent: #18181b;
+  --accent-hover: #000000;
+  --accent-fg: #18181b;
+  --accent-bg: #f4f4f5;
+}
+:root.dark[data-accent],
 .dark,
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+:root[data-theme='dark'][data-accent] {
   --accent: #fafafa;
   --accent-hover: #ffffff;
   --accent-fg: #fafafa;
@@ -126,4 +135,4 @@ html.dark .pix-code .shiki span {
 [data-preview^="preset-"] [data-preview-pane] { padding: 0 !important; display: block !important; }
 [data-preview^="preset-"] [data-preview-pane] > * { border-radius: 0 0 8px 8px; }
 /* No reserved gutter beside a screen that fills the window. */
-html:has(.preset-screen) { scrollbar-gutter: auto; }
+html:has(.preset-screen), html:has(.pxs) { scrollbar-gutter: auto; }

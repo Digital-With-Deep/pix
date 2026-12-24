@@ -273,5 +273,10 @@ const cssDist = readFileSync("packages/css/dist/pix.css", "utf8");
 const count = (n) => (cssDist.match(new RegExp(`--chart-${n}:`, "g")) || []).length;
 ok([1, 2, 3, 4, 5, 6].every((n) => count(n) >= 1) && [4, 5, 6].every((n) => count(n) >= 2), "css: six chart colours, with their own steps in dark where they need them");
 
+// React clears the colour of a background that sits beside an undefined backgroundColor when it renders in the browser.
+const jsxFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? jsxFiles(`${dir}/${d.name}`) : d.name.endsWith(".jsx") ? [`${dir}/${d.name}`] : []));
+const clashing = jsxFiles("packages/react/src").filter((f) => /backgroundColor: [^,}]*\bundefined\b/.test(readFileSync(f, "utf8")));
+ok(!clashing.length, `react: no style mixes background with an undefined backgroundColor ${clashing.join(", ")}`);
+
 if (fail) { console.error(`\n${fail} check(s) failed`); process.exit(1); }
 console.log("\nall checks passed");

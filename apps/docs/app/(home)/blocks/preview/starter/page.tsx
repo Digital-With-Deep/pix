@@ -1,33 +1,56 @@
 'use client';
 import { ThemedShell } from '@/components/ThemedShell';
 import * as React from 'react';
+import '@pix-ui/css/themes.css';
 import {
+  AutonomySetting,
   Avatar,
   AvatarGroup,
   Badge,
   Breadcrumb,
   Button,
   Checkbox,
+  CopyButton,
+  DataTable,
+  Dialog,
+  Divider,
   EmptyState,
   ExecutionSteps,
+  FeaturedIcon,
+  FormActions,
   GlobalSearch,
+  Illustration,
+  LineChart,
+  Menu,
   MetricCard,
+  ModelSelector,
   PromptInput,
+  QRCode,
   RadioGroup,
   SecondaryNav,
+  Select,
+  Slider,
+  SocialButton,
+  Stepper,
   Switch,
   Tabs,
+  TagsInput,
+  Textarea,
   TextField,
   ToastProvider,
   Tree,
   UsageMeter,
   useToast,
+  VerificationCodeInput,
   WorkspaceSwitcher,
+  type AutonomyLevel,
   type AvatarProps,
   type BadgeProps,
   type BreadcrumbItem,
   type ExecutionStep,
   type GlobalSearchItem,
+  type MenuItem,
+  type ModelOption,
   type NavRailItem,
   type SecondaryNavItem,
   type TreeItem,
@@ -38,19 +61,27 @@ import {
   ApprovalGateIcon,
   AtSignIcon,
   BellIcon,
+  ChartColumnIcon,
   CircleCheckIcon,
   FolderIcon,
   HashIcon,
   HouseIcon,
   InboxIcon,
+  KeyIcon,
   ListChecksIcon,
   ListTodoIcon,
+  LockIcon,
+  MailIcon,
   MenuIcon,
   MicIcon,
+  MonitorIcon,
   SendIcon,
   PaletteIcon,
   RefreshCwIcon,
   SettingsIcon,
+  ShieldCheckIcon,
+  SlidersHorizontalIcon,
+  SmartphoneIcon,
   UserPlusIcon,
   SparklesIcon,
   TraceIcon,
@@ -67,12 +98,18 @@ import {
 // Breadcrumb follows wherever you are, and the place is kept in the URL hash
 // (#/agents/running, #/agents/p/finance/month-end-close) so links, refresh and
 // the Back button work. Under 768px the sidebar becomes a drawer behind a menu
-// button. Settings > Appearance switches light, dark or the system theme.
+// button. Settings > Appearance switches light, dark or the system theme, and
+// the accent and gray colours.
 //
-// To make it yours: rename the areas in AREAS and VIEWS, swap the demo data in
-// PROJECTS, INBOX, TASKS and ACTIVITY for your own, and replace each page
-// component with the screens your product needs. Everything is a PIX
-// component styled with PIX tokens, so it follows your theme.
+// Around the app are the pages every product needs: sign in (#/sign-in), a code
+// by email, two-step sign-in, sign up, verify, set up a workspace, accept an
+// invite and reset a password, plus not found and no access. Sign out in the
+// account menu to walk through them.
+//
+// To make it yours: rename the areas in AREA_LABEL and VIEWS, swap the demo data
+// in PROJECTS, INBOX, TASKS and ACTIVITY for your own, connect your auth provider
+// in `auth`, and replace each page component with the screens your product needs.
+// Everything is a PIX component styled with PIX tokens, so it follows your theme.
 
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 const sans = 'var(--font-sans, ui-sans-serif, system-ui)';
@@ -223,6 +260,9 @@ const PROJECTS: Project[] = [
 
 const CHANNELS = PROJECTS.flatMap((p) => p.channels.map((c) => ({ ...c, project: p })));
 type ChannelWithProject = (typeof CHANNELS)[number];
+/** Channels the person can see but not open. They lead to the no access page. */
+const LOCKED = [{ id: 'payroll', name: 'payroll', project: 'finance', owner: 'Kenji Mori', reason: 'The payroll agent reads salaries, so only people its owner chose can open it.' }];
+const findLocked = (id?: string) => LOCKED.find((c) => c.id === id);
 const findProject = (id?: string) => PROJECTS.find((p) => p.id === id);
 const findChannel = (id?: string) => CHANNELS.find((c) => c.id === id);
 
@@ -288,20 +328,55 @@ const VIEWS: Record<AreaKey, SecondaryNavItem[]> = {
   ],
   settings: [
     { key: 'profile', label: 'Profile', icon: <UserIcon size={18} /> },
+    { key: 'security', label: 'Security', icon: <ShieldCheckIcon size={18} /> },
     { key: 'appearance', label: 'Appearance', icon: <PaletteIcon size={18} /> },
     { key: 'notifications', label: 'Notifications', icon: <BellIcon size={18} /> },
+    { heading: true, label: 'Workspace' },
+    { key: 'team', label: 'Team', icon: <UsersIcon size={18} /> },
+    { key: 'ai', label: 'AI and data', icon: <SlidersHorizontalIcon size={18} /> },
+    { key: 'usage', label: 'Usage', icon: <ChartColumnIcon size={18} /> },
   ],
 };
 
 const AREA_LABEL: Record<AreaKey, string> = { home: 'Home', agents: 'Agents', inbox: 'Inbox', tasks: 'Tasks', settings: 'Settings' };
 const AREA_KEYS = Object.keys(AREA_LABEL) as AreaKey[];
 
-/** Where you are: an area and one of its views, or a project or channel from the Tree. */
-type Route = { area: AreaKey; view?: string; project?: string; channel?: string };
-const HOME: Route = { area: 'home', view: 'overview' };
-const firstView = (area: AreaKey): Route => ({ area, view: VIEWS[area][0].key });
+/** The pages around the app. They fill the window, without the sidebar. */
+const ACCOUNT_PAGES = {
+  'sign-in': 'Sign in',
+  'sign-in-code': 'Sign in with a code',
+  'two-step': 'Two-step sign-in',
+  'sign-up': 'Sign up',
+  'verify-email': 'Verify your email',
+  'set-up': 'Set up a workspace',
+  invite: 'Accept an invite',
+  'forgot-password': 'Forgot password',
+  'reset-password': 'Choose a new password',
+};
+type AccountPage = keyof typeof ACCOUNT_PAGES;
+const isAccountPage = (key: string): key is AccountPage => Object.hasOwn(ACCOUNT_PAGES, key);
+
+/** Where you are in the app: an area and one of its views, or a project or channel from the Tree. */
+type AppRoute = {
+  page?: undefined;
+  area: AreaKey;
+  view?: string;
+  project?: string;
+  channel?: string;
+  /** A channel the person can't open. */
+  locked?: string;
+  /** The address, when nothing lives there. */
+  missing?: string;
+};
+/** A place in the app, or one of the account pages around it. */
+type Route = AppRoute | { page: AccountPage };
+const HOME: AppRoute = { area: 'home', view: 'overview' };
+const firstView = (area: AreaKey): AppRoute => ({ area, view: VIEWS[area].find((v) => v.key)!.key });
 
 function formatRoute(r: Route) {
+  if (r.page) return `#/${r.page}`;
+  if (r.missing) return r.missing;
+  if (r.locked) return `#/${r.area}/p/${r.project}/${r.locked}`;
   if (r.channel) return `#/${r.area}/p/${r.project}/${r.channel}`;
   if (r.project) return `#/${r.area}/p/${r.project}`;
   return `#/${r.area}/${r.view}`;
@@ -309,13 +384,20 @@ function formatRoute(r: Route) {
 
 function parseRoute(hash: string): Route {
   const [area, a, b, c] = hash.replace(/^#\/?/, '').split('/');
-  if (!AREA_KEYS.includes(area as AreaKey)) return HOME;
+  if (!area) return HOME;
+  if (isAccountPage(area)) return { page: area };
+  const missing: Route = { area: 'home', missing: hash };
+  if (!AREA_KEYS.includes(area as AreaKey)) return missing;
   const key = area as AreaKey;
-  if (a === 'p' && findProject(b)) {
-    const channel = findProject(b)!.channels.find((ch) => ch.id === c);
-    return { area: key, project: b, channel: channel?.id };
+  if (!a) return firstView(key);
+  if (a === 'p') {
+    const project = findProject(b);
+    if (!project) return missing;
+    if (!c) return { area: key, project: b };
+    if (findLocked(c)?.project === b) return { area: key, project: b, locked: c };
+    return project.channels.some((ch) => ch.id === c) ? { area: key, project: b, channel: c } : missing;
   }
-  return VIEWS[key].some((v) => v.key === a) ? { area: key, view: a } : firstView(key);
+  return VIEWS[key].some((v) => v.key === a) ? { area: key, view: a } : missing;
 }
 
 const routeKey = (r: Route) => formatRoute(r);
@@ -603,14 +685,29 @@ type PageProps = {
   decide: (id: string, verdict: 'approved' | 'rejected') => void;
   theme: Theme;
   setTheme: (t: Theme) => void;
-  route: Route;
+  look: Look;
+  setLook: (look: Look) => void;
+  route: AppRoute;
   workspace: Workspace;
+  me: Me;
+  setMe: (me: Me) => void;
+  twoStep: boolean;
+  setTwoStep: (on: boolean) => void;
+  members: Member[];
+  setMembers: React.Dispatch<React.SetStateAction<Member[]>>;
+  inviting: boolean;
+  setInviting: (open: boolean) => void;
+  /** Opens Team with the invite dialog. */
+  invite: () => void;
+  ai: typeof AI_DEFAULTS;
+  setAi: (ai: typeof AI_DEFAULTS) => void;
+  /** Opens the global search. */
+  search: () => void;
 };
 
-const channelRoute = (c: ChannelWithProject, area: AreaKey): Route => ({ area, project: c.project.id, channel: c.id });
+const channelRoute = (c: ChannelWithProject, area: AreaKey): AppRoute => ({ area, project: c.project.id, channel: c.id });
 
-function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace }: PageProps) {
-  const { toast } = useToast();
+function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace, me, invite }: PageProps) {
   const [tipOpen, setTipOpen] = React.useState(true);
   const running = CHANNELS.filter((c) => c.status === 'running');
   const waiting = inbox.filter((m) => m.kind === 'approval' && !decided[m.id]);
@@ -618,14 +715,14 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace }: Page
   const calls = CHANNELS.reduce((n, c) => n + c.calls, 0);
   return (
     <>
-      <PageHeader headingRef={headingRef} title="Good morning, Ana" lead={`Here is what your agents did in ${workspace.name} today, and what is waiting on you.`}
+      <PageHeader headingRef={headingRef} title={`Good morning, ${me.name.split(' ')[0]}`} lead={`Here is what your agents did in ${workspace.name} today, and what is waiting on you.`}
         side={<AvatarGroup avatars={[ME, ...TEAM.map((t) => t.name)].map(face)} size="sm" max={5} />} />
       <AskBar go={go} inbox={inbox} tasks={tasks} decided={decided} />
       {tipOpen ? (
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: 14, marginBottom: 16, border: `1px solid ${line}`, borderRadius: 12, background: surfaceAlt }}>
           <span style={{ color: muted, marginTop: 2 }}><SparklesIcon size={18} animation="intent" /></span>
           <div style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>
-            <strong style={{ color: ink }}>This is a starter.</strong> Rename the areas, swap the demo data for your own and replace each page with your screens. The navigation, the breadcrumb and the URL already work.
+            <strong style={{ color: ink }}>This is a starter.</strong> Rename the areas, swap the demo data for your own and replace each page with your screens. The navigation, the breadcrumb and the URL already work, and so do <PageLink go={go} to={{ page: 'sign-in' }}>sign in</PageLink>, <PageLink go={go} to={{ page: 'sign-up' }}>sign up</PageLink> and the <PageLink go={go} to={{ page: 'set-up' }}>first run</PageLink>.
           </div>
           <Button variant="ghost" size="sm" onClick={() => setTipOpen(false)}>Dismiss</Button>
         </div>
@@ -681,7 +778,7 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace }: Page
               </Row>
             ))}
           </Panel>
-          <Panel title="Your team" pad={false} action={<Button variant="ghost" size="sm" onClick={() => toast({ title: 'Connect this to your API', description: 'Invite is where your invite flow goes.' })}>Invite</Button>}>
+          <Panel title="Your team" pad={false} action={<Button variant="ghost" size="sm" onClick={invite}>Invite</Button>}>
             {TEAM.map((p, i) => (
               <div key={p.name} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px', borderTop: i ? `1px solid ${line}` : 'none' }}>
                 <Avatar {...face(p.name)} size="md" status={p.status} />
@@ -908,23 +1005,71 @@ function TasksView({ headingRef, route, tasks, setTasks }: PageProps) {
 
 type Theme = 'system' | 'light' | 'dark';
 
-function SettingsView({ headingRef, route, theme, setTheme }: PageProps) {
+// Colour themes from @pix-ui/css/themes.css, set with data-accent and
+// data-neutral. The full list is at pixui.digitalwithdeep.com/docs/themes.
+// Every accent keeps readable contrast on every neutral, in light and dark.
+type Look = { accent?: string; neutral?: string };
+const ACCENTS: [string, string][] = [
+  ['emerald', '#00bc7d'], ['teal', '#00bba7'], ['sky', '#00a6f4'], ['blue', '#2b7fff'], ['indigo', '#615fff'], ['violet', '#8e51ff'],
+  ['fuchsia', '#e12afb'], ['pink', '#f6339a'], ['rose', '#ff2056'], ['orange', '#ff6900'], ['amber', '#fe9a00'], ['green', '#00c950'],
+];
+const NEUTRALS: [string, string][] = [
+  ['zinc', '#9f9fa9'], ['slate', '#90a1b9'], ['gray', '#99a1af'], ['stone', '#a6a09b'], ['taupe', '#aba09c'], ['mauve', '#a89ea9'], ['mist', '#9ca8ab'], ['olive', '#abab9c'],
+];
+
+function Swatches({ label, options, value, onPick }: { label: string; options: [string, string][]; value?: string; onPick: (name?: string) => void }) {
+  return (
+    <div role="group" aria-label={label} style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+      {options.map(([name, color]) => {
+        const on = value === name;
+        return (
+          <button key={name} type="button" className="pxs-menu-btn" title={name} aria-label={name} aria-pressed={on} onClick={() => onPick(on ? undefined : name)}
+            style={{ width: 28, height: 28, padding: 0, borderRadius: 999, border: on ? `2px solid ${ink}` : '2px solid transparent', boxShadow: on ? `inset 0 0 0 2px ${surface}` : 'none', background: color, cursor: 'pointer' }} />
+        );
+      })}
+    </div>
+  );
+}
+
+function SettingsView(props: PageProps) {
+  const { headingRef, route, theme, setTheme, look, setLook, me, setMe } = props;
   const view = route.view ?? 'profile';
   const { toast } = useToast();
-  const [name, setName] = React.useState(ME);
-  const [email, setEmail] = React.useState('ana@northwind.example');
+  const [name, setName] = React.useState(me.name);
+  const [email, setEmail] = React.useState(me.email);
   const [prefs, setPrefs] = React.useState({ review: true, mentions: true, digest: false });
-  const save = () => toast({ tone: 'truth', title: 'Profile saved' });
+  const save = () => {
+    if (!name.trim() || !isEmail(email)) return;
+    setMe({ name: name.trim(), email: email.trim() });
+    toast({ tone: 'truth', title: 'Profile saved' });
+  };
+  if (view === 'security') return <SecuritySettings {...props} />;
+  if (view === 'team') return <TeamSettings {...props} />;
+  if (view === 'ai') return <AISettings {...props} />;
+  if (view === 'usage') return <UsageSettings {...props} />;
   if (view === 'appearance') {
     return (
       <>
         <PageHeader headingRef={headingRef} title="Appearance" lead="Choose how the app looks on this device." />
         <Panel>
-          <RadioGroup label="Theme" value={theme} onChange={(v) => setTheme(v as Theme)} options={[
+          <div style={{ margin: '-20px 0' }}>
+          <Setting first title="Mode" text="Light, dark, or whatever your device uses.">
+          <RadioGroup aria-label="Mode" value={theme} onChange={(v) => setTheme(v as Theme)} options={[
             { value: 'system', label: 'Match the system', description: 'Follows your device setting.' },
             { value: 'light', label: 'Light' },
             { value: 'dark', label: 'Dark' },
           ]} />
+          </Setting>
+          <Setting title="Accent" text="Switches, checks, links and the parts that say something is on."><Swatches label="Accent" options={ACCENTS} value={look.accent} onPick={(accent) => setLook({ ...look, accent })} /></Setting>
+          <Setting title="Grays" text="Surfaces, borders and text, from cool to warm."><Swatches label="Grays" options={NEUTRALS} value={look.neutral} onPick={(neutral) => setLook({ ...look, neutral })} /></Setting>
+          <Setting title="Preview" text="What it looks like together.">
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
+              <Button variant="filled" size="sm">Approve</Button><Button variant="outline" size="sm">Reject</Button>
+              <Badge tone="accent" dot>Running</Badge><Checkbox label="Tell the owner" defaultChecked /><Avatar {...face('Ledger')} size="sm" />
+              {look.accent || look.neutral ? <Button variant="ghost" size="sm" onClick={() => setLook({})}>Back to the default</Button> : null}
+            </div>
+          </Setting>
+          </div>
         </Panel>
       </>
     );
@@ -949,15 +1094,306 @@ function SettingsView({ headingRef, route, theme, setTheme }: PageProps) {
       <Panel>
         <form onSubmit={(e) => { e.preventDefault(); save(); }} style={{ display: 'grid', gap: 16, maxWidth: 440 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <Avatar name={name || ME} src={PHOTOS[ME]} size="lg" status="online" />
+            <Avatar name={name || me.name} src={PHOTOS[me.name]} size="lg" status="online" />
             <div style={{ fontSize: 13, color: muted }}>Your initials stand in until you add a photo.</div>
           </div>
           <TextField label="Name" value={name} onChange={setName} required />
           <TextField label="Email" type="email" value={email} onChange={setEmail} required />
-          <div><Button variant="primary" onClick={save}>Save changes</Button></div>
+          <div><Button type="submit" variant="primary" disabled={!name.trim() || !isEmail(email)}>Save changes</Button></div>
         </form>
       </Panel>
     </>
+  );
+}
+
+// --- workspace settings --------------------------------------------------------
+/** A setting: what it is on the left, the control on the right. Stacks on narrow screens. */
+function Setting({ title, text, children, first }: { title: string; text: string; children: React.ReactNode; first?: boolean }) {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px 40px', padding: '20px 0', borderTop: first ? 'none' : `1px solid ${line}` }}>
+      <div style={{ flex: '1 1 200px', maxWidth: 260 }}>
+        <h2 style={{ margin: 0, font: `600 14px/1.45 ${sans}`, color: ink }}>{title}</h2>
+        <p style={{ margin: '3px 0 0', fontSize: 13, lineHeight: 1.5, color: muted }}>{text}</p>
+      </div>
+      <div style={{ flex: '3 1 320px', minWidth: 0 }}>{children}</div>
+    </div>
+  );
+}
+
+const DEVICES = [
+  { id: 'd1', name: 'This browser', where: 'Lisbon, now', icon: <MonitorIcon size={18} />, here: true },
+  { id: 'd2', name: 'Phone app', where: 'Lisbon, 08:12 today', icon: <SmartphoneIcon size={18} /> },
+  { id: 'd3', name: 'Laptop', where: 'Porto, 2 days ago', icon: <MonitorIcon size={18} /> },
+];
+
+function SecuritySettings({ headingRef, twoStep, setTwoStep }: PageProps) {
+  const { toast } = useToast();
+  const [step, setStep] = React.useState<'idle' | 'scan' | 'codes'>('idle');
+  const [error, setError] = React.useState('');
+  const [now, setNow] = React.useState('');
+  const [next, setNext] = React.useState('');
+  const [wrong, setWrong] = React.useState<{ now?: string; next?: string }>({});
+  const [busy, setBusy] = React.useState(false);
+  const [devices, setDevices] = React.useState(DEVICES);
+  React.useEffect(() => { if (step === 'codes') document.getElementById('pxs-codes')?.focus(); }, [step]);
+  const change = async () => {
+    const found = { now: now ? undefined : 'Enter your current password.', next: next.length < 10 ? 'Use at least 10 characters.' : undefined };
+    setWrong(found);
+    if (found.now || found.next) return;
+    setBusy(true);
+    const problem = await auth.setPassword(next);
+    setBusy(false);
+    if (problem) { setWrong({ now: problem }); return; }
+    setNow(''); setNext('');
+    toast({ tone: 'truth', title: 'Password changed' });
+  };
+  return (
+    <>
+      <PageHeader headingRef={headingRef} title="Security" lead="You approve what agents send and spend, so your account is worth protecting." />
+      <Panel>
+        <div style={{ margin: '-20px 0' }}>
+          <Setting first title="Two-step sign-in" text="A code from your phone, after your password.">
+            {twoStep ? (
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
+                <Badge tone="success" dot>On</Badge>
+                <Button variant="outline" size="sm" onClick={() => { setTwoStep(false); toast({ title: 'Two-step sign-in is off', action: { label: 'Undo', onClick: () => setTwoStep(true) } }); }}>Turn off</Button>
+              </div>
+            ) : step === 'idle' ? (
+              <Button variant="primary" size="sm" onClick={() => setStep('scan')}>Turn on</Button>
+            ) : step === 'scan' ? (
+              <div style={{ display: 'grid', gap: 18 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center' }}>
+                  <QRCode value={TWO_STEP.link} size={148} label="Setup code for an authenticator app" />
+                  <div style={{ flex: '1 1 180px', fontSize: 14, lineHeight: 1.5 }}>
+                    <strong>1. Scan it with an authenticator app</strong>
+                    <p style={{ margin: '6px 0 4px', color: muted }}>Can’t scan? Type this key.</p>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <code style={{ font: `500 12px ${mono}` }}>{TWO_STEP.key}</code>
+                      <CopyButton size="sm" text={TWO_STEP.key.replace(/ /g, '')} label="Copy the key" />
+                    </span>
+                  </div>
+                </div>
+                <VerificationCodeInput autoFocus label="2. Enter the code it shows" groupSize={3} hint={<>In this demo it is <span style={{ fontFamily: mono }}>{DEMO_CODE}</span>.</>} error={error || undefined}
+                  onChange={() => setError('')} onComplete={async (code) => { const problem = await auth.checkCode(code); if (problem) setError(problem); else setStep('codes'); }} />
+                <div><Button variant="ghost" size="sm" onClick={() => { setError(''); setStep('idle'); }}>Cancel</Button></div>
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gap: 14 }}>
+                <p id="pxs-codes" tabIndex={-1} style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: muted, outline: 'none' }}><strong style={{ color: ink }}>3. Save your recovery codes.</strong> Each one signs you in once if you lose your phone. You won’t see them again.</p>
+                <ul aria-label="Recovery codes" style={{ listStyle: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: 8, margin: 0, padding: 14, borderRadius: 8, border: `1px solid ${line}`, background: surfaceAlt, font: `500 14px/1.6 ${mono}` }}>
+                  {TWO_STEP.codes.map((code) => <li key={code}>{code}</li>)}
+                </ul>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  <Button variant="primary" size="sm" onClick={() => { setTwoStep(true); setStep('idle'); toast({ tone: 'truth', title: 'Two-step sign-in is on', description: 'Sign out and in again to see the extra step.' }); }}>I saved them</Button>
+                  <CopyButton variant="outline" size="sm" text={TWO_STEP.codes.join('\n')} label="Copy all codes" />
+                </div>
+              </div>
+            )}
+          </Setting>
+          <Setting title="Password" text="Changing it signs you out on other devices.">
+            <form noValidate onSubmit={(e) => { e.preventDefault(); void change(); }} style={{ display: 'grid', gap: 14, maxWidth: 360 }}>
+              <TextField label="Current password" type="password" autoComplete="current-password" value={now} onChange={setNow} error={wrong.now} />
+              <TextField label="New password" type="password" autoComplete="new-password" value={next} onChange={setNext} hint="At least 10 characters." error={wrong.next} />
+              <div><Button type="submit" variant="outline" size="sm" loading={busy} loadingLabel="Saving">Change password</Button></div>
+            </form>
+          </Setting>
+          <Setting title="Where you’re signed in" text="Sign out anything you don’t recognize.">
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+              {devices.map((d, i) => (
+                <li key={d.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderTop: i ? `1px solid ${line}` : 'none' }}>
+                  <span style={{ display: 'inline-flex', color: muted }}>{d.icon}</span>
+                  <span style={{ flex: 1, minWidth: 0, fontSize: 14 }}><span style={{ display: 'block', fontWeight: 600 }}>{d.name}</span><span style={{ fontSize: 13, color: faint }}>{d.where}</span></span>
+                  {d.here ? <Badge tone="outline" size="sm">You’re here</Badge> : <Button variant="ghost" size="sm" aria-label={`Sign out ${d.name}`} onClick={() => { setDevices((all) => all.filter((x) => x.id !== d.id)); toast({ title: `Signed out ${d.name.toLowerCase()}` }); }}>Sign out</Button>}
+                </li>
+              ))}
+            </ul>
+          </Setting>
+        </div>
+      </Panel>
+    </>
+  );
+}
+
+const PERSON_ROLES = ['Owner', 'Approver', 'Member'].map((v) => ({ value: v, label: v }));
+const AGENT_ROLES = ['Acts within limits', 'Asks first', 'Read only'].map((v) => ({ value: v, label: v }));
+type Member = { id: string; name: string; detail: string; role: string; agent?: boolean; status?: 'online' | 'away' | 'busy' | 'offline' };
+const MEMBERS: Member[] = [
+  { id: 'ana', name: ME, detail: 'You', role: 'Owner', status: 'online' },
+  ...TEAM.map((t, i) => ({ id: `p${i}`, name: t.name, detail: t.role, role: i < 3 ? 'Approver' : 'Member', status: t.status })),
+  { id: 'a1', name: 'Ledger', detail: 'Kenji Mori answers for it', role: 'Asks first', agent: true },
+  { id: 'a2', name: 'Matcher', detail: 'Sam Okafor answers for it', role: 'Asks first', agent: true },
+  { id: 'a3', name: 'Concierge', detail: 'Lea Park answers for it', role: 'Acts within limits', agent: true },
+];
+
+function TeamSettings({ headingRef, members, setMembers, inviting, setInviting, workspace, me }: PageProps) {
+  const { toast } = useToast();
+  const [emails, setEmails] = React.useState<string[]>([]);
+  const [find, setFind] = React.useState('');
+  const rows = members.filter((m) => `${m.name} ${m.detail} ${m.role}`.toLowerCase().includes(find.trim().toLowerCase()));
+  const send = () => {
+    setMembers((all) => [...all, ...emails.map((e) => ({ id: e, name: e.split('@')[0], detail: 'Invited just now', role: 'Member' }))]);
+    toast({ tone: 'truth', title: emails.length === 1 ? 'Invite sent' : `${emails.length} invites sent`, description: emails.join(', ') });
+    setEmails([]);
+    setInviting(false);
+  };
+  const remove = (m: Member) => {
+    const before = members;
+    setMembers((all) => all.filter((x) => x.id !== m.id));
+    toast({ title: `Removed ${m.name}`, action: { label: 'Undo', onClick: () => setMembers(before) } });
+  };
+  return (
+    <>
+      <PageHeader headingRef={headingRef} title="Team" lead={`People and agents who can act in ${workspace.name}. Every agent has a person who answers for it.`}
+        side={<Button variant="primary" size="sm" onClick={() => setInviting(true)}>Invite people</Button>} />
+      <div style={{ maxWidth: 300, marginBottom: 12 }}><TextField type="search" aria-label="Search the team" value={find} onChange={setFind} placeholder="Search by name or role" /></div>
+      <section aria-label="Members" style={{ border: `1px solid ${line}`, borderRadius: 12, background: surface }}>
+        {rows.length ? (
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+            {rows.map((m, i) => {
+              const own = m.id === 'ana';
+              const shown = own ? me.name : m.name;
+              return (
+                <li key={m.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 14px', padding: '12px 16px', borderTop: i ? `1px solid ${line}` : 'none' }}>
+                  <Avatar {...face(m.name)} name={shown} size="md" status={m.status} />
+                  <span style={{ flex: '1 1 170px', minWidth: 0, fontSize: 14 }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Who name={shown} agent={m.agent} />{m.agent ? <Badge tone="outline" size="sm">Agent</Badge> : null}</span>
+                    <span style={{ display: 'block', fontSize: 13, color: faint }}>{m.detail}</span>
+                  </span>
+                  <span style={{ width: 168 }}><Select aria-label={`What ${shown} can do`} searchable={false} disabled={own} value={m.role} options={m.agent ? AGENT_ROLES : PERSON_ROLES}
+                    onChange={(role: string) => { setMembers((all) => all.map((x) => (x.id === m.id ? { ...x, role } : x))); toast({ title: `${m.name}: ${role.toLowerCase()}` }); }} /></span>
+                  <Button variant="ghost" size="sm" disabled={own} aria-label={`Remove ${shown}`} onClick={() => remove(m)}>Remove</Button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : <EmptyState compact icon="search" title="Nobody matches" body={`No one here matches “${find}”.`} />}
+      </section>
+      <Dialog open={inviting} onOpenChange={setInviting} title="Invite people" description="They join as members. Approvers can also say yes to what agents do."
+        footer={<><Button variant="outline" onClick={() => setInviting(false)}>Cancel</Button><Button variant="primary" disabled={!emails.length} onClick={send}>{emails.length > 1 ? `Send ${emails.length} invites` : 'Send invite'}</Button></>}>
+        <TagsInput label="Email addresses" value={emails} onChange={setEmails} placeholder="name@company.com" hint="Press Enter after each one." validate={(v) => (isEmail(v) ? null : `${v} isn’t an email address.`)} />
+      </Dialog>
+    </>
+  );
+}
+
+const MODELS: ModelOption[] = [
+  { id: 'claude-sonnet', name: 'Claude Sonnet', group: 'Anthropic', description: 'Agents and long documents.', badge: 'Default' },
+  { id: 'gpt-4o-mini', name: 'GPT-4o mini', group: 'OpenAI', description: 'Sorting and matching at volume.' },
+  { id: 'gemini-flash', name: 'Gemini Flash', group: 'Google', description: 'Quick replies.' },
+];
+const AI_DEFAULTS = { model: 'claude-sonnet', level: 'confirm' as AutonomyLevel, limit: 50, never: ['Delete a customer', 'Change a bank account'], mask: true, keep: true, train: false };
+
+function AISettings({ headingRef, ai, setAi }: PageProps) {
+  const { toast } = useToast();
+  const [s, setS] = React.useState(ai);
+  const set = <K extends keyof typeof AI_DEFAULTS>(key: K, value: (typeof AI_DEFAULTS)[K]) => setS((all) => ({ ...all, [key]: value }));
+  const dirty = JSON.stringify(s) !== JSON.stringify(ai);
+  return (
+    <>
+      <PageHeader headingRef={headingRef} title="AI and data" lead="These apply to every agent in the workspace. An agent can be stricter, never looser." />
+      <Panel>
+        <div style={{ margin: '-20px 0' }}>
+          <Setting first title="Model" text="What agents use unless one says otherwise."><ModelSelector models={MODELS} value={s.model} onChange={(v) => set('model', v)} /></Setting>
+          <Setting title="How much agents may do" text="The most any agent can do without a person."><AutonomySetting label="Limit" value={s.level} onChange={(v) => set('level', v)} /></Setting>
+          <Setting title="Spending without asking" text="Refunds and purchases above this wait for approval."><Slider label="Per action" min={0} max={200} step={10} value={s.limit} onChange={(v) => set('limit', v)} formatValue={(v) => `$${v}`} /></Setting>
+          <Setting title="Never allowed" text="Agents can’t do these, even with approval."><TagsInput label="Actions" value={s.never} onChange={(v) => set('never', v)} placeholder="Add an action" /></Setting>
+          <Setting title="Data" text="What happens to conversations and files.">
+            <div style={{ display: 'grid', gap: 14 }}>
+              <Switch checked={s.mask} onChange={(v) => set('mask', v)} label="Hide card and ID numbers before the model sees them" />
+              <Switch checked={s.keep} onChange={(v) => set('keep', v)} label="Keep conversations for 90 days" />
+              <Switch checked={s.train} onChange={(v) => set('train', v)} label="Let the model provider train on conversations" />
+            </div>
+          </Setting>
+        </div>
+      </Panel>
+      {dirty ? (
+        <div style={{ marginTop: 16 }}>
+          <FormActions status="You have changes that aren’t saved.">
+            <Button variant="outline" onClick={() => setS(ai)}>Undo</Button>
+            <Button variant="primary" onClick={() => { setAi(s); toast({ tone: 'truth', title: 'Saved for all agents' }); }}>Save</Button>
+          </FormActions>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+const SPEND = [48, 131, 205, 262, 344, 421, 498, 587, 652, 741, 823, 906];
+const BUDGET = 1200;
+const COST: Record<string, number> = { Ledger: 412, Matcher: 226, Concierge: 268 };
+const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+function UsageSettings({ headingRef }: PageProps) {
+  const agents = Object.keys(COST).map((name) => ({ name, model: CHANNELS.find((c) => c.agent === name)!.model, calls: CHANNELS.filter((c) => c.agent === name).reduce((n, c) => n + c.calls, 0), cost: COST[name] }));
+  const spent = SPEND[SPEND.length - 1];
+  return (
+    <>
+      <PageHeader headingRef={headingRef} title="Usage" lead="What agents spent this month, against the budget. Updated every hour." />
+      <div className="pxs-metrics" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12, marginBottom: 16 }}>
+        <MetricCard label="Spent this month" value={usd(spent)} hint={`of ${usd(BUDGET)}`} />
+        <MetricCard label="Expected by the 31st" value={usd(1150)} hint="$50 under the budget" />
+        <MetricCard label="Tool calls today" value={CHANNELS.reduce((n, c) => n + c.calls, 0).toLocaleString('en-US')} delta="+12%" deltaType="up" />
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
+        <LineChart area caption="Spend, added up" hint="USD" formatValue={usd} reference={{ value: BUDGET, label: 'Budget' }} series={[{ label: 'Spend' }]} data={SPEND.map((v, i) => ({ label: `Dec ${1 + i * 2}`, values: [v] }))} />
+        <Panel title="By agent" pad={false}>
+          <DataTable searchable={false} rowCount={false} style={{ border: 0 }} initialSort={{ key: 'cost', dir: 'desc' }} rows={agents}
+            columns={[
+              { key: 'name', label: 'Agent', render: (r: (typeof agents)[number]) => <span style={{ fontFamily: mono, fontWeight: 600 }}>{r.name}</span> },
+              { key: 'model', label: 'Model', render: (r: (typeof agents)[number]) => <span style={{ fontFamily: mono }}>{r.model}</span> },
+              { key: 'calls', label: 'Calls today', numeric: true, align: 'right', sortable: true },
+              { key: 'cost', label: 'This month', numeric: true, align: 'right', sortable: true, render: (r: (typeof agents)[number]) => usd(r.cost) },
+            ]} />
+        </Panel>
+      </div>
+    </>
+  );
+}
+
+// --- not found and no access -----------------------------------------------------
+function NotFoundPage({ go, headingRef, route, search }: PageProps) {
+  return (
+    <div style={{ display: 'grid', justifyItems: 'center', gap: 12, padding: '24px 0 40px', textAlign: 'center' }}>
+      <Illustration name="search" size={180} />
+      <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `650 26px/1.25 ${sans}`, letterSpacing: '-0.02em', outline: 'none' }}>We can’t find that page</h1>
+      <p style={{ margin: 0, maxWidth: 440, fontSize: 15, lineHeight: 1.55, color: muted }}>
+        Nothing lives at <span style={{ fontFamily: mono, fontSize: 13, color: ink, overflowWrap: 'anywhere' }}>{route.missing}</span>. The link may be old, or the job it pointed to was deleted.
+      </p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 8 }}>
+        <Button variant="primary" onClick={() => go(HOME)}>Go to Home</Button>
+        <Button variant="outline" onClick={search}>Search the workspace</Button>
+      </div>
+    </div>
+  );
+}
+
+function NoAccessPage({ headingRef, route, go }: PageProps) {
+  const locked = findLocked(route.locked)!;
+  const [why, setWhy] = React.useState('');
+  const [sent, setSent] = React.useState(false);
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '28px 56px', padding: '32px 0' }}>
+      <Illustration name="secure" size={210} />
+      <div style={{ flex: '0 1 400px', minWidth: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
+        <div>
+          <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `650 26px/1.25 ${sans}`, letterSpacing: '-0.02em', outline: 'none' }}>You need access to <span style={{ fontFamily: mono, fontSize: 23 }}>#{locked.name}</span></h1>
+          <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.55, color: muted }}>{locked.reason}</p>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}>
+          <Avatar {...face(locked.owner)} size="md" />
+          <span><strong style={{ display: 'block' }}>{locked.owner}</strong><span style={{ color: muted }}>Owner, usually answers in a day</span></span>
+        </div>
+        {sent ? <p role="status" style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>Request sent. We’ll email you when {locked.owner.split(' ')[0]} answers.</p> : (
+          <>
+            <Textarea label="Why do you need it?" rows={3} value={why} onChange={setWhy} placeholder="I’m covering payroll questions this week." />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <Button variant="primary" disabled={!why.trim()} onClick={() => setSent(true)}>Ask for access</Button>
+              <Button variant="outline" onClick={() => go(firstView('agents'))}>Back to agents</Button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -1060,15 +1496,449 @@ function ChannelPage({ headingRef, route }: PageProps) {
   );
 }
 
+// --- account pages -----------------------------------------------------------
+// The pages around the app: sign in (password, code or two steps), sign up,
+// verify, set up a workspace, accept an invite and reset a password. They fill
+// the window, without the sidebar, and each has its own address (#/sign-in,
+// #/sign-up ...). Signing in returns people to the page they were headed for.
+
+const APP_NAME = 'Starter';
+const DEMO_CODE = '123456';
+const isEmail = (v: string) => /^\S+@\S+\.\S+$/.test(v.trim());
+
+type Outcome = Promise<string | null>;
+const pause = (ms = 500) => new Promise<void>((done) => setTimeout(done, ms));
+/**
+ * Everything the account pages ask of your auth provider, in one place.
+ * Replace each body with your provider's call. Return null when it worked, or
+ * the sentence to show under the field when it didn't.
+ */
+const auth = {
+  async signIn(email: string, password: string): Outcome { await pause(); return email && password ? null : 'That email and password don’t match.'; },
+  async signInWith(_provider: 'Google' | 'passkey'): Outcome { await pause(); return null; },
+  async sendCode(_email: string): Outcome { await pause(); return null; },
+  async checkCode(code: string): Outcome { await pause(250); return code === DEMO_CODE ? null : 'That code isn’t right. Check it and try again.'; },
+  async signUp(_account: { name: string; email: string; password: string }): Outcome { await pause(); return null; },
+  async sendReset(_email: string): Outcome { await pause(); return null; },
+  async setPassword(_password: string): Outcome { await pause(); return null; },
+};
+
+/** The setup link, key and recovery codes for two-step sign-in. Made up: get real ones from your auth provider. */
+const TWO_STEP = {
+  link: 'otpauth://totp/Starter:ana@northwind.example?secret=DEMOKEY4STARTERAPP22&issuer=Starter',
+  key: 'DEMO KEY4 STAR TERA PP22',
+  codes: ['K7QP-2MXA', '9TRD-LW4E', 'HV3N-8CYB', 'PZ6J-QF1K', '4XGS-MU7T', 'WB2E-R9DN'],
+};
+
+type Me = { name: string; email: string };
+type AccountProps = {
+  page: AccountPage;
+  go: (r: Route) => void;
+  headingRef: React.Ref<HTMLHeadingElement>;
+  me: Me;
+  setMe: (me: Me) => void;
+  twoStep: boolean;
+  /** Signs the person in and opens the page they were headed for. */
+  enter: () => void;
+  /** Adds the workspace made in set-up and opens it. */
+  createWorkspace: (w: { name: string; invited: number; agent: string }) => void;
+  /** Leaves set-up for the app. Not there on a first run. */
+  cancel?: () => void;
+};
+
+/** A link to another page of the app. */
+function PageLink({ to, go, children, quiet }: { to: Route; go: (r: Route) => void; children: React.ReactNode; quiet?: boolean }) {
+  return (
+    <a href={formatRoute(to)} className="pxs-link" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(to); }}
+      style={{ color: quiet ? muted : ink, fontWeight: quiet ? 500 : 600, fontSize: 14, textDecoration: quiet ? 'none' : 'underline', textUnderlineOffset: 3, borderRadius: 4 }}>
+      {children}
+    </a>
+  );
+}
+
+function Brand() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, font: `650 16px ${sans}`, color: ink }}>
+      <span aria-hidden style={{ display: 'grid', placeItems: 'center', width: 28, height: 28, borderRadius: 8, background: 'var(--fg1, #18181b)', color: 'var(--fg-inverse, #fff)' }}><AgentIcon size={17} /></span>
+      {APP_NAME}
+    </div>
+  );
+}
+
+function Title({ headingRef, children, lead, center }: { headingRef: React.Ref<HTMLHeadingElement>; children: React.ReactNode; lead?: React.ReactNode; center?: boolean }) {
+  return (
+    <div style={{ textAlign: center ? 'center' : undefined }}>
+      <h1 id="pxs-title" ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `650 26px/1.25 ${sans}`, letterSpacing: '-0.02em', color: ink, outline: 'none' }}>{children}</h1>
+      {lead ? <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.55, color: muted }}>{lead}</p> : null}
+    </div>
+  );
+}
+
+/** Page frame. With an `aside` the form sits on the left and the aside on the right, which drops away on narrow screens. */
+function AccountFrame({ aside, asideLabel, width = 380, children }: { aside?: React.ReactNode; asideLabel?: string; width?: number; children: React.ReactNode }) {
+  return (
+    <div className="pxs-account" style={{ display: 'flex', width: '100%', overflowY: 'auto', background: surface }}>
+      <main style={{ flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', padding: '24px clamp(20px, 4vw, 44px)', boxSizing: 'border-box' }}>
+        <Brand />
+        <div style={{ width: '100%', maxWidth: width, margin: 'auto', padding: '32px 0', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 20 }}>{children}</div>
+      </main>
+      {aside ? (
+        <section aria-label={asideLabel} className="pxs-aside" style={{ flex: '1 1 0', minWidth: 0, display: 'grid', alignContent: 'center', padding: '40px clamp(24px, 4vw, 64px)', boxSizing: 'border-box', background: 'var(--bg-muted, #f4f4f5)', borderLeft: `1px solid ${line}` }}>
+          <div style={{ width: '100%', maxWidth: 520, margin: '0 auto' }}>{aside}</div>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+/** The panel beside sign-in: the app at work, not a screenshot of it. */
+function AtWork() {
+  const c = findChannel('month-end-close')!;
+  return (
+    <div style={{ display: 'grid', gap: 18 }}>
+      <h2 style={{ margin: 0, font: `650 24px/1.3 ${sans}`, letterSpacing: '-0.02em', color: ink }}>Agents do the steps. You make the calls.</h2>
+      <Plan channel={c} title={c.goal} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', border: `1px solid ${line}`, borderRadius: 12, background: surface }}>
+        <Avatar {...face('Matcher')} size="sm" />
+        <span style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.5, color: muted }}><Who name="Matcher" agent /> is holding 52 invoices for a person to approve.</span>
+        <Badge tone="warning" size="sm">Approval</Badge>
+      </div>
+    </div>
+  );
+}
+
+const FIRST_WEEK = [
+  { icon: <AgentIcon size={20} />, title: 'Day one', text: 'Pick a job and the model that runs it. Every agent starts by asking first.' },
+  { icon: <ApprovalGateIcon size={20} />, title: 'Day two', text: 'Approve or reject what it wants to do. It keeps to what you decided.' },
+  { icon: <ListChecksIcon size={20} />, title: 'By Friday', text: 'Read what it did, step by step, and give it a little more room.' },
+];
+
+function FirstWeek() {
+  return (
+    <div style={{ display: 'grid', gap: 26 }}>
+      <h2 style={{ margin: 0, font: `650 24px/1.3 ${sans}`, letterSpacing: '-0.02em', color: ink }}>Your first week with an agent</h2>
+      <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 22 }}>
+        {FIRST_WEEK.map((f) => (
+          <li key={f.title} style={{ display: 'flex', gap: 14 }}>
+            <FeaturedIcon variant="outline" size="md">{f.icon}</FeaturedIcon>
+            <span style={{ minWidth: 0 }}>
+              <span style={{ display: 'block', font: `600 15px/1.4 ${sans}`, color: ink }}>{f.title}</span>
+              <span style={{ display: 'block', marginTop: 2, fontSize: 14, lineHeight: 1.55, color: muted }}>{f.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+const formGap: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 };
+const wide: React.CSSProperties = { justifyContent: 'center' };
+
+function CodeStep({ title, email, error, setError, onCode, onResend }: { title: string; email?: string; error: string; setError: (e: string) => void; onCode: (code: string) => void; onResend?: () => void }) {
+  const [left, setLeft] = React.useState(0);
+  React.useEffect(() => {
+    if (!left) return;
+    const t = setTimeout(() => setLeft(left - 1), 1000);
+    return () => clearTimeout(t);
+  }, [left]);
+  return (
+    <>
+      <div style={{ justifySelf: 'center' }}>
+        <VerificationCodeInput autoFocus label={title} groupSize={3} error={error || undefined} hint={<>In this demo it is <span style={{ fontFamily: mono }}>{DEMO_CODE}</span>.</>}
+          onChange={() => setError('')} onComplete={onCode} />
+      </div>
+      {onResend ? (
+        <p role="status" style={{ margin: 0, textAlign: 'center', fontSize: 14, color: muted }}>
+          {left ? <>Sent again to {email}. You can ask for another in <span style={{ fontFamily: mono }}>{left}</span>s.</> : (
+            <>No email? <button type="button" className="pxs-link" onClick={() => { onResend(); setLeft(30); }} style={{ padding: 0, border: 0, background: 'none', font: `600 14px ${sans}`, color: ink, textDecoration: 'underline', textUnderlineOffset: 3, cursor: 'pointer' }}>Send it again</button></>
+          )}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+function AccountPages({ page, go, headingRef, me, setMe, twoStep, enter, createWorkspace, cancel }: AccountProps) {
+  // These stay filled as people move between the pages.
+  const [email, setEmail] = React.useState('');
+  const [name, setName] = React.useState('');
+  const [password, setPassword] = React.useState('');
+  const [again, setAgain] = React.useState('');
+  const [sent, setSent] = React.useState<'code' | 'reset' | null>(null);
+  const [errors, setErrors] = React.useState<Record<string, string>>({});
+  const [busy, setBusy] = React.useState('');
+  const [shown, setShown] = React.useState(page);
+  if (shown !== page) { setShown(page); setErrors({}); setSent(null); setPassword(''); setAgain(''); }
+
+  // When a page moves to its next part, take the focus along.
+  React.useEffect(() => { if (sent === 'reset') document.getElementById('pxs-title')?.focus(); }, [sent]);
+
+  const run = async (what: string, field: string, call: () => Outcome, then: () => void) => {
+    setBusy(what);
+    const problem = await call();
+    setBusy('');
+    if (problem) setErrors({ [field]: problem });
+    else { setErrors({}); then(); }
+  };
+  const check = (found: Record<string, string | false>) => {
+    const wrong = Object.fromEntries(Object.entries(found).filter(([, v]) => v)) as Record<string, string>;
+    setErrors(wrong);
+    return Object.keys(wrong).length === 0;
+  };
+  const noEmail = !isEmail(email) && 'Enter your email address.';
+  const providers = (action: 'sign-in' | 'sign-up') => (
+    <div style={{ display: 'grid', gap: 10 }}>
+      <SocialButton provider="Google" action={action} fullWidth busy={busy === 'google'} onClick={() => run('google', 'form', () => auth.signInWith('Google'), action === 'sign-in' ? enter : () => go({ page: 'set-up' }))} />
+      {action === 'sign-in' ? <SocialButton provider="passkey" label="Use a passkey" icon={<KeyIcon size={18} />} fullWidth busy={busy === 'passkey'} onClick={() => run('passkey', 'form', () => auth.signInWith('passkey'), enter)} /> : null}
+    </div>
+  );
+  const emailField = (error = errors.email) => <TextField label="Email" type="email" autoComplete="email" value={email} onChange={setEmail} placeholder="you@company.com" error={error || undefined} />;
+
+  if (page === 'sign-in') {
+    return (
+      <AccountFrame aside={<AtWork />} asideLabel="An example of agents at work">
+        <Title headingRef={headingRef} lead={`Sign in to ${APP_NAME} to see what your agents did.`}>Welcome back</Title>
+        <form aria-labelledby="pxs-title" noValidate style={formGap}
+          onSubmit={(e) => { e.preventDefault(); if (check({ email: noEmail, password: !password && 'Enter your password.' })) run('sign-in', 'password', () => auth.signIn(email, password), () => (twoStep ? go({ page: 'two-step' }) : enter())); }}>
+          {emailField()}
+          <TextField label="Password" type="password" autoComplete="current-password" value={password} onChange={setPassword} error={errors.password || undefined} />
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <Checkbox label="Keep me signed in" defaultChecked />
+            <PageLink go={go} to={{ page: 'forgot-password' }} quiet>Forgot password?</PageLink>
+          </div>
+          <Button type="submit" variant="primary" size="lg" loading={busy === 'sign-in'} loadingLabel="Signing in" style={wide}>Sign in</Button>
+        </form>
+        <Divider label="or" />
+        {providers('sign-in')}
+        <Button variant="ghost" onClick={() => go({ page: 'sign-in-code' })} style={wide}>Email me a code instead</Button>
+        <p style={{ margin: 0, textAlign: 'center', fontSize: 14, color: muted }}>New here? <PageLink go={go} to={{ page: 'sign-up' }}>Sign up</PageLink></p>
+      </AccountFrame>
+    );
+  }
+
+  if (page === 'sign-in-code') {
+    return (
+      <AccountFrame width={360}>
+        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl"><MailIcon size={24} /></FeaturedIcon></div>
+        {sent === 'code' ? (
+          <>
+            <Title headingRef={headingRef} center lead={<>We sent a six-digit code to <strong style={{ color: ink, overflowWrap: 'anywhere' }}>{email}</strong>. It works for 10 minutes.</>}>Check your email</Title>
+            <CodeStep title="Sign-in code" email={email} error={errors.code ?? ''} setError={() => setErrors({})}
+              onCode={(code) => run('check', 'code', () => auth.checkCode(code), enter)} onResend={() => auth.sendCode(email)} />
+            <Button variant="ghost" onClick={() => setSent(null)} style={{ justifySelf: 'center' }}>Use another email</Button>
+          </>
+        ) : (
+          <>
+            <Title headingRef={headingRef} center lead="No password needed. We’ll email you a code.">Sign in with a code</Title>
+            <form aria-labelledby="pxs-title" noValidate style={formGap} onSubmit={(e) => { e.preventDefault(); if (check({ email: noEmail })) run('send', 'email', () => auth.sendCode(email), () => setSent('code')); }}>
+              {emailField()}
+              <Button type="submit" variant="primary" size="lg" loading={busy === 'send'} loadingLabel="Sending" style={wide}>Email me a code</Button>
+            </form>
+          </>
+        )}
+        <div style={{ textAlign: 'center' }}><PageLink go={go} to={{ page: 'sign-in' }} quiet>Back to sign in</PageLink></div>
+      </AccountFrame>
+    );
+  }
+
+  if (page === 'two-step') {
+    return (
+      <AccountFrame width={360}>
+        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl"><LockIcon size={24} /></FeaturedIcon></div>
+        <Title headingRef={headingRef} center lead="Enter the code your authenticator app shows for this account.">One more step</Title>
+        <CodeStep title="Authenticator code" error={errors.code ?? ''} setError={() => setErrors({})} onCode={(code) => run('check', 'code', () => auth.checkCode(code), enter)} />
+        <Checkbox label="Trust this device for 30 days" />
+        <div style={{ textAlign: 'center' }}><PageLink go={go} to={{ page: 'sign-in' }} quiet>Back to sign in</PageLink></div>
+      </AccountFrame>
+    );
+  }
+
+  if (page === 'sign-up' || page === 'invite') {
+    const invited = page === 'invite';
+    const rules: [string, boolean][] = [['10 characters or more', password.length >= 10], ['A number or a symbol', /[^a-z\s]/i.test(password)]];
+    return (
+      <AccountFrame aside={<FirstWeek />} asideLabel="What the first week looks like">
+        {invited ? <AvatarGroup avatars={['Kenji Mori', 'Lea Park', 'Sam Okafor'].map(face)} size="md" /> : null}
+        <Title headingRef={headingRef} lead={invited ? 'Kenji Mori invited you. You can approve what agents do as soon as you’re in.' : 'Set up your first agent in a few minutes. No card needed.'}>
+          {invited ? 'Join Northwind' : 'Create your account'}
+        </Title>
+        <form aria-labelledby="pxs-title" noValidate style={formGap}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!check({ name: !name.trim() && 'Enter your name.', email: noEmail, password: !rules.every(([, ok]) => ok) && 'Use a password that meets both rules.' })) return;
+            run('sign-up', 'email', () => auth.signUp({ name, email, password }), () => { setMe({ name: name.trim(), email: email.trim() }); if (invited) enter(); else go({ page: 'verify-email' }); });
+          }}>
+          <TextField label="Name" autoComplete="name" value={name} onChange={setName} error={errors.name || undefined} />
+          {emailField()}
+          <div>
+            <TextField label="Password" type="password" autoComplete="new-password" aria-describedby="pxs-rules" value={password} onChange={setPassword} error={errors.password || undefined} />
+            <ul id="pxs-rules" style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, display: 'grid', gap: 5, fontSize: 13, color: muted }}>
+              {rules.map(([rule, ok]) => (
+                <li key={rule} style={{ display: 'flex', alignItems: 'center', gap: 7, color: ok ? ink : muted }}>
+                  <span style={{ display: 'inline-flex', opacity: ok ? 1 : 0.45 }}><CircleCheckIcon size={15} /></span>{rule}
+                  <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{ok ? '(done)' : '(not yet)'}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Button type="submit" variant="primary" size="lg" loading={busy === 'sign-up'} loadingLabel="Creating your account" style={wide}>{invited ? 'Join the workspace' : 'Create account'}</Button>
+        </form>
+        {invited ? null : <><Divider label="or" />{providers('sign-up')}</>}
+        <p style={{ margin: 0, textAlign: 'center', fontSize: 14, color: muted }}>Have an account? <PageLink go={go} to={{ page: 'sign-in' }}>Sign in</PageLink></p>
+      </AccountFrame>
+    );
+  }
+
+  if (page === 'verify-email') {
+    const to = email || me.email;
+    return (
+      <AccountFrame width={380}>
+        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl"><MailIcon size={24} /></FeaturedIcon></div>
+        <Title headingRef={headingRef} center lead={<>We sent a six-digit code to <strong style={{ color: ink, overflowWrap: 'anywhere' }}>{to}</strong>. Agents can email you once it’s verified.</>}>Verify your email</Title>
+        <CodeStep title="Verification code" email={to} error={errors.code ?? ''} setError={() => setErrors({})}
+          onCode={(code) => run('check', 'code', () => auth.checkCode(code), () => go({ page: 'set-up' }))} onResend={() => auth.sendCode(to)} />
+        <div style={{ textAlign: 'center' }}><PageLink go={go} to={{ page: 'sign-up' }} quiet>Use another email</PageLink></div>
+      </AccountFrame>
+    );
+  }
+
+  if (page === 'forgot-password') {
+    return (
+      <AccountFrame width={360}>
+        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl">{sent === 'reset' ? <MailIcon size={24} /> : <KeyIcon size={24} />}</FeaturedIcon></div>
+        {sent === 'reset' ? (
+          <>
+            {/* The same answer whether or not the address has an account, so nobody can fish for one. */}
+            <Title headingRef={headingRef} center lead={<>If <strong style={{ color: ink, overflowWrap: 'anywhere' }}>{email}</strong> has an account, a link is on its way. It works for one hour.</>}>Check your email</Title>
+            <Button variant="outline" size="lg" onClick={() => go({ page: 'reset-password' })} style={wide}>Open the link (demo)</Button>
+          </>
+        ) : (
+          <>
+            <Title headingRef={headingRef} center lead="Enter your email and we’ll send a link to choose a new one.">Forgot your password?</Title>
+            <form aria-labelledby="pxs-title" noValidate style={formGap} onSubmit={(e) => { e.preventDefault(); if (check({ email: noEmail })) run('reset', 'email', () => auth.sendReset(email), () => setSent('reset')); }}>
+              {emailField()}
+              <Button type="submit" variant="primary" size="lg" loading={busy === 'reset'} loadingLabel="Sending" style={wide}>Send the link</Button>
+            </form>
+          </>
+        )}
+        <div style={{ textAlign: 'center' }}><PageLink go={go} to={{ page: 'sign-in' }} quiet>Back to sign in</PageLink></div>
+      </AccountFrame>
+    );
+  }
+
+  if (page === 'reset-password') {
+    return (
+      <AccountFrame width={360}>
+        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl"><KeyIcon size={24} /></FeaturedIcon></div>
+        <Title headingRef={headingRef} center lead="You’ll be signed out on other devices. Your agents keep running.">Choose a new password</Title>
+        <form aria-labelledby="pxs-title" noValidate style={formGap}
+          onSubmit={(e) => { e.preventDefault(); if (check({ password: password.length < 10 && 'Use at least 10 characters.', again: password.length >= 10 && password !== again && 'The two passwords don’t match.' })) run('set', 'password', () => auth.setPassword(password), enter); }}>
+          <TextField label="New password" type="password" autoComplete="new-password" value={password} onChange={setPassword} hint="At least 10 characters." error={errors.password || undefined} />
+          <TextField label="Type it again" type="password" autoComplete="new-password" value={again} onChange={setAgain} error={errors.again || undefined} />
+          <Button type="submit" variant="primary" size="lg" loading={busy === 'set'} loadingLabel="Saving" style={wide}>Save and sign in</Button>
+        </form>
+      </AccountFrame>
+    );
+  }
+
+  return <SetUp headingRef={headingRef} createWorkspace={createWorkspace} cancel={cancel} />;
+}
+
+const SETUP_STEPS = ['Workspace', 'People', 'First agent', 'Limits'];
+const SETUP_JOBS = [
+  { value: 'close', label: 'Close the books', description: 'Match balances and draft entries' },
+  { value: 'support', label: 'Answer customers', description: 'Orders, returns and billing' },
+  { value: 'research', label: 'Do research', description: 'Read, compare and report' },
+  { value: 'empty', label: 'Something else', description: 'Start with an empty agent' },
+];
+
+/** First run: name the workspace, invite people, pick the first agent and say how much it may do. */
+function SetUp({ headingRef, createWorkspace, cancel }: Pick<AccountProps, 'headingRef' | 'createWorkspace' | 'cancel'>) {
+  const [step, setStep] = React.useState(0);
+  const [name, setName] = React.useState('');
+  const [people, setPeople] = React.useState<string[]>([]);
+  const [job, setJob] = React.useState('close');
+  const [level, setLevel] = React.useState<AutonomyLevel>('confirm');
+  const [error, setError] = React.useState('');
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  React.useImperativeHandle(headingRef, () => heading.current!);
+  const move = (to: number) => { setStep(to); requestAnimationFrame(() => heading.current?.focus()); };
+  const next = () => {
+    if (step === 0 && !name.trim()) { setError('Give the workspace a name.'); return; }
+    if (step < SETUP_STEPS.length - 1) move(step + 1);
+    else createWorkspace({ name: name.trim(), invited: people.length, agent: SETUP_JOBS.find((j) => j.value === job)!.label });
+  };
+  const [title, lead] = [
+    ['Name your workspace', 'Usually your company or your team.'],
+    ['Who should be in it?', 'They can approve what agents do. You can also do this later.'],
+    ['What should your first agent do?', 'You can change its instructions and add more agents any time.'],
+    ['How much may it do alone?', 'Start careful. You can loosen this once you have seen it work.'],
+  ][step];
+  return (
+    <AccountFrame width={520}>
+      <Stepper steps={SETUP_STEPS} current={step} onStepClick={move} />
+      <Title headingRef={heading} lead={lead}>{title}</Title>
+      <form aria-labelledby="pxs-title" noValidate style={{ ...formGap, gap: 22 }} onSubmit={(e) => { e.preventDefault(); next(); }}>
+        {step === 0 ? <TextField label="Workspace name" autoComplete="organization" value={name} onChange={(v) => { setName(v); setError(''); }} error={error || undefined} placeholder="Harbor Coffee" /> : null}
+        {step === 1 ? <TagsInput label="Email addresses" value={people} onChange={setPeople} placeholder="name@company.com" hint="Press Enter after each one." validate={(v) => (isEmail(v) ? null : `${v} isn’t an email address.`)} /> : null}
+        {step === 2 ? <RadioGroup label="Job" variant="cards" columns={2} value={job} onChange={setJob} options={SETUP_JOBS} /> : null}
+        {step === 3 ? <AutonomySetting label="Autonomy" value={level} onChange={setLevel} /> : null}
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+          {step ? <Button variant="ghost" onClick={() => move(step - 1)}>Back</Button> : cancel ? <Button variant="ghost" onClick={cancel}>Cancel</Button> : <span />}
+          <Button type="submit" variant="primary">{step === SETUP_STEPS.length - 1 ? 'Open the workspace' : step === 1 && !people.length ? 'Skip for now' : 'Continue'}</Button>
+        </div>
+      </form>
+    </AccountFrame>
+  );
+}
+
+const CSS = `
+  .pxs-row:hover, .pxs-card:hover { background: var(--surface-alt, #fafaf9) !important; }
+  .pxs-chip:hover { color: var(--fg1, #1c1917) !important; border-color: var(--fg3, #78716c) !important; }
+  .pxs-ask:has(textarea:focus-visible) { box-shadow: 0 0 0 2px var(--focus-ring, #2563eb); }
+  .pxs-row:focus-visible, .pxs-card:focus-visible, .pxs-link:focus-visible, .pxs-menu:focus-visible, .pxs-chip:focus-visible, .pxs-icon-btn:focus-visible, .pxs-menu-btn:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: -2px; }
+  .pxs-link:hover { color: var(--fg1, #1c1917) !important; text-decoration: underline; }
+  .pxs-scrim { display: none; }
+  @media (max-width: 899px) { .pxs-aside { display: none !important; } }
+  @media (max-width: 1023px) {
+    .pxs-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .pxs-split { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  @media (max-width: 767px) {
+    .pxs-menu { display: grid !important; }
+    .pxs-nav { position: absolute; inset: 0 auto 0 0; z-index: 20; max-width: calc(100% - 48px); transform: translateX(-100%); visibility: hidden; transition: transform 0.2s ease, visibility 0s linear 0.2s; box-shadow: var(--shadow-lg, 0 10px 30px rgb(0 0 0 / 0.18)); }
+    .pxs[data-nav-open] .pxs-nav { transform: none; visibility: visible; transition: transform 0.2s ease; }
+    .pxs[data-nav-open] .pxs-scrim { display: block; position: absolute; inset: 0; z-index: 10; background: rgb(0 0 0 / 0.4); }
+    .pxs-grid2 { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  @media (max-width: 479px) {
+    .pxs-metrics { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pxs-nav { transition: none !important; }
+  }
+`;
+
 // --- app -----------------------------------------------------------------------
 function StarterApp() {
-  const [route, setRoute] = React.useState<Route>(HOME);
+  const [place, setPlace] = React.useState<Route>(HOME);
+  // The demo starts signed in. Read this from your session instead.
+  const [signedIn, setSignedIn] = React.useState(true);
+  const [me, setMe] = React.useState<Me>({ name: ME, email: 'ana@northwind.example' });
+  const [twoStep, setTwoStep] = React.useState(false);
+  const [members, setMembers] = React.useState(MEMBERS);
+  const [inviting, setInviting] = React.useState(false);
+  const [ai, setAi] = React.useState(AI_DEFAULTS);
+  const [searching, setSearching] = React.useState(false);
   const [inbox, setInbox] = React.useState(INBOX);
   const [tasks, setTasks] = React.useState(TASKS);
   const [decided, setDecided] = React.useState<Record<string, 'approved' | 'rejected'>>({});
   const [theme, setTheme] = React.useState<Theme>('system');
+  const [look, setLook] = React.useState<Look>({});
+  const [workspaces, setWorkspaces] = React.useState(WORKSPACES);
   const [workspaceId, setWorkspaceId] = React.useState(WORKSPACES[0].id);
-  const workspace = WORKSPACES.find((w) => w.id === workspaceId) ?? WORKSPACES[0];
+  const workspace = workspaces.find((w) => w.id === workspaceId) ?? workspaces[0];
   const [drawer, setNavOpen] = React.useState(false);
   const mobile = useMedia('(max-width: 767px)');
   // The drawer only exists on narrow screens; widening the window closes it.
@@ -1081,7 +1951,7 @@ function StarterApp() {
 
   // The URL hash is the source of truth, so links, refresh and Back all work.
   React.useEffect(() => {
-    const sync = () => setRoute(parseRoute(window.location.hash));
+    const sync = () => setPlace(parseRoute(window.location.hash));
     sync();
     window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
@@ -1090,6 +1960,20 @@ function StarterApp() {
       window.removeEventListener('hashchange', sync);
     };
   }, []);
+
+  // Dialogs, menus and toasts are drawn in <body>, so the colours go on the page as well.
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const before = { accent: root.dataset.accent, neutral: root.dataset.neutral };
+    if (look.accent) root.dataset.accent = look.accent;
+    if (look.neutral) root.dataset.neutral = look.neutral;
+    return () => {
+      for (const key of ['accent', 'neutral'] as const) {
+        if (before[key]) root.dataset[key] = before[key];
+        else delete root.dataset[key];
+      }
+    };
+  }, [look]);
 
   const go = React.useCallback((r: Route) => {
     const hash = formatRoute(r);
@@ -1104,7 +1988,7 @@ function StarterApp() {
       }
     }
     setArrived((n) => n + 1);
-    setRoute(r);
+    setPlace(r);
     setNavOpen(false);
   }, []);
 
@@ -1112,8 +1996,11 @@ function StarterApp() {
   // screen reader users.
   React.useEffect(() => {
     if (!arrived) return;
-    headingRef.current?.focus({ preventScroll: true });
-    document.getElementById('pxs-content')?.scrollTo({ top: 0 });
+    document.querySelector('.pxs-account, #pxs-content')?.scrollTo({ top: 0 });
+    // Account pages start in their first field. On phones only a code does, so the keyboard doesn't cover a form.
+    const field = document.querySelector<HTMLElement>(`.pxs-account input[autocomplete="one-time-code"]${mobile ? '' : ', .pxs-account form input'}`);
+    (field ?? headingRef.current)?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on arrival, not when the window is resized
   }, [arrived]);
 
   // The drawer closes on Escape and gives focus back to the menu button.
@@ -1126,6 +2013,39 @@ function StarterApp() {
     navRef.current?.querySelector<HTMLElement>('button, a')?.focus();
     return () => window.removeEventListener('keydown', onKey);
   }, [navOpen]);
+
+  // Signed out, every page of the app asks to sign in first and is opened after.
+  const accountPage: AccountPage | undefined = place.page ?? (signedIn ? undefined : 'sign-in');
+  const route: AppRoute = place.page ? HOME : place;
+  const enter = () => {
+    setSignedIn(true);
+    go(route);
+  };
+  const createWorkspace = ({ name, invited, agent }: { name: string; invited: number; agent: string }) => {
+    const id = `ws-${workspaces.length}`;
+    setWorkspaces((all) => [...all, { id, name, description: `Free plan · ${invited + 1} ${invited ? 'members' : 'member'}`, initials: name.slice(0, 2).toUpperCase() }]);
+    setWorkspaceId(id);
+    setSignedIn(true);
+    go(HOME);
+    toast({ tone: 'truth', title: `${name} is ready`, description: `First agent: ${agent.toLowerCase()}. The demo data is the same in every workspace.` });
+  };
+  const signOut = () => {
+    setSignedIn(false);
+    go({ page: 'sign-in' });
+    toast({ title: 'You’re signed out' });
+  };
+  const invite = () => {
+    go({ area: 'settings', view: 'team' });
+    setInviting(true);
+  };
+  const account: MenuItem[] = [
+    { heading: me.email },
+    { label: 'Profile', onSelect: () => go({ area: 'settings', view: 'profile' }) },
+    { label: 'Security', onSelect: () => go({ area: 'settings', view: 'security' }) },
+    { label: 'Invite people', onSelect: invite },
+    { separator: true },
+    { label: 'Sign out', onSelect: signOut },
+  ];
 
   const decide = (id: string, verdict: 'approved' | 'rejected') => {
     setDecided((d) => ({ ...d, [id]: verdict }));
@@ -1167,26 +2087,27 @@ function StarterApp() {
     // A project opens its own page; its chevron still folds the channels away.
     selectable: true,
     defaultExpanded: true,
-    children: p.channels.map((c) => ({
-      id: `c:${c.id}`,
-      label: c.name,
-      icon: <HashIcon size={16} />,
-      unread: c.status === 'review',
-    })),
+    children: [
+      ...p.channels.map((c) => ({ id: `c:${c.id}`, label: c.name, icon: <HashIcon size={16} />, unread: c.status === 'review' })),
+      ...LOCKED.filter((c) => c.project === p.id).map((c) => ({ id: `x:${c.id}`, label: c.name, icon: <LockIcon size={16} /> })),
+    ],
   }));
-  const selectedTreeId = route.channel ? `c:${route.channel}` : route.project ? `p:${route.project}` : null;
+  const selectedTreeId = route.locked ? `x:${route.locked}` : route.channel ? `c:${route.channel}` : route.project ? `p:${route.project}` : null;
   const onTree = (id: string) => {
     const [kind, key] = id.split(':');
     if (kind === 'p') go({ area: route.area, project: key });
+    else if (kind === 'x') go({ area: route.area, project: findLocked(key)?.project, locked: key });
     else { const c = findChannel(key); if (c) go(channelRoute(c, route.area)); }
   };
 
   const project = findProject(route.project);
   const channel = findChannel(route.channel);
+  const locked = findLocked(route.locked);
   const crumbs: BreadcrumbItem[] = [{ label: workspace.name, onClick: () => go(HOME) }];
-  if (project) {
-    crumbs.push({ label: project.name, ...(channel ? { onClick: () => go({ area: route.area, project: project.id }) } : {}) });
-    if (channel) crumbs.push({ label: `#${channel.name}`, mono: true });
+  if (route.missing) crumbs.push({ label: 'Not found' });
+  else if (project) {
+    crumbs.push({ label: project.name, ...(channel || locked ? { onClick: () => go({ area: route.area, project: project.id }) } : {}) });
+    if (channel || locked) crumbs.push({ label: `#${(channel ?? locked)!.name}`, mono: true });
   } else {
     crumbs.push({ label: AREA_LABEL[route.area], onClick: () => go(firstView(route.area)) });
     crumbs.push({ label: VIEWS[route.area].find((v) => v.key === route.view)?.label ?? '' });
@@ -1197,7 +2118,7 @@ function StarterApp() {
 
   // Everything the global search finds: every view, project, channel and open task.
   const searchItems: GlobalSearchItem[] = [
-    ...AREA_KEYS.flatMap((area) => VIEWS[area].map((v) => ({
+    ...AREA_KEYS.flatMap((area) => VIEWS[area].filter((v) => v.key).map((v) => ({
       id: `v:${area}:${v.key}`, label: `${AREA_LABEL[area]}: ${String(v.label)}`, group: 'Pages', icon: v.icon,
       onSelect: () => go({ area, view: v.key }),
     }))),
@@ -1215,22 +2136,38 @@ function StarterApp() {
       keywords: [t.owner],
       onSelect: () => go({ area: 'tasks', view: t.owner === ME ? 'mine' : 'team' }),
     })),
+    // Handy while you build: every account page. Leave this out of your product.
+    ...(Object.keys(ACCOUNT_PAGES) as AccountPage[]).map((key) => ({
+      id: `a:${key}`, label: ACCOUNT_PAGES[key], group: 'Account pages', icon: <KeyIcon size={16} />, onSelect: () => go({ page: key }),
+    })),
   ];
 
-  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, decided, decide, theme, setTheme, route, workspace };
+  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, decided, decide, theme, setTheme, look, setLook, route, workspace, me, setMe, twoStep, setTwoStep, members, setMembers, inviting, setInviting, invite, ai, setAi, search: () => setSearching(true) };
   let page: React.ReactNode;
-  if (channel) page = <ChannelPage key={channel.id} {...props} />;
+  if (route.missing) page = <NotFoundPage {...props} />;
+  else if (locked) page = <NoAccessPage key={locked.id} {...props} />;
+  else if (channel) page = <ChannelPage key={channel.id} {...props} />;
   else if (project) page = <ProjectPage {...props} />;
   else if (route.area === 'home') page = route.view === 'activity' ? <HomeActivity {...props} /> : <HomeOverview {...props} />;
   else if (route.area === 'agents') page = <AgentsView {...props} />;
   else if (route.area === 'inbox') page = <InboxView key={route.view} {...props} />;
   else if (route.area === 'tasks') page = <TasksView {...props} />;
-  else page = <SettingsView {...props} />;
+  else page = <SettingsView key={route.view} {...props} />;
 
   const drawerHidden = mobile && !navOpen;
 
+  if (accountPage) {
+    return (
+      <div className="pxs" data-theme={theme === 'system' ? undefined : theme} data-accent={look.accent} data-neutral={look.neutral}
+        style={{ display: 'flex', height: 'calc(100dvh - 3.5rem)', minHeight: 560, overflow: 'hidden', background: surface, color: ink, font: `14px ${sans}` }}>
+        <AccountPages page={accountPage} go={go} headingRef={headingRef} me={me} setMe={setMe} twoStep={twoStep} enter={enter} createWorkspace={createWorkspace} cancel={signedIn ? () => go(HOME) : undefined} />
+        <style>{CSS}</style>
+      </div>
+    );
+  }
+
   return (
-    <div className="pxs" data-theme={theme === 'system' ? undefined : theme} data-nav-open={navOpen || undefined}
+    <div className="pxs" data-theme={theme === 'system' ? undefined : theme} data-accent={look.accent} data-neutral={look.neutral} data-nav-open={navOpen || undefined}
       style={{ position: 'relative', display: 'flex', height: 'calc(100dvh - 3.5rem)', minHeight: 560, overflow: 'hidden', background: 'var(--bg, #ffffff)', color: ink, font: `14px ${sans}` }}>
       <div ref={navRef} className="pxs-nav" inert={drawerHidden || undefined} aria-hidden={drawerHidden || undefined}
         style={{ display: 'flex', flexShrink: 0, background: 'var(--bg, #ffffff)', borderRight: `1px solid ${line}` }}>
@@ -1238,21 +2175,20 @@ function StarterApp() {
           rail={{
             items: areas,
             footerItems: footerAreas,
-            activeKey: route.area,
+            activeKey: route.missing ? undefined : route.area,
             onNavigate: (key) => go(firstView(key as AreaKey)),
             label: 'Areas',
             header: (
-              <WorkspaceSwitcher compact workspaces={WORKSPACES} value={workspace.id}
+              <WorkspaceSwitcher compact workspaces={workspaces} value={workspace.id}
                 onChange={(id, ws) => { setWorkspaceId(id); toast({ title: `Switched to ${ws.name}`, description: 'The demo data is the same in every workspace.' }); }}
-                onCreate={() => toast({ title: 'Connect this to your API', description: 'Create workspace is where your sign-up flow goes.' })}
-                actions={[{ id: 'invite', label: 'Invite people', icon: <UserPlusIcon size={16} />, onSelect: () => toast({ title: 'Connect this to your API', description: 'Invite is where your invite flow goes.' }) }]} />
+                onCreate={() => go({ page: 'set-up' })}
+                actions={[{ id: 'invite', label: 'Invite people', icon: <UserPlusIcon size={16} />, onSelect: invite }]} />
             ),
-            footer: <Avatar name={ME} src={PHOTOS[ME]} size="sm" status="online" title={ME} />,
           }}
           title={AREA_LABEL[route.area]}
           subtitle={`${workspace.name} workspace`}
           items={views}
-          activeKey={route.project ? null : route.view ?? null}
+          activeKey={route.project || route.missing ? null : route.view ?? null}
           onNavigate={(key) => go({ area: route.area, view: key })}
           width={248}
           actions={mobile ? [{ id: 'close', label: 'Close menu', icon: <XIcon size={18} />, onSelect: () => { setNavOpen(false); menuRef.current?.focus(); } }] : undefined}
@@ -1279,7 +2215,12 @@ function StarterApp() {
             {showCrumbs ? <Breadcrumb size="sm" items={crumbs} maxItems={mobile ? 2 : undefined} /> : null}
           </div>
           <GlobalSearch items={searchItems} variant={mobile ? 'icon' : 'field'} width={260} placeholder="Search pages, projects, channels"
-            label="Search the workspace" recent={['c:month-end-close', 'c:invoice-exceptions', 'v:inbox:approvals']} recentLabel="Recent" />
+            label="Search the workspace" recent={['c:month-end-close', 'c:invoice-exceptions', 'v:inbox:approvals']} recentLabel="Recent" open={searching} onOpenChange={setSearching} />
+          <Menu width={210} items={account} trigger={
+            <button type="button" className="pxs-menu-btn" aria-label={`Account: ${me.name}`} style={{ display: 'grid', padding: 0, border: 0, borderRadius: 999, background: 'none', cursor: 'pointer' }}>
+              <Avatar name={me.name} src={PHOTOS[me.name]} size="sm" status="online" title={me.name} />
+            </button>
+          } />
           </div>
         </header>
         <main id="pxs-content" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
@@ -1289,31 +2230,7 @@ function StarterApp() {
         </main>
       </div>
 
-      <style>{`
-        .pxs-row:hover, .pxs-card:hover { background: var(--surface-alt, #fafaf9) !important; }
-        .pxs-chip:hover { color: var(--fg1, #1c1917) !important; border-color: var(--fg3, #78716c) !important; }
-        .pxs-ask:has(textarea:focus-visible) { box-shadow: 0 0 0 2px var(--focus-ring, #2563eb); }
-        .pxs-row:focus-visible, .pxs-card:focus-visible, .pxs-link:focus-visible, .pxs-menu:focus-visible, .pxs-chip:focus-visible, .pxs-icon-btn:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: -2px; }
-        .pxs-link:hover { color: var(--fg1, #1c1917) !important; text-decoration: underline; }
-        .pxs-scrim { display: none; }
-        @media (max-width: 1023px) {
-          .pxs-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-          .pxs-split { grid-template-columns: minmax(0, 1fr) !important; }
-        }
-        @media (max-width: 767px) {
-          .pxs-menu { display: grid !important; }
-          .pxs-nav { position: absolute; inset: 0 auto 0 0; z-index: 20; max-width: calc(100% - 48px); transform: translateX(-100%); visibility: hidden; transition: transform 0.2s ease, visibility 0s linear 0.2s; box-shadow: var(--shadow-lg, 0 10px 30px rgb(0 0 0 / 0.18)); }
-          .pxs[data-nav-open] .pxs-nav { transform: none; visibility: visible; transition: transform 0.2s ease; }
-          .pxs[data-nav-open] .pxs-scrim { display: block; position: absolute; inset: 0; z-index: 10; background: rgb(0 0 0 / 0.4); }
-          .pxs-grid2 { grid-template-columns: minmax(0, 1fr) !important; }
-        }
-        @media (max-width: 479px) {
-          .pxs-metrics { grid-template-columns: minmax(0, 1fr) !important; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .pxs-nav { transition: none !important; }
-        }
-      `}</style>
+      <style>{CSS}</style>
     </div>
   );
 }
@@ -1321,7 +2238,7 @@ function StarterApp() {
 export default function StarterPage() {
   return (
     <ThemedShell>
-      <ToastProvider placement="bottom-right">
+      <ToastProvider placement="bottom">
         <StarterApp />
       </ToastProvider>
     </ThemedShell>

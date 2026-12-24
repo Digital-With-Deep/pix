@@ -30,6 +30,23 @@ export const FONTS = [
   { id: 'serif', label: 'Serif', stack: 'Georgia, Cambria, "Times New Roman", Times, serif' },
 ];
 
+/** PIX as it ships. A choice that matches it on radius or font leaves those as the components draw them. */
+export const DEFAULT_THEME: ThemeChoice = { accent: 'emerald', neutral: 'zinc', radius: 6, font: FONTS[0].stack };
+
+/** Ready-made picks, for the theme builder and the home page. */
+export const THEME_PRESETS: { id: string; label: string; note: string; theme: ThemeChoice }[] = [
+  { id: 'pix', label: 'PIX default', note: 'Emerald, zinc', theme: DEFAULT_THEME },
+  { id: 'claude', label: 'Claude', note: 'Warm clay, stone, serif', theme: { accent: 'orange', neutral: 'stone', radius: 8, font: FONTS[2].stack } },
+  { id: 'google', label: 'Google', note: 'Blue, slate, rounded', theme: { accent: 'blue', neutral: 'slate', radius: 8, font: FONTS[0].stack } },
+  { id: 'violet', label: 'Violet', note: 'Violet, gray, round', theme: { accent: 'violet', neutral: 'gray', radius: 10, font: FONTS[0].stack } },
+  { id: 'lagoon', label: 'Lagoon', note: 'Teal, mist', theme: { accent: 'teal', neutral: 'mist', radius: 6, font: FONTS[0].stack } },
+  { id: 'grove', label: 'Grove', note: 'Green, olive, square', theme: { accent: 'green', neutral: 'olive', radius: 0, font: FONTS[0].stack } },
+  { id: 'rose', label: 'Rose', note: 'Rose, mauve, round', theme: { accent: 'rose', neutral: 'mauve', radius: 16, font: FONTS[0].stack } },
+  { id: 'dune', label: 'Dune', note: 'Amber, taupe, serif', theme: { accent: 'amber', neutral: 'taupe', radius: 4, font: FONTS[2].stack } },
+];
+
+export const sameTheme = (a: ThemeChoice, b: ThemeChoice) => a.accent === b.accent && a.neutral === b.neutral && a.radius === b.radius && a.font === b.font;
+
 function radiusScale(base: number): Record<string, string> {
   const r = (n: number) => `${Math.max(0, Math.round(n))}px`;
   return {
