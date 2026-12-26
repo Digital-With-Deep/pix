@@ -1,0 +1,46 @@
+---
+title: Space and surfaces
+description: Group with space first, frame only when you must, and use depth to say what is on top.
+---
+
+A dashboard for agents fills up quickly. Space tells people what belongs together, and it costs nothing to load.
+
+## Closer means related
+
+The gap inside a group should be clearly smaller than the gap around it. If the two are close, people have to read to find the groups.
+
+<Compare name="guide-grouping" avoid="six even gaps, so a heading sits as near to the rule above as to its own." prefer="8px inside a group and 32px between groups." />
+
+Pick gaps from the [spacing tokens](/docs/css-classes): 4, 8, 12, 16, 24, 32, 48, 64. The steps widen as they go, so neighbouring steps look different. If two options both look fine, take the larger one for a page people read and the smaller one for a tool people live in all day.
+
+## One frame per group
+
+A border is the strongest way to group, so spend it once. A chart inside a card does not need a frame of its own.
+
+<Compare name="guide-frames" stack avoid="three frames deep. The lines are louder than the numbers." prefer="one card, with space doing the rest." />
+
+`LineChart`, `BarChart`, `PieChart`, `RadarChart`, `RateBars` and `ExecutionSteps` take a `bare` prop for this.
+
+Before you add a border, try more space, then a change of background with `--bg-subtle`.
+
+## Use the width you need
+
+Content does not have to fill the window. A form reads best at about 480px and text at about 680px. Give a sidebar a fixed width and let the main column take the change. On a phone, stack in the order of importance and not in the order of the desktop layout.
+
+## Corners
+
+Small controls use `--radius-md`, and floating panels use `--radius-lg`. To make every card softer at once, set one variable at the root of your app:
+
+```css
+:root { --radius-card: 12px; }
+```
+
+Pick one character and keep it. Sharp and round cards on the same page look like two products.
+
+## Depth says what is on top
+
+Shadow is not decoration. Each level means *this sits above that*, and the higher it sits, the more attention it takes.
+
+<Preview title="Five levels" name="guide-depth" />
+
+Content that stays put gets a border and no shadow. In dark mode shadows fade into the background, so PIX also lifts a raised surface with a lighter fill.

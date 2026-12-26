@@ -1,0 +1,35 @@
+---
+title: Review checklist
+description: Twelve checks to run on a screen before it ships.
+---
+
+Open the screen with real data beside this page, once in light and once in dark, once at desktop width and once at 390px.
+
+<Preview title="Before it ships" name="guide-checklist" />
+
+Nothing you tick here is saved or sent.
+
+## Where to read more
+
+| If this check fails | Read |
+| --- | --- |
+| One thing leads, one primary button | [One decision per screen](/docs/guidelines/one-decision) |
+| The agent's work shows, changes wait for a person | [Showing agent work](/docs/guidelines/agent-work) |
+| Answers come first, claims are marked | [Answers and conversations](/docs/guidelines/answers) |
+| Three inks, numbers line up | [Text and numbers](/docs/guidelines/text-and-numbers) |
+| Space shows the groups, no box inside a box | [Space and surfaces](/docs/guidelines/space-and-surfaces) |
+| Colour has a word beside it | [Colour with a job](/docs/guidelines/colour) |
+| Every state is drawn | [Every state](/docs/guidelines/states) |
+
+## Give the list to your coding agent
+
+Every page here is also plain text, so a coding agent can review a screen against it:
+
+```text
+Read https://pixui.digitalwithdeep.com/llms.mdx/docs/guidelines/review/content.md
+and the pages it links to.
+Review app/runs/page.tsx against the twelve checks. List what fails, with the line, and fix
+the first three. Use only PIX components and tokens.
+```
+
+See [Use PIX with AI coding tools](/docs/ai-tools) for the MCP (Model Context Protocol) server and the registry.

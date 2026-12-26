@@ -1,0 +1,34 @@
+---
+title: Answers and conversations
+description: Put the answer first, keep the reasoning close, and never dress a guess as a fact.
+---
+
+Chat makes it easy to pour out text. A good answer is shaped: the result, what it rests on, then how it got there for anyone who wants it.
+
+## Answer, evidence, reasoning
+
+<Compare name="guide-answer" avoid="the date is in the last line, softened three times." prefer="the date leads, the source sits in the sentence it supports, and the reasoning is folded." />
+
+- **Lead with the result.** The first line should work alone in a notification.
+- **Cite in place.** Put an [InlineCitation](/docs/components/inline-citation) beside the claim it supports. A list of links at the end asks the reader to match them up.
+- **Fold the reasoning.** Pass `thinking` to [AIResponse](/docs/components/ai-response) and leave it closed. Open it by default only when the reasoning is the product.
+
+## Keep claims and checks apart
+
+What a model said and what was verified are different kinds of information. In PIX they never share a colour, and each one carries a word.
+
+<Preview title="A claim beside its check" name="guide-claim" />
+
+Say how sure you are in words, and say why: *two sources agree*. A bare percentage looks precise and tells people little. See [ConfidenceBadge](/docs/components/confidence-badge).
+
+## Conversation layout
+
+- **Keep lines short.** Aim for 60 to 75 characters. A wide window is a reason for a side panel, not for wider text.
+- **Give the answer the room.** User turns are short and sit in a bubble. Agent turns run plain on the page, because tables, code and cards need the width.
+- **Hold the page still.** Text that streams in should never move what someone is reading. [Conversation](/docs/components/conversation) follows new text until the reader scrolls up, then offers a way back down.
+- **Put actions where the need is.** Copy, retry and feedback go under the answer. Stop goes where Send was.
+- **Offer a next step, not five.** One or two suggested replies beat a row nobody reads.
+
+## Tone
+
+Write as a calm colleague would. Sentence case, no exclamation marks, no apology loops. When something failed, say what happened, what did not happen, and what to do now.

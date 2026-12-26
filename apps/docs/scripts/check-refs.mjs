@@ -10,6 +10,9 @@ export function findDanglingRefs(files, previewNames, componentNames) {
     for (const m of text.matchAll(/<Preview\b[^>]*?\bname=["']([^"']+)["']/g)) {
       if (!previewNames.has(m[1])) errors.push(`${file}: unknown preview "${m[1]}"`);
     }
+    for (const m of text.matchAll(/<Compare\b[^>]*?\bname=["']([^"']+)["']/g)) {
+      for (const name of [m[1], `${m[1]}-avoid`]) if (!previewNames.has(name)) errors.push(`${file}: unknown preview "${name}"`);
+    }
     for (const m of text.matchAll(/<PropsTable\b[^>]*?\bcomponent=["']([^"']+)["']/g)) {
       if (!componentNames.has(m[1])) errors.push(`${file}: unknown component "${m[1]}"`);
     }

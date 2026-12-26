@@ -28,9 +28,9 @@ export function parseFrontmatter(text) {
 
 const attr = (tag, name) => new RegExp(`\\b${name}=["']([^"']*)["']`).exec(tag)?.[1] ?? null;
 
-/** `<Preview title="…" name="…" />` references in document order. */
+/** `<Preview title="…" name="…" />` and `<Compare name="…" … />` references in document order. */
 export function findPreviews(body) {
-  return [...body.matchAll(/<Preview\b[^>]*\/?>/g)].map((m) => ({ name: attr(m[0], "name"), title: attr(m[0], "title") })).filter((p) => p.name);
+  return [...body.matchAll(/<(?:Preview|Compare)\b[^>]*\/?>/g)].map((m) => ({ name: attr(m[0], "name"), title: attr(m[0], "title") })).filter((p) => p.name);
 }
 
 /** `<PropsTable component="…" />` references in document order. */
@@ -55,6 +55,11 @@ export function mdxToText(body) {
     }
     if (f) { fence = f[1]; out.push(line); continue; }
     if (/^\s*(import|export)\s/.test(line)) continue;
+    const compare = /^\s*<Compare\b[^>]*\/>\s*$/.test(line);
+    if (compare) {
+      out.push(`- Avoid: ${attr(line, "avoid")}\n- Prefer: ${attr(line, "prefer")} See example \`${attr(line, "name")}\`.`);
+      continue;
+    }
     if (/^\s*<PropsTable\b[^>]*\/>\s*$/.test(line)) {
       const component = attr(line, "component");
       if (component) out.push(`Props for \`${component}\` are listed in its props table.`);
@@ -96,19 +101,23 @@ export function readComponentPages(dir = componentPagesDir) {
 }
 
 /**
- * Pages whose previews map examples to docs: every component page, the page examples, then any
- * top-level docs page that has previews of its own (such as Icons).
+ * Pages whose previews map examples to docs: every component page, the page examples, the design
+ * guidelines, then any top-level docs page that has previews of its own (such as Icons).
  */
 export function readPreviewPages() {
   const topLevel = readComponentPages(join(docsRoot, "content", "docs")).filter((page) => page.previews.length);
   const examples = readComponentPages(join(docsRoot, "content", "docs", "examples"));
-  return [...readComponentPages(), ...examples, ...topLevel];
+  const guidelines = readComponentPages(join(docsRoot, "content", "docs", "guidelines"));
+  return [...readComponentPages(), ...examples, ...guidelines, ...topLevel];
 }
 
-/** React examples (`*.tsx`) only; the html/Angular `*.css.ts` examples are skipped. */
+/**
+ * React examples (`*.tsx`) only; the html/Angular `*.css.ts` examples are skipped, and so are the
+ * `*-avoid.tsx` halves of a <Compare>, which nobody should install.
+ */
 export function readTsxExamples(dir = examplesDir) {
   return readdirSync(dir)
-    .filter((f) => f.endsWith(".tsx"))
+    .filter((f) => f.endsWith(".tsx") && !f.endsWith("-avoid.tsx"))
     .sort()
     .map((f) => ({ name: basename(f, ".tsx"), file: f, source: readFileSync(join(dir, f), "utf8") }));
 }

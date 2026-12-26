@@ -45,6 +45,14 @@ Load one theme file per attribute you use to keep the page light.
 
 Red, rose and orange accents sit close to the claim colour. They're fine for brand moments, but pick another accent for screens that put a model's claim next to buttons and links.
 
+## Card corners
+
+Cards, charts and other panels share one corner. It is `--radius-md` until you set `--radius-card`, which changes them all at once:
+
+```css
+:root { --radius-card: 12px; }
+```
+
 ## In JavaScript and React Native
 
 `@pix-ui/tokens/themes` has the same themes as plain objects, plus the whole palette in OKLCH and hex.

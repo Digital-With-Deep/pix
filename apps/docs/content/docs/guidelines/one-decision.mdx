@@ -1,0 +1,45 @@
+---
+title: One decision per screen
+description: Work out what the person has to decide, then let everything else support it.
+---
+
+Agents produce more facts than anyone wants to read. The design work is choosing the one that matters now.
+
+## Write the sentence first
+
+Before you open an editor, finish this sentence: *a person comes here to decide whether to…*
+
+- **Approve or reject:** the change and its reason lead.
+- **Step in or leave it:** the current state leads.
+- **Believe it or check it:** the answer and its sources lead.
+
+If you need two sentences, you probably have two screens.
+
+## Give every element a rank
+
+Sort what is left into three ranks. Size is the last tool to reach for, because ink and weight do most of the work.
+
+| Rank | Holds | In PIX |
+| --- | --- | --- |
+| Lead | The one thing to decide on | `--fg1`, weight 600, one step larger |
+| Support | What you need to trust the lead | `--fg2`, weight 400, body size |
+| Detail | Ids, times, model names | `--fg3`, 12px, often monospace |
+
+<Compare name="guide-priority" avoid="every fact has a label and the same weight, so the reader does the sorting." prefer="a sentence says what is wrong. The id and the agent are there, quietly." />
+
+When something will not stand out, look at its neighbours first. Making three things quieter usually works better than making one thing louder.
+
+## Rank the actions too
+
+One screen gets one solid button. It is the action most people should take, not the most powerful one.
+
+<Compare name="guide-actions" avoid="five solid buttons in three colours, and the loudest is the one that deletes." prefer="one solid, one outline, and the rest in a menu." />
+
+- `primary` for the next step, or `filled` when starting the agent is the whole point of the screen.
+- `outline` for a real alternative.
+- `ghost` or a [Menu](/docs/components/menu) for everything else.
+- `destructive` belongs in the step that confirms the delete. That is where it becomes the main action.
+
+## Start with a thin slice
+
+Design the one decision with real data before you design the shell around it. Navigation, filters and settings are easier to place once you know what they serve.

@@ -120,6 +120,8 @@ html.dark .pix-code .shiki span {
 .prose h2 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; margin: 48px 0 12px; }
 .prose h3 { font-size: 18px; font-weight: 600; line-height: 1.4; margin: 32px 0 8px; }
 .prose h2 a, .prose h3 a { font-weight: inherit; }
+/* A token name stays in one piece where there is room for it. */
+@media (min-width: 640px) { .prose :not(pre) > code { white-space: nowrap; } }
 #nd-toc #toc-title { font: 600 13px/1.5 var(--font-sans); letter-spacing: 0; color: var(--fg2, #52525b); }
 
 /* Overview pages: one card per component or page example (components/ComponentGallery.tsx). */

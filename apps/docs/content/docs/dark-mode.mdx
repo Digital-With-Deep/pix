@@ -17,10 +17,13 @@ Both themes meet the contrast that WCAG (Web Content Accessibility Guidelines) 2
 
 | What | Tokens | Minimum | Lowest today (light / dark) |
 | --- | --- | --- | --- |
-| Body and secondary text | `--fg1`, `--fg2` | 4.5:1 | 6.99:1 / 6.01:1 |
-| Form field borders, at rest and on hover | `--border-field`, `--border-field-hover` | 3:1 | 3.34:1 / 3.40:1 |
-| Invalid field border | `--danger` | 3:1 | 3.45:1 / 4.03:1 |
-| Focus ring | `--focus-ring` | 3:1 | 5.03:1 / 7.89:1 |
+| Body and secondary text | `--fg1`, `--fg2` | 4.5:1 | 7.02:1 / 6.99:1 |
+| Quiet text | `--fg3` | 4.5:1 | 4.52:1 / 4.60:1 |
+| Words on a filled button | `--on-accent` on `--accent-solid` | 4.5:1 | 5.48:1 / 7.88:1 |
+| Icons and marks, never words | `--fg-muted` | 3:1 | 3.07:1 / 3.09:1 |
+| Form field borders, at rest and on hover | `--border-field`, `--border-field-hover` | 3:1 | 3.07:1 / 3.09:1 |
+| Invalid field border | `--danger` | 3:1 | 3.42:1 / 3.96:1 |
+| Focus ring | `--focus-ring` | 3:1 | 4.99:1 / 7.75:1 |
 
 Text fields, selects, checkboxes, radios, the off switch track and the prompt box draw their outline with `--border-field`, so each control is visible without relying on its fill (success criterion 1.4.11, non-text contrast). Cards, tables and dividers keep the lighter `--border`, which is decorative. Disabled fields step back to `--border-strong`; WCAG exempts inactive controls, and their text stays at 4.5:1 or more.
 

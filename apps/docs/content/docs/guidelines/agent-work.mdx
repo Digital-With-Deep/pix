@@ -1,0 +1,43 @@
+---
+title: Showing agent work
+description: What to show before, during and after an agent acts, and when to stop for a person.
+---
+
+People trust an agent they can follow. That does not mean showing everything. It means that at any moment they can tell what it is doing, what it found and what it is waiting for.
+
+## Four moments
+
+Every task an agent does has the same four moments. Try them in order.
+
+<Preview title="One task, four moments" name="guide-lifecycle" />
+
+| Moment | The person asks | Use |
+| --- | --- | --- |
+| Before | What will it do? | [PlanView](/docs/components/plan-view) |
+| During | Is it still on track? | [ExecutionSteps](/docs/components/execution-steps) |
+| Waiting | What do you need from me? | [ApprovalCard](/docs/components/approval-card) |
+| After | What changed, and can I take it back? | [ActionHistory](/docs/components/action-history) |
+
+## Name the work, not the wait
+
+A spinner says that something is happening. A step says what, and a finished step says what it found.
+
+<Compare name="guide-progress" avoid="thirty seconds of this feels broken." prefer="plain verbs, real counts, and the next question is already in view." />
+
+- Start each step with a verb a colleague would use. Tool names belong in the [trace](/docs/components/execution-trace), one press away.
+- Add the result after the step: *50 found, 2 missing*.
+- Show elapsed time once a task passes about ten seconds. Do not guess the time left.
+
+## Ask well
+
+A request for approval is a small brief. It should be possible to answer it without opening anything else.
+
+<Compare name="guide-approval" avoid="no reason, no amount, and two buttons that look the same." prefer="what changes, why, whether it can be undone, and a button that says what it does." />
+
+Stop for a person when the action spends money, reaches someone outside, deletes something or goes past a limit they set. Do not stop for reading, searching or drafting. An agent that asks about everything teaches people to press yes.
+
+Let people choose where that line sits with [AutonomySetting](/docs/components/autonomy-setting), one kind of task at a time.
+
+## Leave a way back
+
+Where an action can be undone, say for how long. Where it cannot, say so before it happens and not after.

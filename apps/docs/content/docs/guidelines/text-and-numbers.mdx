@@ -1,0 +1,46 @@
+---
+title: Text and numbers
+description: Type sizes, inks, labels and figures that stay readable when an agent fills the screen.
+---
+
+Most of an AI product is text, and much of it arrives at a length you did not plan for. A small set of sizes and inks keeps it in order.
+
+## Three inks, few sizes
+
+A list row needs two sizes and three inks. Nothing here is bold except the name.
+
+<Preview title="One row, three ranks" name="guide-ranks" />
+
+| Token | Size | Use for |
+| --- | --- | --- |
+| `--text-2xs` | 11px | Badges, axis labels, short caps labels. Never a sentence |
+| `--text-xs` | 12px | Ids, times, captions |
+| `--text-ui` | 13px | Tables, menus and dense panels |
+| `--text-sm` | 14px | Default for app text |
+| `--text-base` | 16px | Reading text: answers, docs, panel titles |
+| `--text-lg` to `--text-2xl` | 18 to 24px | Section and page titles |
+| `--text-3xl` and up | 30px and up | One number or one headline |
+
+- Use weight 400 to read and 600 to lead. 500 is for controls. Below 400 is too thin at these sizes.
+- Tighten line height as text grows: about 1.5 for body text, 1.3 for titles and 1.1 for a large number.
+- `--fg-muted` is for icons and marks. For quiet words use `--fg3`, which stays at 4.5:1 in light and dark.
+
+## Drop the label when the value speaks
+
+*Finished in 4.2 s* needs no "Status" and no "Duration". An email address, a price or a date usually explains itself too.
+
+Keep a label when two values could be confused, when people scan down a column for it, or when it is a form field. Then the label steps back and the value leads. [MetricCard](/docs/components/metric-card) does this for you.
+
+## Set figures for comparing
+
+<Compare name="guide-numbers" avoid="left aligned, mixed decimals, a unit repeated in every row." prefer="right aligned, equal decimals, digits of equal width, units in the header." />
+
+[DataTable](/docs/components/data-table) sorts numerically with `numeric` and aligns with `align="right"`.
+
+## Use monospace for exact things
+
+Ids, amounts people will reconcile, model names and tool names are monospace, so they can be told apart from prose and compared character by character. Everything else is not. A paragraph in monospace is only harder to read.
+
+## Plan for the length you did not expect
+
+Agents write long names, long file paths and long lists. Decide for each piece of text whether it wraps, is cut with the full text on hover, or scrolls. Try it with a vendor name of sixty characters before a customer does.

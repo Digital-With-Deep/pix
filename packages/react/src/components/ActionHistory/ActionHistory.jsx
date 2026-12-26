@@ -19,7 +19,7 @@ function ahEnsureStyle() {
 }
 const ahCap = { font: `600 11px ${ahSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg2, #52525b)" };
 const ahBtn = { display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 9px", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${ahSans}`, color: "var(--fg1, #18181b)", cursor: "pointer", whiteSpace: "nowrap" };
-const ahGrid = "112px 150px minmax(200px, 1fr) 84px 150px";
+const ahGrid = "108px minmax(108px, 150px) minmax(140px, 1fr) 80px 148px";
 
 function ahMs(v) { if (v == null) return NaN; return typeof v === "number" ? v : v instanceof Date ? v.getTime() : Date.parse(v); }
 function ahFmtTime(ms) {
@@ -88,7 +88,7 @@ function ActionHistoryBase({
         </select>
       </div>
       <div style={{ overflowX: "auto" }}>
-        <div style={{ minWidth: 700 }}>
+        <div style={{ minWidth: 612 }}>
           <div aria-hidden="true" style={{ display: "grid", gridTemplateColumns: ahGrid, alignItems: "center", height: 28, padding: "0 12px", background: "var(--zinc-50, #fafafa)", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
             {["Time (UTC)", "Agent", "Action", "Status", "Undo"].map((h, i) => <span key={h} style={{ ...ahCap, textAlign: i === 4 ? "right" : "left" }}>{h}</span>)}
           </div>
