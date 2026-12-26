@@ -12,8 +12,8 @@ export default function NotFound() {
       <div style={{ width: "100%", maxWidth: 560, display: "grid", justifyItems: "center", gap: 12, textAlign: "center" }}>
         <Illustration name="search" size={190} />
         <div style={{ font: "600 14px var(--font-mono)", color: "var(--fg2, #52525b)" }}>404</div>
-        <h1 style={{ margin: 0, font: "650 clamp(26px, 4vw, 34px)/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>We can’t find that page</h1>
-        <p style={{ margin: 0, maxWidth: 420, fontSize: 15, lineHeight: 1.5, color: "var(--fg2, #52525b)" }}>The link may be old, or the run it pointed to was deleted. Say what you were looking for and we’ll look.</p>
+        <h1 style={{ margin: 0, font: "600 clamp(24px, 4vw, 36px)/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>We can’t find that page</h1>
+        <p style={{ margin: 0, maxWidth: 420, fontSize: 16, lineHeight: 1.5, color: "var(--fg2, #52525b)" }}>The link may be old, or the run it pointed to was deleted. Say what you were looking for and we’ll look.</p>
         <div style={{ width: "100%", marginTop: 12, textAlign: "left" }}>
           <PromptInput placeholder="The invoice run from last Friday" label="What were you looking for?" showModelSelector={false} showPlusMenu={false} allowFiles={false} onSubmit={({ text }) => setAsked(text)} />
           <p role="status" style={{ margin: "8px 0 0", minHeight: 20, fontSize: 13, color: "var(--fg2, #52525b)" }}>{asked ? `Looking for "${asked}".` : ""}</p>

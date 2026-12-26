@@ -29,7 +29,7 @@ export default function Example() {
             background: "var(--surface-alt, #f4f4f5)",
             border: "1px solid var(--border, #e4e4e7)",
             fontSize: 12,
-            color: "var(--fg3, #71717a)",
+            color: "var(--fg3, #6f6f7a)",
           }}
         >
           Triggered by · nightly schedule

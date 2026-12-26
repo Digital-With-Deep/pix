@@ -9,7 +9,7 @@ export default function Example() {
       <AgentIcon size={24} />
       <AgentIcon size={32} strokeWidth={1.5} />
       <AgentIcon size={48} strokeWidth={1.25} />
-      <span style={{ font: "600 28px/1 var(--font-sans, system-ui)" }}>Agent <AgentIcon size="1em" strokeWidth={2} style={{ verticalAlign: "-0.125em" }} /></span>
+      <span style={{ font: "600 30px/1 var(--font-sans, system-ui)" }}>Agent <AgentIcon size="1em" strokeWidth={2} style={{ verticalAlign: "-0.125em" }} /></span>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import * as React from "react";
 import { Skeleton } from "../Skeleton/Skeleton.jsx";
 import { ensureStyle, pixSans, usePixId, useControllable, srOnly } from "../../internal/basics.jsx";
 
-const CSS = `.pix-rt input:focus-visible+span{outline:2px solid var(--focus-ring,#047857);outline-offset:2px;border-radius:4px}`;
+const CSS = `.pix-rt input:focus-visible+span{outline:2px solid var(--focus-ring,#047857);outline-offset:2px;border-radius:var(--radius-md,4px)}`;
 const STAR = "M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z";
 const SIZES = { sm: 16, md: 22, lg: 30 };
 

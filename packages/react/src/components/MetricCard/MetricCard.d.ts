@@ -8,9 +8,11 @@ export interface MetricCardProps {
   value: string | number;
   /** Secondary line under the value. */
   delta?: string;
-  /** Colors the delta and prefixes an arrow. @default "neutral" */
+  /** Prefixes an arrow and sets the default tone. @default "neutral" */
   deltaType?: "up" | "down" | "neutral";
-  /** Small right-aligned qualifier in the header row (e.g. "Today"). */
+  /** What the delta means, when a rise isn't good news or a fall is: latency, cost, churn. @default "good" for up, "bad" for down */
+  deltaTone?: "good" | "bad" | "neutral";
+  /** Small qualifier (e.g. "Today"): under the value, or beside the label when there is a delta. */
   hint?: string;
   /** Colors the value itself. Reserve for real state, not decoration. @default "default" */
   valueTone?: "default" | "danger" | "warning" | "success";

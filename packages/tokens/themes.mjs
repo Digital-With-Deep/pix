@@ -74,7 +74,7 @@ export function buildThemes(src) {
     const dark = {
       ...stone, ...Object.fromEntries(STEPS.map((k) => [`zinc-${k}`, k === 200 ? mixOklch(O[800], O[700], 0.45) : N[flip[k]]])),
       bg: N[950], "bg-subtle": N[900], "bg-muted": N[800], surface: N[900], "surface-alt": N[800],
-      fg1: N[100], fg2: N[400], fg3: N[500], "fg-muted": N[600], "fg-inverse": N[900],
+      fg1: N[100], fg2: mixOklch(O[400], O[300], 0.35), fg3: N[500], "fg-muted": N[600], "fg-inverse": N[900],
       border: N[800], "border-strong": N[700], divider: N[800], "border-field-hover": N[400],
     };
     // Field borders: the lightest mix of 400→500 (light) and the darkest of 500→400 (dark) that reaches 3:1 on every surface.
@@ -82,6 +82,12 @@ export function buildThemes(src) {
     const ts = Array.from({ length: 21 }, (_, i) => i / 20);
     light["border-field"] = firstThat(ts.map((t) => mixOklch(O[400], O[600], t * 0.999)), (c) => meets(c, surf(light), 3) && c !== light["border-field-hover"], `${name} light field border`);
     dark["border-field"] = firstThat(ts.map((t) => mixOklch(O[500], O[300], t * 0.999)), (c) => meets(c, surf(dark), 3) && c !== dark["border-field-hover"], `${name} dark field border`);
+    // Tertiary text: the quietest mix that still reads at 4.5:1 on every surface.
+    light.fg3 = firstThat(ts.map((t) => mixOklch(O[500], O[600], t * 0.999)), (c) => meets(c, surf(light), 4.5) && c !== light.fg2, `${name} light tertiary text`);
+    dark.fg3 = firstThat(ts.map((t) => mixOklch(O[500], O[400], t * 0.999)), (c) => meets(c, surf(dark), 4.5) && c !== dark.fg2, `${name} dark tertiary text`);
+    // Quiet ink for icons and separators, never for words: 3:1, like a field border.
+    light["fg-muted"] = light["border-field"];
+    dark["fg-muted"] = dark["border-field"];
     neutral[name] = { light, dark };
   }
 
@@ -99,17 +105,22 @@ export function buildThemes(src) {
     const fgD = firstThat([400, 300, 200, 100], (k) => meets(A[k], [...darkSurfaces, ...darkBgs], 4.5), `${name} dark accent text`);
     const ringL = firstThat([700, 800, 900], (k) => meets(A[k], lightSurfaces, 3), `${name} light focus ring`);
     const ringD = firstThat([400, 300, 200], (k) => meets(A[k], darkSurfaces, 3), `${name} dark focus ring`);
+    const solidL = firstThat([600, 700, 800], (k) => meets("#ffffff", [A[k], A[k + 100]], 4.5), `${name} light solid accent`);
+    const solidInk = firstThat([A[950], "#18181b", "#09090b"], (c) => meets(c, [A[400], A[300]], 4.5), `${name} dark ink on solid accent`);
     const raw = (k) => `emerald-${k}`;
     const light = {
       ...Object.fromEntries([50, 100, 200, 300, 400, 500, 600].map((k) => [raw(k), A[k]])),
       [raw(700)]: A[fgL], [raw(800)]: A[Math.min(950, fgL + 100)], [raw(900)]: A[Math.min(950, fgL + 200)],
       accent: A[500], "accent-hover": A[600], "accent-bg": A[50], "accent-fg": A[fgL], "focus-ring": A[ringL],
+      // A fill that carries words: accent-solid under on-accent, 4.5:1 at rest and on hover.
+      "accent-solid": A[solidL], "accent-solid-hover": A[solidL + 100], "on-accent": "#ffffff",
     };
     const dark = {
       [raw(50)]: rgbA(A[500], 0.12), [raw(100)]: rgbA(A[500], 0.2), [raw(200)]: rgbA(A[500], 0.32),
       ...Object.fromEntries([300, 400, 500, 600].map((k) => [raw(k), A[k]])),
       [raw(700)]: A[fgD], [raw(800)]: A[Math.max(50, fgD - 100)], [raw(900)]: A[Math.max(50, fgD - 200)],
       accent: A[400], "accent-hover": A[300], "accent-bg": rgbA(A[500], 0.1), "accent-fg": A[fgD], "focus-ring": A[ringD],
+      "accent-solid": A[400], "accent-solid-hover": A[300], "on-accent": solidInk,
     };
     accent[name] = { light, dark };
   }

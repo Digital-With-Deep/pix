@@ -33,7 +33,7 @@ export default function Example() {
             <Avatar name="Priya Nair" size="sm" />
             <div style={{ minWidth: 0 }}>
               <div style={{ font: "600 13px var(--font-sans, ui-sans-serif, system-ui)", color: "var(--fg1, #18181b)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Priya Nair</div>
-              <div style={{ font: "400 11px var(--font-sans, ui-sans-serif, system-ui)", color: "var(--fg3, #71717a)" }}>Admin</div>
+              <div style={{ font: "400 11px var(--font-sans, ui-sans-serif, system-ui)", color: "var(--fg3, #6f6f7a)" }}>Admin</div>
             </div>
           </div>
         }

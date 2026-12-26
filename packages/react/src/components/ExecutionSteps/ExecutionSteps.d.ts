@@ -34,6 +34,8 @@ export interface ExecutionStepsProps {
   onOpenChange?: (open: boolean) => void;
   /** While collapsed, show the running step under the header with a small spinner. @default true */
   showCurrentWhenCollapsed?: boolean;
+  /** Leaves out the frame and its padding, for use inside a card that already has them. @default false */
+  bare?: boolean;
   style?: React.CSSProperties;
 }
 

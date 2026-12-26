@@ -23,7 +23,7 @@ export const IconButton = React.forwardRef(function IconButton({ label, iconPath
   const button = (
     <button ref={ref} type="button" {...rest} aria-label={label} aria-pressed={pressed} aria-busy={busy || undefined} disabled={disabled || busy} data-v={variant}
       className={"pix-ib pix-o-focus" + (className ? " " + className : "")}
-      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, width: box, height: box, padding: 0, boxSizing: "border-box", borderRadius: 4,
+      style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, width: box, height: box, padding: 0, boxSizing: "border-box", borderRadius: "var(--radius-md, 4px)",
         cursor: disabled ? "not-allowed" : busy ? "progress" : "pointer", opacity: disabled ? 0.45 : 1, ...(LOOK[variant] || LOOK.ghost),
         ...(pressed ? { background: "var(--bg-muted, #f4f4f5)", color: "var(--fg1, #18181b)" } : null), ...style }}>
       {busy ? <span aria-hidden="true" style={{ display: "inline-flex", animation: "pix-ib-spin 800ms linear infinite" }}><Glyph d="M21 12a9 9 0 11-6.2-8.56" size={icon} /></span>

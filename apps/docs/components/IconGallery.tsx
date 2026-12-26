@@ -123,7 +123,7 @@ export function IconGallery() {
             <Glyph entry={current} size={48} stroke={stroke} anim={anim} trigger="loop" replay={replay} />
           </div>
           <div style={{ flex: "1 1 260px", minWidth: 0 }}>
-            <div style={{ font: `600 15px/1.3 ${mono}` }}>{current.component}</div>
+            <div style={{ font: `600 16px/1.3 ${mono}` }}>{current.component}</div>
             <div style={{ font: `400 13px/1.5 ${sans}`, color: "var(--fg2, #57534e)", marginTop: 2 }}>
               <span style={{ fontFamily: mono }}>{current.name}</span> · {current.source === "pix" ? "PIX original" : "Lucide"}{current.intent ? " · Its own animation: " + current.intent.toLowerCase() : ""}{current.tags.length ? " · " + current.tags.slice(0, 6).join(", ") : ""}
             </div>

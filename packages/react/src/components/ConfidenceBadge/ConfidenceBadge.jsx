@@ -39,7 +39,7 @@ function ConfidenceBadgeBase({ state = "confident", score, scope, reason, size =
     onKeyDown: (e) => { if (e.key === "Escape") setTip(false); },
   } : {};
   const tooltip = reason && (
-    <span id={rid} role="tooltip" style={tip ? { position: "absolute", zIndex: 20, top: "calc(100% + 6px)", left: 0, width: "max-content", maxWidth: 280, padding: "8px 10px", borderRadius: 4,
+    <span id={rid} role="tooltip" style={tip ? { position: "absolute", zIndex: 20, top: "calc(100% + 6px)", left: 0, width: "max-content", maxWidth: 280, padding: "8px 10px", borderRadius: "var(--radius-md, 4px)",
       background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", boxShadow: "var(--shadow-lg, 0 4px 6px -2px rgb(0 0 0 / 0.05), 0 10px 15px -3px rgb(0 0 0 / 0.08))", font: `400 12px/1.5 ${cbSans}`, color: "var(--fg1, #18181b)", whiteSpace: "normal", textAlign: "left" } : cbHidden}>
       {reason}
     </span>
@@ -47,7 +47,7 @@ function ConfidenceBadgeBase({ state = "confident", score, scope, reason, size =
 
   if (size === "standalone") {
     return (
-      <div className="pix-cb" {...tipProps} style={{ position: "relative", display: "inline-flex", alignItems: "flex-start", gap: 10, padding: "10px 14px", borderRadius: 4, background: t.bg,
+      <div className="pix-cb" {...tipProps} style={{ position: "relative", display: "inline-flex", alignItems: "flex-start", gap: 10, padding: "10px 14px", borderRadius: "var(--radius-md, 4px)", background: t.bg,
         border: `1px solid ${t.border}`, color: t.ink, fontFamily: cbSans, cursor: reason ? "help" : "default", ...style }}>
         <span style={{ marginTop: 1 }}><CbIcon path={t.icon} size={18} /></span>
         <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
@@ -62,7 +62,7 @@ function ConfidenceBadgeBase({ state = "confident", score, scope, reason, size =
     );
   }
   return (
-    <span className="pix-cb" {...tipProps} style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 5, padding: "2px 7px", borderRadius: 3, background: t.bg, color: t.ink,
+    <span className="pix-cb" {...tipProps} style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 6, padding: "2px 7px", borderRadius: "var(--radius-md, 4px)", background: t.bg, color: t.ink,
       font: `600 11px/1.5 ${cbSans}`, whiteSpace: "nowrap", verticalAlign: "middle", cursor: reason ? "help" : "default", ...style }}>
       <CbIcon path={t.icon} size={12} />
       <span>{text}</span>
@@ -77,7 +77,7 @@ function ConfidenceBadgeBase({ state = "confident", score, scope, reason, size =
 export function ConfidenceBadge(props) {
   if (props.loading) {
     return props.size === "standalone"
-      ? <Skeleton width={200} height={58} label="Loading confidence" style={{ display: "inline-block", borderRadius: 4, ...props.style }} />
+      ? <Skeleton width={200} height={58} label="Loading confidence" style={{ display: "inline-block", borderRadius: "var(--radius-md, 4px)", ...props.style }} />
       : <Skeleton width={110} height={20} label="Loading confidence" style={{ display: "inline-block", verticalAlign: "middle", ...props.style }} />;
   }
   return <ConfidenceBadgeBase {...props} />;

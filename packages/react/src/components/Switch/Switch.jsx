@@ -18,7 +18,7 @@ function SwitchBase({ checked = false, onChange, label, description, disabled = 
     <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "12px 16px", borderTop: divider ? "1px solid var(--border, #e4e4e7)" : "none", fontFamily: swSans, ...style }}>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span id={id} style={{ display: "block", font: `500 13px/1.4 ${swSans}`, color: "var(--fg1, #18181b)" }}>{label}</span>
-        {description && <span style={{ display: "block", marginTop: 2, font: `400 12px/1.5 ${swSans}`, color: "var(--fg3, #71717a)" }}>{description}</span>}
+        {description && <span style={{ display: "block", marginTop: 2, font: `400 12px/1.5 ${swSans}`, color: "var(--fg3, #6f6f7a)" }}>{description}</span>}
       </span>
       {track}
     </div>

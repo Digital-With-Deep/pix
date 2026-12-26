@@ -16,13 +16,13 @@ function TabsBase({ tabs = [], value, defaultValue, onChange, variant = "underli
 
   if (variant === "segmented") {
     return (
-      <div style={{ display: "inline-flex", gap: 2, padding: 2, background: "var(--zinc-100, #f4f4f5)", borderRadius: 4, ...style }}>
+      <div style={{ display: "inline-flex", gap: 2, padding: 2, background: "var(--zinc-100, #f4f4f5)", borderRadius: "var(--radius-md, 4px)", ...style }}>
         {items.map(t => {
           const on = t.value === active;
           return (
             <button key={t.value} onClick={() => !t.disabled && pick(t.value)} disabled={t.disabled}
-              style={{ font: `${on ? 600 : 500} ${fs}px ${tabsFont}`, padding: pad, border: 0, borderRadius: 3, cursor: t.disabled ? "not-allowed" : "pointer",
-                background: on ? "var(--surface, #fff)" : "transparent", color: on ? "var(--zinc-900, #18181b)" : "var(--zinc-500, #71717a)",
+              style={{ font: `${on ? 600 : 500} ${fs}px ${tabsFont}`, padding: pad, border: 0, borderRadius: "var(--radius-md, 4px)", cursor: t.disabled ? "not-allowed" : "pointer",
+                background: on ? "var(--surface, #fff)" : "transparent", color: on ? "var(--fg1, #18181b)" : "var(--fg3, #6f6f7a)",
                 boxShadow: on ? "var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.04))" : "none", opacity: t.disabled ? 0.5 : 1,
                 display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap", transition: "color 200ms, background 200ms" }}>
               {t.label}
@@ -42,7 +42,7 @@ function TabsBase({ tabs = [], value, defaultValue, onChange, variant = "underli
           <button key={t.value} onClick={() => !t.disabled && pick(t.value)} disabled={t.disabled} data-pix-tab=""
             style={{ font: `${on ? 600 : 500} ${fs}px ${tabsFont}`, padding: pad, paddingBottom: size === "sm" ? 7 : 9, border: 0, background: "transparent",
               borderBottom: `2px solid ${on ? "var(--zinc-900, #18181b)" : "transparent"}`, marginBottom: -1,
-              color: on ? "var(--zinc-900, #18181b)" : "var(--zinc-500, #71717a)", cursor: t.disabled ? "not-allowed" : "pointer", opacity: t.disabled ? 0.5 : 1,
+              color: on ? "var(--fg1, #18181b)" : "var(--fg3, #6f6f7a)", cursor: t.disabled ? "not-allowed" : "pointer", opacity: t.disabled ? 0.5 : 1,
               display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap", transition: "color 200ms, border-color 200ms" }}>
             {t.label}
             {t.count !== undefined && <TabCount value={t.count} on={on} />}
@@ -56,8 +56,8 @@ function TabsBase({ tabs = [], value, defaultValue, onChange, variant = "underli
 
 function TabCount({ value, on }) {
   return (
-    <span style={{ font: `600 10px ${tabsFont}`, padding: "1px 5px", borderRadius: 3, minWidth: 16, textAlign: "center",
-      background: on ? "var(--zinc-900, #18181b)" : "var(--zinc-100, #f4f4f5)", color: on ? "var(--fg-inverse, #fff)" : "var(--zinc-500, #71717a)" }}>
+    <span style={{ font: `600 11px ${tabsFont}`, padding: "1px 5px", borderRadius: "var(--radius-md, 4px)", minWidth: 16, textAlign: "center",
+      background: on ? "var(--zinc-900, #18181b)" : "var(--zinc-100, #f4f4f5)", color: on ? "var(--fg-inverse, #fff)" : "var(--fg3, #6f6f7a)" }}>
       {value}
     </span>
   );
@@ -65,6 +65,6 @@ function TabCount({ value, on }) {
 
 /** With `loading`, renders a skeleton in this component's own footprint instead of its content. */
 export function Tabs(props) {
-  if (props.loading) return <Skeleton label="Loading tabs" style={{ display: "flex", gap: 18, padding: "10px 0", borderBottom: "1px solid var(--border, #e4e4e7)", ...props.style }}>{(props.tabs || [1, 2, 3]).map((_, i) => <Skeleton key={i} width={64 + (i * 23) % 40} height={12} />)}</Skeleton>;
+  if (props.loading) return <Skeleton label="Loading tabs" style={{ display: "flex", gap: 20, padding: "10px 0", borderBottom: "1px solid var(--border, #e4e4e7)", ...props.style }}>{(props.tabs || [1, 2, 3]).map((_, i) => <Skeleton key={i} width={64 + (i * 23) % 40} height={12} />)}</Skeleton>;
   return <TabsBase {...props} />;
 }

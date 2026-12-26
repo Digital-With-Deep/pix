@@ -17,8 +17,8 @@ function ahEnsureStyle() {
   if (typeof document === "undefined" || document.getElementById("__pix_action_history")) return;
   const s = document.createElement("style"); s.id = "__pix_action_history"; s.textContent = AH_CSS; document.head.appendChild(s);
 }
-const ahCap = { font: `600 10px ${ahSans}`, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--fg2, #52525b)" };
-const ahBtn = { display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 9px", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3, background: "var(--surface, #fff)", font: `500 11px ${ahSans}`, color: "var(--fg1, #18181b)", cursor: "pointer", whiteSpace: "nowrap" };
+const ahCap = { font: `600 11px ${ahSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg2, #52525b)" };
+const ahBtn = { display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 9px", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${ahSans}`, color: "var(--fg1, #18181b)", cursor: "pointer", whiteSpace: "nowrap" };
 const ahGrid = "112px 150px minmax(200px, 1fr) 84px 150px";
 
 function ahMs(v) { if (v == null) return NaN; return typeof v === "number" ? v : v instanceof Date ? v.getTime() : Date.parse(v); }
@@ -40,7 +40,7 @@ function AhIcon({ path, size = 12 }) {
 function AhStatus({ value }) {
   const t = AH_STATUS[value] || AH_STATUS.pending;
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "1px 6px", borderRadius: 2, background: t.bg, color: t.ink, font: `600 10px ${ahMono}`, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "1px 6px", borderRadius: "var(--radius-sm, 2px)", background: t.bg, color: t.ink, font: `600 11px ${ahMono}`, textTransform: "uppercase", letterSpacing: "0.06em" }}>
       <span style={{ width: 5, height: 5, borderRadius: 999, background: "currentColor" }} />{t.label}
     </span>
   );
@@ -73,7 +73,7 @@ function ActionHistoryBase({
   const filtered = agent !== "all" || status !== "all";
 
   return (
-    <section className="pix-ah" aria-label={typeof title === "string" ? title : "Action history"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, overflow: "hidden", fontFamily: ahSans, color: "var(--fg1, #18181b)", ...style }}>
+    <section className="pix-ah" aria-label={typeof title === "string" ? title : "Action history"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", overflow: "hidden", fontFamily: ahSans, color: "var(--fg1, #18181b)", ...style }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, padding: "10px 12px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <span style={ahCap}>{title}</span>
         <span style={{ font: `400 11px ${ahMono}`, color: "var(--fg2, #52525b)" }}>{rows.length} of {actions.length}</span>

@@ -115,7 +115,7 @@ const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 const sans = 'var(--font-sans, ui-sans-serif, system-ui)';
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surface = 'var(--surface, #ffffff)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
@@ -419,7 +419,7 @@ function PageHeader({ title, lead, side, headingRef }: { title: React.ReactNode;
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 12, marginBottom: 20 }}>
       <div style={{ flex: '1 1 240px', minWidth: 0 }}>
-        <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `650 22px/1.3 ${sans}`, color: ink, outline: 'none' }}>{title}</h1>
+        <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `600 24px/1.3 ${sans}`, color: ink, outline: 'none' }}>{title}</h1>
         {lead ? <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.55, color: muted }}>{lead}</p> : null}
       </div>
       {side ? <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>{side}</div> : null}
@@ -429,9 +429,9 @@ function PageHeader({ title, lead, side, headingRef }: { title: React.ReactNode;
 
 function Panel({ title, action, children, pad = true }: { title?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode; pad?: boolean }) {
   return (
-    <section style={{ border: `1px solid ${line}`, borderRadius: 12, background: surface, minWidth: 0, overflow: 'hidden' }}>
+    <section style={{ border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface, minWidth: 0, overflow: 'hidden' }}>
       {title ? (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '12px 16px', borderBottom: `1px solid ${line}` }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: pad ? '14px 16px 0' : '12px 16px' }}>
           <h2 style={{ margin: 0, font: `600 14px ${sans}`, color: ink }}>{title}</h2>
           {action}
         </div>
@@ -479,9 +479,9 @@ function usePlan(c: Channel): ExecutionStep[] {
   }));
 }
 
-function Plan({ channel, title = 'Plan' }: { channel: Channel; title?: string }) {
+function Plan({ channel, title = 'Plan', bare }: { channel: Channel; title?: string; bare?: boolean }) {
   const steps = usePlan(channel);
-  return <ExecutionSteps title={title} meta={`started ${channel.started}`} label={`${channel.agent} plan`} steps={steps} />;
+  return <ExecutionSteps title={title} meta={`started ${channel.started}`} label={`${channel.agent} plan`} steps={steps} bare={bare} />;
 }
 
 const progressOf = (c: Channel) => (c.status === 'running' ? 'In progress' : `${c.at ?? c.steps.length} of ${c.steps.length} steps`);
@@ -640,7 +640,7 @@ function AskBar({ go, inbox, tasks, decided, onAsk }: Pick<PageProps, 'go' | 'in
         <textarea id="pxs-ask" ref={field} value={text} rows={1} onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(text); } }}
           placeholder={listening ? 'Listening…' : 'Ask about your agents, tasks or team'}
-          style={{ flex: 1, minWidth: 0, minHeight: 36, maxHeight: 140, resize: 'none', border: 0, outline: 'none', background: 'transparent', padding: '8px 0', font: `400 15px/1.35 ${sans}`, color: ink, fieldSizing: 'content' } as React.CSSProperties} />
+          style={{ flex: 1, minWidth: 0, minHeight: 36, maxHeight: 140, resize: 'none', border: 0, outline: 'none', background: 'transparent', padding: '8px 0', font: `400 16px/1.35 ${sans}`, color: ink, fieldSizing: 'content' } as React.CSSProperties} />
         <button type="button" onClick={() => (listening ? rec.current?.stop() : startVoice())} disabled={!voiceOk} className="pxs-icon-btn"
           aria-pressed={listening} aria-label={listening ? 'Stop voice input' : 'Ask by voice'}
           title={voiceOk ? (listening ? 'Stop voice input' : 'Ask by voice') : 'Voice input isn’t available in this browser'}
@@ -719,7 +719,7 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace, me, in
         side={<AvatarGroup avatars={[ME, ...TEAM.map((t) => t.name)].map(face)} size="sm" max={5} />} />
       <AskBar go={go} inbox={inbox} tasks={tasks} decided={decided} />
       {tipOpen ? (
-        <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: 14, marginBottom: 16, border: `1px solid ${line}`, borderRadius: 12, background: surfaceAlt }}>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: 14, marginBottom: 16, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surfaceAlt }}>
           <span style={{ color: muted, marginTop: 2 }}><SparklesIcon size={18} animation="intent" /></span>
           <div style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>
             <strong style={{ color: ink }}>This is a starter.</strong> Rename the areas, swap the demo data for your own and replace each page with your screens. The navigation, the breadcrumb and the URL already work, and so do <PageLink go={go} to={{ page: 'sign-in' }}>sign in</PageLink>, <PageLink go={go} to={{ page: 'sign-up' }}>sign up</PageLink> and the <PageLink go={go} to={{ page: 'set-up' }}>first run</PageLink>.
@@ -766,7 +766,7 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace, me, in
         <div style={{ display: 'grid', gap: 16, minWidth: 0 }}>
           {running.map((c) => (
             <Panel key={c.id} title={<>Running now in <span style={{ fontFamily: mono }}>#{c.name}</span></>} action={<Button variant="ghost" size="sm" onClick={() => go(channelRoute(c, 'home'))}>Open</Button>}>
-              <Plan channel={c} title={c.goal} />
+              <Plan channel={c} title={c.goal} bare />
             </Panel>
           ))}
           <Panel title="Due soon" pad={false} action={<Button variant="ghost" size="sm" onClick={() => go({ area: 'tasks', view: 'mine' })}>All tasks</Button>}>
@@ -842,7 +842,7 @@ function AgentsView({ go, headingRef, route }: PageProps) {
         <div style={{ display: 'grid', gap: 12 }}>
           {jobs.map((c) => (
             <button key={c.id} type="button" onClick={() => go(channelRoute(c, 'agents'))} className="pxs-card"
-              style={{ display: 'grid', gap: 10, padding: 16, border: `1px solid ${line}`, borderRadius: 12, background: surface, color: ink, cursor: 'pointer', textAlign: 'left', font: `14px ${sans}` }}>
+              style={{ display: 'grid', gap: 10, padding: 16, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface, color: ink, cursor: 'pointer', textAlign: 'left', font: `14px ${sans}` }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <span style={{ font: `600 14px ${mono}` }}>#{c.name}</span>
                 <span style={{ fontSize: 13, color: faint }}>{c.project.name}</span>
@@ -900,11 +900,11 @@ function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: 
                       <span style={{ flex: 1, minWidth: 0, display: 'grid', gap: 4 }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         {m.unread ? <span aria-label="Unread" style={{ width: 8, height: 8, borderRadius: 999, background: 'var(--blue-600, #2563eb)', flexShrink: 0 }} /> : null}
-                        <span style={{ fontFamily: m.agent ? mono : sans, fontWeight: m.unread ? 650 : 500, fontSize: 13 }}>{m.from}</span>
+                        <span style={{ fontFamily: m.agent ? mono : sans, fontWeight: m.unread ? 600 : 500, fontSize: 13 }}>{m.from}</span>
                         <span style={{ flex: 1 }} />
                         <span style={{ font: `500 12px ${mono}`, color: faint }}>{m.at}</span>
                       </span>
-                      <span style={{ fontWeight: m.unread ? 650 : 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.subject}</span>
+                      <span style={{ fontWeight: m.unread ? 600 : 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.subject}</span>
                       <span style={{ fontSize: 13, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.body}</span>
                       </span>
                     </button>
@@ -925,7 +925,7 @@ function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: 
                   {open.kind === 'approval' ? 'Approval' : open.kind === 'mention' ? 'Mention' : 'Update'}
                 </Badge>
               </div>
-              <h2 style={{ margin: '0 0 8px', font: `650 17px/1.35 ${sans}`, color: ink }}>{open.subject}</h2>
+              <h2 style={{ margin: '0 0 8px', font: `600 18px/1.35 ${sans}`, color: ink }}>{open.subject}</h2>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: muted }}>{open.body}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
                 {open.kind === 'approval' && !verdict ? (
@@ -1246,7 +1246,7 @@ function TeamSettings({ headingRef, members, setMembers, inviting, setInviting, 
       <PageHeader headingRef={headingRef} title="Team" lead={`People and agents who can act in ${workspace.name}. Every agent has a person who answers for it.`}
         side={<Button variant="primary" size="sm" onClick={() => setInviting(true)}>Invite people</Button>} />
       <div style={{ maxWidth: 300, marginBottom: 12 }}><TextField type="search" aria-label="Search the team" value={find} onChange={setFind} placeholder="Search by name or role" /></div>
-      <section aria-label="Members" style={{ border: `1px solid ${line}`, borderRadius: 12, background: surface }}>
+      <section aria-label="Members" style={{ border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface }}>
         {rows.length ? (
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {rows.map((m, i) => {
@@ -1355,8 +1355,8 @@ function NotFoundPage({ go, headingRef, route, search }: PageProps) {
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 12, padding: '24px 0 40px', textAlign: 'center' }}>
       <Illustration name="search" size={180} />
-      <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `650 26px/1.25 ${sans}`, letterSpacing: '-0.02em', outline: 'none' }}>We can’t find that page</h1>
-      <p style={{ margin: 0, maxWidth: 440, fontSize: 15, lineHeight: 1.55, color: muted }}>
+      <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `600 24px/1.25 ${sans}`, letterSpacing: '-0.02em', outline: 'none' }}>We can’t find that page</h1>
+      <p style={{ margin: 0, maxWidth: 440, fontSize: 16, lineHeight: 1.55, color: muted }}>
         Nothing lives at <span style={{ fontFamily: mono, fontSize: 13, color: ink, overflowWrap: 'anywhere' }}>{route.missing}</span>. The link may be old, or the job it pointed to was deleted.
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 8 }}>
@@ -1376,8 +1376,8 @@ function NoAccessPage({ headingRef, route, go }: PageProps) {
       <Illustration name="secure" size={210} />
       <div style={{ flex: '0 1 400px', minWidth: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
         <div>
-          <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `650 26px/1.25 ${sans}`, letterSpacing: '-0.02em', outline: 'none' }}>You need access to <span style={{ fontFamily: mono, fontSize: 23 }}>#{locked.name}</span></h1>
-          <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.55, color: muted }}>{locked.reason}</p>
+          <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `600 24px/1.25 ${sans}`, letterSpacing: '-0.02em', outline: 'none' }}>You need access to <span style={{ fontFamily: mono, fontSize: 23 }}>#{locked.name}</span></h1>
+          <p style={{ margin: '8px 0 0', fontSize: 16, lineHeight: 1.55, color: muted }}>{locked.reason}</p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}>
           <Avatar {...face(locked.owner)} size="md" />
@@ -1408,7 +1408,7 @@ function ProjectPage({ go, headingRef, route }: PageProps) {
       <div className="pxs-grid2" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
         {project.channels.map((c) => (
           <button key={c.id} type="button" onClick={() => go({ area: route.area, project: project.id, channel: c.id })} className="pxs-card"
-            style={{ display: 'grid', gap: 8, padding: 16, border: `1px solid ${line}`, borderRadius: 12, background: surface, color: ink, cursor: 'pointer', textAlign: 'left', font: `14px ${sans}` }}>
+            style={{ display: 'grid', gap: 8, padding: 16, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface, color: ink, cursor: 'pointer', textAlign: 'left', font: `14px ${sans}` }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ color: muted }}><HashIcon size={16} /></span>
               <span style={{ font: `600 14px ${mono}`, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.name}</span>
@@ -1437,7 +1437,7 @@ function ChannelPage({ headingRef, route }: PageProps) {
       {tab === 'plan' ? (
         <div style={{ display: 'grid', gap: 16, maxWidth: 760 }}>
           <Plan channel={c} />
-          <div style={{ display: 'flex', gap: 10, padding: 14, border: `1px solid ${line}`, borderRadius: 12, background: surfaceAlt }}>
+          <div style={{ display: 'flex', gap: 10, padding: 14, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surfaceAlt }}>
             <span style={{ color: muted, flexShrink: 0, marginTop: 1 }}><AgentIcon size={18} animation="intent" /></span>
             <div style={{ minWidth: 0 }}>
               <div style={{ font: `600 13px ${mono}`, color: ink }}>{c.agent}</div>
@@ -1558,7 +1558,7 @@ function PageLink({ to, go, children, quiet }: { to: Route; go: (r: Route) => vo
 
 function Brand() {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, font: `650 16px ${sans}`, color: ink }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, font: `600 16px ${sans}`, color: ink }}>
       <span aria-hidden style={{ display: 'grid', placeItems: 'center', width: 28, height: 28, borderRadius: 8, background: 'var(--fg1, #18181b)', color: 'var(--fg-inverse, #fff)' }}><AgentIcon size={17} /></span>
       {APP_NAME}
     </div>
@@ -1568,8 +1568,8 @@ function Brand() {
 function Title({ headingRef, children, lead, center }: { headingRef: React.Ref<HTMLHeadingElement>; children: React.ReactNode; lead?: React.ReactNode; center?: boolean }) {
   return (
     <div style={{ textAlign: center ? 'center' : undefined }}>
-      <h1 id="pxs-title" ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `650 26px/1.25 ${sans}`, letterSpacing: '-0.02em', color: ink, outline: 'none' }}>{children}</h1>
-      {lead ? <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.55, color: muted }}>{lead}</p> : null}
+      <h1 id="pxs-title" ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `600 24px/1.25 ${sans}`, letterSpacing: '-0.02em', color: ink, outline: 'none' }}>{children}</h1>
+      {lead ? <p style={{ margin: '8px 0 0', fontSize: 16, lineHeight: 1.55, color: muted }}>{lead}</p> : null}
     </div>
   );
 }
@@ -1596,9 +1596,9 @@ function AtWork() {
   const c = findChannel('month-end-close')!;
   return (
     <div style={{ display: 'grid', gap: 18 }}>
-      <h2 style={{ margin: 0, font: `650 24px/1.3 ${sans}`, letterSpacing: '-0.02em', color: ink }}>Agents do the steps. You make the calls.</h2>
+      <h2 style={{ margin: 0, font: `600 24px/1.3 ${sans}`, letterSpacing: '-0.02em', color: ink }}>Agents do the steps. You make the calls.</h2>
       <Plan channel={c} title={c.goal} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', border: `1px solid ${line}`, borderRadius: 12, background: surface }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface }}>
         <Avatar {...face('Matcher')} size="sm" />
         <span style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.5, color: muted }}><Who name="Matcher" agent /> is holding 52 invoices for a person to approve.</span>
         <Badge tone="warning" size="sm">Approval</Badge>
@@ -1616,13 +1616,13 @@ const FIRST_WEEK = [
 function FirstWeek() {
   return (
     <div style={{ display: 'grid', gap: 26 }}>
-      <h2 style={{ margin: 0, font: `650 24px/1.3 ${sans}`, letterSpacing: '-0.02em', color: ink }}>Your first week with an agent</h2>
+      <h2 style={{ margin: 0, font: `600 24px/1.3 ${sans}`, letterSpacing: '-0.02em', color: ink }}>Your first week with an agent</h2>
       <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 22 }}>
         {FIRST_WEEK.map((f) => (
           <li key={f.title} style={{ display: 'flex', gap: 14 }}>
             <FeaturedIcon variant="outline" size="md">{f.icon}</FeaturedIcon>
             <span style={{ minWidth: 0 }}>
-              <span style={{ display: 'block', font: `600 15px/1.4 ${sans}`, color: ink }}>{f.title}</span>
+              <span style={{ display: 'block', font: `600 16px/1.4 ${sans}`, color: ink }}>{f.title}</span>
               <span style={{ display: 'block', marginTop: 2, fontSize: 14, lineHeight: 1.55, color: muted }}>{f.text}</span>
             </span>
           </li>
@@ -1894,8 +1894,9 @@ function SetUp({ headingRef, createWorkspace, cancel }: Pick<AccountProps, 'head
 }
 
 const CSS = `
+  .pxs { --radius-card: 12px; }
   .pxs-row:hover, .pxs-card:hover { background: var(--surface-alt, #fafaf9) !important; }
-  .pxs-chip:hover { color: var(--fg1, #1c1917) !important; border-color: var(--fg3, #78716c) !important; }
+  .pxs-chip:hover { color: var(--fg1, #1c1917) !important; border-color: var(--fg3, #6f6f7a) !important; }
   .pxs-ask:has(textarea:focus-visible) { box-shadow: 0 0 0 2px var(--focus-ring, #2563eb); }
   .pxs-row:focus-visible, .pxs-card:focus-visible, .pxs-link:focus-visible, .pxs-menu:focus-visible, .pxs-chip:focus-visible, .pxs-icon-btn:focus-visible, .pxs-menu-btn:focus-visible { outline: 2px solid var(--focus-ring, #2563eb); outline-offset: -2px; }
   .pxs-link:hover { color: var(--fg1, #1c1917) !important; text-decoration: underline; }

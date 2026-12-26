@@ -81,21 +81,21 @@ export function ContextMenu({ items = [], children, label = "Actions", width = 2
       {at && typeof document !== "undefined" ? createPortal(
         <div ref={panel} role="menu" aria-label={label} onKeyDown={onKey} onContextMenu={(e) => e.preventDefault()} className="pix-o-fade"
           style={{ position: "fixed", left: at.x, top: at.y, zIndex: 1100, minWidth: width, maxWidth: "calc(100vw - 16px)", maxHeight: "calc(100vh - 16px)", overflowY: "auto", boxSizing: "border-box", padding: 4,
-            border: "1px solid var(--border, #e4e4e7)", borderRadius: 6, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", boxShadow: "var(--shadow-lg, 0 10px 30px rgb(0 0 0 / 0.12))", fontFamily: pixSans }}>
+            border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-lg, 6px)", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", boxShadow: "var(--shadow-lg, 0 10px 30px rgb(0 0 0 / 0.12))", fontFamily: pixSans }}>
           {items.map((it, i) => {
             if (it.separator) return <div key={"s" + i} role="separator" style={{ height: 1, margin: "4px 0", background: "var(--border, #e4e4e7)" }} />;
-            if (it.heading) return <div key={"h" + i} style={{ padding: "6px 8px 4px", font: `600 11px ${pixSans}`, color: "var(--fg3, #71717a)" }}>{it.heading}</div>;
+            if (it.heading) return <div key={"h" + i} style={{ padding: "6px 8px 4px", font: `600 11px ${pixSans}`, color: "var(--fg3, #6f6f7a)" }}>{it.heading}</div>;
             const danger = it.tone === "danger";
             const run = () => { if (it.disabled) return; close(true); if (it.onSelect) it.onSelect(); };
             return (
               <div key={(it.label || "") + i} role="menuitem" tabIndex={-1} aria-disabled={it.disabled || undefined} data-tone={it.tone} className="pix-cm-item" onClick={run}
                 onKeyDown={chain(null, (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); } })} onMouseMove={(e) => { if (!it.disabled && document.activeElement !== e.currentTarget) refocus(e.currentTarget); }}
-                style={{ display: "flex", alignItems: "center", gap: 9, padding: "7px 8px", borderRadius: 4, font: `500 13px/1.35 ${pixSans}`, color: danger ? "var(--red-700, #b91c1c)" : "var(--fg1, #18181b)",
+                style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 8px", borderRadius: "var(--radius-md, 4px)", font: `500 13px/1.35 ${pixSans}`, color: danger ? "var(--red-700, #b91c1c)" : "var(--fg1, #18181b)",
                   opacity: it.disabled ? 0.45 : 1, cursor: it.disabled ? "not-allowed" : "pointer" }}>
                 {it.icon ? <span aria-hidden="true" style={{ display: "inline-flex" }}>{it.icon}</span>
                   : it.iconPath ? <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ flexShrink: 0, opacity: 0.75 }}><path d={it.iconPath} /></svg> : null}
                 <span style={{ flex: 1, minWidth: 0 }}>{it.label}</span>
-                {it.shortcut ? <span style={{ font: `500 11px ${pixMono}`, color: "var(--fg3, #71717a)" }}>{it.shortcut}</span> : null}
+                {it.shortcut ? <span style={{ font: `500 11px ${pixMono}`, color: "var(--fg3, #6f6f7a)" }}>{it.shortcut}</span> : null}
               </div>
             );
           })}

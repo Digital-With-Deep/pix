@@ -20,12 +20,12 @@ export default function SignIn() {
     <div style={{ display: "grid", placeItems: "center", minHeight: 520, padding: 24, background: "var(--bg-muted, #f4f4f5)" }}>
       <form onSubmit={submit} style={{ width: "100%", maxWidth: 380, display: "grid", gap: 16, padding: 28, borderRadius: 12, border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)" }}>
         <div style={{ display: "grid", gap: 6 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 8, display: "grid", placeItems: "center", background: "var(--fg1, #18181b)", color: "var(--fg-inverse, #fff)", font: "700 15px var(--font-sans)" }}>N</div>
-          <h1 style={{ margin: "8px 0 0", font: "650 22px/1.25 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Sign in to Northwind</h1>
+          <div style={{ width: 36, height: 36, borderRadius: 8, display: "grid", placeItems: "center", background: "var(--fg1, #18181b)", color: "var(--fg-inverse, #fff)", font: "700 16px var(--font-sans)" }}>N</div>
+          <h1 style={{ margin: "8px 0 0", font: "600 24px/1.25 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Sign in to Northwind</h1>
           <p style={{ margin: 0, fontSize: 14, color: "var(--fg2, #52525b)" }}>Welcome back. Use your work email.</p>
         </div>
         <Button variant="outline" onClick={() => {}}>Continue with Google</Button>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12, color: "var(--fg3, #71717a)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12, color: "var(--fg3, #6f6f7a)" }}>
           <span style={{ flex: 1, height: 1, background: "var(--border, #e4e4e7)" }} />or<span style={{ flex: 1, height: 1, background: "var(--border, #e4e4e7)" }} />
         </div>
         <TextField label="Email" type="email" value={email} onChange={setEmail} placeholder="you@company.com" required />

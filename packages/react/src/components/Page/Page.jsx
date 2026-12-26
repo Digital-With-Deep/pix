@@ -32,7 +32,7 @@ export function Page({ breadcrumb, avatar, title, secondary, actions, meta, belo
             av,
             h("div", { style: { minWidth: 0 } },
               h("h1", { style: { margin: 0, font: "600 20px/1.25 " + pageFont, letterSpacing: "-0.015em", color: "var(--fg1, #18181b)", overflowWrap: "anywhere" } }, title),
-              secondary && h("div", { style: { marginTop: 3, font: "400 13px/1.45 " + pageFont, color: "var(--fg3, #71717a)", overflowWrap: "anywhere" } }, secondary),
+              secondary && h("div", { style: { marginTop: 4, font: "400 13px/1.45 " + pageFont, color: "var(--fg3, #6f6f7a)", overflowWrap: "anywhere" } }, secondary),
               meta && h("div", { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 8 } }, meta)
             )
           ),

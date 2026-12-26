@@ -25,7 +25,7 @@ import {
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surface = 'var(--surface, #ffffff)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
@@ -191,7 +191,7 @@ function ResearchInner() {
             style={{ textAlign: 'left', border: 0, borderRadius: 7, padding: '8px 10px', cursor: 'pointer', background: h.active ? surface : 'transparent', boxShadow: h.active ? `inset 0 0 0 1px ${line}` : 'none', color: ink, font: `13px ${sans}` }}
           >
             <span style={{ display: 'block', fontWeight: h.active ? 600 : 500 }}>{h.title}</span>
-            <span style={{ display: 'block', fontSize: 11.5, color: faint, marginTop: 2 }}>{h.meta}</span>
+            <span style={{ display: 'block', fontSize: 12, color: faint, marginTop: 2 }}>{h.meta}</span>
           </button>
         ))}
       </nav>
@@ -201,7 +201,7 @@ function ResearchInner() {
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
           <div style={{ flex: 1, minWidth: 260 }}>
             <div style={{ font: `600 11px ${mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: faint }}>Research · Meridian Grocers</div>
-            <h1 style={{ margin: '6px 0 0', font: `650 22px/1.3 ${sans}`, letterSpacing: '-0.01em' }}>
+            <h1 style={{ margin: '6px 0 0', font: `600 24px/1.3 ${sans}`, letterSpacing: '-0.01em' }}>
               Why did gross margin drop in Q3, and is the new freight contract to blame?
             </h1>
           </div>
@@ -233,7 +233,7 @@ function ResearchInner() {
 
         <section aria-labelledby="claims-heading" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-            <h2 id="claims-heading" style={{ margin: 0, font: `650 15px ${sans}` }}>Claims</h2>
+            <h2 id="claims-heading" style={{ margin: 0, font: `600 16px ${sans}` }}>Claims</h2>
             <Checkbox label="Only claims that need review" checked={needsReview} onChange={setNeedsReview} />
           </div>
           <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -264,13 +264,13 @@ function ResearchInner() {
             {followUps.map((q, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', borderRadius: 8, border: `1px dashed ${line}`, color: muted }}>
                 <Badge tone="info" dot>Queued</Badge>
-                <span style={{ fontSize: 13.5 }}>{q}</span>
+                <span style={{ fontSize: 14 }}>{q}</span>
               </div>
             ))}
           </section>
         ) : null}
 
-        <div role="status" aria-live="polite" style={{ minHeight: 18, font: `12.5px ${sans}`, color: muted }}>{note}</div>
+        <div role="status" aria-live="polite" style={{ minHeight: 18, font: `13px ${sans}`, color: muted }}>{note}</div>
 
         <PromptInput
           value={draft}

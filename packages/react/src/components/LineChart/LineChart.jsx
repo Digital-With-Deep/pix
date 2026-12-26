@@ -41,7 +41,7 @@ export function LineChart({ data = [], series = [], area = false, height = 220, 
       {showLegend ? <Legend line items={list.map((s, i) => ({ label: s.label, color: seriesColor(s, i) }))} style={{ marginBottom: 8 }} /> : null}
       <div ref={box} style={{ position: "relative", height }}>
         <svg width="100%" height={height} viewBox={`0 0 ${w} ${height}`} preserveAspectRatio="none" tabIndex={data.length ? 0 : undefined} role="img" aria-label={`${name}. Use the arrow keys to read each point.`} className="pix-o-focus"
-          onPointerMove={point} onPointerDown={point} onPointerLeave={() => setAt(null)} onKeyDown={onKey} onBlur={() => setAt(null)} style={{ display: "block", touchAction: "pan-y", borderRadius: 4 }}>
+          onPointerMove={point} onPointerDown={point} onPointerLeave={() => setAt(null)} onKeyDown={onKey} onBlur={() => setAt(null)} style={{ display: "block", touchAction: "pan-y", borderRadius: "var(--radius-md, 4px)" }}>
           {ticks.map((t, i) => (
             <g key={t}><line x1={padL} x2={w - padR} y1={y(t)} y2={y(t)} stroke={t === 0 ? "var(--border-strong, #d4d4d8)" : "var(--border, #e4e4e7)"} strokeWidth="1" />
               <text x={padL - 8} y={y(t) + 4} textAnchor="end" style={{ font: `400 11px ${pixSans}`, fill: "var(--fg2, #52525b)", fontVariantNumeric: "tabular-nums" }}>{names[i]}</text></g>

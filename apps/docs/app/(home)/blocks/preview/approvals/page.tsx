@@ -29,7 +29,7 @@ import {
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
@@ -259,7 +259,7 @@ function ApprovalsInner() {
       {/* Command bar */}
       <header style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 24px', borderBottom: `1px solid ${line}`, flexWrap: 'wrap' }}>
         <div>
-          <div style={{ fontWeight: 650, letterSpacing: '-0.01em', lineHeight: 1.2 }}>Approvals</div>
+          <div style={{ fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.2 }}>Approvals</div>
           <div style={{ fontSize: 12, color: faint }}>Northbeam Logistics · four agents</div>
         </div>
         <Badge tone={pending.length ? 'warning' : 'success'} dot>
@@ -307,7 +307,7 @@ function ApprovalsInner() {
         {/* Queue */}
         <section aria-label="Approval queue" style={{ display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <h2 style={{ margin: 0, font: `650 15px ${sans}` }}>Queue</h2>
+            <h2 style={{ margin: 0, font: `600 16px ${sans}` }}>Queue</h2>
             <span style={{ font: `12px ${mono}`, color: faint }}>{queue.length} shown</span>
           </div>
           {queue.length === 0 ? (
@@ -348,7 +348,7 @@ function ApprovalsInner() {
             <AutonomySetting task="late fee waivers under $100" value={autonomy} onChange={changeAutonomy} />
           </Card>
           <ActionHistory actions={actions} now={now} onUndo={undo} />
-          <p style={{ margin: 0, display: 'flex', gap: 8, fontSize: 12.5, lineHeight: 1.55, color: muted }}>
+          <p style={{ margin: 0, display: 'flex', gap: 8, fontSize: 13, lineHeight: 1.55, color: muted }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }}>
               <path d={ICON.shield} />
             </svg>

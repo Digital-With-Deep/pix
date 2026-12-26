@@ -28,7 +28,7 @@ export function VerificationCodeInput({ length = 6, value, defaultValue = "", on
           return (
             <React.Fragment key={i}>
               {groupSize && i && i % groupSize === 0 ? <span aria-hidden="true" style={{ width: 10, height: 2, flexShrink: 1, background: "var(--border-field, #8b8b95)" }} /> : null}
-              <span aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", flex: `0 1 ${w}px`, minWidth: 0, width: w, height: h, boxSizing: "border-box", borderRadius: 6, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)",
+              <span aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", flex: `0 1 ${w}px`, minWidth: 0, width: w, height: h, boxSizing: "border-box", borderRadius: "var(--radius-lg, 6px)", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)",
                 border: `1px solid ${error ? "var(--danger, #ef4444)" : on ? "var(--focus-ring, #047857)" : "var(--border-field, #8b8b95)"}`, boxShadow: on ? "0 0 0 1px var(--focus-ring, #047857)" : "none", font: `600 ${fs}px/1 ${pixMono}` }}>
                 {code[i] || (on ? <span className="pix-vc-caret" style={{ width: 1.5, height: fs, background: "var(--fg1, #18181b)" }} /> : null)}
               </span>

@@ -12,7 +12,7 @@ import { GROUPS } from '@/scripts/component-groups.mjs';
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 

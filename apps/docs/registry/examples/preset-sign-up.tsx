@@ -13,7 +13,7 @@ export default function SignUp() {
     <div style={{ display: "grid", placeItems: "center", minHeight: 560, padding: 24, background: "var(--bg-muted, #f4f4f5)" }}>
       <div style={{ width: "100%", maxWidth: 420, display: "grid", gap: 18, padding: 28, borderRadius: 12, border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)" }}>
         <div>
-          <h1 style={{ margin: 0, font: "650 22px/1.25 var(--font-sans)", color: "var(--fg1, #18181b)" }}>{done ? "You're all set" : "Create your account"}</h1>
+          <h1 style={{ margin: 0, font: "600 24px/1.25 var(--font-sans)", color: "var(--fg1, #18181b)" }}>{done ? "You're all set" : "Create your account"}</h1>
           <p style={{ margin: "6px 0 0", fontSize: 14, color: "var(--fg2, #52525b)" }}>{done ? `${form.workspace || "Your workspace"} is ready. Invite your team next.` : "Free for 14 days. No card needed."}</p>
         </div>
         {done ? <Button variant="primary" onClick={() => {}}>Go to the dashboard</Button> : (

@@ -47,8 +47,8 @@ export function PieChart({ data = [], variant = "donut", size = 168, caption, hi
             return (
               <li key={s.d.label} style={{ borderTop: s.i ? "1px solid var(--divider, #f4f4f5)" : 0 }}>
                 <Row type={onSelect ? "button" : undefined} onClick={onSelect ? () => onSelect(s.d) : undefined} onPointerEnter={() => setHot(s.i)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(s.i)} onBlur={() => setHot(null)} className={onSelect ? "pix-o-focus" : undefined}
-                  style={{ display: "flex", alignItems: "center", gap: 9, width: "100%", boxSizing: "border-box", padding: "7px 2px", border: 0, background: "transparent", textAlign: "left", cursor: onSelect ? "pointer" : "default", font: `400 13px/1.4 ${pixSans}`, color: "var(--fg1, #18181b)" }}>
-                  <span aria-hidden="true" style={{ width: 9, height: 9, flexShrink: 0, borderRadius: 2, background: s.color }} />
+                  style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", boxSizing: "border-box", padding: "7px 2px", border: 0, background: "transparent", textAlign: "left", cursor: onSelect ? "pointer" : "default", font: `400 13px/1.4 ${pixSans}`, color: "var(--fg1, #18181b)" }}>
+                  <span aria-hidden="true" style={{ width: 9, height: 9, flexShrink: 0, borderRadius: "var(--radius-sm, 2px)", background: s.color }} />
                   <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.d.label}</span>
                   <span style={{ font: `500 12px/1.4 ${pixMono}` }}>{formatValue(s.d.value)}</span>
                   <span style={{ width: 36, textAlign: "right", font: `400 12px/1.4 ${pixMono}`, color: "var(--fg2, #52525b)" }}>{pct(s.d.value)}</span>

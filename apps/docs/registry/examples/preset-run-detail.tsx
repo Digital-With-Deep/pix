@@ -15,7 +15,7 @@ export default function RunDetail() {
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 20 }}>
           <div style={{ flex: "3 1 460px", minWidth: 0, display: "grid", gap: 16 }}>
             <Card>
-              <div style={{ display: "grid", gap: 16, fontSize: 15, lineHeight: 1.6, color: "var(--fg1, #18181b)" }}>
+              <div style={{ display: "grid", gap: 16, fontSize: 16, lineHeight: 1.6, color: "var(--fg1, #18181b)" }}>
                 <div><div style={{ fontSize: 13, fontWeight: 600, color: "var(--fg2, #52525b)" }}>Customer</div>The lamp in order 7741 came with a cracked base. Can I get my money back?</div>
                 <div><div style={{ fontSize: 13, fontWeight: 600, color: "var(--fg2, #52525b)" }}>Agent</div>I’m sorry about that. The photo shows the crack, and damaged items are covered for 30 days. I’ve asked a colleague to approve the full $84.00.</div>
               </div>

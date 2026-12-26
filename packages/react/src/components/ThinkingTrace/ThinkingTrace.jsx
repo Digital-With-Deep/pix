@@ -41,13 +41,13 @@ function ttMarkFor(system) {
 function TtSystemMark({ system, logo }) {
   if (logo) {
     return typeof logo === "string"
-      ? React.createElement("img", { src: logo, alt: "", style: { width: 15, height: 15, borderRadius: 3, objectFit: "contain", flexShrink: 0, display: "block" } })
+      ? React.createElement("img", { src: logo, alt: "", style: { width: 15, height: 15, borderRadius: "var(--radius-md, 4px)", objectFit: "contain", flexShrink: 0, display: "block" } })
       : logo;
   }
   const m = ttMarkFor(system);
   return React.createElement("span", {
     "aria-hidden": true,
-    style: { width: 15, height: 15, borderRadius: 3, background: m.bg, color: "#fff", flexShrink: 0,
+    style: { width: 15, height: 15, borderRadius: "var(--radius-md, 4px)", background: m.bg, color: "#fff", flexShrink: 0,
       display: "inline-flex", alignItems: "center", justifyContent: "center",
       font: `700 ${m.label.length > 2 ? 7 : 8}px ${ttFont}`, letterSpacing: "0.02em" },
   }, m.label);
@@ -103,14 +103,14 @@ function ThinkingTraceBase({
           style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "3px 6px 3px 0", border: 0, background: "transparent", cursor: "pointer",
             font: `500 12px ${ttFont}`, color: "var(--fg2, #52525b)" }}>
           <span style={{ whiteSpace: "nowrap", animation: streaming ? "ttPulse 1.6s ease-in-out infinite" : "none" }}>{streaming ? title : (doneLabel || "Thought it through")}</span>
-          <span style={{ color: "var(--fg-muted, #a1a1aa)", display: "flex", transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 220ms cubic-bezier(.4,0,.2,1)" }}>
+          <span style={{ color: "var(--fg-muted, #8b8b95)", display: "flex", transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 220ms cubic-bezier(.4,0,.2,1)" }}>
             <TtIcon path={TT_CHEVRON_DOWN} size={12} />
           </span>
         </button>
         {!streaming && onReplay && (
           <button onClick={onReplay} title={replayLabel} aria-label={replayLabel}
-            style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22, padding: 0, border: 0, borderRadius: 3,
-              background: "transparent", color: "var(--fg3, #71717a)", cursor: "pointer", animation: "ttIn 260ms cubic-bezier(.4,0,.2,1)" }}>
+            style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22, padding: 0, border: 0, borderRadius: "var(--radius-md, 4px)",
+              background: "transparent", color: "var(--fg3, #6f6f7a)", cursor: "pointer", animation: "ttIn 260ms cubic-bezier(.4,0,.2,1)" }}>
             <TtIcon path={TT_REPLAY} size={13} />
           </button>
         )}
@@ -126,7 +126,7 @@ function ThinkingTraceBase({
             const io = ttIo[kind];
             const isTool = kind === "tool" || !!io;
             const glyph = io ? io.glyph : kind === "tool" ? TT_TOOL : active ? TT_CLOCK : s.state === "done" || !streaming ? TT_CHECK : TT_CLOCK;
-            const ink = io ? io.ink : kind === "tool" ? "var(--fg1, #18181b)" : active ? "var(--emerald-600, #059669)" : "var(--fg-muted, #a1a1aa)";
+            const ink = io ? io.ink : kind === "tool" ? "var(--fg1, #18181b)" : active ? "var(--emerald-600, #059669)" : "var(--fg-muted, #8b8b95)";
             return (
               <li key={(s.label || "") + i} style={{ display: "flex", gap: 10, padding: "5px 0", animation: "ttIn 260ms cubic-bezier(.4,0,.2,1)" }}>
                 <span style={{ position: "relative", width: 18, flexShrink: 0, display: "flex", justifyContent: "center" }}>
@@ -139,29 +139,29 @@ function ThinkingTraceBase({
                   )}
                 </span>
                 <span style={{ minWidth: 0, flex: 1 }}>
-                  <span style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 6, font: isTool ? `600 12px ${ttMonoFont}` : `400 12.5px ${ttFont}`,
+                  <span style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 6, font: isTool ? `600 12px ${ttMonoFont}` : `400 13px ${ttFont}`,
                     color: isTool ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)", lineHeight: 1.5 }}>
                     {io && (
-                      <span style={{ font: `600 10px ${ttFont}`, textTransform: "uppercase", letterSpacing: "0.06em", padding: "2px 5px", borderRadius: 3,
+                      <span style={{ font: `600 11px ${ttFont}`, textTransform: "uppercase", letterSpacing: "0.06em", padding: "2px 5px", borderRadius: "var(--radius-md, 4px)",
                         background: io.chipBg, color: io.chipInk, whiteSpace: "nowrap" }}>{s.verb || io.verb}</span>
                     )}
                     <span>{s.label}</span>
                     {s.system && (
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5, whiteSpace: "nowrap" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
                         <TtSystemMark system={s.system} logo={s.logo} />
-                        <span style={{ font: `500 11px ${ttFont}`, color: "var(--fg3, #71717a)" }}>{(io ? (kind === "read" ? "from " : "to ") : "") + s.system}</span>
+                        <span style={{ font: `500 11px ${ttFont}`, color: "var(--fg3, #6f6f7a)" }}>{(io ? (kind === "read" ? "from " : "to ") : "") + s.system}</span>
                       </span>
                     )}
                   </span>
                   {(s.lines || []).map(l => (
                     <span key={l} style={{ display: "block", marginTop: 4, paddingLeft: 10, borderLeft: "1px solid var(--zinc-200, #e4e4e7)",
-                      font: `400 12px ${ttFont}`, color: "var(--fg3, #71717a)", lineHeight: 1.5 }}>{l}</span>
+                      font: `400 12px ${ttFont}`, color: "var(--fg3, #6f6f7a)", lineHeight: 1.5 }}>{l}</span>
                   ))}
                   {isTool && s.detail && (
-                    <span style={{ display: "block", marginTop: 3, font: `400 11px ${ttMonoFont}`, color: "var(--fg-muted, #a1a1aa)" }}>{s.detail}</span>
+                    <span style={{ display: "block", marginTop: 4, font: `400 11px ${ttMonoFont}`, color: "var(--fg3, #6f6f7a)" }}>{s.detail}</span>
                   )}
                 </span>
-                {s.duration && <span style={{ flexShrink: 0, font: `400 11px ${ttMonoFont}`, color: "var(--fg-muted, #a1a1aa)", marginTop: 2 }}>{s.duration}</span>}
+                {s.duration && <span style={{ flexShrink: 0, font: `400 11px ${ttMonoFont}`, color: "var(--fg3, #6f6f7a)", marginTop: 2 }}>{s.duration}</span>}
               </li>
             );
           })}
@@ -169,11 +169,11 @@ function ThinkingTraceBase({
       )}
 
       {streaming && (
-        <div style={{ display: "flex", alignItems: "center", gap: 9, marginTop: 10 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10 }}>
           <span style={{ width: 18, display: "flex", justifyContent: "center", color: "var(--emerald-600, #059669)", animation: "ttSpin 2.4s linear infinite" }}>
             <TtIcon path={TT_SPARK} size={14} />
           </span>
-          <span style={{ whiteSpace: "nowrap", font: `600 12.5px ${ttFont}`, color: "var(--fg1, #18181b)", animation: "ttPulse 1.6s ease-in-out infinite" }}>{workingLabel}</span>
+          <span style={{ whiteSpace: "nowrap", font: `600 13px ${ttFont}`, color: "var(--fg1, #18181b)", animation: "ttPulse 1.6s ease-in-out infinite" }}>{workingLabel}</span>
         </div>
       )}
     </div>

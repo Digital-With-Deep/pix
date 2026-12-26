@@ -29,19 +29,19 @@ function Row({ item, depth, active, open, hasChildren, controls, onActivate }) {
   const fg = active ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)";
   const common = {
     display: "flex", alignItems: "center", gap: 10, width: "100%", boxSizing: "border-box",
-    padding: "7px 8px 7px " + pl + "px", border: 0, borderRadius: 7, textAlign: "left",
+    padding: "7px 8px 7px " + pl + "px", border: 0, borderRadius: "var(--radius-xl, 8px)", textAlign: "left",
     background: bg, color: fg, font: (active ? 600 : 500) + " 13px " + sbSans,
     cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.5 : 1,
     transition: "background 120ms, color 120ms", textDecoration: "none",
   };
   const inner = (
     <>
-      {depth === 0 && item.iconPath && <Icon path={item.iconPath} color={active ? "var(--fg1, #18181b)" : "var(--fg3, #71717a)"} />}
+      {depth === 0 && item.iconPath && <Icon path={item.iconPath} color={active ? "var(--fg1, #18181b)" : "var(--fg3, #6f6f7a)"} />}
       <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.label}</span>
       {item.badge != null && (
-        <span style={{ font: "600 11px var(--font-mono, ui-monospace, monospace)", padding: "1px 6px", borderRadius: 999, background: active ? "var(--accent-bg, #f4f4f5)" : "var(--bg-muted, #f4f4f5)", color: active ? "var(--accent-fg, #18181b)" : "var(--fg3, #71717a)", flexShrink: 0 }}>{item.badge}</span>
+        <span style={{ font: "600 11px var(--font-mono, ui-monospace, monospace)", padding: "1px 6px", borderRadius: 999, background: active ? "var(--accent-bg, #f4f4f5)" : "var(--bg-muted, #f4f4f5)", color: active ? "var(--accent-fg, #18181b)" : "var(--fg3, #6f6f7a)", flexShrink: 0 }}>{item.badge}</span>
       )}
-      {hasChildren && <Icon path={CHEVRON} size={14} color="var(--fg-muted, #a1a1aa)" style={{ transform: open ? "rotate(90deg)" : "none", transition: "transform 200ms ease" }} />}
+      {hasChildren && <Icon path={CHEVRON} size={14} color="var(--fg-muted, #8b8b95)" style={{ transform: open ? "rotate(90deg)" : "none", transition: "transform 200ms ease" }} />}
     </>
   );
   const handlers = {
@@ -80,7 +80,7 @@ function SidebarBase({ items = [], header, footer, activeKey, defaultActiveKey, 
       {list.map((it, i) => {
         const k = keyOf(it, prefix + i);
         if (it.heading) {
-          return <li key={k} style={{ padding: depth === 0 ? "12px 10px 4px" : "8px 10px 2px", font: "600 10px " + sbSans, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--fg3, #71717a)" }}>{it.label}</li>;
+          return <li key={k} style={{ padding: depth === 0 ? "12px 10px 4px" : "8px 10px 2px", font: "600 11px " + sbSans, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" }}>{it.label}</li>;
         }
         const hasChildren = !!(it.items && it.items.length);
         const open = !!openMap[k];

@@ -14,14 +14,14 @@ function CheckboxBase({ checked, defaultChecked = false, indeterminate = false, 
   const filled = on || indeterminate;
   const descId = id + "-desc", errId = id + "-err";
   const describedBy = [description ? descId : null, error ? errId : null, rest["aria-describedby"]].filter(Boolean).join(" ") || undefined;
-  const ink = "var(--stone-50, #fafaf9)";
+  const ink = "var(--on-accent, #fff)";
 
   const box = (
     <span style={{ position: "relative", display: "inline-flex", width: 16, height: 16, flexShrink: 0, marginTop: label ? 1 : 0 }}>
       <span aria-hidden="true" style={{
-        position: "absolute", inset: 0, boxSizing: "border-box", borderRadius: 3, display: "inline-flex", alignItems: "center", justifyContent: "center",
-        border: `1.5px solid ${filled ? "var(--emerald-600, #059669)" : error ? "var(--danger, #ef4444)" : "var(--border-field, #8b8580)"}`,
-        background: filled ? "var(--emerald-600, #059669)" : "var(--surface, #fff)", transition: "background 150ms, border-color 150ms",
+        position: "absolute", inset: 0, boxSizing: "border-box", borderRadius: "var(--radius-md, 4px)", display: "inline-flex", alignItems: "center", justifyContent: "center",
+        border: `1.5px solid ${filled ? "var(--accent-solid, #047857)" : error ? "var(--danger, #ef4444)" : "var(--border-field, #8b8580)"}`,
+        background: filled ? "var(--accent-solid, #047857)" : "var(--surface, #fff)", transition: "background 150ms, border-color 150ms",
         outline: ring ? focusOutline : "none", outlineOffset: 2, pointerEvents: "none",
       }}>
         {indeterminate

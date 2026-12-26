@@ -16,11 +16,11 @@ export default function SignInSplit() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", minHeight: 680, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)" }}>
       <div style={{ flex: "1 1 340px", minWidth: 0, display: "flex", flexDirection: "column", padding: "28px clamp(20px, 5vw, 48px)", boxSizing: "border-box" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 9, font: "650 16px var(--font-sans)" }}><span style={{ width: 24, height: 24, borderRadius: 6, background: "var(--fg1, #18181b)" }} />Northwind</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 9, font: "600 16px var(--font-sans)" }}><span style={{ width: 24, height: 24, borderRadius: 6, background: "var(--fg1, #18181b)" }} />Northwind</div>
         <form onSubmit={submit} style={{ width: "100%", maxWidth: 360, margin: "auto", display: "grid", gap: 18, padding: "32px 0" }}>
           <div>
-            <h1 style={{ margin: 0, font: "650 28px/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>Welcome back</h1>
-            <p style={{ margin: "8px 0 0", fontSize: 15, color: "var(--fg2, #52525b)" }}>Your agents handled 318 conversations while you were away.</p>
+            <h1 style={{ margin: 0, font: "600 30px/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>Welcome back</h1>
+            <p style={{ margin: "8px 0 0", fontSize: 16, color: "var(--fg2, #52525b)" }}>Your agents handled 318 conversations while you were away.</p>
           </div>
           <TextField label="Email" type="email" autoComplete="email" value={email} onChange={setEmail} placeholder="you@company.com" />
           <TextField label="Password" type="password" autoComplete="current-password" value={password} onChange={setPassword} error={error || undefined} />

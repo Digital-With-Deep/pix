@@ -3,8 +3,8 @@ import { Skeleton } from "../Skeleton/Skeleton.jsx";
 import { ensureBasicsStyle, ensureStyle, pixSans, pixMono } from "../../internal/basics.jsx";
 
 const CSS = `.pix-vp input[type=range]{-webkit-appearance:none;appearance:none;height:16px;margin:0;background:transparent;cursor:pointer}
-.pix-vp input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--pix-vp-ink,#fff) var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
-.pix-vp input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--pix-vp-ink,#fff) var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
+.pix-vp input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:var(--radius-sm,2px);background:linear-gradient(to right,var(--pix-vp-ink,#fff) var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
+.pix-vp input[type=range]::-moz-range-track{height:4px;border-radius:var(--radius-sm,2px);background:linear-gradient(to right,var(--pix-vp-ink,#fff) var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
 .pix-vp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:var(--pix-vp-ink,#fff)}
 .pix-vp input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--pix-vp-ink,#fff)}
 .pix-vp-bar :focus-visible,.pix-vp-big:focus-visible{outline:2px solid var(--pix-vp-ink,#fff);outline-offset:2px}
@@ -25,17 +25,17 @@ export function VideoPlayer({ src, sources, poster, title, captions = [], chapte
   const [cc, setCc] = React.useState(false);
   const [rate, setRate] = React.useState(1);
   const [failed, setFailed] = React.useState(false);
-  if (loading) return <Skeleton label="Loading video" style={{ aspectRatio: aspect, height: "auto", width: "100%", borderRadius: 8, ...style }} />;
+  if (loading) return <Skeleton label="Loading video" style={{ aspectRatio: aspect, height: "auto", width: "100%", borderRadius: "var(--radius-xl, 8px)", ...style }} />;
   const v = () => video.current;
   const play = () => { const p = v() && v().play(); if (p && p.catch) p.catch(() => setPlaying(false)); };
   const toggle = () => { if (!v()) return; if (v().paused) play(); else v().pause(); };
   const seek = (s, go) => { if (!v()) return; setStarted(true); v().currentTime = s; setAt(s); if (go) play(); };
   const caption = () => { const on = !cc; setCc(on); if (v()) Array.from(v().textTracks).forEach((t, i) => { t.mode = on && i === 0 ? "showing" : "disabled"; }); };
-  const btn = { display: "inline-flex", alignItems: "center", justifyContent: "center", height: 30, minWidth: 30, padding: "0 6px", border: 0, borderRadius: 4, background: "transparent", color: "inherit", font: `600 12px/1 ${pixMono}`, cursor: "pointer" };
+  const btn = { display: "inline-flex", alignItems: "center", justifyContent: "center", height: 30, minWidth: 30, padding: "0 6px", border: 0, borderRadius: "var(--radius-md, 4px)", background: "transparent", color: "inherit", font: `600 12px/1 ${pixMono}`, cursor: "pointer" };
   const now = chapters.reduce((a, c, i) => (at >= c.at ? i : a), -1);
   return (
     <div className="pix-vp" style={{ fontFamily: pixSans, ...style }}>
-      <div ref={box} role="region" aria-label={title ? `Video: ${title}` : "Video"} style={{ position: "relative", aspectRatio: aspect, width: "100%", borderRadius: 8, overflow: "hidden", background: "var(--pix-vp-paper, #09090b)", color: "var(--pix-vp-ink, #ffffff)" }}>
+      <div ref={box} role="region" aria-label={title ? `Video: ${title}` : "Video"} style={{ position: "relative", aspectRatio: aspect, width: "100%", borderRadius: "var(--radius-xl, 8px)", overflow: "hidden", background: "var(--pix-vp-paper, #09090b)", color: "var(--pix-vp-ink, #ffffff)" }}>
         <video ref={video} src={src} poster={poster} preload={preload} playsInline muted={muted} onClick={toggle}
           onPlay={() => { setPlaying(true); setStarted(true); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setFailed(true)}
           onLoadedMetadata={(e) => { if (Number.isFinite(e.target.duration)) setLength(e.target.duration); }} onTimeUpdate={(e) => { setAt(e.target.currentTime); if (onTimeUpdate) onTimeUpdate(e.target.currentTime); }}
@@ -67,7 +67,7 @@ export function VideoPlayer({ src, sources, poster, title, captions = [], chapte
           {chapters.map((c, i) => (
             <li key={c.at}>
               <button type="button" onClick={() => seek(c.at, true)} aria-current={i === now && started ? "true" : undefined} className="pix-vp-ch pix-o-focus"
-                style={{ display: "flex", alignItems: "baseline", gap: 12, width: "100%", padding: "7px 10px", border: 0, borderRadius: 4, textAlign: "left", background: i === now && started ? "var(--bg-muted, #f4f4f5)" : "transparent", color: "var(--fg1, #18181b)", cursor: "pointer" }}>
+                style={{ display: "flex", alignItems: "baseline", gap: 12, width: "100%", padding: "7px 10px", border: 0, borderRadius: "var(--radius-md, 4px)", textAlign: "left", background: i === now && started ? "var(--bg-muted, #f4f4f5)" : "transparent", color: "var(--fg1, #18181b)", cursor: "pointer" }}>
                 <span style={{ font: `500 12px/1.5 ${pixMono}`, color: "var(--fg2, #52525b)" }}>{time(c.at)}</span>
                 <span style={{ minWidth: 0 }}><span style={{ font: `500 13px/1.5 ${pixSans}` }}>{c.label}</span>{c.description ? <span style={{ display: "block", font: `400 12px/1.5 ${pixSans}`, color: "var(--fg2, #52525b)" }}>{c.description}</span> : null}</span>
               </button>

@@ -53,7 +53,7 @@ export function Drawer({ open: openProp, defaultOpen = false, onOpenChange, trig
           ...(bottom ? { left: 0, right: 0, bottom: 0, maxHeight: "85vh", borderTop: edge, borderRadius: "12px 12px 0 0" } : { top: 0, bottom: 0, [side === "left" ? "left" : "right"]: 0, width: `min(${w}px, 100vw)`, [side === "left" ? "borderRight" : "borderLeft"]: edge }), ...style }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "16px 20px", borderBottom: edge }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            {title ? <h2 id={id + "-t"} style={{ margin: 0, font: `600 17px/1.35 ${pixSans}` }}>{title}</h2> : null}
+            {title ? <h2 id={id + "-t"} style={{ margin: 0, font: `600 18px/1.35 ${pixSans}` }}>{title}</h2> : null}
             {description ? <p id={id + "-d"} style={{ margin: "3px 0 0", font: `400 13px/1.5 ${pixSans}`, color: "var(--fg2, #52525b)" }}>{description}</p> : null}
             {header}
           </div>

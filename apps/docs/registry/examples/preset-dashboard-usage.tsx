@@ -19,14 +19,14 @@ export default function DashboardUsage() {
   const [team, setTeam] = React.useState("all");
   const k = TEAMS[team], total = MODELS.reduce((a, m) => a + m.cost, 0) * k, budget = BUDGET * k;
   return (
-    <div style={{ minHeight: 820, background: "var(--bg, #fff)", color: "var(--fg1, #18181b)" }}>
-      <HeaderNav brand={<b style={{ fontWeight: 650 }}>Northwind</b>} defaultActiveKey="Usage" items={[{ label: "Overview" }, { label: "Agents" }, { label: "Usage" }, { label: "Settings" }]} actions={<Button size="sm" variant="outline" onClick={() => {}}>Set an alert</Button>} />
+    <div style={{ "--radius-card": "12px", minHeight: 820, background: "var(--bg, #fff)", color: "var(--fg1, #18181b)" } as React.CSSProperties}>
+      <HeaderNav brand={<b style={{ fontWeight: 600 }}>Northwind</b>} defaultActiveKey="Usage" items={[{ label: "Overview" }, { label: "Agents" }, { label: "Usage" }, { label: "Settings" }]} actions={<Button size="sm" variant="outline" onClick={() => {}}>Set an alert</Button>} />
       <main style={{ maxWidth: 1120, margin: "0 auto", padding: "26px clamp(16px, 3vw, 32px) 44px", display: "grid", gap: 20 }}>
         <SectionHeader headingLevel={2} size="lg" title="Usage this month" description="December 1 to 23. Costs are updated every hour." divider={false}
           actions={<div style={{ width: 170 }}><Select aria-label="Team" searchable={false} value={team} onChange={setTeam} options={[{ value: "all", label: "All teams" }, { value: "support", label: "Support" }, { value: "finance", label: "Finance" }, { value: "research", label: "Research" }]} /></div>} />
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", border: "1px solid var(--border, #e4e4e7)", borderRadius: 12, overflow: "hidden" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card)", overflow: "hidden" }}>
           {[["Spent so far", usd(total), `${Math.round((total / budget) * 100)}% of ${usd(budget)}`], ["Expected by Dec 31", usd(total * 1.1), total * 1.1 > budget ? "Just over the budget" : `${usd(budget - total * 1.1)} under the budget`], ["Cost per finished run", "$0.041", "Was $0.047 in November"]].map(([label, value, note], i) => (
-            <div key={label} style={{ padding: "18px 20px", boxShadow: "0 0 0 0.5px var(--border, #e4e4e7)" }}><div style={{ fontSize: 13, color: "var(--fg2, #52525b)" }}>{label}</div><div style={{ margin: "4px 0", font: "650 28px/1.2 var(--font-sans)", letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>{value}</div>{i === 0 ? <Progress value={(total / budget) * 100} label="Budget used" size="sm" showValue={false} style={{ marginBottom: 6 }} /> : null}<div style={{ fontSize: 13, color: "var(--fg2, #52525b)" }}>{note}</div></div>
+            <div key={label} style={{ padding: "18px 20px", boxShadow: "0 0 0 0.5px var(--border, #e4e4e7)" }}><div style={{ fontSize: 13, color: "var(--fg2, #52525b)" }}>{label}</div><div style={{ margin: "4px 0", font: "600 30px/1.2 var(--font-sans)", letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>{value}</div>{i === 0 ? <Progress value={(total / budget) * 100} label="Budget used" size="sm" showValue={false} style={{ marginBottom: 6 }} /> : null}<div style={{ fontSize: 13, color: "var(--fg2, #52525b)" }}>{note}</div></div>
           ))}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: 16 }}>

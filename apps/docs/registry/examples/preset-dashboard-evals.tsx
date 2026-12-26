@@ -50,7 +50,7 @@ export default function DashboardEvals() {
       </Page>
       <Drawer open={!!open} onOpenChange={(o) => { if (!o) setOpen(null); }} title={open?.ask} description={open ? `${open.id}, fails "${open.check}"` : undefined} footer={<><Button variant="outline" onClick={() => setOpen(null)}>The answer is fine</Button><Button onClick={() => setOpen(null)}>Keep it as a test</Button></>}>
         {open ? <div style={{ display: "grid", gap: 14 }}>
-          {([["The agent said", open.claim, "--claim", "#dc2626"], ["The right answer", open.truth, "--truth", "#059669"]] as const).map(([label, text, token, hex]) => <div key={label} style={{ paddingLeft: 14, borderLeft: `3px solid var(${token}, ${hex})` }}><div style={{ fontSize: 13, fontWeight: 600, color: "var(--fg2, #52525b)" }}>{label}</div><div style={{ marginTop: 3, fontSize: 15, lineHeight: 1.5, color: "var(--fg1, #18181b)" }}>{text}</div></div>)}
+          {([["The agent said", open.claim, "--claim", "#dc2626"], ["The right answer", open.truth, "--truth", "#059669"]] as const).map(([label, text, token, hex]) => <div key={label} style={{ paddingLeft: 14, borderLeft: `3px solid var(${token}, ${hex})` }}><div style={{ fontSize: 13, fontWeight: 600, color: "var(--fg2, #52525b)" }}>{label}</div><div style={{ marginTop: 3, fontSize: 16, lineHeight: 1.5, color: "var(--fg1, #18181b)" }}>{text}</div></div>)}
         </div> : null}
       </Drawer>
     </div>

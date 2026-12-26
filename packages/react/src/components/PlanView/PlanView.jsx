@@ -31,7 +31,7 @@ function PvIcon({ path, size = 11 }) {
 function PvMarker({ status, n, planned, small }) {
   const d = small ? 14 : 20;
   const base = { position: "relative", width: d, height: d, flexShrink: 0, borderRadius: 999, boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center" };
-  if (planned) return <span aria-hidden="true" style={{ ...base, borderRadius: 3, background: "var(--zinc-100, #f4f4f5)", color: "var(--fg1, #18181b)", font: `600 ${small ? 9 : 11}px ${pvMono}` }}>{n}</span>;
+  if (planned) return <span aria-hidden="true" style={{ ...base, borderRadius: "var(--radius-md, 4px)", background: "var(--zinc-100, #f4f4f5)", color: "var(--fg1, #18181b)", font: `600 ${small ? 9 : 11}px ${pvMono}` }}>{n}</span>;
   if (status === "running") {
     return (
       <span aria-hidden="true" style={base}>
@@ -105,10 +105,10 @@ function PlanViewBase({
   }
 
   return (
-    <section className="pix-pv" aria-label={typeof title === "string" ? title : "Plan"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, overflow: "hidden", fontFamily: pvSans, color: "var(--fg1, #18181b)", ...style }}>
+    <section className="pix-pv" aria-label={typeof title === "string" ? title : "Plan"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden", fontFamily: pvSans, color: "var(--fg1, #18181b)", ...style }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, padding: "11px 14px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <span style={{ font: `600 13px ${pvSans}` }}>{title}</span>
-        <span style={{ padding: "2px 7px", borderRadius: 3, background: st.bg, color: st.ink, font: `600 11px/1.5 ${pvSans}` }}>{st.label}</span>
+        <span style={{ padding: "2px 7px", borderRadius: "var(--radius-md, 4px)", background: st.bg, color: st.ink, font: `600 11px/1.5 ${pvSans}` }}>{st.label}</span>
         <span style={{ marginLeft: "auto", display: "flex", gap: 10, font: `400 11px ${pvMono}`, color: "var(--fg2, #52525b)" }}>
           {progress && <span>{progress}</span>}
           {planned && <span>{stepWord(total)}</span>}

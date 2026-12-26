@@ -15,8 +15,8 @@ export default function SignInCode() {
         {step === "email" ? (
           <>
             <div>
-              <h1 style={{ margin: 0, font: "650 26px/1.25 var(--font-sans)", letterSpacing: "-0.02em" }}>Log in to Northwind</h1>
-              <p style={{ margin: "8px 0 0", fontSize: 15, color: "var(--fg2, #52525b)" }}>No password needed.</p>
+              <h1 style={{ margin: 0, font: "600 24px/1.25 var(--font-sans)", letterSpacing: "-0.02em" }}>Log in to Northwind</h1>
+              <p style={{ margin: "8px 0 0", fontSize: 16, color: "var(--fg2, #52525b)" }}>No password needed.</p>
             </div>
             <div style={{ display: "grid", gap: 10 }}>
               <SocialButton provider="Google" fullWidth size="lg" onClick={() => setStep("done")} />
@@ -32,16 +32,16 @@ export default function SignInCode() {
         ) : step === "code" ? (
           <>
             <div>
-              <h1 style={{ margin: 0, font: "650 26px/1.25 var(--font-sans)", letterSpacing: "-0.02em" }}>Check your email</h1>
-              <p style={{ margin: "8px 0 0", fontSize: 15, color: "var(--fg2, #52525b)" }}>We sent a six-digit code to <b style={{ fontWeight: 600, color: "var(--fg1, #18181b)" }}>{email}</b>.</p>
+              <h1 style={{ margin: 0, font: "600 24px/1.25 var(--font-sans)", letterSpacing: "-0.02em" }}>Check your email</h1>
+              <p style={{ margin: "8px 0 0", fontSize: 16, color: "var(--fg2, #52525b)" }}>We sent a six-digit code to <b style={{ fontWeight: 600, color: "var(--fg1, #18181b)" }}>{email}</b>.</p>
             </div>
             <div style={{ justifySelf: "center" }}><VerificationCodeInput autoFocus groupSize={3} error={error || undefined} hint="It works for 10 minutes. In this demo it is 123456." onChange={() => setError("")} onComplete={(c) => (c === "123456" ? setStep("done") : setError("That code isn't right."))} /></div>
             <Button variant="ghost" onClick={() => { setError(""); setStep("email"); }} style={{ justifySelf: "center" }}>Use another email</Button>
           </>
         ) : (
           <div role="status">
-            <h1 style={{ margin: 0, font: "650 26px/1.25 var(--font-sans)", letterSpacing: "-0.02em" }}>You’re in</h1>
-            <p style={{ margin: "8px 0 20px", fontSize: 15, color: "var(--fg2, #52525b)" }}>Opening your workspace.</p>
+            <h1 style={{ margin: 0, font: "600 24px/1.25 var(--font-sans)", letterSpacing: "-0.02em" }}>You’re in</h1>
+            <p style={{ margin: "8px 0 20px", fontSize: 16, color: "var(--fg2, #52525b)" }}>Opening your workspace.</p>
             <Button variant="outline" onClick={() => setStep("email")}>Start again</Button>
           </div>
         )}

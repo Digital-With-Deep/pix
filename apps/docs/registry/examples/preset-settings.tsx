@@ -13,7 +13,7 @@ function Settings() {
     <div style={{ minHeight: 520, padding: "28px clamp(16px, 4vw, 40px)", background: "var(--bg, #fff)" }}>
       <div style={{ maxWidth: 720, margin: "0 auto", display: "grid", gap: 20 }}>
         <div>
-          <h1 style={{ margin: 0, font: "650 22px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Settings</h1>
+          <h1 style={{ margin: 0, font: "600 24px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Settings</h1>
           <p style={{ margin: "6px 0 0", fontSize: 14, color: "var(--fg2, #52525b)" }}>Manage your profile, what reaches you and how you sign in.</p>
         </div>
         <Tabs tabs={[{ value: "profile", label: "Profile" }, { value: "notifications", label: "Notifications" }, { value: "security", label: "Security" }]} value={tab} onChange={setTab} />

@@ -7,7 +7,7 @@ const ES_ICONS = {
   check: "M5 13l4 4L19 7", file: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.6a1 1 0 01.7.3l5.4 5.4a1 1 0 01.3.7V19a2 2 0 01-2 2z",
 };
 const ES_TONE = {
-  neutral: { bg: "var(--zinc-100, #f4f4f5)", fg: "var(--fg3, #71717a)" },
+  neutral: { bg: "var(--zinc-100, #f4f4f5)", fg: "var(--fg3, #6f6f7a)" },
   accent: { bg: "var(--accent-bg, #ecfdf5)", fg: "var(--accent-fg, #047857)" },
   fault: { bg: "var(--fault-bg, #fffbeb)", fg: "var(--fault, #b45309)" },
   claim: { bg: "var(--claim-bg, #fef2f2)", fg: "var(--claim, #b91c1c)" },
@@ -22,14 +22,14 @@ export function EmptyState({ icon = "inbox", tone = "neutral", title, body, acti
   const glyph = typeof icon === "string" ? (ES_ICONS[icon] ? <svg viewBox="0 0 24 24" width={compact ? 16 : 20} height={compact ? 16 : 20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ES_ICONS[icon]} /></svg> : null) : icon;
   return (
     <div role="region" aria-label={typeof title === "string" ? title : "Empty"} style={{ display: "flex", flexDirection: compact ? "row" : "column", alignItems: compact ? "flex-start" : "center", textAlign: compact ? "left" : "center",
-      gap: compact ? 12 : 10, padding: compact ? "16px 18px" : "40px 24px", fontFamily: esSans, background: "var(--surface, #fff)", borderRadius: 4,
+      gap: compact ? 12 : 10, padding: compact ? "16px 18px" : "40px 24px", fontFamily: esSans, background: "var(--surface, #fff)", borderRadius: "var(--radius-md, 4px)",
       border: bordered ? "1px dashed var(--border-strong, #d4d4d8)" : "none", ...style }}>
-      {glyph && <span aria-hidden="true" style={{ width: compact ? 32 : 44, height: compact ? 32 : 44, flexShrink: 0, borderRadius: 4, display: "inline-flex", alignItems: "center", justifyContent: "center", background: t.bg, color: t.fg }}>{glyph}</span>}
+      {glyph && <span aria-hidden="true" style={{ width: compact ? 32 : 44, height: compact ? 32 : 44, flexShrink: 0, borderRadius: "var(--radius-md, 4px)", display: "inline-flex", alignItems: "center", justifyContent: "center", background: t.bg, color: t.fg }}>{glyph}</span>}
       <span style={{ minWidth: 0, maxWidth: 480 }}>
-        <span style={{ display: "block", font: `600 ${compact ? 13 : 15}px/1.35 ${esSans}`, color: "var(--fg1, #18181b)" }}>{title}</span>
+        <span style={{ display: "block", font: `600 ${compact ? 13 : 16}px/1.35 ${esSans}`, color: "var(--fg1, #18181b)" }}>{title}</span>
         {body && <span style={{ display: "block", marginTop: 4, font: `400 ${compact ? 12 : 13}px/1.55 ${esSans}`, color: "var(--fg2, #52525b)" }}>{body}</span>}
-        {meta && <span style={{ display: "block", marginTop: 6, font: `400 11px/1.5 var(--font-mono, ui-monospace, monospace)`, color: "var(--fg3, #71717a)" }}>{meta}</span>}
-        {actions && <span style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14, justifyContent: compact ? "flex-start" : "center" }}>{actions}</span>}
+        {meta && <span style={{ display: "block", marginTop: 6, font: `400 11px/1.5 var(--font-mono, ui-monospace, monospace)`, color: "var(--fg3, #6f6f7a)" }}>{meta}</span>}
+        {actions && <span style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16, justifyContent: compact ? "flex-start" : "center" }}>{actions}</span>}
       </span>
     </div>
   );

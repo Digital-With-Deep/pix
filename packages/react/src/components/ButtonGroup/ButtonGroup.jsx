@@ -17,7 +17,7 @@ export function ButtonGroup({ items = [], value, defaultValue, onChange, multipl
     if (item.onSelect) item.onSelect(e);
   };
   return (
-    <div role="group" aria-label={label} className="pix-btng" style={{ display: fullWidth ? "flex" : "inline-flex", maxWidth: "100%", borderRadius: 4, ...style }}>
+    <div role="group" aria-label={label} className="pix-btng" style={{ display: fullWidth ? "flex" : "inline-flex", maxWidth: "100%", borderRadius: "var(--radius-md, 4px)", ...style }}>
       {items.map((item, i) => {
         const v = item.value != null ? item.value : item.label;
         const on = toggles && isOn(v);
@@ -26,7 +26,7 @@ export function ButtonGroup({ items = [], value, defaultValue, onChange, multipl
         return (
           <button key={v} type="button" disabled={off} aria-pressed={toggles ? on : undefined} aria-label={item.iconOnly ? item.label : undefined} title={item.iconOnly ? item.label : undefined}
             onClick={(e) => press(item, v, e)} className="pix-o-focus"
-            style={{ position: "relative", flex: fullWidth ? 1 : undefined, minWidth: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, height: h, boxSizing: "border-box",
+            style={{ position: "relative", flex: fullWidth ? 1 : undefined, minWidth: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, height: h, boxSizing: "border-box",
               padding: item.iconOnly ? 0 : size === "sm" ? "0 11px" : "0 14px", width: item.iconOnly ? h : undefined, marginLeft: first ? 0 : -1,
               border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: `${first ? 4 : 0}px ${last ? 4 : 0}px ${last ? 4 : 0}px ${first ? 4 : 0}px`,
               background: on ? "var(--bg-muted, #f4f4f5)" : "var(--surface, #fff)", color: on ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)",

@@ -6,7 +6,7 @@ import { palette, oklch, ACCENTS, NEUTRALS, SHADES } from '@/lib/tailwind-palett
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 const label = { font: `600 11px ${mono}`, letterSpacing: '0.06em', textTransform: 'uppercase' as const, color: faint };
@@ -60,7 +60,7 @@ export function ThemePicker() {
       <div data-accent={accent} data-neutral={neutral} data-theme={mode} className={mode === 'dark' ? 'dark' : undefined}
         style={{ background: 'var(--bg, #fff)', color: 'var(--fg1, #1c1917)', padding: 20, display: 'grid', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <div style={{ font: '700 16px var(--font-sans)' }}>Evaluation run <span style={{ font: `500 12px ${mono}`, color: 'var(--fg3, #78716c)' }}>run_8f21c3</span></div>
+          <div style={{ font: '700 16px var(--font-sans)' }}>Evaluation run <span style={{ font: `500 12px ${mono}`, color: 'var(--fg3, #6f6f7a)' }}>run_8f21c3</span></div>
           <div style={{ display: 'flex', gap: 8 }}>
             <Button variant="outline" size="sm">Share</Button>
             <Button variant="filled" size="sm">Run again</Button>

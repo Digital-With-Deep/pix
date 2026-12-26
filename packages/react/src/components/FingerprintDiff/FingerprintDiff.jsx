@@ -27,11 +27,11 @@ function FingerprintDiffBase({
   const vBg = available ? "var(--truth-bg, #ecfdf5)" : "var(--claim-bg, #fef2f2)";
 
   return (
-    <div style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderRadius: 4, overflow: "hidden", ...style }}>
+    <div style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden", ...style }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 10, padding: "11px 14px", borderBottom: "1px solid var(--border, #e7e5e4)" }}>
-        <span style={{ font: `600 10px ${fFont}`, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--fg3, #78716c)" }}>{title}</span>
+        <span style={{ font: `600 11px ${fFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" }}>{title}</span>
         <span style={{ flex: 1 }} />
-        <span style={{ font: `400 11px ${fMono}`, color: moved.length ? "var(--fault, #b45309)" : "var(--fg-muted, #a8a29e)" }}>
+        <span style={{ font: `400 11px ${fMono}`, color: moved.length ? "var(--fault, #b45309)" : "var(--fg3, #6f6f7a)" }}>
           {moved.length ? `${moved.length} of ${components.length} moved` : `${components.length} components unchanged`}
         </span>
       </div>
@@ -49,10 +49,10 @@ function FingerprintDiffBase({
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr style={{ background: "var(--zinc-50, #fafaf9)" }}>
-            <th style={{ textAlign: "left", padding: "7px 14px", font: `600 9px ${fFont}`, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--fg3, #78716c)" }}>Component</th>
-            <th style={{ textAlign: "left", padding: "7px 14px", font: `600 9px ${fFont}`, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--fg3, #78716c)" }}>{periodLabels[0]}</th>
+            <th style={{ textAlign: "left", padding: "7px 14px", font: `600 11px ${fFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" }}>Component</th>
+            <th style={{ textAlign: "left", padding: "7px 14px", font: `600 11px ${fFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" }}>{periodLabels[0]}</th>
             <th style={{ width: 28 }}></th>
-            <th style={{ textAlign: "left", padding: "7px 14px", font: `600 9px ${fFont}`, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--fg3, #78716c)" }}>{periodLabels[1]}</th>
+            <th style={{ textAlign: "left", padding: "7px 14px", font: `600 11px ${fFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" }}>{periodLabels[1]}</th>
           </tr>
         </thead>
         <tbody>
@@ -63,13 +63,13 @@ function FingerprintDiffBase({
                 <td style={{ padding: cellPad, borderTop: "1px solid var(--divider, #f5f5f4)", font: `500 12px ${fMono}`,
                   color: changed ? "var(--fault, #b45309)" : "var(--fg1, #1c1917)", whiteSpace: "nowrap" }}>{c.name}</td>
                 <td style={{ padding: cellPad, borderTop: "1px solid var(--divider, #f5f5f4)", font: `400 12px ${fMono}`,
-                  color: "var(--fg3, #78716c)", wordBreak: "break-all" }}>{c.from}</td>
+                  color: "var(--fg2, #52525b)", wordBreak: "break-all" }}>{c.from}</td>
                 <td style={{ padding: "10px 0", borderTop: "1px solid var(--divider, #f5f5f4)", textAlign: "center",
                   color: changed ? "var(--amber-600, #d97706)" : "var(--zinc-300, #d6d3d1)" }}>
                   <FIcon path={changed ? F_MOVED : F_SAME} size={13} />
                 </td>
                 <td style={{ padding: cellPad, borderTop: "1px solid var(--divider, #f5f5f4)", font: `${changed ? 600 : 400} 12px ${fMono}`,
-                  color: changed ? "var(--fault, #b45309)" : "var(--fg3, #78716c)", wordBreak: "break-all" }}>{c.to}</td>
+                  color: changed ? "var(--fault, #b45309)" : "var(--fg2, #52525b)", wordBreak: "break-all" }}>{c.to}</td>
               </tr>
             );
           })}
@@ -78,7 +78,7 @@ function FingerprintDiffBase({
 
       <div style={{ padding: "12px 14px", borderTop: "1px solid var(--border, #e7e5e4)", background: vBg }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 8 }}>
-          <span style={{ font: `600 10px ${fMono}`, textTransform: "uppercase", letterSpacing: "0.08em", color: vInk }}>
+          <span style={{ font: `600 11px ${fMono}`, textTransform: "uppercase", letterSpacing: "0.06em", color: vInk }}>
             {available ? "Benchmarking strategy available" : "Full test required"}
           </span>
           <span style={{ font: `400 11px ${fMono}`, color: vInk, opacity: 0.75 }}>AS 2201 .58–.60</span>

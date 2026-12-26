@@ -14,7 +14,7 @@ const RISK = {
 const RESOLVED = {
   approved: { label: "Approved", fg: "var(--truth, #047857)", bg: "var(--truth-bg, #ecfdf5)" },
   rejected: { label: "Rejected", fg: "var(--claim, #b91c1c)", bg: "var(--claim-bg, #fef2f2)" },
-  expired: { label: "Expired", fg: "var(--fg3, #71717a)", bg: "var(--zinc-100, #f4f4f5)" },
+  expired: { label: "Expired", fg: "var(--fg3, #6f6f7a)", bg: "var(--zinc-100, #f4f4f5)" },
 };
 const P = {
   check: "M4.5 12.75l6 6 9-13.5",
@@ -40,7 +40,7 @@ function show(v) {
   return typeof v === "object" ? JSON.stringify(v) : String(v);
 }
 const btn = (variant) => {
-  const base = { display: "inline-flex", alignItems: "center", gap: 6, height: 30, padding: "0 12px", borderRadius: 4, font: `500 12px ${aSans}`, cursor: "pointer" };
+  const base = { display: "inline-flex", alignItems: "center", gap: 6, height: 30, padding: "0 12px", borderRadius: "var(--radius-md, 4px)", font: `500 12px ${aSans}`, cursor: "pointer" };
   if (variant === "approve") return { ...base, border: "1px solid var(--success-fg, #047857)", background: "var(--success-fg, #047857)", color: "var(--fg-inverse, #fff)" };
   if (variant === "reject") return { ...base, border: "1px solid var(--red-200, #fecaca)", background: "var(--surface, #fff)", color: "var(--red-700, #b91c1c)" };
   return { ...base, border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)", color: "var(--fg2, #52525b)" };
@@ -69,28 +69,28 @@ function ApprovalCardBase({
   const pending = state === "pending";
   const r = RISK[risk] || RISK.medium;
 
-  const shell = { position: "relative", background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, overflow: "hidden", fontFamily: aSans, ...style };
-  const label = { font: `600 10px ${aSans}`, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--fg3, #71717a)" };
+  const shell = { position: "relative", background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden", fontFamily: aSans, ...style };
+  const label = { font: `600 11px ${aSans}`, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--fg3, #6f6f7a)" };
   const titleId = `${uid}-title`;
 
   return (
     <section aria-labelledby={titleId} style={shell}>
       <span aria-hidden="true" style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, background: pending ? r.bar : "transparent" }} />
       <header style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "12px 14px 10px 16px" }}>
-        <span style={{ width: 24, height: 24, borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--zinc-900, #18181b)", color: "var(--fg-inverse, #fff)", flexShrink: 0 }}><Ico d={P.shield} /></span>
+        <span style={{ width: 24, height: 24, borderRadius: "var(--radius-md, 4px)", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--zinc-900, #18181b)", color: "var(--fg-inverse, #fff)", flexShrink: 0 }}><Ico d={P.shield} /></span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div id={titleId} style={{ font: `600 13px/1.4 ${aSans}`, color: "var(--fg1, #18181b)" }}>{title || action || "Approval needed"}</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px", marginTop: 2, font: `400 11px ${aSans}`, color: "var(--fg3, #71717a)" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px", marginTop: 2, font: `400 11px ${aSans}`, color: "var(--fg3, #6f6f7a)" }}>
             {agent && <span>Proposed by <span style={{ fontFamily: aMono, color: "var(--fg2, #52525b)" }}>{agent}</span></span>}
             {target && <span>Target <span style={{ fontFamily: aMono, color: "var(--fg2, #52525b)" }}>{target}</span></span>}
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4, flexShrink: 0 }}>
           {pending
-            ? <span style={{ padding: "2px 7px", borderRadius: 3, background: r.bg, color: r.fg, font: `600 11px ${aSans}` }}>{r.label}</span>
-            : <span role="status" style={{ padding: "2px 7px", borderRadius: 3, background: RESOLVED[state]?.bg, color: RESOLVED[state]?.fg, font: `600 11px ${aSans}` }}>{RESOLVED[state]?.label || state}</span>}
+            ? <span style={{ padding: "2px 7px", borderRadius: "var(--radius-md, 4px)", background: r.bg, color: r.fg, font: `600 11px ${aSans}` }}>{r.label}</span>
+            : <span role="status" style={{ padding: "2px 7px", borderRadius: "var(--radius-md, 4px)", background: RESOLVED[state]?.bg, color: RESOLVED[state]?.fg, font: `600 11px ${aSans}` }}>{RESOLVED[state]?.label || state}</span>}
           {reversible !== undefined && (
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, font: `400 11px ${aSans}`, color: reversible ? "var(--fg3, #71717a)" : "var(--amber-800, #92400e)" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, font: `400 11px ${aSans}`, color: reversible ? "var(--fg3, #6f6f7a)" : "var(--amber-800, #92400e)" }}>
               <Ico d={reversible ? P.undo : P.lock} size={11} />{reversible ? "Can be undone" : "Cannot be undone"}
             </span>
           )}
@@ -100,7 +100,7 @@ function ApprovalCardBase({
       {action && title && <p style={{ margin: 0, padding: "0 16px 10px", font: `400 13px/1.55 ${aSans}`, color: "var(--fg2, #52525b)" }}>{action}</p>}
 
       {reason && (
-        <div style={{ margin: "0 16px 10px", padding: "8px 10px", borderRadius: 3, background: "var(--zinc-50, #fafafa)", border: "1px solid var(--divider, #f4f4f5)", font: `400 12px/1.55 ${aSans}`, color: "var(--fg2, #52525b)" }}>
+        <div style={{ margin: "0 16px 10px", padding: "8px 10px", borderRadius: "var(--radius-md, 4px)", background: "var(--zinc-50, #fafafa)", border: "1px solid var(--divider, #f4f4f5)", font: `400 12px/1.55 ${aSans}`, color: "var(--fg2, #52525b)" }}>
           <span style={{ fontWeight: 600, color: "var(--fg1, #18181b)" }}>Why: </span>{reason}
         </div>
       )}
@@ -110,7 +110,7 @@ function ApprovalCardBase({
           <div style={{ ...label, marginBottom: 6 }}>What will change</div>
           <table style={{ width: "100%", borderCollapse: "collapse", font: `400 12px ${aSans}` }}>
             <thead>
-              <tr style={{ textAlign: "left", color: "var(--fg3, #71717a)" }}>
+              <tr style={{ textAlign: "left", color: "var(--fg3, #6f6f7a)" }}>
                 <th scope="col" style={{ fontWeight: 500, padding: "4px 8px 4px 0", width: "30%" }}>Field</th>
                 <th scope="col" style={{ fontWeight: 500, padding: "4px 8px" }}>Now</th>
                 <th scope="col" style={{ fontWeight: 500, padding: "4px 0 4px 8px" }}>After</th>
@@ -125,11 +125,11 @@ function ApprovalCardBase({
                 return (
                   <tr key={key || i} style={{ borderTop: "1px solid var(--divider, #f4f4f5)" }}>
                     <th scope="row" style={{ fontWeight: 500, textAlign: "left", padding: "6px 8px 6px 0", color: "var(--fg2, #52525b)" }}>{c.field}</th>
-                    <td style={{ padding: "6px 8px", fontFamily: aMono, color: "var(--fg3, #71717a)", textDecoration: c.before !== undefined && c.before !== null ? "line-through" : "none" }}>{show(c.before)}</td>
+                    <td style={{ padding: "6px 8px", fontFamily: aMono, color: "var(--fg3, #6f6f7a)", textDecoration: c.before !== undefined && c.before !== null ? "line-through" : "none" }}>{show(c.before)}</td>
                     <td style={{ padding: "6px 0 6px 8px", fontFamily: aMono, color: "var(--fg1, #18181b)" }}>
                       {editable
                         ? <input autoFocus={first} aria-label={`New value for ${c.field}`} value={after === undefined || after === null ? "" : String(after)} onChange={e => setDraft(d => ({ ...d, [key]: e.target.value }))}
-                            style={{ width: "100%", boxSizing: "border-box", height: 26, padding: "0 6px", border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: 3, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", font: `400 12px ${aMono}` }} />
+                            style={{ width: "100%", boxSizing: "border-box", height: 26, padding: "0 6px", border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", font: `400 12px ${aMono}` }} />
                         : show(after)}
                     </td>
                   </tr>
@@ -147,7 +147,7 @@ function ApprovalCardBase({
             const lbl = typeof e === "string" ? e : e.label;
             const href = typeof e === "object" ? safeHref(e.href) || undefined : undefined;
             const Tag = href ? "a" : "span";
-            return <Tag key={lbl + i} href={href} style={{ padding: "2px 7px", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3, background: "var(--zinc-50, #fafafa)", font: `500 11px ${aMono}`, color: "var(--fg2, #52525b)", textDecoration: "none" }}>{lbl}</Tag>;
+            return <Tag key={lbl + i} href={href} style={{ padding: "2px 7px", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", background: "var(--zinc-50, #fafafa)", font: `500 11px ${aMono}`, color: "var(--fg2, #52525b)", textDecoration: "none" }}>{lbl}</Tag>;
           })}
         </div>
       )}
@@ -157,7 +157,7 @@ function ApprovalCardBase({
           <div style={{ flexBasis: "100%", display: "flex", flexDirection: "column", gap: 4 }}>
             <label htmlFor={`${uid}-why`} style={{ font: `500 12px ${aSans}`, color: "var(--fg2, #52525b)" }}>Reason for rejecting{requireRejectReason ? "" : " (optional)"}</label>
             <textarea id={`${uid}-why`} rows={2} value={why} onChange={e => setWhy(e.target.value)}
-              style={{ resize: "vertical", padding: "6px 8px", border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: 3, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", font: `400 12px/1.5 ${aSans}` }} />
+              style={{ resize: "vertical", padding: "6px 8px", border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", font: `400 12px/1.5 ${aSans}` }} />
           </div>
         )}
         {pending ? (
@@ -183,7 +183,7 @@ function ApprovalCardBase({
             )}
             <span style={{ flex: 1 }} />
             {expMs !== null && now !== null && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 4, font: `500 11px ${aMono}`, color: expMs - now < 60000 ? "var(--amber-800, #92400e)" : "var(--fg3, #71717a)" }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 4, font: `500 11px ${aMono}`, color: expMs - now < 60000 ? "var(--amber-800, #92400e)" : "var(--fg3, #6f6f7a)" }}>
                 <Ico d={P.clock} size={11} />Expires in {fmtLeft(expMs - now)}
               </span>
             )}

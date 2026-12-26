@@ -29,7 +29,7 @@ import {
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
@@ -166,7 +166,7 @@ function WorkspaceInner() {
       <header style={{ padding: '20px 28px 16px', borderBottom: `1px solid ${line}` }}>
         <div style={{ font: `12px ${mono}`, color: faint }}>Quillfield Studio / Agents / {saved.name || 'Untitled'}</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 6, flexWrap: 'wrap' }}>
-          <h1 style={{ margin: 0, font: `650 22px/1.25 ${sans}`, letterSpacing: '-0.01em' }}>Agent settings</h1>
+          <h1 style={{ margin: 0, font: `600 24px/1.25 ${sans}`, letterSpacing: '-0.01em' }}>Agent settings</h1>
           <Badge tone={paused ? 'warning' : 'success'} dot>{paused ? 'Paused' : 'Live'}</Badge>
           {dirty ? <Badge tone="info">Unsaved changes</Badge> : null}
         </div>
@@ -350,7 +350,7 @@ function WorkspaceInner() {
             </>
           }
         >
-          <p style={{ margin: 0, color: muted, lineHeight: 1.55, fontSize: 13.5 }}>
+          <p style={{ margin: 0, color: muted, lineHeight: 1.55, fontSize: 14 }}>
             While paused, tickets route to the human queue and nothing waits on the agent. Approvals already granted stay valid for 24 hours.
           </p>
         </Card>

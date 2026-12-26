@@ -63,13 +63,13 @@ export function DatePicker({ mode = "single", value, defaultValue, onChange, lab
   const same = (p) => today && pair[0] && p.range(today)[0] === pair[0] && p.range(today)[1] === pair[1];
   const panel = (
     <div role={inline ? "group" : "dialog"} aria-label={range ? "Choose a date range" : "Choose a date"} className={inline ? undefined : "pix-o-fade"} onKeyDown={(e) => { if (e.key === "Escape" && !inline) { e.preventDefault(); e.stopPropagation(); close(); } }}
-      style={{ display: "flex", flexWrap: "wrap", width: "max-content", maxWidth: "min(94vw, 460px)", border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: 6, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", overflow: "hidden",
+      style={{ display: "flex", flexWrap: "wrap", width: "max-content", maxWidth: "min(94vw, 460px)", border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: "var(--radius-lg, 6px)", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", overflow: "hidden",
         ...(inline ? null : { position: "absolute", top: "calc(100% + 6px)", [align === "end" ? "right" : "left"]: 0, zIndex: 50, boxShadow: "var(--shadow-lg, 0 10px 30px rgb(0 0 0 / 0.12))" }) }}>
       {list && list.length ? (
         <div role="group" aria-label="Quick choices" style={{ flex: "1 0 132px", display: "flex", flexDirection: "column", gap: 1, padding: 8, borderRight: "1px solid var(--border, #e4e4e7)" }}>
           {list.map((p) => { const on = same(p); return (
             <button key={p.label} type="button" aria-pressed={!!on} disabled={!today} onClick={() => { const r = p.range(today); setCurrent(range ? r : r[1]); setCursor(r[1]); close(); }} className="pix-dp-preset pix-o-focus"
-              style={{ padding: "7px 9px", border: 0, borderRadius: 4, background: on ? "var(--bg-muted, #f4f4f5)" : "transparent", textAlign: "left", color: "var(--fg1, #18181b)", font: `${on ? 600 : 400} 13px/1.3 ${pixSans}`, cursor: "pointer" }}>{p.label}</button>); })}
+              style={{ padding: "7px 9px", border: 0, borderRadius: "var(--radius-md, 4px)", background: on ? "var(--bg-muted, #f4f4f5)" : "transparent", textAlign: "left", color: "var(--fg1, #18181b)", font: `${on ? 600 : 400} 13px/1.3 ${pixSans}`, cursor: "pointer" }}>{p.label}</button>); })}
         </div>
       ) : null}
       <div style={{ padding: 12 }}>
@@ -79,14 +79,14 @@ export function DatePicker({ mode = "single", value, defaultValue, onChange, lab
           <IconButton size="sm" tooltip={false} label="Next month" iconPath="M9 6l6 6-6 6" onClick={() => setCursor(addMonths(at, 1))} />
         </div>
         <table ref={grid} role="grid" aria-label={fmt(at, locale, { month: "long", year: "numeric" })} onKeyDown={onKey} onPointerLeave={() => setHover(null)} style={{ borderCollapse: "collapse" }}>
-          <thead><tr>{names.map((n, i) => <th key={i} scope="col" abbr={long[i]} style={{ width: 36, height: 28, font: `500 11px/1 ${pixSans}`, color: "var(--fg3, #71717a)" }}>{n}</th>)}</tr></thead>
+          <thead><tr>{names.map((n, i) => <th key={i} scope="col" abbr={long[i]} style={{ width: 36, height: 28, font: `500 11px/1 ${pixSans}`, color: "var(--fg3, #6f6f7a)" }}>{n}</th>)}</tr></thead>
           <tbody>{monthGrid(at, weekStart).map((w) => (
             <tr key={w[0]}>{w.map((d) => {
               const out = parts(d).m !== cur.m, end = d === a || d === b, mid = range && a && b && d > a && d < b;
               return (
                 <td key={d} role="gridcell" aria-selected={!!(end || mid)} style={{ padding: "1px 0", background: mid ? "var(--bg-muted, #f4f4f5)" : range && end && a !== b ? `linear-gradient(to ${d === a ? "right" : "left"}, transparent 50%, var(--bg-muted, #f4f4f5) 50%)` : undefined }}>
                   <button type="button" data-day={d} data-on={end || undefined} tabIndex={d === at ? 0 : -1} disabled={!!off(d)} onClick={() => choose(d)} onPointerEnter={() => draft && setHover(d)} aria-label={fmt(d, locale, { weekday: "long", month: "long", day: "numeric", year: "numeric" })} aria-current={d === today ? "date" : undefined} className="pix-dp-day pix-o-focus"
-                    style={{ position: "relative", width: 36, height: 34, padding: 0, border: 0, borderRadius: 6, background: end ? "var(--zinc-900, #18181b)" : "transparent", color: end ? "var(--fg-inverse, #fff)" : off(d) || out ? "var(--fg3, #71717a)" : "var(--fg1, #18181b)", opacity: off(d) ? 0.4 : 1, font: `${end || d === today ? 600 : 400} 13px/1 ${pixSans}`, cursor: off(d) ? "not-allowed" : "pointer" }}>
+                    style={{ position: "relative", width: 36, height: 34, padding: 0, border: 0, borderRadius: "var(--radius-lg, 6px)", background: end ? "var(--zinc-900, #18181b)" : "transparent", color: end ? "var(--fg-inverse, #fff)" : off(d) || out ? "var(--fg3, #6f6f7a)" : "var(--fg1, #18181b)", opacity: off(d) ? 0.4 : 1, font: `${end || d === today ? 600 : 400} 13px/1 ${pixSans}`, cursor: off(d) ? "not-allowed" : "pointer" }}>
                     {parts(d).d}{d === today ? <span aria-hidden="true" style={{ position: "absolute", left: "50%", bottom: 4, width: 4, height: 4, marginLeft: -2, borderRadius: 999, background: "currentColor" }} /> : null}
                   </button>
                 </td>
@@ -103,11 +103,11 @@ export function DatePicker({ mode = "single", value, defaultValue, onChange, lab
     <div ref={host} style={{ position: "relative", fontFamily: pixSans, ...style }}>
       {label != null && label !== "" ? <label htmlFor={id} style={{ display: "block", marginBottom: 6, font: `500 13px/1.4 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{label}</label> : null}
       <button ref={trigger} id={id} type="button" disabled={disabled} onClick={() => { if (open) { close(); return; } setCursor(pair[1] || today); move.current = true; setOpen(true); }} aria-haspopup="dialog" aria-expanded={open} aria-invalid={error ? true : undefined} aria-describedby={error || hint ? id + "-msg" : undefined} className="pix-o-focus"
-        style={{ display: "flex", alignItems: "center", gap: 9, width: "100%", minHeight: 38, boxSizing: "border-box", padding: "8px 11px", border: `1px solid ${error ? "var(--danger, #ef4444)" : disabled ? "var(--border-strong, #d4d4d8)" : "var(--border-field, #8b8b95)"}`, borderRadius: 3, background: disabled ? "var(--bg-subtle, #fafafa)" : "var(--surface, #fff)", textAlign: "left", color: shown ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)", font: `400 14px/1.4 ${pixSans}`, whiteSpace: "nowrap", cursor: disabled ? "not-allowed" : "pointer" }}>
+        style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", minHeight: 38, boxSizing: "border-box", padding: "8px 11px", border: `1px solid ${error ? "var(--danger, #ef4444)" : disabled ? "var(--border-strong, #d4d4d8)" : "var(--border-field, #8b8b95)"}`, borderRadius: "var(--radius-md, 4px)", background: disabled ? "var(--bg-subtle, #fafafa)" : "var(--surface, #fff)", textAlign: "left", color: shown ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)", font: `400 14px/1.4 ${pixSans}`, whiteSpace: "nowrap", cursor: disabled ? "not-allowed" : "pointer" }}>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ flexShrink: 0 }}><path d="M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 10h16M8 3v4M16 3v4" /></svg>
         <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>{shown || placeholder || (range ? "Choose dates" : "Choose a date")}</span>
       </button>
-      {error || hint ? <div id={id + "-msg"} style={{ marginTop: 5, font: `${error ? 500 : 400} 12px/1.45 ${pixSans}`, color: error ? "var(--claim, #b91c1c)" : "var(--fg2, #52525b)" }}>{error || hint}</div> : null}
+      {error || hint ? <div id={id + "-msg"} style={{ marginTop: 6, font: `${error ? 500 : 400} 12px/1.45 ${pixSans}`, color: error ? "var(--claim, #b91c1c)" : "var(--fg2, #52525b)" }}>{error || hint}</div> : null}
       {open ? panel : null}
     </div>
   );

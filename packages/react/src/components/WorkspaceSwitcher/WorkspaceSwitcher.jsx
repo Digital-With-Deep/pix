@@ -5,7 +5,7 @@ import { ensureBasicsStyle, ensureStyle, pixSans, usePixId, useControllable, ref
 
 // Literal fallbacks follow the zinc neutral, the default theme.
 const C = {
-  surface: "var(--surface, #fff)", fg1: "var(--fg1, #18181b)", fg2: "var(--fg2, #52525b)", fg3: "var(--fg3, #71717a)",
+  surface: "var(--surface, #fff)", fg1: "var(--fg1, #18181b)", fg2: "var(--fg2, #52525b)", fg3: "var(--fg3, #6f6f7a)",
   border: "var(--border, #e4e4e7)", hover: "var(--bg-muted, #f4f4f5)", shadow: "var(--shadow-lg, 0 10px 30px rgb(0 0 0 / 0.12))",
 };
 const CSS = `.pix-ws-trigger:hover{background:var(--bg-muted,#f4f4f5)}.pix-ws-action:hover{background:var(--bg-muted,#f4f4f5)}`;
@@ -125,8 +125,8 @@ export function WorkspaceSwitcher({
         onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openMenu(); } }}
         aria-haspopup="listbox" aria-expanded={isOpen} aria-controls={isOpen ? `${id}-list` : undefined} aria-label={`${label}: ${current.name}`} title={compact ? current.name : undefined}
         style={compact
-          ? { display: "inline-grid", placeItems: "center", padding: 2, border: 0, borderRadius: 8, background: "transparent", cursor: disabled ? "not-allowed" : "pointer" }
-          : { display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "6px 8px", boxSizing: "border-box", border: 0, borderRadius: 8, background: isOpen ? C.hover : "transparent",
+          ? { display: "inline-grid", placeItems: "center", padding: 2, border: 0, borderRadius: "var(--radius-xl, 8px)", background: "transparent", cursor: disabled ? "not-allowed" : "pointer" }
+          : { display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "6px 8px", boxSizing: "border-box", border: 0, borderRadius: "var(--radius-xl, 8px)", background: isOpen ? C.hover : "transparent",
               cursor: disabled ? "not-allowed" : "pointer", textAlign: "left", color: C.fg1 }}>
         <Mark ws={current} size={compact ? 32 : 32} />
         {compact ? null : (
@@ -143,17 +143,17 @@ export function WorkspaceSwitcher({
       {isOpen ? (
         <div ref={pop} popover="manual" onKeyDown={onMenuKey} className="pix-o-fade"
           style={{ position: "fixed", inset: "auto", margin: 0, left: pos ? pos.left : -9999, top: pos ? pos.top : -9999, width: menuWidth, maxWidth: "calc(100vw - 24px)", boxSizing: "border-box",
-            padding: 4, border: `1px solid ${C.border}`, borderRadius: 8, background: C.surface, color: C.fg1, boxShadow: C.shadow, zIndex: 50, overflow: "visible" }}>
+            padding: 4, border: `1px solid ${C.border}`, borderRadius: "var(--radius-xl, 8px)", background: C.surface, color: C.fg1, boxShadow: C.shadow, zIndex: 50, overflow: "visible" }}>
           {heading ? <div id={`${id}-h`} style={{ padding: "8px 10px 4px", font: `600 11px ${pixSans}`, color: C.fg3 }}>{heading}</div> : null}
           <div ref={list} id={`${id}-list`} role="listbox" tabIndex={0} aria-labelledby={heading ? `${id}-h` : undefined} aria-label={heading ? undefined : label}
             aria-activedescendant={activeId} onKeyDown={onListKey} className="pix-o-focus"
-            style={{ maxHeight: 320, overflowY: "auto", outline: "none", borderRadius: 4 }}>
+            style={{ maxHeight: 320, overflowY: "auto", outline: "none", borderRadius: "var(--radius-md, 4px)" }}>
             {workspaces.map((ws, i) => {
               const on = ws.id === current.id, hot = i === active;
               return (
                 <div key={ws.id} id={`${id}-o${i}`} role="option" aria-selected={on} aria-disabled={ws.disabled || undefined}
                   onMouseMove={() => { if (!hot) setActive(i); }} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(ws)}
-                  style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 8px", borderRadius: 6, cursor: ws.disabled ? "default" : "pointer", opacity: ws.disabled ? 0.55 : 1, background: hot ? C.hover : "transparent" }}>
+                  style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 8px", borderRadius: "var(--radius-lg, 6px)", cursor: ws.disabled ? "default" : "pointer", opacity: ws.disabled ? 0.55 : 1, background: hot ? C.hover : "transparent" }}>
                   <Mark ws={ws} size={28} />
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", font: `${on ? 600 : 500} 13px/1.35 ${pixSans}`, color: C.fg1 }}>{ws.name}</span>
@@ -170,7 +170,7 @@ export function WorkspaceSwitcher({
               {allActions.map((a) => (
                 <button key={a.id || a.label} type="button" disabled={a.disabled} className="pix-o-focus pix-ws-action"
                   onClick={() => { close(true); if (a.onSelect) a.onSelect(); }}
-                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px", border: 0, borderRadius: 6, background: "transparent", color: C.fg2,
+                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px", border: 0, borderRadius: "var(--radius-lg, 6px)", background: "transparent", color: C.fg2,
                     cursor: a.disabled ? "not-allowed" : "pointer", font: `500 13px ${pixSans}`, textAlign: "left" }}>
                   {a.icon ? <span aria-hidden="true" style={{ display: "inline-flex", width: 28, justifyContent: "center" }}>{a.icon}</span> : null}
                   {a.label}

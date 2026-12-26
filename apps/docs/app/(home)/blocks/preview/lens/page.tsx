@@ -19,7 +19,7 @@ import {
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 const sans = 'var(--font-sans, ui-sans-serif, system-ui, sans-serif)';
@@ -143,7 +143,7 @@ function LensExamplePageInner() {
           background: 'var(--surface, #fff)',
         }}
       >
-        <span style={{ font: `700 15px ${sans}`, color: ink }}>Lens</span>
+        <span style={{ font: `700 16px ${sans}`, color: ink }}>Lens</span>
         <Badge tone="warning" dot>
           Changes requested
         </Badge>

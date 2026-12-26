@@ -52,7 +52,7 @@ export function Popover({ children, content, title, label, placement = "bottom",
         <div ref={panel} id={id} role="dialog" tabIndex={-1} aria-label={title ? undefined : label} aria-labelledby={title ? titleId : undefined} className="pix-o-fade"
           style={{ position: "absolute", zIndex: 50, ...(placement === "top" ? { bottom: "100%", marginBottom: 6 } : { top: "100%", marginTop: 6 }), ...(PO_ALIGN[align] || PO_ALIGN.start),
             width, maxWidth: "calc(100vw - 32px)", boxSizing: "border-box", padding: "12px 14px", outline: "none",
-            background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderRadius: 4,
+            background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderRadius: "var(--radius-md, 4px)",
             boxShadow: "var(--shadow-lg, 0 10px 15px -3px rgba(0,0,0,.08))", font: `400 13px/1.5 ${pixSans}`, color: "var(--fg1, #1c1917)", textAlign: "left", ...style }}>
           {title && <div id={titleId} style={{ marginBottom: 6, font: `600 13px/1.4 ${pixSans}`, color: "var(--fg1, #1c1917)" }}>{title}</div>}
           {loading ? <Skeleton variant="text" lines={3} label="Loading content" /> : content}

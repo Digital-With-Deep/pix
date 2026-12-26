@@ -61,6 +61,8 @@
 :root:not(.dark):not([data-theme='dark']) {
   --color-fd-background: #ffffff;
   --color-fd-card: #ffffff;
+  /* 4.5:1 on the search box and the code blocks too. */
+  --color-fd-muted-foreground: #696969;
 }
 
 html {
@@ -103,7 +105,7 @@ html > body[data-scroll-locked] {
   width: 1.4rem;
   margin-right: 1.1rem;
   text-align: right;
-  color: var(--fg3, #78716c);
+  color: var(--fg3, #6f6f7a);
   opacity: 0.55;
   user-select: none;
 }
@@ -111,6 +113,14 @@ html.dark .pix-code .shiki,
 html.dark .pix-code .shiki span {
   color: var(--shiki-dark, inherit) !important;
 }
+
+/* Docs headings. PIX sizes h1 to h5 for an app; in an article the sections step
+   down in size but not in weight, and sit closer to the text they introduce
+   than to the text above. The table of contents title is a label. */
+.prose h2 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; margin: 48px 0 12px; }
+.prose h3 { font-size: 18px; font-weight: 600; line-height: 1.4; margin: 32px 0 8px; }
+.prose h2 a, .prose h3 a { font-weight: inherit; }
+#nd-toc #toc-title { font: 600 13px/1.5 var(--font-sans); letter-spacing: 0; color: var(--fg2, #52525b); }
 
 /* Overview pages: one card per component or page example (components/ComponentGallery.tsx). */
 .component-gallery { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
@@ -123,7 +133,7 @@ html.dark .pix-code .shiki span {
 .component-gallery[data-kind="pages"] .component-gallery-window { height: 250px; container-type: inline-size; }
 .component-gallery[data-kind="pages"] .component-gallery-stage { width: 1240px; height: auto; inset: 0 auto auto 0; padding: 0; display: block; transform: scale(0.42); transform: scale(calc(100cqw / 1240px)); }
 .component-gallery-text { padding: 14px 16px 16px; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; }
-.component-gallery-text a { font: 600 15px/1.4 var(--font-sans); color: var(--fg1, #18181b); text-decoration: none; outline: none; }
+.component-gallery-text a { font: 600 16px/1.4 var(--font-sans); color: var(--fg1, #18181b); text-decoration: none; outline: none; }
 .component-gallery-text a::after { content: ""; position: absolute; inset: 0; }
 .component-gallery-text span { font-size: 12px; color: var(--fg2, #52525b); }
 .component-gallery-text p { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg2, #52525b); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

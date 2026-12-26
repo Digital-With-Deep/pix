@@ -25,6 +25,8 @@ export interface BarChartProps {
   summary?: React.ReactNode;
   /** Plot height in px. Default 130. */
   height?: number;
+  /** Leaves out the frame and its padding, for use inside a card that already has them. @default false */
+  bare?: boolean;
   style?: React.CSSProperties;
 }
 export declare function BarChart(props: BarChartProps): React.JSX.Element;

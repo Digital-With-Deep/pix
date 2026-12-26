@@ -14,7 +14,7 @@ function BreadcrumbSeparator({ separator, size }) {
     mark = h("svg", { viewBox: "0 0 24 24", width: s, height: s, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", focusable: "false" },
       h("path", { d: BC_CHEVRON }));
   } else mark = separator;
-  return h("span", { "aria-hidden": "true", style: { display: "inline-flex", alignItems: "center", flexShrink: 0, color: "var(--fg-muted, #a1a1aa)" } }, mark);
+  return h("span", { "aria-hidden": "true", style: { display: "inline-flex", alignItems: "center", flexShrink: 0, color: "var(--fg-muted, #8b8b95)" } }, mark);
 }
 
 function BreadcrumbLink({ item, linkAs, size, maxWidth }) {
@@ -37,7 +37,7 @@ function BreadcrumbLink({ item, linkAs, size, maxWidth }) {
   const linkStyle = {
     ...text, color: hover ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)",
     textDecoration: hover ? "underline" : "none", textUnderlineOffset: 3,
-    borderRadius: 2, cursor: "pointer", transition: "color 150ms",
+    borderRadius: "var(--radius-sm, 2px)", cursor: "pointer", transition: "color 150ms",
   };
   const events = { onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false) };
   if (item.href == null) {
@@ -55,7 +55,7 @@ function BreadcrumbExpand({ size, label, onExpand }) {
     style: {
       display: "inline-flex", alignItems: "center", justifyContent: "center",
       minWidth: size === "sm" ? 22 : 26, height: size === "sm" ? 18 : 22, padding: "0 5px",
-      border: 0, borderRadius: 3, cursor: "pointer",
+      border: 0, borderRadius: "var(--radius-md, 4px)", cursor: "pointer",
       background: hover ? "var(--bg-muted, #f4f4f5)" : "transparent",
       color: hover ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)",
       font: "600 " + (size === "sm" ? 12 : 13) + "px/1 " + bcSans, transition: "background 150ms, color 150ms",

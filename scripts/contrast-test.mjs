@@ -2,10 +2,11 @@
 // from the built token output (packages/tokens/dist/json/tokens.json) and fails when any pair
 // falls below its threshold, in the light or the dark theme.
 //
-//   - text (success criterion 1.4.3, 4.5:1): body text (fg1) and secondary text (fg2) on every surface
+//   - text (success criterion 1.4.3, 4.5:1): body (fg1), secondary (fg2) and tertiary text (fg3) on every surface
 //   - accent text (4.5:1): accent-fg on every surface and on the accent tint (accent-bg) laid over each surface
+//   - words on a solid accent (4.5:1): on-accent on accent-solid, at rest and on hover
 //   - non-text (success criterion 1.4.11, 3:1): the field border at rest and on hover, the invalid
-//     field border and the focus ring on every surface
+//     field border, the focus ring and icon ink (fg-muted) on every surface
 //
 // The same checks run on every colour theme (dist/json/themes.json): each accent with each neutral,
 // in light and dark, merged over the base colours the way the CSS cascade applies them.
@@ -17,6 +18,8 @@ const SURFACES = ["bg", "bg-subtle", "bg-muted", "surface", "surface-alt"];
 const CHECKS = [
   { token: "fg1", role: "body text", min: 4.5 },
   { token: "fg2", role: "secondary text", min: 4.5 },
+  { token: "fg3", role: "tertiary text", min: 4.5 },
+  { token: "fg-muted", role: "icons and marks", min: 3 },
   { token: "accent-fg", role: "accent text", min: 4.5 },
   { token: "border-field", role: "field border", min: 3 },
   { token: "border-field-hover", role: "field border on hover", min: 3 },
@@ -24,7 +27,7 @@ const CHECKS = [
   { token: "focus-ring", role: "focus ring", min: 3 },
 ];
 // States that must stay visibly different from the resting field border.
-const DISTINCT = [["border-field", "border-field-hover"], ["border-field", "focus-ring"], ["border-field", "danger"], ["border-field", "border-strong"]];
+const DISTINCT = [["border-field", "border-field-hover"], ["border-field", "focus-ring"], ["border-field", "danger"], ["border-field", "border-strong"], ["fg1", "fg2"], ["fg2", "fg3"], ["fg3", "fg-muted"]];
 
 /** Parses #rgb, #rrggbb, #rrggbbaa and rgb()/rgba() into 0-255 channels plus alpha. */
 export function parseColor(v) {
@@ -105,8 +108,15 @@ export function auditTokens(color) {
         if (Math.floor(ratio * 100) / 100 < 4.5) failures.push(`${theme}: accent text accent-fg (${c["accent-fg"]}) on accent-bg over ${surface} is ${ratio.toFixed(2)}:1, needs 4.5:1`);
       }
     }
+    // Words on a solid accent (the filled button, a ticked box), at rest and on hover.
+    for (const fill of ["accent-solid", "accent-solid-hover"]) {
+      if (!c[fill] || !c["on-accent"]) { failures.push(`${theme}: token ${c[fill] ? "on-accent" : fill} is missing from the build`); continue; }
+      const ratio = contrast(c["on-accent"], c[fill]);
+      rows.push({ theme, token: "on-accent", surface: fill, ratio, min: 4.5 });
+      if (Math.floor(ratio * 100) / 100 < 4.5) failures.push(`${theme}: on-accent (${c["on-accent"]}) on ${fill} (${c[fill]}) is ${ratio.toFixed(2)}:1, needs 4.5:1`);
+    }
     for (const [a, b] of DISTINCT) {
-      if (c[a] && c[b] && c[a].toLowerCase() === c[b].toLowerCase()) failures.push(`${theme}: ${b} is the same colour as ${a} (${c[a]}), so the state is not visible`);
+      if (c[a] && c[b] && c[a].toLowerCase() === c[b].toLowerCase()) failures.push(`${theme}: ${b} is the same colour as ${a} (${c[a]}), so the difference is not visible`);
     }
   }
   return { failures, rows };

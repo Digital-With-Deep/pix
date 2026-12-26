@@ -9,7 +9,7 @@ export default function Example() {
           key: "id",
           label: "ID",
           render: (row) => (
-            <span style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", color: "var(--fg3, #71717a)" }}>
+            <span style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", color: "var(--fg3, #6f6f7a)" }}>
               {row.id}
             </span>
           ),

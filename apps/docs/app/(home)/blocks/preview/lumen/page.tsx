@@ -37,7 +37,7 @@ import {
 // client, and timers only run after mount. All data is made up.
 
 const ink = 'var(--fg1, #1c1917)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e7e5e4)';
 
 // ---------------------------------------------------------------------------
@@ -580,8 +580,8 @@ function LumenExampleInner() {
               messages={messages}
               empty={
                 <div style={{ padding: '48px 16px', textAlign: 'center', color: faint, display: 'grid', gap: 12, justifyItems: 'center' }}>
-                  <span style={{ font: '600 15px var(--font-sans, ui-sans-serif, system-ui)', color: ink }}>New chat</span>
-                  <span style={{ fontSize: 13.5, maxWidth: 380, lineHeight: 1.6 }}>Ask about customers.csv, or replay the churn analysis to watch Lumen work through it again.</span>
+                  <span style={{ font: '600 16px var(--font-sans, ui-sans-serif, system-ui)', color: ink }}>New chat</span>
+                  <span style={{ fontSize: 14, maxWidth: 380, lineHeight: 1.6 }}>Ask about customers.csv, or replay the churn analysis to watch Lumen work through it again.</span>
                   <Button variant="outline" size="sm" iconPath={ICON.replay} onClick={replay}>Replay the churn analysis</Button>
                 </div>
               }

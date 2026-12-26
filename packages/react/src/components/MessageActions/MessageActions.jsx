@@ -66,8 +66,8 @@ function ActionButton({ label, tooltip, path, onClick, pressed, tone, disabled, 
     <Tooltip content={tooltip || label} placement={placement}>
       <button ref={buttonRef} type="button" className="pix-ma-btn pix-o-focus" aria-label={label} aria-pressed={pressed === undefined ? undefined : on}
         aria-expanded={expanded} aria-controls={controls} onClick={onClick} disabled={disabled}
-        style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, padding: 0, borderRadius: 3, border: 0,
-          background: on ? bg : "transparent", color: on ? ink : "var(--fg3, #71717a)", cursor: disabled ? "not-allowed" : "pointer", opacity: disabled ? 0.5 : 1 }}>
+        style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, padding: 0, borderRadius: "var(--radius-md, 4px)", border: 0,
+          background: on ? bg : "transparent", color: on ? ink : "var(--fg3, #6f6f7a)", cursor: disabled ? "not-allowed" : "pointer", opacity: disabled ? 0.5 : 1 }}>
         <MIcon path={path} />
       </button>
     </Tooltip>
@@ -162,13 +162,13 @@ function MessageActionsBase({
         )}
         {onBranch && <ActionButton label={labels.branch} path={M_BRANCH} onClick={onBranch} disabled={disabled} placement={tooltipPlacement} />}
         {children}
-        {thanked && !pickerOpen && <span style={{ marginLeft: 6, font: `400 11px ${pixSans}`, color: "var(--fg3, #71717a)" }}>{labels.thanks}</span>}
+        {thanked && !pickerOpen && <span style={{ marginLeft: 6, font: `400 11px ${pixSans}`, color: "var(--fg3, #6f6f7a)" }}>{labels.thanks}</span>}
       </div>
 
       {pickerOpen && (
         <div ref={pickerRef} id={pickerId} role="group" aria-labelledby={titleId} className="pix-o-fade"
           onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); closePicker(true); } }}
-          style={{ maxWidth: 380, padding: 12, border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, background: "var(--surface, #fff)",
+          style={{ maxWidth: 380, padding: 12, border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)",
             boxShadow: "var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05))", display: "flex", flexDirection: "column", gap: 10 }}>
           <div id={titleId} style={{ font: `600 12px ${pixSans}`, color: "var(--fg1, #18181b)" }}>{labels.reasonTitle}</div>
           {reasons.length > 0 && (
@@ -181,17 +181,17 @@ function MessageActionsBase({
           <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={2} aria-label={labels.reasonPlaceholder} placeholder={labels.reasonPlaceholder}
             className="pix-o-focus pix-f-control"
             onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submitReason(); } }}
-            style={{ width: "100%", boxSizing: "border-box", resize: "vertical", padding: "7px 9px", borderRadius: 3, border: "1px solid var(--border, #e4e4e7)",
+            style={{ width: "100%", boxSizing: "border-box", resize: "vertical", padding: "7px 9px", borderRadius: "var(--radius-md, 4px)", border: "1px solid var(--border, #e4e4e7)",
               background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", font: `400 12px/1.5 ${pixSans}` }} />
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 6 }}>
             <button type="button" className="pix-o-focus" onClick={() => closePicker(true)}
-              style={{ padding: "5px 10px", borderRadius: 3, border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)", color: "var(--fg2, #52525b)", font: `500 12px ${pixSans}`, cursor: "pointer" }}>
+              style={{ padding: "5px 10px", borderRadius: "var(--radius-md, 4px)", border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)", color: "var(--fg2, #52525b)", font: `500 12px ${pixSans}`, cursor: "pointer" }}>
               {labels.cancel}
             </button>
             <button type="button" className="pix-o-focus" onClick={submitReason} disabled={!reason && !comment.trim()}
-              style={{ padding: "5px 10px", borderRadius: 3, border: 0, font: `600 12px ${pixSans}`,
+              style={{ padding: "5px 10px", borderRadius: "var(--radius-md, 4px)", border: 0, font: `600 12px ${pixSans}`,
                 background: reason || comment.trim() ? "var(--zinc-900, #18181b)" : "var(--zinc-200, #e4e4e7)",
-                color: reason || comment.trim() ? "var(--fg-inverse, #fff)" : "var(--fg3, #71717a)", cursor: reason || comment.trim() ? "pointer" : "not-allowed" }}>
+                color: reason || comment.trim() ? "var(--fg-inverse, #fff)" : "var(--fg3, #6f6f7a)", cursor: reason || comment.trim() ? "pointer" : "not-allowed" }}>
               {labels.submit}
             </button>
           </div>

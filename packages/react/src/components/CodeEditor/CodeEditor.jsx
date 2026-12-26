@@ -43,30 +43,30 @@ function tokenize(src, lang) {
 }
 
 const CE_CSS = `
-.ds-ce{position:relative;min-width:0;border:1px solid var(--border,#e4e4e7);border-radius:6px;background:var(--surface,#fff);font-family:${ceSans};color:var(--fg1,#18181b);overflow:hidden}
-.ds-ce[data-focus="1"]{border-color:var(--emerald-500,#10b981);box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+.ds-ce{position:relative;min-width:0;border:1px solid var(--border,#e4e4e7);border-radius:var(--radius-lg,6px);background:var(--surface,#fff);font-family:${ceSans};color:var(--fg1,#18181b);overflow:hidden}
+.ds-ce[data-focus="1"]{border-color:var(--focus-ring,#047857);box-shadow:0 0 0 3px var(--accent-bg, #ecfdf5)}
 .ds-ce-h{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--divider,#f4f4f5);background:var(--zinc-50,#fafafa);font:500 12px ${ceSans};color:var(--fg2,#52525b)}
 .ds-ce-h .ttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
-.ds-ce-h .lang{margin-left:auto;white-space:nowrap;font:400 10px ${ceMono};text-transform:uppercase;letter-spacing:.06em;color:var(--fg-muted,#a1a1aa)}
-.ds-ce-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border,#e4e4e7);background:var(--surface,#fff);border-radius:3px;padding:3px 7px;cursor:pointer;font:500 11px ${ceSans};color:var(--fg1,#18181b);white-space:nowrap}
+.ds-ce-h .lang{margin-left:auto;white-space:nowrap;font:400 11px ${ceMono};text-transform:uppercase;letter-spacing:.06em;color:var(--fg3,#6f6f7a)}
+.ds-ce-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border,#e4e4e7);background:var(--surface,#fff);border-radius:var(--radius-md,4px);padding:3px 7px;cursor:pointer;font:500 11px ${ceSans};color:var(--fg1,#18181b);white-space:nowrap}
 .ds-ce-btn:hover{background:var(--zinc-100,#f4f4f5)}
 .ds-ce-stack{position:relative;min-width:100%;width:max-content}
 .ds-ce[data-wrap="1"] .ds-ce-stack{width:auto}
-.ds-ce-body{position:relative;overflow:auto;max-height:var(--ce-max,none);font:400 12.5px/1.65 ${ceMono};tab-size:2}
+.ds-ce-body{position:relative;overflow:auto;max-height:var(--ce-max,none);font:400 13px/1.65 ${ceMono};tab-size:2}
 .ds-ce pre,.ds-ce textarea{margin:0;padding:12px 14px 12px 0;font:inherit;line-height:inherit;tab-size:inherit;white-space:pre;word-wrap:normal;min-width:100%;box-sizing:border-box}
 .ds-ce[data-wrap="1"] pre,.ds-ce[data-wrap="1"] textarea{white-space:pre-wrap;word-break:break-word}
 .ds-ce pre{color:var(--fg1,#18181b);display:block;position:relative;z-index:0}
-.ds-ce .ln{display:inline-block;width:var(--ce-gut,44px);padding-right:14px;box-sizing:border-box;text-align:right;color:var(--fg-muted,#a1a1aa);user-select:none;position:sticky;left:0;background:var(--surface,#fff)}
+.ds-ce .ln{display:inline-block;width:var(--ce-gut,44px);padding-right:14px;box-sizing:border-box;text-align:right;color:var(--fg3,#6f6f7a);user-select:none;position:sticky;left:0;background:var(--surface,#fff)}
 .ds-ce[data-gutter="0"] .ln{display:none}
 .ds-ce[data-gutter="0"] pre,.ds-ce[data-gutter="0"] textarea{padding-left:14px}
-.ds-ce .row{display:block}.ds-ce .row.hl{background:var(--amber-50,#fffbeb)}.ds-ce .row.hl .ln{background:var(--amber-50,#fffbeb);color:var(--amber-700,#b45309)}
-.ds-ce .ce-k{color:var(--violet-700,#6d28d9);font-weight:500}.ds-ce .ce-s{color:var(--emerald-700,#047857)}.ds-ce .ce-n{color:var(--blue-700,#1d4ed8)}.ds-ce .ce-c{color:var(--fg-muted,#a1a1aa);font-style:italic}
-.ds-ce .ce-f{color:var(--amber-700,#b45309)}.ds-ce .ce-p{color:var(--fg2,#52525b)}.ds-ce .ce-t{color:var(--fg1,#18181b);font-weight:500}.ds-ce .ce-o{color:var(--fg3,#71717a)}
+.ds-ce .row{display:block}.ds-ce .row.hl{background:var(--amber-50,#fffbeb)}.ds-ce .row.hl .ce-o,.ds-ce .row.hl .ce-c,.ds-ce .row.hl .ce-p{color:var(--fg1,#18181b)}.ds-ce .row.hl .ln{background:var(--amber-50,#fffbeb);color:var(--amber-700,#b45309)}
+.ds-ce .ce-k{color:var(--violet-700,#6d28d9);font-weight:500}.ds-ce .ce-s{color:var(--emerald-700,#047857)}.ds-ce .ce-n{color:var(--blue-700,#1d4ed8)}.ds-ce .ce-c{color:var(--fg3,#6f6f7a);font-style:italic}
+.ds-ce .ce-f{color:var(--amber-700,#b45309)}.ds-ce .ce-p{color:var(--fg2,#52525b)}.ds-ce .ce-t{color:var(--fg1,#18181b);font-weight:500}.ds-ce .ce-o{color:var(--fg3,#6f6f7a)}
 .ds-ce textarea{position:absolute;inset:0;width:100%;height:100%;padding-left:var(--ce-gut,44px);border:0;outline:none;resize:none;background:transparent;color:transparent;caret-color:var(--fg1,#18181b);overflow:hidden;z-index:1}
-.ds-ce textarea::selection{background:rgba(16,185,129,.25)}
-.ds-ce textarea::placeholder{color:var(--fg-muted,#a1a1aa)}
-.ds-ce-f{display:flex;align-items:center;gap:10px;padding:5px 12px;border-top:1px solid var(--divider,#f4f4f5);font:400 11px ${ceMono};color:var(--fg-muted,#a1a1aa)}
-.ds-ce-inline{font:400 .92em ${ceMono};padding:1px 6px;border-radius:3px;background:var(--violet-50,#f5f3ff);color:var(--violet-700,#6d28d9);border:1px solid var(--violet-100,#ede9fe);white-space:nowrap}
+.ds-ce textarea::selection{background:var(--emerald-200,#a7f3d0)}
+.ds-ce textarea::placeholder{color:var(--fg3,#6f6f7a)}
+.ds-ce-f{display:flex;align-items:center;gap:10px;padding:5px 12px;border-top:1px solid var(--divider,#f4f4f5);font:400 11px ${ceMono};color:var(--fg3,#6f6f7a)}
+.ds-ce-inline{font:400 .92em ${ceMono};padding:1px 6px;border-radius:var(--radius-md,4px);background:var(--violet-50,#f5f3ff);color:var(--violet-700,#6d28d9);border:1px solid var(--violet-100,#ede9fe);white-space:nowrap}
 .ds-ce-inline[data-tone="neutral"]{background:var(--zinc-100,#f4f4f5);color:var(--fg1,#18181b);border-color:var(--divider,#f4f4f5)}
 `;
 function ceEnsureCss() { if (typeof document === "undefined" || document.getElementById("ds-code-css")) return; const el = document.createElement("style"); el.id = "ds-code-css"; el.textContent = CE_CSS; document.head.appendChild(el); }
@@ -115,7 +115,7 @@ export function CodeEditor({ value, defaultValue = "", onChange, language = "tex
   return (
     <div className="ds-ce" data-focus={focus ? 1 : 0} data-wrap={wrap ? 1 : 0} data-gutter={lineNumbers ? 1 : 0} style={{ "--ce-gut": gutter + "px", "--ce-max": maxHeight ? (typeof maxHeight === "number" ? maxHeight + "px" : maxHeight) : "none", ...style }}>
       {head && <div className="ds-ce-h">
-        {icon && <span aria-hidden="true" style={{ display: "inline-flex", color: "var(--fg3, #71717a)" }}>{icon}</span>}
+        {icon && <span aria-hidden="true" style={{ display: "inline-flex", color: "var(--fg3, #6f6f7a)" }}>{icon}</span>}
         {title != null && <span className="ttl" style={{ fontFamily: typeof title === "string" && /\.[a-z]+$/i.test(title) ? ceMono : undefined }}>{title}</span>}
         <span className="lang">{language !== "text" ? language : ""}{editable ? " · editing" : ""}</span>
         {actions}
@@ -124,9 +124,9 @@ export function CodeEditor({ value, defaultValue = "", onChange, language = "tex
       <div className="ds-ce-body">
         <div ref={pre} className="ds-ce-stack"><Highlighted code={code} language={language} lineNumbers={lineNumbers} highlightLines={highlightLines} />
         {editable && <textarea ref={ta} id={id} value={code} onChange={(e) => set(e.target.value)} onKeyDown={onKey} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} spellCheck={false} autoCapitalize="off" autoCorrect="off" wrap={wrap ? "soft" : "off"} placeholder={placeholder} aria-label={ariaLabel || title || "Code"} />}</div>
-        {!editable && code.length === 0 && placeholder && <div style={{ position: "absolute", inset: 0, padding: "12px 14px", paddingLeft: gutter || 14, font: `400 12.5px ${ceMono}`, color: "var(--fg-muted, #a1a1aa)", pointerEvents: "none" }}>{placeholder}</div>}
+        {!editable && code.length === 0 && placeholder && <div style={{ position: "absolute", inset: 0, padding: "12px 14px", paddingLeft: gutter || 14, font: `400 13px ${ceMono}`, color: "var(--fg3, #6f6f7a)", pointerEvents: "none" }}>{placeholder}</div>}
       </div>
-      {(status || onSave) && <div className="ds-ce-f"><span>{lineCount} {lineCount === 1 ? "line" : "lines"}</span>{status && <span style={{ color: "var(--fg3, #71717a)", fontFamily: ceSans }}>{status}</span>}{onSave && editable && <span style={{ marginLeft: "auto" }}>⌘S / Ctrl+S saves</span>}</div>}
+      {(status || onSave) && <div className="ds-ce-f"><span>{lineCount} {lineCount === 1 ? "line" : "lines"}</span>{status && <span style={{ color: "var(--fg3, #6f6f7a)", fontFamily: ceSans }}>{status}</span>}{onSave && editable && <span style={{ marginLeft: "auto" }}>⌘S / Ctrl+S saves</span>}</div>}
     </div>
   );
 }

@@ -19,7 +19,7 @@ export default function DashboardTable() {
     <div style={{ minHeight: 520, padding: "24px clamp(16px, 3vw, 32px)", background: "var(--bg, #fff)", display: "grid", gap: 16, alignContent: "start" }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <div style={{ flex: "1 1 240px" }}>
-          <h1 style={{ margin: 0, font: "650 22px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Customers</h1>
+          <h1 style={{ margin: 0, font: "600 24px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Customers</h1>
           <p style={{ margin: "4px 0 0", fontSize: 14, color: "var(--fg2, #52525b)" }}>{picked ? <>Selected <span style={{ fontFamily: "var(--font-mono)" }}>{picked.id}</span>, {picked.customer}</> : `${ROWS.length} accounts`}</p>
         </div>
         <Button variant="outline" size="sm" onClick={() => {}}>Import</Button>

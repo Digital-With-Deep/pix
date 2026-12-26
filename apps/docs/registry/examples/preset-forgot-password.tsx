@@ -18,14 +18,14 @@ export default function ForgotPassword() {
   const [b, setB] = React.useState("");
   const [error, setError] = React.useState("");
   const [title, icon] = VIEW[step];
-  const text = { fontSize: 15, lineHeight: 1.5, color: "var(--fg2, #52525b)", margin: 0 };
+  const text = { fontSize: 16, lineHeight: 1.5, color: "var(--fg2, #52525b)", margin: 0 };
   const go = (to: Step) => { setError(""); setStep(to); };
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", placeItems: "center", minHeight: 600, padding: 24, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)" }}>
       <div style={{ width: "100%", maxWidth: 360, display: "grid", gap: 20 }}>
         <div style={{ display: "grid", justifyItems: "center", gap: 12, textAlign: "center" }}>
           <FeaturedIcon variant="outline" size="xl" tone={step === "done" ? "accent" : "neutral"} iconPath={icon} />
-          <h1 style={{ margin: "6px 0 0", font: "650 26px/1.25 var(--font-sans)", letterSpacing: "-0.02em" }}>{title}</h1>
+          <h1 style={{ margin: "6px 0 0", font: "600 24px/1.25 var(--font-sans)", letterSpacing: "-0.02em" }}>{title}</h1>
           <p style={text}>{{ ask: "Enter your email and we'll send a link to reset it.", sent: `If ${email || "that address"} has an account, the link is on its way. It works for one hour.`, choose: "Use one you don't use anywhere else.", done: "You're signed out on other devices. Your agents keep running." }[step]}</p>
         </div>
         {step === "ask" ? (

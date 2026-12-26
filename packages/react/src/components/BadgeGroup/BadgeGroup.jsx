@@ -35,7 +35,7 @@ export function BadgeGroup({ badge, children, tone = "neutral", dot = false, siz
         cursor: interactive ? "pointer" : "default", textAlign: "left", font: `500 ${sm ? 12 : 13}px/1.4 ${pixSans}`, ...style }}>
       {badgePosition === "end" ? null : tag}
       <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{children}</span>
-      {showArrow ? <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ flexShrink: 0, color: "var(--fg3, #71717a)" }}><path d="M5 12h14M13 6l6 6-6 6" /></svg> : null}
+      {showArrow ? <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ flexShrink: 0, color: "var(--fg3, #6f6f7a)" }}><path d="M5 12h14M13 6l6 6-6 6" /></svg> : null}
       {badgePosition === "end" ? tag : null}
     </Tag>
   );

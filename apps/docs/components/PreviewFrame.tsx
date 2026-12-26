@@ -21,7 +21,7 @@ export function PreviewFrame({ name, title, preview, code }: { name: string; tit
   return (
     <div data-preview={name} className="not-prose" style={{ border: "1px solid var(--border, #e4e4e7)", borderRadius: R, overflow: "visible", margin: "16px 0", background: "var(--surface, #fff)" }}>
       {title ? (
-        <div style={{ padding: "8px 12px", borderBottom: "1px solid var(--border, #e4e4e7)", background: "var(--surface-alt, #fafaf9)", font: "600 11px var(--font-sans, ui-sans-serif, system-ui)", letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--fg3, #78716c)", borderTopLeftRadius: R, borderTopRightRadius: R }}>
+        <div style={{ padding: "8px 12px", borderBottom: "1px solid var(--border, #e4e4e7)", background: "var(--surface-alt, #fafaf9)", font: "600 11px var(--font-sans, ui-sans-serif, system-ui)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--fg3, #6f6f7a)", borderTopLeftRadius: R, borderTopRightRadius: R }}>
           {title}
         </div>
       ) : null}

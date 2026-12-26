@@ -22,7 +22,7 @@ export function FieldBase({ multiline = false, label, hint, error, required = fa
   const border = error ? "var(--danger, #ef4444)" : focus ? "var(--focus-ring, #047857)" : disabled ? "var(--border-strong, #d6d3d1)"
     : hover && !readOnly ? "var(--border-field-hover, #57534e)" : "var(--border-field, #8b8580)";
   const control = {
-    display: "block", width: "100%", boxSizing: "border-box", margin: 0, padding: "8px 10px", borderRadius: 3,
+    display: "block", width: "100%", boxSizing: "border-box", margin: 0, padding: "8px 10px", borderRadius: "var(--radius-md, 4px)",
     border: `1px solid ${border}`, boxShadow: focus ? `0 0 0 1px ${border}` : "none", outline: "none",
     background: disabled ? "var(--bg-subtle, #fafaf9)" : "var(--surface, #fff)", color: disabled ? "var(--fg2, #57534e)" : "var(--fg1, #1c1917)",
     font: `400 14px/${multiline ? 1.5 : 1.4} ${pixSans}`, cursor: disabled ? "not-allowed" : undefined,
@@ -48,7 +48,7 @@ export function FieldBase({ multiline = false, label, hint, error, required = fa
       )}
       {multiline ? <textarea {...shared} rows={rows} /> : <input {...shared} type={type} />}
       {(error || hint || counting) && (
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 8, marginTop: 5 }}>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 8, marginTop: 6 }}>
           {error ? <div id={errorId} style={{ flex: 1, minWidth: 0, font: `500 12px/1.45 ${pixSans}`, color: "var(--claim, #b91c1c)" }}>{error}</div>
             : hint ? <div id={hintId} style={{ flex: 1, minWidth: 0, font: `400 12px/1.45 ${pixSans}`, color: "var(--fg2, #57534e)" }}>{hint}</div>
             : <span style={{ flex: 1 }} />}
