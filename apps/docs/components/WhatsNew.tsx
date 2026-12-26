@@ -209,7 +209,7 @@ function IconsDemo() {
   );
 }
 
-// Colour themes: a swatch themes the whole page, the Starter above included.
+// Color themes: a swatch themes the whole page, the Starter above included.
 const ACCENT_SWATCHES = ['emerald', 'blue', 'violet', 'rose', 'orange', 'teal', 'indigo', 'amber'];
 
 function ThemesDemo() {
@@ -219,7 +219,7 @@ function ThemesDemo() {
   const [on, setOn] = React.useState(true);
   return (
     <div>
-      <div role="group" aria-label="Accent colour" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Accent color" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {ACCENT_SWATCHES.map((n) => (
           <button key={n} type="button" title={n} aria-label={n} aria-pressed={accent === n} onClick={() => saveTheme({ ...theme, accent: n })}
             style={{ width: 24, height: 24, borderRadius: 999, padding: 0, cursor: 'pointer', background: palette[n][500], border: accent === n ? `2px solid ${ink}` : '2px solid transparent', boxShadow: accent === n ? '0 0 0 2px var(--bg, #fff)' : 'inset 0 0 0 1px rgb(0 0 0 / 0.12)' }} />

@@ -3,7 +3,7 @@ title: Dark mode
 description: How theming works across web and native.
 ---
 
-PIX ships light and dark values for every colour token. On the web, dark mode activates when the root element has `data-theme="dark"` or the `dark` class:
+PIX ships light and dark values for every color token. On the web, dark mode activates when the root element has `data-theme="dark"` or the `dark` class:
 
 ```html
 <html data-theme="dark">
@@ -27,9 +27,9 @@ Both themes meet the contrast that WCAG (Web Content Accessibility Guidelines) 2
 
 Text fields, selects, checkboxes, radios, the off switch track and the prompt box draw their outline with `--border-field`, so each control is visible without relying on its fill (success criterion 1.4.11, non-text contrast). Cards, tables and dividers keep the lighter `--border`, which is decorative. Disabled fields step back to `--border-strong`; WCAG exempts inactive controls, and their text stays at 4.5:1 or more.
 
-`pnpm test` recomputes every pair above from the built tokens and fails if a change drops one below its minimum. If you override these tokens with your own brand colours, keep the same minimums.
+`pnpm test` recomputes every pair above from the built tokens and fails if a change drops one below its minimum. If you override these tokens with your own brand colors, keep the same minimums.
 
 
-## Colour themes
+## Color themes
 
-Every accent and neutral theme has light and dark values too, and passes the same checks. See [Colour themes](/docs/themes).
+Every accent and neutral theme has light and dark values too, and passes the same checks. See [Color themes](/docs/themes).

@@ -19,13 +19,13 @@ export interface InferenceChainProps {
   findings?: string[];
   /** Assertion names affected, e.g. ["accuracy_valuation", "completeness"]. */
   assertions?: string[];
-  /** Annualised exception volume, e.g. "1,240 exceptions / yr". */
+  /** Annualized exception volume, e.g. "1,240 exceptions / yr". */
   exceptions?: string;
   /** How the volume sits against thresholds. */
   materiality?: string;
   /** Compensating control, or the statement that none was identified. */
   compensating?: string;
-  /** Conclusion. Drives the footer colour. */
+  /** Conclusion. Drives the footer color. */
   deficiency?: "none" | "control_deficiency" | "significant_deficiency" | "material_weakness";
   /** Replaces the default footer sentence. */
   deficiencyNote?: string;

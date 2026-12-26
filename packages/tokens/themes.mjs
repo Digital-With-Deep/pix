@@ -1,10 +1,10 @@
-// PIX colour themes — turns the Tailwind CSS palette (src/palette.json, OKLCH)
+// PIX color themes — turns the Tailwind CSS palette (src/palette.json, OKLCH)
 // into accent and neutral themes, light and dark. Zero dependencies.
 //
-//   accent  → the brand colour: --accent*, --focus-ring and the raw --emerald-* scale
+//   accent  → the brand color: --accent*, --focus-ring and the raw --emerald-* scale
 //   neutral → the grays: surfaces, text, borders and the raw --zinc-* / --stone-* scales
 //
-// The meaning colours (--truth, --claim, --fault, --control …) are never touched,
+// The meaning colors (--truth, --claim, --fault, --control …) are never touched,
 // so a theme cannot make a model's claim and the verified answer look alike.
 // Each step that carries text or a focus ring is picked by contrast, not by
 // name, so every theme meets WCAG 2.1 (text 4.5:1, rings and field borders 3:1)
@@ -31,11 +31,11 @@ function oklchToLinear({ l, c, h }) {
 const encode = (v) => { v = Math.min(1, Math.max(0, v)); return v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055; };
 const toHex = (rgb) => "#" + rgb.map((v) => Math.round(encode(v) * 255).toString(16).padStart(2, "0")).join("");
 
-/** Nearest sRGB hex for an OKLCH colour, clipped per channel, which matches the hex Tailwind's colour page copies. */
+/** Nearest sRGB hex for an OKLCH color, clipped per channel, which matches the hex Tailwind's color page copies. */
 export function oklchToHex(value) {
   return toHex(oklchToLinear(typeof value === "string" ? parseOklch(value) : value));
 }
-/** A colour part way between two OKLCH values (t = 0 gives a, 1 gives b). */
+/** A color part way between two OKLCH values (t = 0 gives a, 1 gives b). */
 const mixOklch = (a, b, t) => {
   const A = parseOklch(a), B = parseOklch(b);
   let dh = B.h - A.h; if (dh > 180) dh -= 360; if (dh < -180) dh += 360;

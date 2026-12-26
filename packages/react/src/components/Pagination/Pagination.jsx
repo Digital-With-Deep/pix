@@ -4,7 +4,7 @@ import { ensureBasicsStyle, ensureStyle, pixSans, usePixId, useControllable } fr
 
 const CSS = `.pix-pgn button:not(:disabled):not([aria-current]):hover{background:var(--bg-muted,#f4f4f5);color:var(--fg1,#18181b)}`;
 
-/** Page numbers to show, with null where some are skipped. Always the first, the last and the current page's neighbours. */
+/** Page numbers to show, with null where some are skipped. Always the first, the last and the current page's neighbors. */
 function pageItems(page, count, around) {
   const span = around * 2 + 5;
   if (count <= span) return Array.from({ length: count }, (_, i) => i + 1);

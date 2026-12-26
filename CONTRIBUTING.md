@@ -15,7 +15,7 @@ pnpm typecheck
 
 | Path | What |
 | --- | --- |
-| `packages/tokens/src/pix.tokens.json` | The single source of truth for colour, type, spacing, radius, shadow, motion. `build.mjs` generates every platform. |
+| `packages/tokens/src/pix.tokens.json` | The single source of truth for color, type, spacing, radius, shadow, motion. `build.mjs` generates every platform. |
 | `packages/css/src` | Element defaults and `pix-*` classes for non-React use. |
 | `packages/react/src/components/<Name>/` | `<Name>.jsx` (implementation) + `<Name>.d.ts` (the public contract). Export new files from `src/index.js` and `src/index.d.ts`. |
 | `packages/react-native/src` | Native implementations; aim for the same prop names as the React component. |
@@ -26,7 +26,7 @@ pnpm typecheck
 - Style with tokens (`var(--accent)`, `usePixTheme().color.accent`), never raw hex, and keep the fallback in React inline styles (`var(--fg1, #1c1917)`).
 - Text meets 4.5:1 contrast in light **and** dark; controls and focus rings 3:1.
 - Identifiers, IDs, amounts, model and tool names are monospace.
-- An AI claim and the ground truth never share a colour (`--claim` vs `--truth`).
+- An AI claim and the ground truth never share a color (`--claim` vs `--truth`).
 - Every interactive element is reachable by keyboard and has an accessible name.
 - Sentence case, no exclamation marks, no emoji in product chrome.
 

@@ -187,8 +187,8 @@ export function ProviderConfig({ providers = [], value, mode = "create", title, 
         <div style={{ ...pcfWell, padding: 16 }}>
           <RadioGroup value={cfg.modelScope} onChange={(v) => set({ modelScope: v })} options={[
             { value: "all", label: "All models", description: `Every ${def.label || "registry"} model this workspace knows about can be pinned in an agent fingerprint.` },
-            // With no registry models in the definition there is nothing to tick, so the choice is All or custom only.
-            ...(models.length ? [{ value: "selected", label: "Selected models", description: "Only the models ticked below can be used for test runs." }] : []),
+            // With no registry models in the definition there is nothing to check, so the choice is All or custom only.
+            ...(models.length ? [{ value: "selected", label: "Selected models", description: "Only the models checked below can be used for test runs." }] : []),
             { value: "none", label: "None", description: "Only the custom models you define below." }]} />
           {cfg.modelScope === "selected" && (
             <div style={{ marginTop: 16, border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", background: "var(--surface, #fff)", overflow: "hidden" }}>

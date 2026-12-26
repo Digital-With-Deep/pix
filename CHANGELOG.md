@@ -40,7 +40,7 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
   - `TextField` (PIX `TextField`, or `Textarea` for long text), `CheckBox` (`Checkbox`),
     `ChoicePicker` (`RadioGroup`, `Select` or `MultiSelect`), `Slider` (`Slider`) and
     `DateTimeInput` (`DateField`).
-  - Input values are two-way bound to the data model: what a person types, ticks, picks or drags
+  - Input values are two-way bound to the data model: what a person types, checks, picks or drags
     is written to the bound path at once and travels to the agent with the next action.
   - Failed `@checks` show their message on the field, and a `required` check adds the required
     marker. New validation functions: `regex`, `length`, `numeric` and `email`.
@@ -116,7 +116,7 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
 
 - Form field borders now meet the 3:1 non-text contrast of WCAG (Web Content Accessibility
   Guidelines) 2.1 success criterion 1.4.11 on every surface, in light and dark ([#45](https://github.com/Digital-With-Deep/pix/issues/45)). Most had been
-  1.2:1 to 1.5:1. New colour tokens in `@pix-ui/tokens`: `border-field` (3.34:1 or more in
+  1.2:1 to 1.5:1. New color tokens in `@pix-ui/tokens`: `border-field` (3.34:1 or more in
   light, 3.40:1 or more in dark), `border-field-hover` and `focus-ring` (5.03:1 and 7.89:1 or more).
   `TextField`, `Textarea`, `Select`, `MultiSelect`, `SearchField`, `Checkbox`, `RadioGroup`, the
   off `Switch` track and `PromptInput` use them in `@pix-ui/react`, as do the matching `pix-*`
@@ -126,7 +126,7 @@ PIX 0.3 work in progress. Each entry names its issue or pull request.
   `PromptInput` now shows a focus border, and CSS fields gain a hover border.
 - `Switch` without a `label` dropped its `aria-label`, so a bare switch had no accessible name. It
   now passes `aria-label` and `aria-labelledby` to the track. `AuditLog` histogram bars are
-  labelled with their time bucket and event count ([#45](https://github.com/Digital-With-Deep/pix/issues/45)).
+  labeled with their time bucket and event count ([#45](https://github.com/Digital-With-Deep/pix/issues/45)).
 
 ## Unreleased — PIX 0.2
 
@@ -274,7 +274,7 @@ with PIX from AI coding tools and agent frameworks. Each entry names its pull re
 - Initial public release of the four packages:
   - `@pix-ui/tokens` — one token source generating CSS variables, SCSS, JS/TS, JSON, iOS
     (Swift/SwiftUI), Android (XML + Jetpack Compose), Flutter and React Native, with light and
-    dark values for every colour.
+    dark values for every color.
   - `@pix-ui/css` — framework-agnostic `pix-*` classes for Vue, Svelte, Angular or plain HTML.
   - `@pix-ui/react` — React components for AI products: responses, thinking traces, prompt
     inputs, data tables, metrics and app primitives, shipped as ESM, CommonJS and a `window.PIX`

@@ -266,7 +266,7 @@ const SEED: PendingItem[] = [
     subject: 'Apology and service credit after outage',
     snippet: 'Our workspace was down for most of Tuesday and it cost us a launch.',
     context:
-      'Enterprise customer affected by the Oct 7 regional outage (4h 12m), asking for acknowledgement. Operator proposes a goodwill credit inside the standard band.',
+      'Enterprise customer affected by the Oct 7 regional outage (4h 12m), asking for acknowledgment. Operator proposes a goodwill credit inside the standard band.',
     risk: 'medium',
     actionKind: 'Outbound email',
     tool: 'accounts.apply_credit',

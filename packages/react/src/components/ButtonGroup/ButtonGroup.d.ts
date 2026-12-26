@@ -11,7 +11,7 @@ export interface ButtonGroupItem {
   iconPath?: string;
   /** Show only the icon; the label becomes the name and tooltip. */
   iconOnly?: boolean;
-  /** CSS colour of a small leading dot. */
+  /** CSS color of a small leading dot. */
   dot?: string;
   disabled?: boolean;
   /** Fired when this button is pressed. */

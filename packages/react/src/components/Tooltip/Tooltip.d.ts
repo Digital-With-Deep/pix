@@ -10,7 +10,7 @@ export interface TooltipProps {
   delay?: number;
   /** Milliseconds before it closes after the pointer leaves, so the pointer can cross onto the tooltip. @default 100 */
   closeDelay?: number;
-  /** Controlled open state. Leave unset for hover and focus behaviour. */
+  /** Controlled open state. Leave unset for hover and focus behavior. */
   open?: boolean;
   /** Initial open state when uncontrolled. @default false */
   defaultOpen?: boolean;

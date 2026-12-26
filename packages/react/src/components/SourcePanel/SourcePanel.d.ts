@@ -10,7 +10,7 @@ export interface Source {
   snippet?: string;
   /** Adds a link that opens the source in a new tab. */
   href?: string;
-  /** Whether the source backs the answer. `verified` uses the truth colour, `contradicted` the claim colour, `unverified` stays neutral; the state is always written out too. */
+  /** Whether the source backs the answer. `verified` uses the truth color, `contradicted` the claim color, `unverified` stays neutral; the state is always written out too. */
   state: "verified" | "unverified" | "contradicted";
   /** One line on what was checked, such as where the source and the answer disagree. */
   note?: string;
@@ -32,5 +32,5 @@ export interface SourcePanelProps {
   emptyLabel?: string;
   style?: React.CSSProperties;
 }
-/** Lists the sources an answer rests on, with each one's verification state in words and colour. Selecting a citation can highlight the matching source. */
+/** Lists the sources an answer rests on, with each one's verification state in words and color. Selecting a citation can highlight the matching source. */
 export declare function SourcePanel(props: SourcePanelProps): React.JSX.Element;

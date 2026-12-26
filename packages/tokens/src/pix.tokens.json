@@ -593,7 +593,7 @@
           "light": "{emerald-700}",
           "dark": "{emerald-400}"
         },
-        "usage": "Focus outlines and the focused field border. At least 3:1 against every surface in both themes; use it instead of accent, which is a fill colour and too light for a ring on white."
+        "usage": "Focus outlines and the focused field border. At least 3:1 against every surface in both themes; use it instead of accent, which is a fill color and too light for a ring on white."
       },
       {
         "name": "accent",
@@ -653,7 +653,7 @@
           "light": "#3b82f6",
           "dark": "#3b82f6"
         },
-        "usage": "Chart series colours, used in order for categories such as models or teams, never for a verdict. Neighbours stay apart for colour-blind readers and each reaches 3:1 on the surface."
+        "usage": "Chart series colors, used in order for categories such as models or teams, never for a verdict. Neighbors stay apart for color-blind readers and each reaches 3:1 on the surface."
       },
       {
         "name": "chart-2",

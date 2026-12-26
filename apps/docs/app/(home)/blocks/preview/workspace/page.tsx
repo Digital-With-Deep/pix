@@ -122,7 +122,7 @@ function WorkspaceInner() {
   const dirty = !same(s, saved);
 
   const errors = {
-    name: !s.name.trim() ? 'Give the agent a name people will recognise.' : undefined,
+    name: !s.name.trim() ? 'Give the agent a name people will recognize.' : undefined,
     replyTo: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.replyTo) ? 'Enter an email address, such as support@yourco.example.' : undefined,
     refundLimit: s.perms.refund && !(Number(s.refundLimit) > 0) ? 'Set a limit above zero, or turn refunds off.' : undefined,
   };

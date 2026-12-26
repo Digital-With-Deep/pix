@@ -19,7 +19,7 @@ export interface ModelOption {
   group?: string;
   /** A 16–20px provider mark: an inline SVG or an <img>. Wins over `tile`. */
   icon?: React.ReactNode;
-  /** Letter tile instead of an icon: "G", or `{ text, color }` with white text on your colour. Without a colour it uses the neutral inverse tile. */
+  /** Letter tile instead of an icon: "G", or `{ text, color }` with white text on your color. Without a color it uses the neutral inverse tile. */
   tile?: string | { text: string; color?: string };
   /** Extra search terms that are not shown, such as "cheap" or "long context". */
   keywords?: string[];

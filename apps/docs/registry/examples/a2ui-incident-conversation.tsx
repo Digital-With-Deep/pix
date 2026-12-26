@@ -68,7 +68,7 @@ const opening: Turn[] = [
   { role: "assistant", time: "14:32", content: "The spike started at 14:07, three minutes after `api-2026.12.04.3` shipped. Most errors are `PaymentTimeout` from its new card-tokenizer client, which gives up after 2 seconds." },
   { role: "user", time: "14:33", content: "Who's affected?" },
   { role: "assistant", time: "14:33", surface: "regions" },
-  { role: "assistant", time: "14:33", content: "Mostly Europe. Those regions reach the tokenizer in another data centre, so their calls take longer than 2 seconds." },
+  { role: "assistant", time: "14:33", content: "Mostly Europe. Those regions reach the tokenizer in another data center, so their calls take longer than 2 seconds." },
   { role: "user", time: "14:34", content: "Roll it back." },
   { role: "assistant", time: "14:34", surface: "rollback" },
 ];

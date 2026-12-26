@@ -91,7 +91,7 @@ const SOURCES: Source[] = [
     id: 'customers',
     title: 'customers.csv',
     type: 'Dataset',
-    snippet: 'April 2026 signups: 1,214 accounts, 386 cancelled within 90 days (31.8%). January to March average: 16.4%.',
+    snippet: 'April 2026 signups: 1,214 accounts, 386 canceled within 90 days (31.8%). January to March average: 16.4%.',
     state: 'verified',
     note: 'Recomputed from the file; matches to one decimal place.',
   },
@@ -122,7 +122,7 @@ const sourceIndex = (id: string) => SOURCES.findIndex((s) => s.id === id) + 1;
 
 const thinkingSteps: ThinkingStep[] = [
   { kind: 'read', system: 'customers.csv', label: 'Loaded 8,412 customer rows with plan, seats, signup date and cancellation date', duration: '220ms', state: 'done' },
-  { kind: 'tool', label: 'Grouped customers into monthly signup cohorts', detail: 'groupby(signup_month).cancelled_within(days=90)', duration: '340ms', state: 'done' },
+  { kind: 'tool', label: 'Grouped customers into monthly signup cohorts', detail: 'groupby(signup_month).canceled_within(days=90)', duration: '340ms', state: 'done' },
   { kind: 'thought', label: 'The cohort that signed up right after the April 2 price change churns almost twice as fast as the three before it', state: 'done' },
   { kind: 'read', system: 'ticket desk', label: 'Pulled support tickets filed by customers in that cohort', duration: '410ms', state: 'done' },
   { kind: 'thought', label: 'Tickets from that cohort skew toward billing confusion and plan-limit complaints, not product bugs', state: 'done' },
@@ -174,7 +174,7 @@ const FIRST: Script = {
   blocks: [
     {
       cited: [
-        { text: 'Churn in the April signup cohort is almost double the three cohorts before it: 31.8% cancelled within 90 days, against a 16.4% average for January to March.', cite: ['customers'] },
+        { text: 'Churn in the April signup cohort is almost double the three cohorts before it: 31.8% canceled within 90 days, against a 16.4% average for January to March.', cite: ['customers'] },
         { text: ' The jump starts the week of the April 2 price change, when the Team plan minimum went from 3 to 5 seats.', cite: ['pricing'] },
       ],
     },

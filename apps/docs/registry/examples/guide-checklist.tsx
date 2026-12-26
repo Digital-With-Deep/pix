@@ -8,12 +8,12 @@ const checks = [
   ["The agent's work shows", "Each step says what it did and what it found."],
   ["Changes wait for a person", "Money, messages and deletes show before and after, and who decides."],
   ["Answers come first", "Reasoning is one press away, sources sit beside the sentence they support."],
-  ["Claims are marked as claims", "Nothing unchecked wears the checked colour."],
+  ["Claims are marked as claims", "Nothing unchecked wears the checked color."],
   ["Three inks, no more", "Lead, support and detail, all at 4.5:1 in light and dark."],
   ["Numbers line up", "Right aligned, same decimals, same width digits."],
   ["Space shows the groups", "The gap inside a group is smaller than the gap around it."],
   ["No box inside a box", "One frame per group, and only where space is not enough."],
-  ["Colour has a word beside it", "Print it in gray and it still reads."],
+  ["Color has a word beside it", "Print it in gray and it still reads."],
   ["Every state is drawn", "First use, loading, partial, failed, full and all clear."],
 ];
 

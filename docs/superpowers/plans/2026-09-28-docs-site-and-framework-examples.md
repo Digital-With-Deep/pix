@@ -17,7 +17,7 @@
 - `apps/docs` depends on `@pix-ui/react` and `@pix-ui/css` via `workspace:*`. The `examples/*` starters depend on the **published** npm versions and are **not** part of root `pnpm build`/`pnpm test`.
 - Static export only: **no server-only route handlers** may remain in the exported app; search uses a build-time static index computed in the browser.
 - Styling uses PIX tokens via CSS variables with a literal fallback: `var(--fg1, #1c1917)`. Never raw hex without the `var(--token, …)` wrapper.
-- An AI claim (`--claim`) and ground truth (`--truth`) never share a colour.
+- An AI claim (`--claim`) and ground truth (`--truth`) never share a color.
 - Identifiers, IDs, amounts, model and tool names are monospace.
 - Text meets 4.5:1 contrast in light **and** dark; controls/focus rings 3:1; keyboard-reachable; reduced-motion respected.
 - Sentence case, no exclamation marks, no emoji in product chrome.
@@ -27,7 +27,7 @@
 
 - **Dangling preview/props reference:** a `<Preview name="typo" />` or `<PropsTable component="Nope" />` in MDX must fail the build, not silently render empty. (Pinned in Task 8.)
 - **Optional props & defaults in `.d.ts`:** an optional prop (`prop?:`) with a JSDoc `@default` and a union type must yield `required:false`, the captured default, and the full union string. (Pinned in Task 4.)
-- **Dark-mode legibility:** the preview frame and Code tab must stay ≥4.5:1 in both themes; a demo must not hard-code light-only colours. (Pinned in Task 3.)
+- **Dark-mode legibility:** the preview frame and Code tab must stay ≥4.5:1 in both themes; a demo must not hard-code light-only colors. (Pinned in Task 3.)
 - **Static-export purity:** `next build` with `output:"export"` must succeed with no server route handler left behind (the scaffold's `/api/search` route is removed/replaced). (Pinned in Task 1.)
 - **Registry name collision:** two example files resolving to the same registry key must fail codegen loudly. (Pinned in Task 2.)
 
@@ -475,10 +475,10 @@ Expected: PASS (2 tests).
 The frame uses only `var(--surface/--fg1/--fg2/--border/--accent, …)` tokens, which flip with `data-theme`. Confirm no hard-coded light hex sits outside a `var(--token, fallback)` wrapper:
 
 ```bash
-grep -nE "#[0-9a-fA-F]{3,6}" apps/docs/components/Preview.tsx apps/docs/components/CodeBlock.tsx | grep -v "var(--" && echo "FAIL: bare hex" || echo "OK: all colours tokenised"
+grep -nE "#[0-9a-fA-F]{3,6}" apps/docs/components/Preview.tsx apps/docs/components/CodeBlock.tsx | grep -v "var(--" && echo "FAIL: bare hex" || echo "OK: all colors tokenized"
 ```
 
-Expected: `OK: all colours tokenised`.
+Expected: `OK: all colors tokenized`.
 
 - [ ] **Step 7: Commit**
 
@@ -772,7 +772,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 Fumadocs ships a theme provider (`next-themes`) that toggles the `dark` class. PIX reads `data-theme="dark"` **or** `.dark` (per the tokens build — `[data-theme="dark"], .dark`). Confirm the class approach works by checking the generated CSS:
 
 ```bash
-grep -q '\.dark' packages/css/dist/pix.css && echo "OK: PIX honours .dark" || echo "NOTE: add data-theme sync"
+grep -q '\.dark' packages/css/dist/pix.css && echo "OK: PIX honors .dark" || echo "NOTE: add data-theme sync"
 ```
 
 If `.dark` is present (it is, per the tokens build), no extra wiring is needed — Fumadocs' toggle already flips PIX. If not, add an effect syncing `document.documentElement.dataset.theme`.
@@ -974,7 +974,7 @@ title: Dark mode
 description: How theming works across web and native.
 ---
 
-PIX ships light and dark values for every colour token. On the web, dark mode activates when the root element has `data-theme="dark"` or the `dark` class:
+PIX ships light and dark values for every color token. On the web, dark mode activates when the root element has `data-theme="dark"` or the `dark` class:
 
 ```html
 <html data-theme="dark">
@@ -993,7 +993,7 @@ description: The rules the system holds itself to.
 
 1. **Legible over impressive.** Verdicts in words, identifiers in monospace.
 2. **Show the work.** Reasoning, tool calls and sources sit one click from every answer.
-3. **Claim ≠ truth.** What a model said (`--claim`) and the verified answer (`--truth`) never share a colour.
+3. **Claim ≠ truth.** What a model said (`--claim`) and the verified answer (`--truth`) never share a color.
 4. **Calm chrome.** Warm neutrals, one accent used sparingly, sentence case, no emoji.
 5. **Accessible by default.** 4.5:1 text contrast in both themes, keyboard reachable, reduced-motion respected.
 ```

@@ -257,7 +257,7 @@ export type ConfidenceState = "confident" | "low" | "review" | "failed";
 export interface ConfidenceBadgeProps {
   /** Render a skeleton in the badge's footprint. */
   loading?: boolean;
-  /** How far to trust the answer; each state has its own colour, glyph and label. Default "confident". */
+  /** How far to trust the answer; each state has its own color, glyph and label. Default "confident". */
   state?: ConfidenceState;
   /** Optional score from 0 to 1, shown in monospace as a whole percentage. */
   score?: number;

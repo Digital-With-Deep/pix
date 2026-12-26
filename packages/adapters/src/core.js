@@ -167,7 +167,7 @@ function decide(state, op) {
   return s;
 }
 
-/** Apply one normalised op. Unknown ops leave the state unchanged. */
+/** Apply one normalized op. Unknown ops leave the state unchanged. */
 export function applyOp(state, op) {
   switch (op.op) {
     case "run-start":

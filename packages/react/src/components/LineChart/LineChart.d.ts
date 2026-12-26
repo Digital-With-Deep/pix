@@ -2,7 +2,7 @@ import type React from "react";
 
 export interface ChartSeries {
   label: string;
-  /** CSS colour. @default the chart palette, in order */
+  /** CSS color. @default the chart palette, in order */
   color?: string;
 }
 export interface LineChartPoint {
@@ -53,7 +53,7 @@ export interface SparklineProps {
   width?: number;
   /** @default 28 */
   height?: number;
-  /** CSS colour. @default the first chart colour */
+  /** CSS color. @default the first chart color */
   color?: string;
   /** @default true */
   area?: boolean;

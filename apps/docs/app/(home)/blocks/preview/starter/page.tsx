@@ -99,7 +99,7 @@ import {
 // (#/agents/running, #/agents/p/finance/month-end-close) so links, refresh and
 // the Back button work. Under 768px the sidebar becomes a drawer behind a menu
 // button. Settings > Appearance switches light, dark or the system theme, and
-// the accent and gray colours.
+// the accent and gray colors.
 //
 // Around the app are the pages every product needs: sign in (#/sign-in), a code
 // by email, two-step sign-in, sign up, verify, set up a workspace, accept an
@@ -224,7 +224,7 @@ const PROJECTS: Project[] = [
     channels: [
       {
         id: 'refunds', name: 'refunds', agent: 'Concierge', model: 'gemini-flash', status: 'done',
-        goal: 'Refund the duplicate charges from 14 Dec', started: '07:15',
+        goal: 'Refund the duplicate charges from Dec 14', started: '07:15',
         steps: [
           { label: 'Find duplicate charges', detail: '17 found', ms: 0 },
           { label: 'Refund each through the payments API', detail: '17 refunded', ms: 0 },
@@ -279,7 +279,7 @@ const INBOX: InboxItem[] = [
   { id: 'm1', kind: 'approval', from: 'Matcher', agent: true, subject: 'Release 52 matched invoices', body: '52 invoices worth $184,220.00 now match their purchase orders. Approve to release them for the 16:00 payment run, or reject to keep them on hold.', at: '09:31', channel: 'invoice-exceptions', unread: true },
   { id: 'm2', kind: 'mention', from: 'Kenji Mori', subject: 'Dublin accruals', body: '@Ana can you confirm the Dublin accruals wait until the late invoices land? Ledger is holding them for now.', at: '09:16', channel: 'month-end-close', unread: true },
   { id: 'm3', kind: 'approval', from: 'Concierge', agent: true, subject: 'Late delivery macro is outside policy', body: 'The macro for late deliveries offers a refund above the $50 limit. Approve to send it as written, or reject and Concierge will redraft it within policy.', at: '10:41', channel: 'escalations', unread: true },
-  { id: 'm4', kind: 'update', from: 'Concierge', agent: true, subject: 'Duplicate charges refunded', body: 'All 17 duplicate charges from 14 Dec are refunded and every customer has a reply.', at: '08:02', channel: 'refunds', unread: false },
+  { id: 'm4', kind: 'update', from: 'Concierge', agent: true, subject: 'Duplicate charges refunded', body: 'All 17 duplicate charges from Dec 14 are refunded and every customer has a reply.', at: '08:02', channel: 'refunds', unread: false },
   { id: 'm5', kind: 'mention', from: 'Lea Park', subject: 'Close memo template', body: '@Ana I updated the close memo template with the new FX section. Ledger will pick it up on the next run.', at: 'Yesterday', channel: 'month-end-close', unread: false },
 ];
 
@@ -1005,7 +1005,7 @@ function TasksView({ headingRef, route, tasks, setTasks }: PageProps) {
 
 type Theme = 'system' | 'light' | 'dark';
 
-// Colour themes from @pix-ui/css/themes.css, set with data-accent and
+// Color themes from @pix-ui/css/themes.css, set with data-accent and
 // data-neutral. The full list is at pixui.digitalwithdeep.com/docs/themes.
 // Every accent keeps readable contrast on every neutral, in light and dark.
 type Look = { accent?: string; neutral?: string };
@@ -1962,7 +1962,7 @@ function StarterApp() {
     };
   }, []);
 
-  // Dialogs, menus and toasts are drawn in <body>, so the colours go on the page as well.
+  // Dialogs, menus and toasts are drawn in <body>, so the colors go on the page as well.
   React.useEffect(() => {
     const root = document.documentElement;
     const before = { accent: root.dataset.accent, neutral: root.dataset.neutral };

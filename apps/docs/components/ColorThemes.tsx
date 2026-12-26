@@ -101,7 +101,7 @@ export function PaletteGrid() {
   const rows = [...ACCENTS, ...NEUTRALS];
   return (
     <div className="not-prose" style={{ margin: '20px 0', overflowX: 'auto' }}>
-      <div role="table" aria-label="Tailwind CSS colour palette" style={{ display: 'grid', gridTemplateColumns: '72px repeat(11, minmax(28px, 1fr))', gap: 6, minWidth: 520, alignItems: 'center' }}>
+      <div role="table" aria-label="Tailwind CSS color palette" style={{ display: 'grid', gridTemplateColumns: '72px repeat(11, minmax(28px, 1fr))', gap: 6, minWidth: 520, alignItems: 'center' }}>
         <div role="row" style={{ display: 'contents' }}>
           <span role="columnheader" />
           {SHADES.map((s) => <span role="columnheader" key={s} style={{ font: `500 11px ${mono}`, color: muted, textAlign: 'center' }}>{s}</span>)}

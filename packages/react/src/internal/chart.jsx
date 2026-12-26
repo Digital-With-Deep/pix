@@ -2,9 +2,9 @@
 import * as React from "react";
 import { pixSans, pixMono, srOnly } from "./basics.jsx";
 
-/** Series colours in fixed order. Neighbours stay apart for colour-blind readers; none is a claim, truth or fault colour. */
+/** Series colors in fixed order. Neighbors stay apart for color-blind readers; none is a claim, truth or fault color. */
 export const CHART_COLORS = ["var(--chart-1, #3b82f6)", "var(--chart-2, #ea580c)", "var(--chart-3, #0d9488)", "var(--chart-4, #8b5cf6)", "var(--chart-5, #a16207)", "var(--chart-6, #db2777)"];
-/** Past six series, colours stop meaning anything: the rest are grey. */
+/** Past six series, colors stop meaning anything: the rest are gray. */
 export const seriesColor = (s, i) => (s && s.color) || CHART_COLORS[i] || "var(--zinc-400, #9f9fa9)";
 
 /** Round axis values from 0 (or below it) to at least `max`. */

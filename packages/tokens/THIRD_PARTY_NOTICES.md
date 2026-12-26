@@ -1,6 +1,6 @@
 # Third-party notices
 
-`src/palette.json` and the colour themes built from it (`dist/css/themes*`, `dist/js/themes.*`, `dist/json/themes.json`, `dist/react-native/themes.*`) use the colour values of the Tailwind CSS default palette, version 4.3.5, from https://tailwindcss.com/docs/colors. They are used under the MIT License below.
+`src/palette.json` and the color themes built from it (`dist/css/themes*`, `dist/js/themes.*`, `dist/json/themes.json`, `dist/react-native/themes.*`) use the color values of the Tailwind CSS default palette, version 4.3.5, from https://tailwindcss.com/docs/colors. They are used under the MIT License below.
 
 ```
 MIT License

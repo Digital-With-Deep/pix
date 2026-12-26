@@ -8,7 +8,7 @@ import { ensureBasicsStyle, pixSans, useControllable } from "../../internal/basi
 const START = { angle: 135, stops: [{ color: "#3b82f6", at: 0 }, { color: "#0d9488", at: 100 }] };
 const gradientCss = (g) => `linear-gradient(${g.angle}deg, ${[...g.stops].sort((a, b) => a.at - b.at).map((s) => `${s.color} ${s.at}%`).join(", ")})`;
 
-/** Build a straight gradient from two to five colours, for an agent's avatar or a card cover. `onChange` also gets the CSS. */
+/** Build a straight gradient from two to five colors, for an agent's avatar or a card cover. `onChange` also gets the CSS. */
 export function GradientPicker({ value, defaultValue = START, onChange, presets, label, maxStops = 5, loading = false, style }) {
   React.useEffect(ensureBasicsStyle, []);
   const report = React.useCallback((g) => { if (onChange) onChange(g, gradientCss(g)); }, [onChange]);
@@ -24,11 +24,11 @@ export function GradientPicker({ value, defaultValue = START, onChange, presets,
       <div aria-hidden="true" style={{ height: 80, borderRadius: "var(--radius-lg, 6px)", border: "1px solid var(--border, #e4e4e7)", background: gradientCss(g) }} />
       {presets && presets.length ? <div role="group" aria-label="Ready-made gradients" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>{presets.map((p) => <button key={p.label} type="button" aria-label={p.label} title={p.label} onClick={() => { setG(p.value); setPick(0); }} className="pix-o-focus" style={{ width: 34, height: 26, padding: 0, borderRadius: "var(--radius-md, 4px)", border: "1px solid var(--border-strong, #d4d4d8)", background: gradientCss(p.value), cursor: "pointer" }} />)}</div> : null}
       <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "12px 0" }}>
-        <div role="group" aria-label="Colours" style={{ display: "flex", flex: 1, gap: 8 }}>
-          {g.stops.map((s, j) => <button key={j} type="button" aria-pressed={j === i} aria-label={`Colour ${j + 1}, ${s.color}, at ${s.at}%`} onClick={() => setPick(j)} className="pix-o-focus" style={{ width: 28, height: 28, padding: 0, borderRadius: 999, border: "1px solid rgba(0,0,0,0.15)", background: s.color, boxShadow: j === i ? "0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--fg1, #18181b)" : "none", cursor: "pointer" }} />)}
+        <div role="group" aria-label="Colors" style={{ display: "flex", flex: 1, gap: 8 }}>
+          {g.stops.map((s, j) => <button key={j} type="button" aria-pressed={j === i} aria-label={`Color ${j + 1}, ${s.color}, at ${s.at}%`} onClick={() => setPick(j)} className="pix-o-focus" style={{ width: 28, height: 28, padding: 0, borderRadius: 999, border: "1px solid rgba(0,0,0,0.15)", background: s.color, boxShadow: j === i ? "0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--fg1, #18181b)" : "none", cursor: "pointer" }} />)}
         </div>
-        <IconButton size="sm" label="Add a colour" iconPath="M12 5v14M5 12h14" disabled={g.stops.length >= maxStops} onClick={add} />
-        <IconButton size="sm" label="Remove this colour" iconPath="M5 12h14" disabled={g.stops.length <= 2} onClick={() => { setG({ ...g, stops: g.stops.filter((_, j) => j !== i) }); setPick(0); }} />
+        <IconButton size="sm" label="Add a color" iconPath="M12 5v14M5 12h14" disabled={g.stops.length >= maxStops} onClick={add} />
+        <IconButton size="sm" label="Remove this color" iconPath="M5 12h14" disabled={g.stops.length <= 2} onClick={() => { setG({ ...g, stops: g.stops.filter((_, j) => j !== i) }); setPick(0); }} />
       </div>
       <ColorPicker value={stop.color} onChange={(color) => edit({ color })} style={{ width: "100%" }} />
       <Slider label="Position" value={stop.at} min={0} max={100} onChange={(at) => edit({ at })} formatValue={(n) => `${n}%`} style={{ marginTop: 16 }} />

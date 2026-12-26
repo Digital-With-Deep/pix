@@ -54,7 +54,7 @@ function Pill({ active, children, onClick }: { active: boolean; children: React.
 
 // The preview is themed by the CSS variables on its wrapper, with a scoped rule
 // that also applies the chosen radius to surfaces that set their own. The mode
-// class gives it the light or dark values of the colours a theme doesn't change.
+// class gives it the light or dark values of the colors a theme doesn't change.
 function Preview({ vars, mode, square }: { vars: Record<string, string>; mode: 'light' | 'dark'; square: boolean }) {
   const [at, setAt] = React.useState('use');
   const view = VIEWS.find((v) => v.value === at)!;

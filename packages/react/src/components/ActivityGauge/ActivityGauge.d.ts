@@ -5,7 +5,7 @@ export interface ActivityGaugeItem {
   value: number;
   /** The target, which closes the ring. @default 100 */
   max?: number;
-  /** CSS colour. @default the chart palette, in order */
+  /** CSS color. @default the chart palette, in order */
   color?: string;
   /** Turns this ring's numbers into text. */
   format?: (value: number) => string;

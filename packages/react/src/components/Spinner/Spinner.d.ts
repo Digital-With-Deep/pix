@@ -13,7 +13,7 @@ export interface SpinnerProps {
   detail?: React.ReactNode;
   /** Text beside the mark or under it. @default "row" */
   layout?: "row" | "column";
-  /** CSS colour of the mark. @default the text colour */
+  /** CSS color of the mark. @default the text color */
   color?: string;
   style?: React.CSSProperties;
 }

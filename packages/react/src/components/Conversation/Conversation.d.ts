@@ -2,7 +2,7 @@ import type React from "react";
 export interface ConversationMessage {
   /** Stable key. Falls back to the index. */
   id?: string;
-  /** `user` turns sit on the right in a bubble; `assistant` turns on the left; `system` renders as a centred note. */
+  /** `user` turns sit on the right in a bubble; `assistant` turns on the left; `system` renders as a centered note. */
   role: "user" | "assistant" | "system";
   /** A string (user turns as plain text, assistant turns as Markdown), or any node such as an AIResponse, ToolCall or ApprovalCard. */
   content: React.ReactNode;

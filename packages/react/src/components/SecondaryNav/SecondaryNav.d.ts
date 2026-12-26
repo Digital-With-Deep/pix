@@ -12,7 +12,7 @@ export interface SecondaryNavItem {
   iconPath?: string;
   /** Any leading icon node, used instead of `iconPath`. Decorative: hidden from assistive tech. */
   icon?: React.ReactNode;
-  /** Colour of the leading icon, as a token: `"var(--deficiency-2, #c2410c)"`. @default fg3, or fg1 when active */
+  /** Color of the leading icon, as a token: `"var(--deficiency-2, #c2410c)"`. @default fg3, or fg1 when active */
   iconColor?: string;
   /** Trailing count, monospace, e.g. `8`. Read out as part of the row. */
   badge?: React.ReactNode;

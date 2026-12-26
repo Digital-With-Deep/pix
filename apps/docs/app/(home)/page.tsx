@@ -11,6 +11,7 @@ import { WhatsNew } from '@/components/WhatsNew';
 import { HeroStarter } from '@/components/HeroStarter';
 import { ThemedShell } from '@/components/ThemedShell';
 import { HomeGroups } from '@/components/HomeGroups';
+import { HomeGuidelines } from '@/components/HomeGuidelines';
 import { PRESETS } from '@/scripts/presets-content.mjs';
 
 const ink = 'var(--fg1, #1c1917)';
@@ -87,8 +88,8 @@ export default function HomePage() {
     <main style={{ '--radius-card': '12px', color: ink, background: 'var(--bg, #fff)', fontFamily: 'var(--font-sans, ui-sans-serif, system-ui)' } as React.CSSProperties}>
       {/* Hero — monochrome */}
       <section className="mx-auto w-full max-w-5xl px-6" style={{ paddingTop: 72, paddingBottom: 48, textAlign: 'center' }}>
-        <Link href="#whats-new" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
-          New: 34 components, 17 screens, and sign in and sign up in the Starter <span aria-hidden>→</span>
+        <Link href="#guidelines" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
+          New: design guidelines for agent and chat screens <span aria-hidden>→</span>
         </Link>
         <h1 style={{ font: '700 clamp(36px, 6vw, 60px)/1.03 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.03em', margin: '0 auto', maxWidth: 820, textWrap: 'balance' }}>
           The foundation for AI product interfaces.
@@ -111,6 +112,9 @@ export default function HomePage() {
 
       {/* The five groups of the docs, each with something live from it */}
       <HomeGroups />
+
+      {/* The design guidelines, with one approval drawn both ways */}
+      <HomeGuidelines />
 
       {/* What's new — every recent addition, live, and the blocks that use them */}
       <WhatsNew />

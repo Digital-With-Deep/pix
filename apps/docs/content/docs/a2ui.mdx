@@ -88,7 +88,7 @@ The inputs, `Image`, `Tabs`, `Modal` and `List` take the property names of the A
 
 ## Forms and validation
 
-Input components are two-way bound. Bind `value` to the data model with `{"@path": "/form/email"}`, and what a person types, ticks, picks or drags is written to that path at once, so every component bound to the same path updates with it. Nothing is sent to the agent while they type: the values travel with the next action, for example a `Button` whose event context reads the same paths. If the surface was created with `sendDataModel: true`, the whole data model also rides along as metadata. A literal `value` still works; the field then keeps what the person enters to itself.
+Input components are two-way bound. Bind `value` to the data model with `{"@path": "/form/email"}`, and what a person types, checks, picks or drags is written to that path at once, so every component bound to the same path updates with it. Nothing is sent to the agent while they type: the values travel with the next action, for example a `Button` whose event context reads the same paths. If the surface was created with `sendDataModel: true`, the whole data model also rides along as metadata. A literal `value` still works; the field then keeps what the person enters to itself.
 
 | Input | Writes to the data model |
 | --- | --- |

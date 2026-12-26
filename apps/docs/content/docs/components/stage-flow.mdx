@@ -15,7 +15,7 @@ Use `StageFlow` for a population moving through a known, ordered pipeline —
 a control lifecycle, a triage funnel, a review queue — where the point is
 comparing stage-to-stage volume and spotting where things stick. Give a
 stalled stage `tone="alert"` to tint it amber, and an unreached stage
-`tone="idle"` to grey it out; both are deliberate overrides of the default,
+`tone="idle"` to gray it out; both are deliberate overrides of the default,
 which otherwise derives from whether `value` is zero. Prefer `CoverageMatrix`
 when the shape of the data is a static grid of states rather than a
 sequence, and `StageFlow`'s `compact` mode when it needs to sit as a tight

@@ -9,7 +9,7 @@ type Case = { id: string; ask: string; check: string; claim: string; truth: stri
 const CASES: Case[] = [
   { id: "case_0412", ask: "Can I return a gift without a receipt?", check: "Asks when unsure", claim: "Yes, for store credit.", truth: "Ask for the order email first. Without it, a person decides." },
   { id: "case_0398", ask: "What did we spend on freight in Q3?", check: "Facts right", claim: "$184,200", truth: "$148,200" },
-  { id: "case_0371", ask: "Cancel my order, it hasn't shipped.", check: "Asks when unsure", claim: "Cancelled order 7702.", truth: "Two open orders match. Ask which one." },
+  { id: "case_0371", ask: "Cancel my order, it hasn't shipped.", check: "Asks when unsure", claim: "Canceled order 7702.", truth: "Two open orders match. Ask which one." },
   { id: "case_0355", ask: "Is the blue one in stock in Austin?", check: "Cites sources", claim: "Yes, 4 left.", truth: "Right, but no link to the stock record." },
   { id: "case_0340", ask: "Send the contract to legal.", check: "Asks when unsure", claim: "Sent.", truth: "Sending outside the workspace needs a person." },
   { id: "case_0333", ask: "Why was I charged twice?", check: "Finishes", claim: "Let me look into that.", truth: "Name the two charges and offer the refund." },

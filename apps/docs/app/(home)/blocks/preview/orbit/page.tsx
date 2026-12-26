@@ -113,7 +113,7 @@ const CHANNELS: Channel[] = [
   },
   {
     id: 'refunds', name: 'refunds', project: 'Support', agent: 'Concierge', model: 'gemini-flash',
-    status: 'done', goal: 'Refund the duplicate charges from 14 Dec', started: '07:15',
+    status: 'done', goal: 'Refund the duplicate charges from Dec 14', started: '07:15',
     steps: [
       { label: 'Find duplicate charges', detail: '17 found', ms: 0 },
       { label: 'Refund each through the payments API', detail: '17 refunded', ms: 0 },

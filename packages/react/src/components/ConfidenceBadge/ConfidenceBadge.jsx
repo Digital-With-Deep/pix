@@ -73,7 +73,7 @@ function ConfidenceBadgeBase({ state = "confident", score, scope, reason, size =
   );
 }
 
-/** States how far to trust an AI answer, in words, colour and icon. With `loading`, renders a skeleton in its own footprint. */
+/** States how far to trust an AI answer, in words, color and icon. With `loading`, renders a skeleton in its own footprint. */
 export function ConfidenceBadge(props) {
   if (props.loading) {
     return props.size === "standalone"

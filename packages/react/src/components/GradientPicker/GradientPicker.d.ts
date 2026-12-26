@@ -3,7 +3,7 @@ import type React from "react";
 export interface GradientValue {
   /** Direction in degrees. */
   angle: number;
-  /** Two or more colours, with their place from 0 to 100. */
+  /** Two or more colors, with their place from 0 to 100. */
   stops: { color: string; at: number }[];
 }
 
@@ -23,5 +23,5 @@ export interface GradientPickerProps {
   style?: React.CSSProperties;
 }
 
-/** Build a straight gradient from two to five colours, for an agent's avatar or a card cover. */
+/** Build a straight gradient from two to five colors, for an agent's avatar or a card cover. */
 export declare function GradientPicker(props: GradientPickerProps): React.JSX.Element;
