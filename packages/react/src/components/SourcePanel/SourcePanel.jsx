@@ -39,7 +39,7 @@ function SourcePanelBase({ sources = [], title = "Sources", activeId, defaultAct
   const summary = ["verified", "contradicted", "unverified"].filter((k) => counts[k]).map((k) => counts[k] + " " + SP_STATES[k].label.toLowerCase()).join(" · ");
 
   return (
-    <section className="pix-sp" aria-label={typeof title === "string" ? title : "Sources"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", overflow: "hidden", fontFamily: spSans, color: "var(--fg1, #18181b)", ...style }}>
+    <section className="pix-sp" aria-label={typeof title === "string" ? title : "Sources"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden", fontFamily: spSans, color: "var(--fg1, #18181b)", ...style }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 10, padding: "10px 14px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <span style={spCap}>{title}</span>
         <span style={{ font: `400 11px ${spMono}`, color: "var(--fg2, #52525b)" }}>{sources.length}</span>

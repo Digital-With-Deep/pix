@@ -14,7 +14,7 @@ export default function Example() {
         The contract gives 45 days
         <InlineCitation index={1} title="Northwind contract, page 3" snippet="Payment is due 45 days from the invoice date." type="PDF" /> and replaces the 30 days in the vendor record.
       </p>
-      <ConfidenceBadge state="confident" scope="two sources agree on the date" />
+      <ConfidenceBadge state="confident" scope="the contract is signed and newer" />
     </AIResponse>
   );
 }

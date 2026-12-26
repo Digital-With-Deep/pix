@@ -30,7 +30,7 @@ function GettingStartedBase({ steps = [], title, onOpen, onDismiss, style }) {
   const next = steps.find((s) => !s.done);
   const r = 14, c = 2 * Math.PI * r;
   return (
-    <section aria-label="Getting started" style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", fontFamily: gsSans, ...style }}>
+    <section aria-label="Getting started" style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", fontFamily: gsSans, ...style }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, padding: "14px 18px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <span style={{ position: "relative", width: 36, height: 36, flexShrink: 0 }}>
           <svg viewBox="0 0 36 36" width="36" height="36" style={{ transform: "rotate(-90deg)" }} aria-hidden="true">

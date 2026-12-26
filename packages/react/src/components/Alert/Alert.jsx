@@ -30,7 +30,7 @@ function AlertBase({
 
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 16,
-      background: t.bg, border: `1px solid ${t.border}`, borderRadius: "var(--radius-md, 4px)",
+      background: t.bg, border: `1px solid ${t.border}`, borderRadius: "var(--radius-card, var(--radius-md, 4px))",
       padding: "18px 22px", ...style }}>
       {path && (
         <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 32, height: 32, flexShrink: 0,

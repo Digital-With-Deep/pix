@@ -51,7 +51,7 @@ function AIResponseBase({
   const [vote, setVote] = useRespState(null);
   ensureShimmer();
 
-  const shell = { background: "var(--surface, #fff)", border: `1px solid ${status === "error" ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`, borderRadius: "var(--radius-md, 4px)", ...style };
+  const shell = { background: "var(--surface, #fff)", border: `1px solid ${status === "error" ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`, borderRadius: "var(--radius-card, var(--radius-md, 4px))", ...style };
   const head = { display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderBottom: "1px solid var(--divider, #f4f4f5)" };
   const mark = tone => ({ width: 22, height: 22, borderRadius: "var(--radius-sm, 2px)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
     background: tone === "error" ? "var(--red-50, #fef2f2)" : "var(--zinc-900, #18181b)", color: tone === "error" ? "var(--red-700, #b91c1c)" : "var(--fg-inverse, #fff)" });

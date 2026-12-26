@@ -22,7 +22,7 @@ export function EmptyState({ icon = "inbox", tone = "neutral", title, body, acti
   const glyph = typeof icon === "string" ? (ES_ICONS[icon] ? <svg viewBox="0 0 24 24" width={compact ? 16 : 20} height={compact ? 16 : 20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ES_ICONS[icon]} /></svg> : null) : icon;
   return (
     <div role="region" aria-label={typeof title === "string" ? title : "Empty"} style={{ display: "flex", flexDirection: compact ? "row" : "column", alignItems: compact ? "flex-start" : "center", textAlign: compact ? "left" : "center",
-      gap: compact ? 12 : 10, padding: compact ? "16px 18px" : "40px 24px", fontFamily: esSans, background: "var(--surface, #fff)", borderRadius: "var(--radius-md, 4px)",
+      gap: compact ? 12 : 10, padding: compact ? "16px 18px" : "40px 24px", fontFamily: esSans, background: "var(--surface, #fff)", borderRadius: "var(--radius-card, var(--radius-md, 4px))",
       border: bordered ? "1px dashed var(--border-strong, #d4d4d8)" : "none", ...style }}>
       {glyph && <span aria-hidden="true" style={{ width: compact ? 32 : 44, height: compact ? 32 : 44, flexShrink: 0, borderRadius: "var(--radius-md, 4px)", display: "inline-flex", alignItems: "center", justifyContent: "center", background: t.bg, color: t.fg }}>{glyph}</span>}
       <span style={{ minWidth: 0, maxWidth: 480 }}>

@@ -73,7 +73,7 @@ function ActionHistoryBase({
   const filtered = agent !== "all" || status !== "all";
 
   return (
-    <section className="pix-ah" aria-label={typeof title === "string" ? title : "Action history"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", overflow: "hidden", fontFamily: ahSans, color: "var(--fg1, #18181b)", ...style }}>
+    <section className="pix-ah" aria-label={typeof title === "string" ? title : "Action history"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden", fontFamily: ahSans, color: "var(--fg1, #18181b)", ...style }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, padding: "10px 12px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <span style={ahCap}>{title}</span>
         <span style={{ font: `400 11px ${ahMono}`, color: "var(--fg2, #52525b)" }}>{rows.length} of {actions.length}</span>
