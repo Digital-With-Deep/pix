@@ -12,6 +12,7 @@ import { HeroStarter } from '@/components/HeroStarter';
 import { ThemedShell } from '@/components/ThemedShell';
 import { HomeGroups } from '@/components/HomeGroups';
 import { HomeGuidelines } from '@/components/HomeGuidelines';
+import { HomeIllustrations } from '@/components/HomeIllustrations';
 import { PRESETS } from '@/scripts/presets-content.mjs';
 
 const ink = 'var(--fg1, #1c1917)';
@@ -115,6 +116,9 @@ export default function HomePage() {
 
       {/* The design guidelines, with one approval drawn both ways */}
       <HomeGuidelines />
+
+      {/* The line drawings, playing on hover */}
+      <HomeIllustrations />
 
       {/* What's new — every recent addition, live, and the blocks that use them */}
       <WhatsNew />

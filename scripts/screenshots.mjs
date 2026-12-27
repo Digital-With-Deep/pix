@@ -69,7 +69,8 @@ const OPEN_SHOTS = { dialog: "click", popover: "click", tooltip: "focus" };
 export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", "relay", "lumen", "starter", "orbit", "sentinel", "forge", "atlas"];
 // Marketing sections of the home page, captured as one element each.
 // With `open`, the trigger it names is clicked first and the viewport is captured, so a popover
-// that reaches past its card shows in full.
+// that reaches past its card shows in full. `width` sets a narrower window. `motion` checks that the
+// illustrations play on hover and stay still under reduced motion, then freezes them all at that millisecond.
 export const SECTIONS = [
   { slug: "home-hero", path: "/", selector: "main > section:first-of-type" },
   { slug: "home-starter", path: "/", selector: "#starter" },
@@ -78,6 +79,11 @@ export const SECTIONS = [
   { slug: "presets-page", path: "/presets/", selector: "main" },
   { slug: "home-model-selector-open", path: "/", selector: "#whats-new", open: "#whats-new button[aria-haspopup='listbox']" },
   { slug: "docs-guidelines", path: "/docs/guidelines/", selector: "article" },
+  { slug: "home-illustrations", path: "/", selector: "#illustrations" },
+  { slug: "home-illustrations-phone", path: "/", selector: "#illustrations", width: 390 },
+  { slug: "home-illustrations-motion", path: "/", selector: "#illustrations", motion: 300 },
+  { slug: "docs-illustration", path: "/docs/components/illustration/", selector: "article" },
+  { slug: "docs-illustration-phone", path: "/docs/components/illustration/", selector: "article", width: 390 },
   { slug: "docs-introduction", path: "/docs/", selector: "article" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
 ];
@@ -309,6 +315,7 @@ async function captureBlock(page, origin, slug, theme, outDir) {
 
 async function captureSection(page, origin, section, theme, outDir) {
   const file = sectionFile(section.slug, theme);
+  if (section.width) await page.setViewportSize({ width: section.width, height: HEIGHT });
   await openPage(page, `${origin}${section.path}`, theme);
   const el = await page.$(section.selector);
   if (!el) throw new Error(`no ${section.selector} on ${section.path}`);
@@ -327,8 +334,28 @@ async function captureSection(page, origin, section, theme, outDir) {
   await el.evaluate((root) => root.querySelectorAll("img[loading='lazy']").forEach((i) => { i.loading = "eager"; }));
   await el.scrollIntoViewIfNeeded();
   await settle(page, 800);
+  if (section.motion) {
+    await freezeMotion(page, el, section.motion);
+    await el.screenshot({ path: join(outDir, file) });
+    return file;
+  }
   await el.screenshot({ path: join(outDir, file), animations: "disabled" });
   return file;
+}
+
+// The context asks for reduced motion, so a hover must play nothing. Then with motion allowed it must play.
+async function freezeMotion(page, el, ms) {
+  const first = await el.$(".pix-illustration--hover");
+  if (!first) throw new Error("no illustration to hover");
+  const playing = () => first.evaluate((svg) => svg.getAnimations({ subtree: true }).length);
+  await first.hover();
+  if (await playing()) throw new Error("illustrations move under reduced motion");
+  await page.mouse.move(0, 0);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await first.hover();
+  if (!(await playing())) throw new Error("illustrations don't play on hover");
+  await page.addStyleTag({ content: ".pix-illustration--hover [data-il]{animation:var(--a) var(--d) both!important}" });
+  await el.evaluate((root, at) => root.getAnimations({ subtree: true }).forEach((a) => { a.pause(); a.currentTime = at; }), ms);
 }
 
 function writeIndex(outDir, files, failures) {

@@ -1354,7 +1354,7 @@ function UsageSettings({ headingRef }: PageProps) {
 function NotFoundPage({ go, headingRef, route, search }: PageProps) {
   return (
     <div style={{ display: 'grid', justifyItems: 'center', gap: 12, padding: '24px 0 40px', textAlign: 'center' }}>
-      <Illustration name="search" size={180} />
+      <Illustration name="missing" size={180} />
       <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `600 24px/1.25 ${sans}`, letterSpacing: '-0.02em', outline: 'none' }}>We can’t find that page</h1>
       <p style={{ margin: 0, maxWidth: 440, fontSize: 16, lineHeight: 1.55, color: muted }}>
         Nothing lives at <span style={{ fontFamily: mono, fontSize: 13, color: ink, overflowWrap: 'anywhere' }}>{route.missing}</span>. The link may be old, or the job it pointed to was deleted.
@@ -1373,7 +1373,7 @@ function NoAccessPage({ headingRef, route, go }: PageProps) {
   const [sent, setSent] = React.useState(false);
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '28px 56px', padding: '32px 0' }}>
-      <Illustration name="secure" size={210} />
+      <Illustration name="locked" size={210} />
       <div style={{ flex: '0 1 400px', minWidth: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
         <div>
           <h1 ref={headingRef} tabIndex={-1} style={{ margin: 0, font: `600 24px/1.25 ${sans}`, letterSpacing: '-0.02em', outline: 'none' }}>You need access to <span style={{ fontFamily: mono, fontSize: 23 }}>#{locked.name}</span></h1>
