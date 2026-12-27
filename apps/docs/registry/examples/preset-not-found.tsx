@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", placeItems: "center", minHeight: 640, padding: "40px 24px", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)" }}>
       <div style={{ width: "100%", maxWidth: 560, display: "grid", justifyItems: "center", gap: 12, textAlign: "center" }}>
-        <Illustration name="search" size={190} />
+        <Illustration name="missing" size={190} />
         <div style={{ font: "600 14px var(--font-mono)", color: "var(--fg2, #52525b)" }}>404</div>
         <h1 style={{ margin: 0, font: "600 clamp(24px, 4vw, 36px)/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>We can’t find that page</h1>
         <p style={{ margin: 0, maxWidth: 420, fontSize: 16, lineHeight: 1.5, color: "var(--fg2, #52525b)" }}>The link may be old, or the run it pointed to was deleted. Say what you were looking for and we’ll look.</p>

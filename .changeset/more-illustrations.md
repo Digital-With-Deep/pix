@@ -1,5 +1,6 @@
 ---
 "@pix-ui/react": minor
+"@pix-ui/mcp": patch
 "@pix-ui/docs": patch
 ---
 

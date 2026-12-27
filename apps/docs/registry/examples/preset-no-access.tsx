@@ -7,7 +7,7 @@ export default function NoAccess() {
   const [sent, setSent] = React.useState(false);
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "28px 56px", minHeight: 560, padding: "40px 24px", boxSizing: "border-box", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)" }}>
-      <Illustration name="secure" size={230} />
+      <Illustration name="locked" size={230} />
       <div style={{ flex: "0 1 400px", minWidth: 0, display: "grid", gap: 16 }}>
         <div><h1 style={{ margin: 0, font: "600 30px/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>You need access to this agent</h1>
           <p style={{ margin: "8px 0 0", fontSize: 16, lineHeight: 1.5, color: "var(--fg2, #52525b)" }}>The Payroll agent reads salaries, so only people its owner chose can open it.</p></div>
