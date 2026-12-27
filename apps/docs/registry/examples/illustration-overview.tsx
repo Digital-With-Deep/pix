@@ -5,6 +5,7 @@ const GROUPS: [string, IllustrationName[]][] = [
   ["Set something up", ["agent", "connect", "key", "upload", "team", "mail"]],
   ["Waiting or finished", ["approve", "running", "done", "secure", "alerts"]],
   ["Something is wrong", ["search", "missing", "locked", "offline", "error"]],
+  ["For enterprise screens", ["sign-on", "roles", "audit", "approvals", "policy", "region", "integrations", "org", "budget", "servers", "uptime", "rollout"]],
 ];
 
 export default function Example() {
