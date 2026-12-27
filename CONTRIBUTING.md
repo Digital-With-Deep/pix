@@ -2,6 +2,13 @@
 
 Thanks for helping build **PIX — Primitives for Intelligent eXperiences**.
 
+## Pick something
+
+- **Issues labeled [good first issue](https://github.com/Digital-With-Deep/pix/labels/good%20first%20issue)** name the files to touch and how to check the result. Comment on one before you start so two people don't do the same work.
+- **A bug or a missing state:** open an issue with the component name, the browser and a screenshot.
+- **A new component:** open an issue first and say which screen needs it. PIX adds a component when a real agent screen can't be built without it.
+- **The agent UI skill** is plain Markdown in `plugins/pix-agent-ui`. If it gave your agent bad advice, send the prompt and what it built.
+
 ## Setup
 
 ```sh
@@ -19,6 +26,7 @@ pnpm typecheck
 | `packages/css/src` | Element defaults and `pix-*` classes for non-React use. |
 | `packages/react/src/components/<Name>/` | `<Name>.jsx` (implementation) + `<Name>.d.ts` (the public contract). Export new files from `src/index.js` and `src/index.d.ts`. |
 | `packages/react-native/src` | Native implementations; aim for the same prop names as the React component. |
+| `plugins/pix-agent-ui` | The skill that teaches coding agents to design agent screens, also listed in `.claude-plugin/marketplace.json`. |
 | `examples/` | Static pages that load the local builds. |
 
 ## Rules of the system

@@ -3,9 +3,26 @@ title: Use PIX with AI coding tools
 description: Install PIX examples with the shadcn CLI, give your coding agent the PIX MCP server, and point it at llms.txt.
 ---
 
-AI coding tools such as Claude Code and Cursor write better PIX code when they can read the real component contracts instead of guessing. PIX offers three ways in: a shadcn-compatible registry, an MCP (Model Context Protocol) server, and plain-text docs at `llms.txt`.
+AI coding tools such as Claude Code and Cursor write better PIX code when they can read the real component contracts instead of guessing. PIX offers four ways in: a design skill, a shadcn-compatible registry, an MCP (Model Context Protocol) server, and plain-text docs at `llms.txt`.
 
 Using Claude? [Use PIX with Claude](/docs/use-with-claude) adds a project-scoped `.mcp.json`, a `CLAUDE.md` snippet and starter prompts.
+
+## Teach it to design agent screens
+
+The `pix-agent-ui` skill gives your agent the [design guidelines](/docs/guidelines) as working instructions: how to ask for approval, show progress, cite answers, offer undo and draw every state. It works in any framework, and it reaches for PIX components when the project is React or already uses PIX.
+
+```bash
+npx skills add Digital-With-Deep/pix --skill pix-agent-ui
+```
+
+In Claude Code you can install it as a plugin instead, which also connects the MCP server below:
+
+```bash
+claude plugin marketplace add Digital-With-Deep/pix
+claude plugin install pix-agent-ui@pix-design
+```
+
+Then ask for a screen ("Build the approval screen for our refund agent") or a review ("Check `app/runs/page.tsx` against the pix-agent-ui checklist and fix what fails").
 
 ## Add examples with the shadcn CLI
 

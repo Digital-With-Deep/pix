@@ -1,0 +1,21 @@
+name: Suggest a component or a change
+description: Something an agent screen needs that PIX does not have yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: screen
+    attributes:
+      label: The screen you are building
+      description: Who uses it, and what do they come to decide?
+    validations: { required: true }
+  - type: textarea
+    id: gap
+    attributes:
+      label: What PIX is missing for it
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to build this myself

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<'/blocks/[slug]'>):
     title,
     description: block.blurb,
     alternates: { canonical: `/blocks/${block.slug}/` },
-    openGraph: { title, description: block.blurb, url: `/blocks/${block.slug}/` },
+    openGraph: { title, description: block.blurb, url: `/blocks/${block.slug}/`, images: ['/og-home.png'] },
   };
 }
 

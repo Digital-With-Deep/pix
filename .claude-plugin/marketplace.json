@@ -1,0 +1,13 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "pix-design",
+  "description": "Plugins from PIX, the open-source design system for AI products.",
+  "owner": { "name": "Mandeep Sidhu (#digitalwithdeep)" },
+  "plugins": [
+    {
+      "name": "pix-agent-ui",
+      "source": "./plugins/pix-agent-ui",
+      "description": "Teaches your coding agent to design screens where people and AI agents work together: approvals, live progress, cited answers, undo and every state."
+    }
+  ]
+}
