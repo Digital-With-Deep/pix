@@ -1,5 +1,16 @@
 # @pix-ui/docs
 
+## 0.0.45
+
+### Patch Changes
+
+- e3c066e: `Illustration` has 28 more scenes, 12 of them for enterprise screens: `chat`, `approve`, `calendar`, `chart`, `gallery`, `team`, `mail`, `upload`, `key`, `locked`, `missing`, `offline`, `running`, `knowledge`, `billing`, `alerts`, `sign-on`, `roles`, `audit`, `approvals`, `policy`, `region`, `integrations`, `org`, `budget`, `servers`, `uptime` and `rollout`.
+
+  Every scene now acts out what it shows on hover, or when the link, button or `.pix-illustration-trigger` around it is hovered or focused. Pass `animation="none"` to keep it still. Reduced motion is respected.
+
+- Updated dependencies [e3c066e]
+  - @pix-ui/react@0.10.0
+
 ## 0.0.44
 
 ### Patch Changes
