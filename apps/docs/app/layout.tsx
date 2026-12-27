@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import '@pix-ui/react/styles.css';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
@@ -14,6 +15,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${GTM_ID}');
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};`;
+
+// Every route's link picture and canonical address resolves against the live site, not localhost.
+export const metadata: Metadata = {
+  metadataBase: new URL('https://pixui.digitalwithdeep.com'),
+};
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
