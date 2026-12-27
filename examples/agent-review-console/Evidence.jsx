@@ -7,12 +7,12 @@ const EV_CARD = { borderRadius: 4, padding: "14px 16px" };
 const tone = s => s.toLowerCase().replace(/[^a-z]/g, "");
 
 const WORKPAPERS = [
-  { wp: "WP-P2P-2027-Q1", scope: "US01 · P2P · FY27 Q1", conclusion: "Design not effective", prepared: "D. Sidhu", reviewed: "—", status: "Draft" },
-  { wp: "WP-R2R-2027-Q1", scope: "US01 · R2R · FY27 Q1", conclusion: "Effective", prepared: "D. Sidhu", reviewed: "T. Beckett", status: "In review" },
-  { wp: "WP-P2P-2026-Q4", scope: "US01 · P2P · FY26 Q4", conclusion: "Effective", prepared: "D. Sidhu", reviewed: "T. Beckett", status: "Attested" },
-  { wp: "WP-O2C-2026-Q4", scope: "DE10 · O2C · FY26 Q4", conclusion: "Effective", prepared: "D. Sidhu", reviewed: "T. Beckett", status: "Attested" },
-  { wp: "WP-R2R-2026-Q4", scope: "US01 · R2R · FY26 Q4", conclusion: "Effective", prepared: "D. Sidhu", reviewed: "T. Beckett", status: "Attested" },
-  { wp: "WP-P2P-2026-Q3", scope: "US01 · P2P · FY26 Q3", conclusion: "Effective", prepared: "D. Sidhu", reviewed: "T. Beckett", status: "Attested" },
+  { wp: "WP-P2P-2027-Q1", scope: "US01 · P2P · FY27 Q1", conclusion: "Design not effective", prepared: "N. Ellis", reviewed: "—", status: "Draft" },
+  { wp: "WP-R2R-2027-Q1", scope: "US01 · R2R · FY27 Q1", conclusion: "Effective", prepared: "N. Ellis", reviewed: "T. Beckett", status: "In review" },
+  { wp: "WP-P2P-2026-Q4", scope: "US01 · P2P · FY26 Q4", conclusion: "Effective", prepared: "N. Ellis", reviewed: "T. Beckett", status: "Attested" },
+  { wp: "WP-O2C-2026-Q4", scope: "DE10 · O2C · FY26 Q4", conclusion: "Effective", prepared: "N. Ellis", reviewed: "T. Beckett", status: "Attested" },
+  { wp: "WP-R2R-2026-Q4", scope: "US01 · R2R · FY26 Q4", conclusion: "Effective", prepared: "N. Ellis", reviewed: "T. Beckett", status: "Attested" },
+  { wp: "WP-P2P-2026-Q3", scope: "US01 · P2P · FY26 Q3", conclusion: "Effective", prepared: "N. Ellis", reviewed: "T. Beckett", status: "Attested" },
 ];
 
 function Workpapers() {
