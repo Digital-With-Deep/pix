@@ -1,6 +1,8 @@
 import type React from "react";
 
-export type IllustrationName = "agent" | "inbox" | "search" | "documents" | "connect" | "secure" | "error" | "done";
+export type IllustrationName = "agent" | "inbox" | "search" | "documents" | "connect" | "secure" | "error" | "done"
+  | "chat" | "approve" | "calendar" | "chart" | "gallery" | "team" | "mail" | "upload"
+  | "key" | "locked" | "missing" | "offline" | "running" | "knowledge" | "billing" | "alerts";
 
 export interface IllustrationProps {
   /** Render a skeleton in the drawing's footprint (see Skeleton). */
