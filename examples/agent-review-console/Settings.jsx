@@ -148,7 +148,7 @@ function SettingsIntegrations() {
 }
 
 const USERS = [
-  { user: "D. Sidhu", role: "SOX Program Lead", entities: "All", run: "Yes", attest: "No", access: "Today 09:14" },
+  { user: "N. Ellis", role: "SOX Program Lead", entities: "All", run: "Yes", attest: "No", access: "Today 09:14" },
   { user: "A. Ruiz", role: "Corporate Controller", entities: "All", run: "No", attest: "Yes", access: "Today 08:02" },
   { user: "T. Beckett", role: "Chief Audit Executive", entities: "All", run: "Yes", attest: "No", access: "Yesterday" },
   { user: "J. Whitfield", role: "External Auditor", entities: "US01, DE10", run: "No", attest: "No", access: "Sep 3, 2026" },

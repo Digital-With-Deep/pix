@@ -221,9 +221,9 @@ function TopBar() {
           <span className="absolute right-1 top-1 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 font-mono text-[9px] font-bold text-white">3</span>
         </button>
         <div className="ml-1 flex flex-shrink-0 items-center gap-2 rounded-sm px-1.5 py-1 hover:bg-stone-50">
-          <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-stone-200 bg-emerald-700 text-xs font-semibold text-white">MS</span>
+          <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-stone-200 bg-emerald-700 text-xs font-semibold text-white">NE</span>
           <span className="hidden min-w-0 md:block">
-            <span className="block truncate text-[12px] font-semibold text-stone-900">Deep Sidhu</span>
+            <span className="block truncate text-[12px] font-semibold text-stone-900">Nora Ellis</span>
             <span className="block truncate text-[10px] text-stone-500">SOX Program Lead</span>
           </span>
           <Icon path={ICONS.chevronDown} className="h-3.5 w-3.5 text-stone-400" />
