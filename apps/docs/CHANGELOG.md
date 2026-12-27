@@ -1,5 +1,19 @@
 # @pix-ui/docs
 
+## 0.0.44
+
+### Patch Changes
+
+- bfe11d0: New design guidelines: nine pages on laying out answers, agent work, approvals, text, space, color and states, with live examples to copy and a review checklist. The docs, home page, Starter and presets follow them too. The home page introduces them with one approval drawn both ways. All text is in US English.
+- 5546e30: Thirteen pictures in the style of the guideline examples: one for each design guideline page and one for each component group on the docs introduction, in light and dark.
+- Updated dependencies [bfe11d0]
+- Updated dependencies [bfe11d0]
+- Updated dependencies [bfe11d0]
+  - @pix-ui/react@0.9.0
+  - @pix-ui/css@0.8.0
+  - @pix-ui/icons@0.1.1
+  - @pix-ui/tokens@0.6.0
+
 ## 0.0.43
 
 ### Patch Changes

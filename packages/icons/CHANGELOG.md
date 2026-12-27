@@ -1,5 +1,11 @@
 # @pix-ui/icons
 
+## 0.1.1
+
+### Patch Changes
+
+- bfe11d0: Component data and icon descriptions match this release, in US English.
+
 ## 0.1.0
 
 ### Minor Changes
