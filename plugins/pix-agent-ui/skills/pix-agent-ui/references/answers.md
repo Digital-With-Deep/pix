@@ -1,0 +1,28 @@
+# Answers and conversations
+
+A good answer is shaped: the result, what it rests on, then how it got there for anyone who wants it.
+
+- **Lead with the result.** The first line should work alone in a notification.
+- **Cite in place.** Put the source beside the claim it supports. A list of links at the end asks the reader to match them up.
+- **Fold the reasoning.** Closed by default. Open it only when the reasoning is the product.
+- **Say how sure, and why.** "The contract is signed and newer" tells people more than "87%".
+- **Say what was not checked.** If one of five sources did not load, the answer names it.
+
+## Claim and check
+
+Give the model's claim and the verified fact different colors, never shared with anything else, and a word each: "Model said 14.2%. Ledger shows 12.9%." In PIX these are `--claim` and `--truth`. If nothing was verified, nothing wears the checked color.
+
+## Layout
+
+- Lines of 60 to 75 characters. Extra width is a reason for a side panel, not wider text.
+- User turns are short and sit in a bubble. Agent turns run plain on the page, because tables, code and cards need the room.
+- Follow new text until the reader scrolls up, then stop and offer a way back down.
+- Copy, retry and feedback go under the answer. Stop goes where Send was.
+- One or two next steps. Five suggestions get ignored.
+
+## Voice
+
+A calm colleague: sentence case, no exclamation marks, no apology loops. When something fails, say what happened, what did not happen and what to do now.
+
+- Avoid: "Oops! Something went wrong. Please try again later."
+- Prefer: "The bank feed did not answer. Nothing was paid. Try again, or upload the statement."
