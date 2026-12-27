@@ -61,7 +61,7 @@ examples/
   nextjs/                    # runnable starter (published npm deps)
   vite-react/                # runnable starter (published npm deps)
   angular/                   # runnable starter (@pix-ui/css via pix-* classes)
-  html-starter/  ai-patterns/  pact-console/   # existing, unchanged
+  html-starter/  ai-patterns/  agent-review-console/   # existing, unchanged
 ```
 
 The docs app depends on `@pix-ui/react` and `@pix-ui/css` via `workspace:*` so the site always

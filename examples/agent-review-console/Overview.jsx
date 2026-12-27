@@ -1,5 +1,5 @@
 /* global React */
-const { PageHead: OvHead, Chip: OvChip, Panel: OvPanel, ScreenFoot: OvFoot, PACT_STAGES: OvStages } = window;
+const { PageHead: OvHead, Chip: OvChip, Panel: OvPanel, ScreenFoot: OvFoot, DEMO_STAGES: OvStages } = window;
 const ovDsc = window.dsc || (() => () => null);
 const OvMetricCard = ovDsc("MetricCard"), OvStageFlow = ovDsc("StageFlow"), OvBarChart = ovDsc("BarChart"),
   OvNextSteps = ovDsc("NextSteps"), OvAlert = ovDsc("Alert"), OvAlertAction = ovDsc("AlertAction"), OvDataTable = ovDsc("DataTable");
@@ -10,7 +10,7 @@ const READINESS_CARDS = [
   { label: "Agents in scope", value: "14", delta: "across 3 entities · 3 processes" },
   { label: "Certified", value: "9 of 14", progress: 0.64, delta: "64% of the estate" },
   { label: "Open findings", value: "3", valueTone: "danger", footerKind: "significant" },
-  { label: "Days to Q1 close", value: "47", delta: "FY2027 Q1 · 31 Mar" },
+  { label: "Days to Q1 close", value: "47", delta: "FY2027 Q1 · Mar 31" },
   { label: "Fingerprint drift", value: "3", valueTone: "warning", delta: "since last certification" },
   { label: "Objective coverage", value: "6 of 8", delta: "2 objectives uncovered" },
   { label: "Evidence items", value: "1,840", delta: "immutable · hash-chained" },
@@ -35,7 +35,7 @@ function Readiness({ onOpenChangeReport, onOpenLifecycle }) {
           subtitle="3 actions from this week's sync · reviewed by the control agent"
           onDismiss={() => {}}
           items={[
-            { kind: "Drift", kindTone: "warning", title: "3 agents changed since last certification", body: "AP-Resolver moved from gpt-5.1 to gpt-5.2 on 2 Sep. Benchmarking is no longer available for these controls — they need a full test before Q1 close.", action: "Open change report", onAction: onOpenChangeReport },
+            { kind: "Drift", kindTone: "warning", title: "3 agents changed since last certification", body: "AP-Resolver moved from gpt-5.1 to gpt-5.2 on Sep 2. Benchmarking is no longer available for these controls — they need a full test before Q1 close.", action: "Open change report", onAction: onOpenChangeReport },
             { kind: "Gap", kindTone: "info", title: "2 control objectives have no coverage", body: "Intercompany clearing and accrual cutoff have agents assigned but no scenarios authored against them.", action: "View coverage" },
             { kind: "Attest", kindTone: "success", title: "2 workpapers awaiting attestation", body: "WP-R2R-2027-Q1 is complete and unsigned. Due in 11 days.", action: "Open workpapers" },
           ]}
@@ -92,7 +92,7 @@ const STAGE_ROWS = [
   { stage: "2. Scoped", agents: 14, criterion: "Control objective assigned and ICFR scope confirmed", owner: "SOX Program" },
   { stage: "3. Certified", agents: 9, criterion: "Certification run passed and workpaper generated", owner: "SOX Program" },
   { stage: "4. In production", agents: 9, criterion: "Agent released to the live queue", owner: "Process Owner" },
-  { stage: "5. Drift detected", agents: 3, criterion: "Fingerprint compared against the certification baseline", owner: "PACT · automatic" },
+  { stage: "5. Drift detected", agents: 3, criterion: "Fingerprint compared against the certification baseline", owner: "Agent Review · automatic" },
   { stage: "6. Re-tested", agents: 1, criterion: "Full operating-effectiveness test completed", owner: "SOX Program" },
   { stage: "7. Evidenced", agents: 1, criterion: "Evidence assembled into a period workpaper", owner: "SOX Program" },
   { stage: "8. Attested", agents: 0, criterion: "Named signer has attested the conclusion", owner: "Controller" },

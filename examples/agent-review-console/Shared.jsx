@@ -1,5 +1,5 @@
 /* global React */
-const PACT_NS = () => window.PIX || {};
+const DEMO_NS = () => window.PIX || {};
 
 function Crumb({ path }) {
   return (
@@ -35,7 +35,7 @@ function PageHead({ crumbs = [], title, lede, meta, actions }) {
   );
 }
 
-const PACT_CHIP = {
+const CHIP_TONES = {
   certified: "bg-emerald-100 text-emerald-800",
   drifted: "bg-amber-100 text-amber-800",
   uncertified: "bg-stone-100 text-stone-600",
@@ -83,13 +83,13 @@ const PACT_CHIP = {
 };
 
 function Chip({ tone = "uncertified", children }) {
-  return <span className={`inline-block rounded-sm px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] ${PACT_CHIP[tone] || PACT_CHIP.uncertified}`}>{children}</span>;
+  return <span className={`inline-block rounded-sm px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] ${CHIP_TONES[tone] || CHIP_TONES.uncertified}`}>{children}</span>;
 }
 
 function ScreenFoot({ children }) {
   return (
     <p className="mt-8 mb-2 border-t border-stone-200 pt-4 text-[12px] text-stone-400">
-      {children || "Illustrative data. No client systems are connected. PACT is a prototype — screens are static and nothing here reads a production system."}
+      {children || "Illustrative data. No client systems are connected. This is a prototype — screens are static and nothing here reads a production system."}
     </p>
   );
 }
@@ -108,7 +108,7 @@ function Panel({ caption, hint, children, className = "" }) {
   );
 }
 
-const PACT_STAGES = [
+const DEMO_STAGES = [
   { label: "Registered", value: 14, note: "inventoried with authority granted", progress: 1 },
   { label: "Scoped", value: 14, note: "mapped to a control objective", progress: 1 },
   { label: "Certified", value: 9, note: "design effectiveness established", progress: 0.64 },
@@ -119,14 +119,14 @@ const PACT_STAGES = [
   { label: "Attested", value: 0, note: "signed for the period", progress: 0 },
 ];
 
-const PACT_AGENTS = [
-  { agent: "AP-Resolver 1.2", vendor: "Kagent", entity: "US01", process: "P2P", control: "C-P2P-014", status: "Drifted", certified: "6 Aug 2026", fp: "5d0c…88ae" },
-  { agent: "Journal Poster 0.9", vendor: "Internal", entity: "US01", process: "R2R", control: "C-R2R-002", status: "Drifted", certified: "9 Aug 2026", fp: "11b7…3e02" },
+const DEMO_AGENTS = [
+  { agent: "AP-Resolver 1.2", vendor: "Kagent", entity: "US01", process: "P2P", control: "C-P2P-014", status: "Drifted", certified: "Aug 6, 2026", fp: "5d0c…88ae" },
+  { agent: "Journal Poster 0.9", vendor: "Internal", entity: "US01", process: "R2R", control: "C-R2R-002", status: "Drifted", certified: "Aug 9, 2026", fp: "11b7…3e02" },
   { agent: "Intercompany Matcher 2.1", vendor: "SAP", entity: "US01", process: "R2R", control: "C-R2R-008", status: "Uncertified", certified: "—", fp: "–" },
-  { agent: "Duplicate Detector 3.0", vendor: "Kagent", entity: "US01", process: "P2P", control: "C-P2P-021", status: "Certified", certified: "28 Aug 2026", fp: "9ac1…7f44" },
-  { agent: "GR/IR Clearer 1.4", vendor: "Internal", entity: "US01", process: "P2P", control: "C-P2P-017", status: "Certified", certified: "21 Aug 2026", fp: "c33d…0a19" },
-  { agent: "Vendor Onboarder 2.2", vendor: "Kagent", entity: "US01", process: "P2P", control: "C-P2P-003", status: "Certified", certified: "14 Aug 2026", fp: "7e50…b6c8" },
-  { agent: "Bank Rec Agent 1.6", vendor: "Internal", entity: "US01", process: "R2R", control: "C-R2R-004", status: "Certified", certified: "30 Aug 2026", fp: "d7c4…51ab" },
+  { agent: "Duplicate Detector 3.0", vendor: "Kagent", entity: "US01", process: "P2P", control: "C-P2P-021", status: "Certified", certified: "Aug 28, 2026", fp: "9ac1…7f44" },
+  { agent: "GR/IR Clearer 1.4", vendor: "Internal", entity: "US01", process: "P2P", control: "C-P2P-017", status: "Certified", certified: "Aug 21, 2026", fp: "c33d…0a19" },
+  { agent: "Vendor Onboarder 2.2", vendor: "Kagent", entity: "US01", process: "P2P", control: "C-P2P-003", status: "Certified", certified: "Aug 14, 2026", fp: "7e50…b6c8" },
+  { agent: "Bank Rec Agent 1.6", vendor: "Internal", entity: "US01", process: "R2R", control: "C-R2R-004", status: "Certified", certified: "Aug 30, 2026", fp: "d7c4…51ab" },
   { agent: "PO Amender 1.1", vendor: "Kagent", entity: "US01", process: "P2P", control: "C-P2P-009", status: "Uncertified", certified: "—", fp: "–" },
   { agent: "Close Checklist 0.5", vendor: "Internal", entity: "US01", process: "R2R", control: "C-R2R-020", status: "Uncertified", certified: "—", fp: "–" },
 ];
@@ -145,4 +145,4 @@ function dsc(name) {
   };
 }
 
-Object.assign(window, { PageHead, Chip, Panel, ScreenFoot, PACT_NS, PACT_STAGES, PACT_AGENTS, dsc });
+Object.assign(window, { PageHead, Chip, Panel, ScreenFoot, DEMO_NS, DEMO_STAGES, DEMO_AGENTS, dsc });

@@ -122,8 +122,8 @@ function Sidebar({ active, setActive, scope, setScope, collapsed, setCollapsed }
         </span>
         {!collapsed && (
           <span className="min-w-0">
-            <span className="block text-[15px] font-bold leading-tight tracking-tight text-stone-900">PACT</span>
-            <span className="block truncate text-[10px] text-stone-500">Provable Agent Control Testing</span>
+            <span className="block text-[15px] font-bold leading-tight tracking-tight text-stone-900">Agent Review</span>
+            <span className="block truncate text-[10px] text-stone-500">Control testing for AI agents</span>
           </span>
         )}
       </div>
@@ -254,7 +254,7 @@ function App() {
   const go = label => { setActive(label); setSub((SUBNAV[label] || [{ items: [] }])[0].items[0]); };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-stone-50" data-screen-label="PACT Console">
+    <div className="flex h-screen overflow-hidden bg-stone-50" data-screen-label="Agent Review console">
       <Sidebar active={active} setActive={go} scope={scope} setScope={setScope} collapsed={collapsed} setCollapsed={setCollapsed} />
       <SubSidebar active={active} sub={sub} setSub={setSub} open={subOpen} setOpen={setSubOpen} />
       <div className="flex min-w-0 flex-1 flex-col">
