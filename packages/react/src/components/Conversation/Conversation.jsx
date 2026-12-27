@@ -51,7 +51,7 @@ function Message({ m, id, showAvatars, bar, onJump }) {
     } else {
       const r = el ? el.getBoundingClientRect() : t;
       // A long part can start above the visible area; keep the bar where it can be seen.
-      const top = Math.max(r.top - (wide || !el ? 7 : 26), Math.min(view.top + 2, r.bottom - 34));
+      const top = Math.max(r.top - (wide || !el ? 7 : 30), Math.min(view.top + 2, r.bottom - 34));
       set(top - t.top, "auto", "0px");
     }
     return () => { if (el) el.removeAttribute("data-pix-active"); };
@@ -112,7 +112,7 @@ function Message({ m, id, showAvatars, bar, onJump }) {
     <article ref={turn} aria-label={`${name}${m.time ? `, ${m.time}` : ""}`} tabIndex={-1} data-pix-turn={id} className={active ? "pix-cv-turn" : undefined} data-side={user ? "end" : "start"} {...handlers}
       style={{ position: "relative", display: "flex", flexDirection: user ? "row-reverse" : "row", alignItems: "flex-start", gap: 10, maxWidth: "100%", outline: "none" }}>
       {showAvatars && <Mark role={m.role} avatar={m.avatar} author={m.author} />}
-      <div className="pix-cv-col" style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: user ? "flex-end" : "stretch", minWidth: 0, maxWidth: user ? "80%" : "100%", flex: user ? "0 1 auto" : 1 }}>
+      <div className={active ? "pix-cv-col" : undefined} style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: user ? "flex-end" : "stretch", minWidth: 0, maxWidth: user ? "80%" : "100%", flex: user ? "0 1 auto" : 1 }}>
         {(m.author || m.time) && (
           <div ref={head} style={{ display: "flex", gap: 6, font: `400 11px ${cSans}`, color: "var(--fg3, #6f6f7a)" }}>
             {m.author && <span style={{ fontWeight: 600, color: "var(--fg2, #52525b)" }}>{m.author}</span>}
@@ -150,6 +150,7 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
   const content = useRef(null);
   const pinned = useRef(true);
   const seen = useRef(messages.length);
+  const lastTop = useRef(0);
   const [away, setAway] = useState(false);
   const [unseen, setUnseen] = useState(false);
 
@@ -163,8 +164,11 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
     const el = scroller.current;
     if (!el) return;
     const near = el.scrollHeight - el.scrollTop - el.clientHeight <= NEAR;
-    pinned.current = near;
-    setAway(!near);
+    // Only the reader moving up lets go of the bottom; new content below does not.
+    if (near) pinned.current = true;
+    else if (el.scrollTop < lastTop.current) pinned.current = false;
+    lastTop.current = el.scrollTop;
+    setAway(!pinned.current);
     if (near) setUnseen(false);
   };
   useIsoLayoutEffect(() => {
@@ -220,23 +224,25 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
   const isEmpty = messages.length === 0 && !children;
   return (
     <div style={{ position: "relative", display: "flex", flexDirection: "column", minHeight: 0, height, maxHeight, fontFamily: cSans, ...style }}>
-      <div ref={scroller} onScroll={onScroll} role="log" aria-label={label} aria-live="polite" tabIndex={0}
-        style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "16px 14px", outline: "none" }}>
-        <div ref={content} style={{ display: "flex", flexDirection: "column", gap: 20, ...(hoverBar ? { container: "pix-cv / inline-size" } : null) }}>
-          {isEmpty && (empty || <div style={{ padding: "32px 0", textAlign: "center", font: `400 13px ${cSans}`, color: "var(--fg3, #6f6f7a)" }}>No messages yet.</div>)}
-          {messages.map((m, i) => <Message key={m.id || i} id={keyOf(m, i)} m={m} showAvatars={showAvatars} bar={bar} onJump={jumpTo} />)}
-          {children}
+      <div style={{ position: "relative", display: "flex", flexDirection: "column", flex: "1 1 auto", minHeight: 0 }}>
+        <div ref={scroller} onScroll={onScroll} role="log" aria-label={label} aria-live="polite" tabIndex={0}
+          style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "16px 14px", outline: "none" }}>
+          <div ref={content} style={{ display: "flex", flexDirection: "column", gap: 20, ...(hoverBar ? { container: "pix-cv / inline-size" } : null) }}>
+            {isEmpty && (empty || <div style={{ padding: "32px 0", textAlign: "center", font: `400 13px ${cSans}`, color: "var(--fg3, #6f6f7a)" }}>No messages yet.</div>)}
+            {messages.map((m, i) => <Message key={m.id || i} id={keyOf(m, i)} m={m} showAvatars={showAvatars} bar={bar} onJump={jumpTo} />)}
+            {children}
+          </div>
         </div>
+        {away && (
+          <button type="button" onClick={() => { pinned.current = true; setAway(false); setUnseen(false); toBottom(true); }}
+            style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", bottom: 12, zIndex: 3, display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 11px",
+              borderRadius: 999, border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)", boxShadow: "var(--shadow-md, 0 4px 12px rgba(0,0,0,.08))",
+              font: `500 12px ${cSans}`, color: "var(--fg1, #18181b)", cursor: "pointer" }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
+            {unseen ? "New messages" : "Jump to latest"}
+          </button>
+        )}
       </div>
-      {away && (
-        <button type="button" onClick={() => { pinned.current = true; setAway(false); setUnseen(false); toBottom(true); }}
-          style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", bottom: footer ? 72 : 12, display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 11px",
-            borderRadius: 999, border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)", boxShadow: "var(--shadow-md, 0 4px 12px rgba(0,0,0,.08))",
-            font: `500 12px ${cSans}`, color: "var(--fg1, #18181b)", cursor: "pointer" }}>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
-          {unseen ? "New messages" : "Jump to latest"}
-        </button>
-      )}
       {(footer || replyTo) && (
         <div ref={foot} style={{ padding: "10px 14px", borderTop: "1px solid var(--divider, #f4f4f5)" }}
           onKeyDown={replyTo && onReplyToChange ? (e) => { if (e.key === "Escape" && !e.defaultPrevented && /^(TEXTAREA|INPUT)$/.test(e.target.tagName)) { e.preventDefault(); cancelReply(); } } : undefined}>
