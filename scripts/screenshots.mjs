@@ -77,6 +77,8 @@ export const SECTIONS = [
   { slug: "presets-composer", path: "/presets/", selector: "#composer" },
   { slug: "presets-page", path: "/presets/", selector: "main" },
   { slug: "home-model-selector-open", path: "/", selector: "#whats-new", open: "#whats-new button[aria-haspopup='listbox']" },
+  { slug: "docs-guidelines", path: "/docs/guidelines/", selector: "article" },
+  { slug: "docs-introduction", path: "/docs/", selector: "article" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
 ];
 export const THEMES = ["light", "dark"];
@@ -321,6 +323,8 @@ async function captureSection(page, origin, section, theme, outDir) {
     await page.screenshot({ path: join(outDir, file), animations: "disabled" });
     return file;
   }
+  // A section can be taller than the window, so load the pictures further down it too.
+  await el.evaluate((root) => root.querySelectorAll("img[loading='lazy']").forEach((i) => { i.loading = "eager"; }));
   await el.scrollIntoViewIfNeeded();
   await settle(page, 800);
   await el.screenshot({ path: join(outDir, file), animations: "disabled" });
