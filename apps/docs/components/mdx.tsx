@@ -6,6 +6,7 @@ import { PropsTable } from './PropsTable';
 import { CodeBlock } from './CodeBlock';
 import { IconGallery } from './IconGallery';
 import { ComponentGallery } from './ComponentGallery';
+import { PictureCard, PictureCards } from './PictureCards';
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
@@ -16,6 +17,8 @@ export function getMDXComponents(components?: MDXComponents) {
     CodeBlock,
     IconGallery,
     ComponentGallery,
+    PictureCard,
+    PictureCards,
     ...components,
   } satisfies MDXComponents;
 }
