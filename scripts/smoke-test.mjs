@@ -51,6 +51,12 @@ for (const n of names) {
 ok(rendered >= names.length - crashed.length, `react: ${rendered}/${names.length} render on the server with minimal props`);
 if (crashed.length) console.log("   needs required props (expected for data-driven components):\n   - " + crashed.join("\n   - "));
 
+const chat = (extra) => renderToString(React.createElement(pixEsm.Conversation, { messages: [{ id: "1", role: "assistant", content: "One" }, { id: "2", role: "user", content: "Why?", ...extra }] }));
+ok(!/pix-cv-|toolbar/.test(chat({})) && /In reply to<!-- --> Agent|In reply to Agent/.test(chat({ replyTo: { id: "1", author: "Agent", text: "One" } })), "react: Conversation shows no hover bar unless asked, and a sent reply shows what it answers");
+const on = pixEsm.toggleReaction([{ emoji: "a", by: ["Priya"] }], "a", "Sam");
+ok(on[0].mine && on[0].by.join() === "Priya,Sam" && pixEsm.toggleReaction(on, "a", "Sam")[0].by.join() === "Priya" && pixEsm.toggleReaction(pixEsm.toggleReaction([], "b"), "b").length === 0,
+  "react: toggleReaction adds the reader's reaction, takes it back, and drops an empty one");
+
 const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
 const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));
 ok(/<nav[^>]*aria-label="Breadcrumb"/.test(crumbs) && /<ol/.test(crumbs) && (crumbs.match(/aria-current="page"/g) || []).length === 1 && />Run</.test(crumbs),

@@ -41,11 +41,71 @@ The assistant cites its sources inline with [`InlineCitation`](/docs/components/
 
 <Preview title="SUPPORT HAND-OFF" name="conversation-support-handoff" />
 
+## Reply, react and more
+
+Point at a turn and a small bar appears beside it, with React, Reply and a More menu. Each one is off until you pass its handler, so a thread without them looks and works as before.
+
+| Prop | What it adds |
+| --- | --- |
+| `onReplyToChange` | Reply, for the whole turn or one part of it |
+| `onReact` | React, and chips the reader can press |
+| `menuItems` | More, with Copy and your own items |
+
+### Reply to one part of an answer
+
+An agent's answer often makes three points, and the reader disagrees with one. Point at a paragraph or a list item and it lights up: Reply quotes only those words. The quote sits over the composer until it is sent or canceled, and the sent turn links back to what it answers.
+
+Point at finding 2 or 3 here and press Reply.
+
+<Preview title="REPLY TO ONE PART" name="conversation-reply" />
+
+`onReplyToChange` gives you the reply. Keep it in state, pass it back as `replyTo`, and put it on the message you send:
+
+```tsx
+const [replyTo, setReplyTo] = useState<ConversationReply | null>(null);
+
+<Conversation
+  messages={messages}
+  replyTo={replyTo}
+  onReplyToChange={setReplyTo}
+  footer={<PromptInput value={text} onChange={setText} onSubmit={() => {
+    setMessages([...messages, { id, role: "user", content: text, replyTo }]);
+    askAgent(replyTo ? `About this: "${replyTo.text}"\n\n${text}` : text);
+    setText("");
+    setReplyTo(null);
+  }} />}
+/>
+```
+
+The model does not see the quote unless you send it. Pass `replyTo.text` along with the question, as above. Give every message an `id`, so the quote can lead back to it.
+
+### Reactions in a shared channel
+
+When several people work with one agent, a reaction saves a message. Rename them to match how your team works with `reactionOptions`. `toggleReaction` returns the next list for a turn after a press.
+
+<Preview title="PEOPLE AND AN AGENT" name="conversation-team" />
+
+### Your own menu items
+
+`menuItems` takes a list, or a function that gets the turn or the part and returns the list for it. Items can nest, and an item with `href` opens in a new tab. Set `hoverActions: false` on a turn that already has its own buttons, such as an approval.
+
+<Preview title="CUSTOM MENU" name="conversation-menu-items" />
+
+### What can be quoted
+
+- Text rendered as Markdown splits into its paragraphs, list items, tables and code blocks. Put `data-pix-part` on an element of your own to make it one more part.
+- A turn whose `content` is a component is copied and quoted by its visible text. Set `text` on the message to choose better words.
+
+### On touch
+
+There is no hover on a phone, so the bar becomes a quiet row under each turn. Tap a paragraph first to reply to only that part.
+
 ## Anatomy
 
 - `messages`: turns, oldest first, each with `role`, `content`, and optional `author`, `time` and `avatar`.
 - User turns sit on the right in a bubble. Assistant turns are full width and rendered as Markdown. `system` turns are a small centered note.
 - `actions` on a message: a row under that turn, usually a [`MessageActions`](/docs/components/message-actions) with copy, regenerate, feedback and branch. It is hidden while the turn is `streaming`.
+- `replyTo` and `reactions` on a message: the quote above that turn, and the chips under it.
 - `children`: extra content after the last turn, such as a typing indicator.
 - `follow`: turn off to stop the thread scrolling by itself.
 
@@ -54,6 +114,10 @@ The assistant cites its sources inline with [`InlineCitation`](/docs/components/
 - The thread is a `log` region with `aria-live="polite"`, so new turns are announced without interrupting.
 - Each turn is an `article` named by its author and time.
 - The log is focusable, so keyboard users can scroll it with the arrow keys.
+- The hover bar is a `toolbar` with one Tab stop per turn. Left and Right move between its buttons. Up and Down choose a part of the turn, and the part is read out.
+- React and More are menus: arrow keys move, Enter chooses, Escape closes and returns focus to the button. Right opens a submenu and Left closes it.
+- Reply moves focus to the composer. Escape there cancels the reply. A quote in a sent turn is a button that moves focus to the original.
+- Reaction chips are toggle buttons named by the reaction, the count and who reacted.
 - Scrolling jumps instantly instead of animating when the reader prefers reduced motion.
 
 ## Props

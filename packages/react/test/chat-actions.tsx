@@ -1,5 +1,5 @@
 import * as React from "react";
-import { AIResponse, Conversation, MessageActions, PromptInput, type MessageFeedbackVote, type PromptAttachment } from "../src/index";
+import { AIResponse, Conversation, MessageActions, PromptInput, toggleReaction, type ConversationMenuItem, type ConversationMessage, type ConversationReply, type MessageFeedbackVote, type PromptAttachment } from "../src/index";
 
 export const ChatActionsDemo = () => {
   const [files, setFiles] = React.useState<PromptAttachment[]>([]);
@@ -20,6 +20,26 @@ export const ChatActionsDemo = () => {
       <Conversation messages={[{ role: "assistant", content: "Hi", actions }]} />
       <MessageActions loading />
       <MessageActions text={() => "lazy"} defaultFeedback="up" disabled><button>More</button></MessageActions>
+    </div>
+  );
+};
+
+export const HoverBarDemo = () => {
+  const [reply, setReply] = React.useState<ConversationReply | null>(null);
+  const [messages, setMessages] = React.useState<ConversationMessage[]>([
+    { id: "1", role: "assistant", content: "One\n\nTwo", reactions: [{ emoji: "👀", by: ["Sam"], mine: true }] },
+    { id: "2", role: "user", content: "Why?", replyTo: { id: "1", author: "Agent", text: "Two", part: 1 }, hoverActions: false },
+  ]);
+  const items: ConversationMenuItem[] = [
+    { label: "Remind me", items: [{ label: "Tomorrow", onSelect: (t) => void [t.message.id, t.text, t.part] }] },
+    { label: "Open the run", href: "https://example.com" }, { separator: true }, { label: "Remove", tone: "danger" },
+  ];
+  return (
+    <div>
+      <Conversation messages={messages} replyTo={reply} onReplyToChange={setReply} menuItems={items} copyItems={false} labels={{ reply: "Answer" }}
+        reactionOptions={[{ emoji: "👀", label: "On it" }]}
+        onReact={(t, emoji) => setMessages((all) => all.map((m) => (m.id === t.message.id ? { ...m, reactions: toggleReaction(m.reactions, emoji, "Sam") } : m)))} />
+      <Conversation messages={messages} menuItems={(t) => (t.message.role === "user" ? [] : items)} />
     </div>
   );
 };
