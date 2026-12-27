@@ -100,9 +100,9 @@ function ExceptionTaxonomy() {
 }
 
 const HARNESS_VERSIONS = [
-  { version: "v1.4", tools: 5, released: "12 Aug 2026", runs: 24, change: "Added get_treaty_certificate", status: "Current" },
-  { version: "v1.3", tools: 4, released: "2 Jul 2026", runs: 12, change: "Tightened calculate signature", status: "Superseded" },
-  { version: "v1.2", tools: 4, released: "14 Jun 2026", runs: 6, change: "Initial frozen set", status: "Superseded" },
+  { version: "v1.4", tools: 5, released: "Aug 12, 2026", runs: 24, change: "Added get_treaty_certificate", status: "Current" },
+  { version: "v1.3", tools: 4, released: "Jul 2, 2026", runs: 12, change: "Tightened calculate signature", status: "Superseded" },
+  { version: "v1.2", tools: 4, released: "Jun 14, 2026", runs: 6, change: "Initial frozen set", status: "Superseded" },
 ];
 
 const TOOLS = [
@@ -211,7 +211,7 @@ function OntologyReference() {
       <div className="mt-4">
         <LbAlert
           tone="neutral" icon="info" title="The agentic control type does not exist in COSO or PCAOB taxonomies."
-          body="PACT defines it and proposes six required attributes as the minimum disclosure set: decision_logic_fingerprint, authority_grant_id, escalation_policy, evidence_retention, human_review_point, certification_run_id."
+          body="This demo defines it and proposes six required attributes as the minimum disclosure set: decision_logic_fingerprint, authority_grant_id, escalation_policy, evidence_retention, human_review_point, certification_run_id."
         />
       </div>
 

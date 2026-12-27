@@ -47,13 +47,13 @@ function Workpapers() {
 }
 
 const ATTESTATIONS = [
-  { wp: "WP-P2P-2026-Q4", version: "v3", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "14 Jan 2026" },
-  { wp: "WP-R2R-2026-Q4", version: "v2", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "14 Jan 2026" },
-  { wp: "WP-O2C-2026-Q4", version: "v1", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "14 Jan 2026" },
-  { wp: "WP-P2P-2026-Q3", version: "v4", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "12 Oct 2025" },
-  { wp: "WP-R2R-2026-Q3", version: "v2", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "12 Oct 2025" },
-  { wp: "WP-P2P-2026-Q2", version: "v2", by: "A. Ruiz", role: "Corporate Controller", statement: "Effective with one deficiency", signed: "13 Jul 2025" },
-  { wp: "WP-R2R-2026-Q2", version: "v1", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "13 Jul 2025" },
+  { wp: "WP-P2P-2026-Q4", version: "v3", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "Jan 14, 2026" },
+  { wp: "WP-R2R-2026-Q4", version: "v2", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "Jan 14, 2026" },
+  { wp: "WP-O2C-2026-Q4", version: "v1", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "Jan 14, 2026" },
+  { wp: "WP-P2P-2026-Q3", version: "v4", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "Oct 12, 2025" },
+  { wp: "WP-R2R-2026-Q3", version: "v2", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "Oct 12, 2025" },
+  { wp: "WP-P2P-2026-Q2", version: "v2", by: "A. Ruiz", role: "Corporate Controller", statement: "Effective with one deficiency", signed: "Jul 13, 2025" },
+  { wp: "WP-R2R-2026-Q2", version: "v1", by: "A. Ruiz", role: "Corporate Controller", statement: "Controls operated effectively", signed: "Jul 13, 2025" },
 ];
 
 function Attestations() {
@@ -91,18 +91,18 @@ function Attestations() {
 const EXPLORER_CARDS = [
   { label: "Evidence items", value: "1,840", delta: "across 42 runs" },
   { label: "Chain integrity", value: "Verified", valueTone: "success", delta: "last check 2h ago" },
-  { label: "Oldest item", value: "14 Jun 2026", delta: "retained to Jun 2033" },
+  { label: "Oldest item", value: "Jun 14, 2026", delta: "retained to Jun 2033" },
   { label: "Storage", value: "4.2 GB", delta: "traces and substrate" },
 ];
 
 const EVIDENCE_ITEMS = [
-  { item: "EI-018402", kind: "scenario_result", run: "#0042", hash: "sha256:9c4a71e0…", created: "6 Sep 2026 14:22" },
-  { item: "EI-018401", kind: "trace", run: "#0042", hash: "sha256:2e88ff31…", created: "6 Sep 2026 14:22" },
-  { item: "EI-018400", kind: "invariant_result", run: "#0042", hash: "sha256:71b0c94d…", created: "6 Sep 2026 14:22" },
-  { item: "EI-018399", kind: "scenario_result", run: "#0042", hash: "sha256:44de10a8…", created: "6 Sep 2026 14:21" },
-  { item: "EI-018398", kind: "trace", run: "#0042", hash: "sha256:0af7b3c2…", created: "6 Sep 2026 14:21" },
-  { item: "EI-018397", kind: "run_manifest", run: "#0042", hash: "sha256:4c1f8b02…", created: "6 Sep 2026 14:19" },
-  { item: "EI-018396", kind: "substrate", run: "#0042", hash: "sha256:d21e7745…", created: "6 Sep 2026 14:19" },
+  { item: "EI-018402", kind: "scenario_result", run: "#0042", hash: "sha256:9c4a71e0…", created: "Sep 6, 2026 14:22" },
+  { item: "EI-018401", kind: "trace", run: "#0042", hash: "sha256:2e88ff31…", created: "Sep 6, 2026 14:22" },
+  { item: "EI-018400", kind: "invariant_result", run: "#0042", hash: "sha256:71b0c94d…", created: "Sep 6, 2026 14:22" },
+  { item: "EI-018399", kind: "scenario_result", run: "#0042", hash: "sha256:44de10a8…", created: "Sep 6, 2026 14:21" },
+  { item: "EI-018398", kind: "trace", run: "#0042", hash: "sha256:0af7b3c2…", created: "Sep 6, 2026 14:21" },
+  { item: "EI-018397", kind: "run_manifest", run: "#0042", hash: "sha256:4c1f8b02…", created: "Sep 6, 2026 14:19" },
+  { item: "EI-018396", kind: "substrate", run: "#0042", hash: "sha256:d21e7745…", created: "Sep 6, 2026 14:19" },
 ];
 
 function EvidenceExplorer() {

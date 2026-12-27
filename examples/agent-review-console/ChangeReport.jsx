@@ -15,7 +15,7 @@ function CrIcon({ path, className = "w-4 h-4" }) {
 const CR_META = [
   ["Control", "C-P2P-014"],
   ["Type", "agentic"],
-  ["Window", "6 Aug → 6 Sep 2026"],
+  ["Window", "Aug 6 → Sep 6, 2026"],
   ["Harness", "v1.4 (unchanged)"],
 ];
 
@@ -76,7 +76,7 @@ function ChangeReport({ onOpenRun }) {
       </h1>
 
       <p className="mt-2.5 max-w-[70ch] text-[14px] leading-relaxed text-stone-600">
-        AP-Resolver 1.2 on control <span className="font-mono text-stone-800">C-P2P-014</span>, entity US01, objective <span className="font-mono text-stone-800">O-WHT-01</span>. Comparison run 6 September against the last certification on 6 August.
+        AP-Resolver 1.2 on control <span className="font-mono text-stone-800">C-P2P-014</span>, entity US01, objective <span className="font-mono text-stone-800">O-WHT-01</span>. Comparison run September 6 against the last certification on August 6.
       </p>
 
       <dl className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-2">
@@ -124,7 +124,7 @@ function ChangeReport({ onOpenRun }) {
         <div className="min-w-0 flex-[2_1_560px] overflow-hidden rounded-sm border border-stone-200 bg-white">
           <div className="flex flex-wrap items-baseline gap-x-3 border-b border-stone-200 px-5 py-3">
             <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-stone-500">Decision logic fingerprint</span>
-            <span className="ml-auto font-mono text-[11px] text-stone-400">6 Aug → 6 Sep · component-wise</span>
+            <span className="ml-auto font-mono text-[11px] text-stone-400">Aug 6 → Sep 6 · component-wise</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
@@ -151,7 +151,7 @@ function ChangeReport({ onOpenRun }) {
             </table>
           </div>
           <p className="border-t border-stone-100 px-5 py-4 text-[13px] leading-relaxed text-stone-600">
-            The provider published gpt-5.2 to the same endpoint on 2 September. No prompt, tool, sampling or authority change accompanied it — which is precisely why a fingerprint is component-wise rather than a single hash.
+            The provider published gpt-5.2 to the same endpoint on September 2. No prompt, tool, sampling or authority change accompanied it — which is precisely why a fingerprint is component-wise rather than a single hash.
           </p>
         </div>
 

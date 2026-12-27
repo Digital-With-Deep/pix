@@ -11,7 +11,7 @@ const MORE_AGENTS = [
   { agent: "Dunning Agent 2.0", vendor: "Kagent", entity: "SG20", process: "O2C", control: "C-O2C-012", status: "Certified", certified: "Aug 24, 2026", fp: "b115…9e30" },
 ];
 
-const ALL_AGENTS = [...(window.PACT_AGENTS || []), ...MORE_AGENTS];
+const ALL_AGENTS = [...(window.DEMO_AGENTS || []), ...MORE_AGENTS];
 
 const AGENT_COLUMNS = [
   { key: "agent", label: "Agent", strong: true, sortable: true, render: r => <span className="font-mono">{r.agent}</span> },

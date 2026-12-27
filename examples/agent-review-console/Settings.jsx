@@ -37,10 +37,10 @@ function SettingsEntities() {
 }
 
 const PERIODS = [
-  { period: "FY2027 Q1", start: "1 Jan 2027", end: "31 Mar 2027", close: "14 Apr 2027", cadence: "Quarterly", status: "Open", tone: "periodopen" },
-  { period: "FY2027 Q2", start: "1 Apr 2027", end: "30 Jun 2027", close: "14 Jul 2027", cadence: "Quarterly", status: "Future", tone: "future" },
-  { period: "FY2026 Q4", start: "1 Oct 2026", end: "31 Dec 2026", close: "14 Jan 2027", cadence: "Quarterly", status: "Closed", tone: "periodclosed" },
-  { period: "FY2026 Q3", start: "1 Jul 2026", end: "30 Sep 2026", close: "14 Oct 2026", cadence: "Quarterly", status: "Closed", tone: "periodclosed" },
+  { period: "FY2027 Q1", start: "Jan 1, 2027", end: "Mar 31, 2027", close: "Apr 14, 2027", cadence: "Quarterly", status: "Open", tone: "periodopen" },
+  { period: "FY2027 Q2", start: "Apr 1, 2027", end: "Jun 30, 2027", close: "Jul 14, 2027", cadence: "Quarterly", status: "Future", tone: "future" },
+  { period: "FY2026 Q4", start: "Oct 1, 2026", end: "Dec 31, 2026", close: "Jan 14, 2027", cadence: "Quarterly", status: "Closed", tone: "periodclosed" },
+  { period: "FY2026 Q3", start: "Jul 1, 2026", end: "Sep 30, 2026", close: "Oct 14, 2026", cadence: "Quarterly", status: "Closed", tone: "periodclosed" },
 ];
 
 function SettingsPeriods() {
@@ -124,7 +124,7 @@ function SettingsIntegrations() {
     <div className="mx-auto max-w-[1400px]">
       <StHead
         crumbs={["Settings", "Integrations"]} title="Integrations"
-        lede="What PACT reads, and what it deliberately does not write. The read-only ERP posture is both a security argument and an independence argument."
+        lede="What Agent Review reads, and what it deliberately does not write. The read-only ERP posture is both a security argument and an independence argument."
       />
       <div className="mt-5 overflow-hidden rounded-sm border border-stone-200 bg-white">
         <StDataTable
@@ -139,7 +139,7 @@ function SettingsIntegrations() {
           rows={INTEGRATIONS}
         />
         <p className="border-t border-stone-200 px-4 py-3.5 text-[13px] leading-relaxed text-stone-600">
-          <span className="font-semibold text-stone-900">PACT never writes to an ERP.</span> There is no write path in any connector, in any tier. Agents under test run against synthetic substrate, not production data.
+          <span className="font-semibold text-stone-900">Agent Review never writes to an ERP.</span> There is no write path in any connector, in any tier. Agents under test run against synthetic substrate, not production data.
         </p>
       </div>
       <StFoot />
@@ -151,9 +151,9 @@ const USERS = [
   { user: "D. Sidhu", role: "SOX Program Lead", entities: "All", run: "Yes", attest: "No", access: "Today 09:14" },
   { user: "A. Ruiz", role: "Corporate Controller", entities: "All", run: "No", attest: "Yes", access: "Today 08:02" },
   { user: "T. Beckett", role: "Chief Audit Executive", entities: "All", run: "Yes", attest: "No", access: "Yesterday" },
-  { user: "J. Whitfield", role: "External Auditor", entities: "US01, DE10", run: "No", attest: "No", access: "3 Sep 2026" },
-  { user: "P. Okafor", role: "Process Owner · P2P", entities: "US01", run: "No", attest: "No", access: "5 Sep 2026" },
-  { user: "SVC_PACT_SCHED", role: "Service account", entities: "All", run: "Yes", attest: "No", access: "Today 02:00" },
+  { user: "J. Whitfield", role: "External Auditor", entities: "US01, DE10", run: "No", attest: "No", access: "Sep 3, 2026" },
+  { user: "P. Okafor", role: "Process Owner · P2P", entities: "US01", run: "No", attest: "No", access: "Sep 5, 2026" },
+  { user: "SVC_REVIEW_SCHED", role: "Service account", entities: "All", run: "Yes", attest: "No", access: "Today 02:00" },
 ];
 
 function SettingsUsers() {
@@ -224,7 +224,7 @@ function SettingsOrganization() {
         </StPanel>
       </div>
       <div className="mt-5">
-        <StGettingStarted title="Finish setting up PACT" steps={labels.map((label, i) => ({ key: label, label, done: i < done }))}
+        <StGettingStarted title="Finish setting up Agent Review" steps={labels.map((label, i) => ({ key: label, label, done: i < done }))}
           onOpen={() => setDone(d => Math.min(d + 1, labels.length))} onDismiss={() => setDone(4)} />
         <p className="mt-2 text-[12px] text-stone-400">The getting-started card as it appears on Overview for a new organization. Every tick is derived from real state; here, opening a step marks it done.</p>
       </div>
@@ -234,9 +234,9 @@ function SettingsOrganization() {
 }
 
 const ST_PLANS = {
-  evaluation: { label: "Evaluation", term: "21 Oct 2026", days: 29, limits: [1, 3, 5, 200] },
-  standard: { label: "Standard", term: "30 Sep 2027", days: 373, limits: [5, 25, 25, 5000] },
-  enterprise: { label: "Enterprise", term: "31 Dec 2027", days: 465, limits: [null, null, null, null] },
+  evaluation: { label: "Evaluation", term: "Oct 21, 2026", days: 29, limits: [1, 3, 5, 200] },
+  standard: { label: "Standard", term: "Sep 30, 2027", days: 373, limits: [5, 25, 25, 5000] },
+  enterprise: { label: "Enterprise", term: "Dec 31, 2027", days: 465, limits: [null, null, null, null] },
 };
 const ST_UNITS = [["entity in scope", "entities in scope"], ["agent", "agents"], ["seat", "seats"], ["run a month", "runs a month"]];
 const stFeatures = l => l.map((v, i) => `${v === null ? "Unlimited" : v.toLocaleString()} ${ST_UNITS[i][v === 1 ? 0 : 1]}`);
@@ -247,7 +247,7 @@ function SettingsLicense() {
   const [msg, setMsg] = React.useState(null);
   const p = ST_PLANS[plan], used = [2, 8, 6, 412];
   const activate = () => {
-    const m = key.match(/^PACT-(evaluation|standard|enterprise)/i);
+    const m = key.match(/^REVIEW-(evaluation|standard|enterprise)/i);
     if (!m) return setMsg({ ok: false, text: "This license key is not valid. Check that the whole key was pasted, including the part after the dot." });
     const k = m[1].toLowerCase(); setPlan(k); setKey(""); setMsg({ ok: true, text: `Activated: ${ST_PLANS[k].label}, to ${ST_PLANS[k].term}.` });
   };
@@ -272,8 +272,8 @@ function SettingsLicense() {
       <div className="mt-5">
         <StPanel caption="Activate a license key" hint="verified offline by signature">
           <div className="p-4">
-            <StField label="License key" hint="Starts with PACT-. Only the key’s ID is stored. In this mockup, try PACT-evaluation or PACT-enterprise.">
-              <textarea className={`${stInput} min-h-[70px] font-mono text-[13px]`} spellCheck={false} placeholder="PACT-…" value={key} onChange={e => { setKey(e.target.value); setMsg(null); }} />
+            <StField label="License key" hint="Starts with REVIEW-. Only the key’s ID is stored. In this mockup, try REVIEW-evaluation or REVIEW-enterprise.">
+              <textarea className={`${stInput} min-h-[70px] font-mono text-[13px]`} spellCheck={false} placeholder="REVIEW-…" value={key} onChange={e => { setKey(e.target.value); setMsg(null); }} />
             </StField>
           </div>
           <div className="flex flex-wrap items-center gap-3 border-t border-stone-200 px-4 py-3">
@@ -292,7 +292,7 @@ function SettingsBilling() {
   return (
     <div className="mx-auto max-w-[1100px]">
       <StHead crumbs={["Settings", "Billing"]} title="Billing"
-        lede="PACT is billed by invoice against an order form, the way finance teams usually buy software. No card is stored. These details appear on each invoice, so they should match what your accounts-payable team expects." />
+        lede="Agent Review is billed by invoice against an order form, the way finance teams usually buy software. No card is stored. These details appear on each invoice, so they should match what your accounts-payable team expects." />
       <div className="mt-5">
         <StPanel caption="Bill-to details">
           <div className="grid gap-4 p-4 sm:grid-cols-2">

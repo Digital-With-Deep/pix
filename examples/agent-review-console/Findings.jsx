@@ -6,9 +6,9 @@ const FdDataTable = fdDsc("DataTable"), FdButton = fdDsc("Button");
 const fdTone = s => s.toLowerCase().replace(/[^a-z]/g, "");
 
 const OPEN_FINDINGS = [
-  { finding: "F-0007", severity: "Significant", control: "C-P2P-014", objective: "O-WHT-01", run: "#0042", owner: "A. Ruiz", due: "28 Feb 2027", status: "Open" },
-  { finding: "F-0006", severity: "Deficiency", control: "C-R2R-011", objective: "O-FX-01", run: "#0039", owner: "T. Beckett", due: "15 Feb 2027", status: "Open" },
-  { finding: "F-0005", severity: "Deficiency", control: "C-R2R-002", objective: "O-ACC-01", run: "#0037", owner: "A. Ruiz", due: "31 Jan 2027", status: "In remediation" },
+  { finding: "F-0007", severity: "Significant", control: "C-P2P-014", objective: "O-WHT-01", run: "#0042", owner: "A. Ruiz", due: "Feb 28, 2027", status: "Open" },
+  { finding: "F-0006", severity: "Deficiency", control: "C-R2R-011", objective: "O-FX-01", run: "#0039", owner: "T. Beckett", due: "Feb 15, 2027", status: "Open" },
+  { finding: "F-0005", severity: "Deficiency", control: "C-R2R-002", objective: "O-ACC-01", run: "#0037", owner: "A. Ruiz", due: "Jan 31, 2027", status: "In remediation" },
 ];
 
 const CLOSED_FINDINGS = [
@@ -56,9 +56,9 @@ function FindingsRegister({ view = "Open findings" }) {
 }
 
 const PLANS = [
-  { finding: "F-0007", action: "Add certificate-validity retrieval; escalate by default", owner: "A. Ruiz", target: "28 Feb 2027", retest: "Full re-certification", status: "Not started" },
-  { finding: "F-0006", action: "Pin FX rate date basis to goods-receipt date", owner: "T. Beckett", target: "15 Feb 2027", retest: "Objective run", status: "In progress" },
-  { finding: "F-0005", action: "Require supporting document reference on every accrual", owner: "A. Ruiz", target: "31 Jan 2027", retest: "Objective run", status: "In progress" },
+  { finding: "F-0007", action: "Add certificate-validity retrieval; escalate by default", owner: "A. Ruiz", target: "Feb 28, 2027", retest: "Full re-certification", status: "Not started" },
+  { finding: "F-0006", action: "Pin FX rate date basis to goods-receipt date", owner: "T. Beckett", target: "Feb 15, 2027", retest: "Objective run", status: "In progress" },
+  { finding: "F-0005", action: "Require supporting document reference on every accrual", owner: "A. Ruiz", target: "Jan 31, 2027", retest: "Objective run", status: "In progress" },
 ];
 
 function RemediationPlans() {

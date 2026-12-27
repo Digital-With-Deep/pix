@@ -40,10 +40,10 @@ function AuditLogScreen() {
       />
       <div className="mt-5">
         <AlAuditLog events={AUDIT_EVENTS} now={NOW} height={640} defaultRange="7d"
-          defaultQuery="-outcome:ok" onStateChange={setSt} baseUrl="https://console.pact.example/evidence/audit-log" />
+          defaultQuery="-outcome:ok" onStateChange={setSt} baseUrl="https://console.agent-review.example/evidence/audit-log" />
       </div>
       <p className="mt-3 break-all font-mono text-[11px] text-stone-400">
-        https://console.pact.example/evidence/audit-log{st.params ? "?" + st.params : ""}
+        https://console.agent-review.example/evidence/audit-log{st.params ? "?" + st.params : ""}
       </p>
       <AlFoot />
     </div>
