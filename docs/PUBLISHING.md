@@ -8,8 +8,8 @@ One-time setup, about 15 minutes.
    git remote add origin git@github.com:Digital-With-Deep/pix.git
    git push -u origin main
    ```
-3. **Publishing access** — set up a trusted publisher for each package (see [Trusted publishing](#trusted-publishing) below). For a package's very first publish, use a granular npm token with publish access to `@pix-ui`, saved in the GitHub repo as the secret `NPM_TOKEN`, or publish it once from your machine (step 4).
-4. **First publish** — either merge a changeset (the Release workflow publishes), or from your machine:
+3. **Publishing access** — set up a trusted publisher for each package (see [Trusted publishing](#trusted-publishing) below). npm needs the package to exist first, so do step 4 before this for a new package. From then on, merging the "Version Packages" PR publishes.
+4. **First publish** — from your machine:
    ```sh
    pnpm install && pnpm build && pnpm test
    npm login
@@ -34,11 +34,9 @@ One-time setup, repeated for each package — `@pix-ui/tokens`, `@pix-ui/css`, `
    - **Allowed actions:** check `npm publish` (changesets runs a plain publish)
 3. Save. npm doesn't check these values when you save, so a typo only shows up as a failed publish. A new trusted publisher must be used for a publish within 2 days or it expires, so add them shortly before a release.
 
-After the first release publishes this way:
+`@pix-ui/adapters` and `@pix-ui/a2ui` have no trusted publisher yet. Add one to each right before its next release, or that publish fails.
 
-- Remove the `NPM_TOKEN` and `NODE_AUTH_TOKEN` lines from `release.yml` and delete the `NPM_TOKEN` repo secret.
-- Optionally, on each package's **Settings**, choose **Require two-factor authentication and disallow tokens** so no token can publish it.
-- Delete the old granular tokens on npmjs.com (Access Tokens).
+Optionally, on each package's **Settings**, choose **Require two-factor authentication and disallow tokens** so no token can publish it.
 
 ## Using it before it's on npm
 
