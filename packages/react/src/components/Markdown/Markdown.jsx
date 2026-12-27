@@ -161,5 +161,5 @@ function render(blocks, keyBase = "md") {
 export function Markdown({ children, text, streaming = false, style }) {
   const src = String(text !== undefined ? text : (typeof children === "string" ? children : "") || "");
   const blocks = React.useMemo(() => parse(streaming ? trimPartial(src) : src), [src, streaming]);
-  return <div style={{ font: `400 13px/1.65 ${mSans}`, color: "var(--fg2, #52525b)", overflowWrap: "anywhere", ...style }}>{render(blocks)}</div>;
+  return <div data-pix-markdown="" style={{ font: `400 13px/1.65 ${mSans}`, color: "var(--fg2, #52525b)", overflowWrap: "anywhere", ...style }}>{render(blocks)}</div>;
 }

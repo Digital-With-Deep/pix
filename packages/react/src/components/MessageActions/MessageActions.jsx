@@ -2,6 +2,7 @@ import * as React from "react";
 import { Skeleton } from "../Skeleton/Skeleton.jsx";
 import { Tooltip } from "../Tooltip/Tooltip.jsx";
 import { pixSans, ensureBasicsStyle, srOnly, usePixId, useControllable, refocus } from "../../internal/basics.jsx";
+import { copyToClipboard } from "../../internal/clipboard.js";
 
 const M_COPY = "M8 8V6a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-2M6 8h8a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2z";
 const M_CHECK = "M5 13l4 4L19 7";
@@ -36,26 +37,6 @@ function MIcon({ path, size = 14 }) {
       <path d={path} />
     </svg>
   );
-}
-
-/** Writes `text` to the clipboard: the async Clipboard API first, then a hidden textarea and `execCommand("copy")`. */
-async function copyToClipboard(text) {
-  if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
-    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fall through to the legacy path */ }
-  }
-  if (typeof document === "undefined" || !document.body) return false;
-  const active = document.activeElement;
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.setAttribute("readonly", "");
-  ta.setAttribute("aria-hidden", "true");
-  Object.assign(ta.style, { position: "fixed", top: "0", left: "-9999px", opacity: "0" });
-  document.body.appendChild(ta);
-  let ok = false;
-  try { ta.select(); ok = document.execCommand("copy"); } catch (e) { ok = false; }
-  document.body.removeChild(ta);
-  refocus(active);
-  return ok;
 }
 
 function ActionButton({ label, tooltip, path, onClick, pressed, tone, disabled, placement, buttonRef, expanded, controls }) {
