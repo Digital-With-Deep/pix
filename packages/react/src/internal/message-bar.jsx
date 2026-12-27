@@ -24,7 +24,7 @@ export const DEFAULT_LABELS = {
 };
 
 // The bar floats beside the turn on wide threads and over its corner on narrow ones. Without hover it becomes a row under the turn.
-// 560 is also MIN_GUTTER below: keep them the same.
+// Threads at least this wide keep a margin for it.
 export const MIN_GUTTER = 560;
 export const BAR_CSS = `.pix-cv-bar{position:absolute;opacity:0;pointer-events:none;transition:opacity 120ms}
 .pix-cv-bar[data-on],.pix-cv-bar:has(:focus-visible){opacity:1;pointer-events:auto;z-index:2}
@@ -35,7 +35,7 @@ li[data-pix-active]{box-shadow:0 0 0 2px var(--bg-muted,#f4f4f5)}
 [data-pix-flash]{animation:pix-cv-flash 1.8s ease-out}@keyframes pix-cv-flash{0%,55%{background:var(--accent-bg,#ecfdf5);box-shadow:0 0 0 5px var(--accent-bg,#ecfdf5)}100%{background:transparent;box-shadow:0 0 0 5px transparent}}
 .pix-cv-quote:not(:disabled):hover{color:var(--fg1,#18181b)!important}
 .pix-cv-chip:not(:disabled):hover{border-color:var(--border-field,#8b8b95)!important}
-@media (hover:hover){@container pix-cv (min-width:560px){.pix-cv-turn[data-side="start"]{padding-right:112px}.pix-cv-turn[data-side="end"]>.pix-cv-col{max-width:min(80%,calc(100% - 146px))!important}}}
+@media (hover:hover){[data-pix-wide]>.pix-cv-turn[data-side="start"]{padding-right:112px}[data-pix-wide]>.pix-cv-turn[data-side="end"]>.pix-cv-col{max-width:min(80%,calc(100% - 146px))!important}}
 @media (hover:none){.pix-cv-bar{position:static!important;opacity:1;pointer-events:auto;margin:0 0 -10px -8px;border-color:transparent!important;background:transparent!important;box-shadow:none!important}
 .pix-cv-turn[data-side="end"] .pix-cv-bar{margin:0 -8px -10px 0}.pix-cv-btn{width:40px!important;height:40px!important}.pix-cv-chip{min-height:32px}}
 @media (prefers-reduced-motion:reduce){.pix-cv-bar{transition:none}[data-pix-flash]{animation:none;background:var(--accent-bg,#ecfdf5);box-shadow:0 0 0 5px var(--accent-bg,#ecfdf5)}}`;

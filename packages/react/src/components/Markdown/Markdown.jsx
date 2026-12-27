@@ -134,11 +134,11 @@ function render(blocks, keyBase = "md") {
       case "list": {
         const Tag = b.ordered ? "ol" : "ul";
         return (
-          <Tag key={k} start={b.ordered && b.start !== 1 ? b.start : undefined} style={{ ...gap, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 4 }}>
+          <Tag key={k} start={b.ordered && b.start !== 1 ? b.start : undefined} style={{ ...gap, paddingLeft: 20, listStyleType: b.ordered ? "decimal" : "disc", display: "flex", flexDirection: "column", gap: 4 }}>
             {b.items.map((it, j) => (
               <li key={`${k}-${j}`}>
                 {inline(it.text, `${k}-${j}`)}
-                {it.sub.length > 0 && <ul style={{ margin: "3px 0 0", paddingLeft: 18 }}>{it.sub.map((s, q) => <li key={q}>{inline(s, `${k}-${j}-${q}`)}</li>)}</ul>}
+                {it.sub.length > 0 && <ul style={{ margin: "3px 0 0", paddingLeft: 18, listStyleType: "circle" }}>{it.sub.map((s, q) => <li key={q}>{inline(s, `${k}-${j}-${q}`)}</li>)}</ul>}
               </li>
             ))}
           </Tag>

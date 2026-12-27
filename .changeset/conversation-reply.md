@@ -10,4 +10,6 @@
 - On touch the bar is a row under each turn. By keyboard it is one Tab stop per turn, and Up and Down choose a part.
 - `hoverActions: false` leaves the bar off one turn, and `text` gives the plain words of a turn made of components.
 
+`Markdown` lists keep their numbers and bullets in apps whose CSS reset removes them, such as Tailwind.
+
 Two fixes for every `Conversation`: "Jump to latest" no longer hides behind a tall composer, and the thread stays at the newest message when content grows while it opens.

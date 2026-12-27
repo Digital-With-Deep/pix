@@ -42,7 +42,7 @@ function Message({ m, id, showAvatars, bar, onJump }) {
     if (el) el.setAttribute("data-pix-active", "");
     const t = turn.current.getBoundingClientRect(), b = body.current.getBoundingClientRect(), scroller = bar.scroller.current;
     const view = scroller.getBoundingClientRect(), f = float.current;
-    const wide = scroller.clientWidth - 28 >= MIN_GUTTER;
+    const wide = bar.wide;
     const set = (top, left, right) => { Object.assign(f.style, { top: `${top}px`, left, right }); setTooltipSide(t.top + top - view.top < 36 ? "bottom" : "top"); };
     if (user) {
       const roomAbove = !wide && b.width >= 210;
@@ -55,7 +55,7 @@ function Message({ m, id, showAvatars, bar, onJump }) {
       set(top - t.top, "auto", "0px");
     }
     return () => { if (el) el.removeAttribute("data-pix-active"); };
-  }, [active, on, part, m.content, user]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [active, on, part, m.content, user, bar && bar.wide]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // On touch, a tap outside the turn lets go of the chosen part.
   useEffect(() => {
@@ -153,6 +153,18 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
   const lastTop = useRef(0);
   const [away, setAway] = useState(false);
   const [unseen, setUnseen] = useState(false);
+  // Wide threads keep a margin beside each turn for the hover bar. Measured, because a container query would collapse a thread that sizes to its content.
+  const [wide, setWide] = useState(false);
+  useIsoLayoutEffect(() => {
+    const el = scroller.current;
+    if (!hoverBar || !el) return undefined;
+    const measure = () => setWide(el.clientWidth - 28 >= MIN_GUTTER);
+    measure();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hoverBar]);
 
   const toBottom = (smooth) => {
     const el = scroller.current;
@@ -219,7 +231,7 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
   };
   const composer = () => foot.current && foot.current.querySelector('textarea, input:not([type="file"]):not([type="hidden"]), [contenteditable="true"]');
   const cancelReply = () => { onReplyToChange(null); refocus(composer()); };
-  const bar = hoverBar ? { ready, scroller, hintId, labels, reactionOptions, onReact, canReply: !!onReplyToChange, reply, menuItems, copyItems, say: setSaid } : null;
+  const bar = hoverBar ? { ready, wide, scroller, hintId, labels, reactionOptions, onReact, canReply: !!onReplyToChange, reply, menuItems, copyItems, say: setSaid } : null;
 
   const isEmpty = messages.length === 0 && !children;
   return (
@@ -227,7 +239,7 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
       <div style={{ position: "relative", display: "flex", flexDirection: "column", flex: "1 1 auto", minHeight: 0 }}>
         <div ref={scroller} onScroll={onScroll} role="log" aria-label={label} aria-live="polite" tabIndex={0}
           style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "16px 14px", outline: "none" }}>
-          <div ref={content} style={{ display: "flex", flexDirection: "column", gap: 20, ...(hoverBar ? { container: "pix-cv / inline-size" } : null) }}>
+          <div ref={content} style={{ display: "flex", flexDirection: "column", gap: 20 }} data-pix-wide={hoverBar && wide ? "" : undefined}>
             {isEmpty && (empty || <div style={{ padding: "32px 0", textAlign: "center", font: `400 13px ${cSans}`, color: "var(--fg3, #6f6f7a)" }}>No messages yet.</div>)}
             {messages.map((m, i) => <Message key={m.id || i} id={keyOf(m, i)} m={m} showAvatars={showAvatars} bar={bar} onJump={jumpTo} />)}
             {children}
