@@ -1,5 +1,14 @@
 # @pix-ui/docs
 
+## 0.0.46
+
+### Patch Changes
+
+- f01d756: Add the agent UI skill to the AI coding tools page, and give the home page and blocks a link picture that resolves against the live site.
+- e9ca0a3: Conversation docs: three new examples for replying to one part of an answer, reactions in a shared channel, and custom menu items.
+- Updated dependencies [e9ca0a3]
+  - @pix-ui/react@0.11.0
+
 ## 0.0.45
 
 ### Patch Changes
