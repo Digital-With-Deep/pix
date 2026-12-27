@@ -1,5 +1,11 @@
 # @pix-ui/mcp
 
+## 0.2.1
+
+### Patch Changes
+
+- bfe11d0: Component data and icon descriptions match this release, in US English.
+
 ## 0.2.0
 
 ### Minor Changes
