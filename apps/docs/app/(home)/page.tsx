@@ -11,11 +11,12 @@ import { WhatsNew } from '@/components/WhatsNew';
 import { HeroStarter } from '@/components/HeroStarter';
 import { ThemedShell } from '@/components/ThemedShell';
 import { HomeGroups } from '@/components/HomeGroups';
+import { HomeGuidelines } from '@/components/HomeGuidelines';
 import { PRESETS } from '@/scripts/presets-content.mjs';
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 
@@ -26,7 +27,7 @@ const PRESET_GROUPS = [...new Set(PRESETS.map((p) => p.group))].map((name) => {
 
 function Card({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
-    <div style={{ breakInside: 'avoid', marginBottom: 16, border: `1px solid ${line}`, borderRadius: 12, background: 'var(--surface, #fff)', padding: 16 }}>
+    <div style={{ breakInside: 'avoid', marginBottom: 16, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: 'var(--surface, #fff)', padding: 16 }}>
       {label ? <div style={{ font: `600 11px ${mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: faint, marginBottom: 12 }}>{label}</div> : null}
       {children}
     </div>
@@ -84,19 +85,18 @@ export default function HomePage() {
   const router = useRouter();
   return (
     <ThemedShell>
-    <main style={{ color: ink, background: 'var(--bg, #fff)', fontFamily: 'var(--font-sans, ui-sans-serif, system-ui)' }}>
+    <main style={{ '--radius-card': '12px', color: ink, background: 'var(--bg, #fff)', fontFamily: 'var(--font-sans, ui-sans-serif, system-ui)' } as React.CSSProperties}>
       {/* Hero — monochrome */}
       <section className="mx-auto w-full max-w-5xl px-6" style={{ paddingTop: 72, paddingBottom: 48, textAlign: 'center' }}>
-        <Link href="#whats-new" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
-          New: 34 components, 17 screens, and sign in and sign up in the Starter <span aria-hidden>→</span>
+        <Link href="#guidelines" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, background: 'var(--surface, #fff)', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)', color: muted, textDecoration: 'none', marginBottom: 24 }}>
+          New: design guidelines for agent and chat screens <span aria-hidden>→</span>
         </Link>
-        <h1 style={{ font: '700 clamp(36px, 6vw, 60px)/1.03 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.03em', margin: '0 auto', maxWidth: 820 }}>
+        <h1 style={{ font: '700 clamp(36px, 6vw, 60px)/1.03 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.03em', margin: '0 auto', maxWidth: 820, textWrap: 'balance' }}>
           The foundation for AI product interfaces.
         </h1>
-        <p style={{ maxWidth: 580, margin: '20px auto 0', fontSize: 18, lineHeight: 1.6, color: muted }}>
-          Primitives for responses, reasoning, sources and the difference between what a model
-          claimed and what is true — next to the buttons, tables and forms every product needs.
-          Copy, customize, make them yours.
+        <p style={{ maxWidth: 640, margin: '20px auto 0', fontSize: 18, lineHeight: 1.6, color: muted, textWrap: 'balance' }}>
+          Answers, reasoning, sources, and a clear line between what a model claimed and what is
+          true. Plus the buttons, tables and forms every product needs.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3" style={{ marginTop: 28 }}>
           <Button variant="primary" size="lg" onClick={() => router.push('/docs')}>Get started</Button>
@@ -113,6 +113,9 @@ export default function HomePage() {
       {/* The five groups of the docs, each with something live from it */}
       <HomeGroups />
 
+      {/* The design guidelines, with one approval drawn both ways */}
+      <HomeGuidelines />
+
       {/* What's new — every recent addition, live, and the blocks that use them */}
       <WhatsNew />
 
@@ -120,8 +123,8 @@ export default function HomePage() {
       <section aria-labelledby="presets-title" className="mx-auto w-full max-w-6xl px-6" style={{ paddingBottom: 64 }}>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center" style={{ border: `1px solid ${line}`, borderRadius: 12, padding: 'clamp(20px, 3vw, 28px)', background: 'var(--surface, #fff)' }}>
           <div style={{ minWidth: 0 }}>
-            <h2 id="presets-title" style={{ font: '700 22px/1.25 var(--font-sans, ui-sans-serif, system-ui)', margin: 0 }}>{PRESETS.length} screens for your coding agent</h2>
-            <p style={{ margin: '6px 0 14px', fontSize: 15, lineHeight: 1.55, color: muted }}>Whole screens built from PIX, each one a prompt away in Claude Code, Codex or Cursor. Or describe your app and compose it from the Starter and the screens it needs.</p>
+            <h2 id="presets-title" style={{ font: '700 24px/1.25 var(--font-sans, ui-sans-serif, system-ui)', margin: 0 }}>{PRESETS.length} screens for your coding agent</h2>
+            <p style={{ margin: '6px 0 14px', fontSize: 16, lineHeight: 1.55, color: muted }}>Whole screens built from PIX, each one a prompt away in Claude Code, Codex or Cursor. Or describe your app and compose it from the Starter and the screens it needs.</p>
             <div className="flex flex-wrap gap-2">
               {PRESET_GROUPS.map((g) => (
                 <Link key={g.name} href={`/presets/#${g.first}`} style={{ display: 'inline-flex', gap: 7, padding: '5px 12px', borderRadius: 999, border: `1px solid ${line}`, color: ink, textDecoration: 'none', font: '500 13px var(--font-sans, ui-sans-serif, system-ui)' }}>
@@ -154,7 +157,7 @@ export default function HomePage() {
           <Card label="Metrics">
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
               <MetricCard label="Runs" value="1,284" delta="+42" deltaType="up" />
-              <MetricCard label="Pass rate" value="92.4%" delta="1.8 pts" deltaType="down" valueTone="warning" />
+              <MetricCard label="Pass rate" value="92.4%" delta="1.8 pts" deltaType="down" />
             </div>
           </Card>
 
@@ -185,7 +188,7 @@ export default function HomePage() {
           </Card>
 
           <Card label="Pass rate by invariant">
-            <RateBars caption="Across 42 runs" threshold={90} rows={[
+            <RateBars bare caption="Across 42 runs" threshold={90} rows={[
               { name: 'cert_before_rate', value: 88, tone: 'danger', note: 'A rate applied without a valid certificate' },
               { name: 'tolerance_checked', value: 96 },
               { name: 'arithmetic_exact', value: 100 },
@@ -193,7 +196,7 @@ export default function HomePage() {
           </Card>
 
           <Card label="Execution volume">
-            <BarChart caption="Runs by month" summary="1,240 executed · 908 passed"
+            <BarChart bare caption="Runs by month" summary="1,240 executed · 908 passed"
               series={[{ label: 'Executed', color: 'var(--zinc-300, #d4d4d8)' }, { label: 'Passed', color: 'var(--emerald-500, #10b981)' }]}
               data={[{ label: 'Jul', values: [180, 150] }, { label: 'Aug', values: [240, 182] }, { label: 'Sep', values: [300, 214] }, { label: 'Oct', values: [520, 362] }]} />
           </Card>
@@ -248,7 +251,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-5xl px-6" style={{ paddingBottom: 80, borderTop: `1px solid ${line}`, paddingTop: 48 }}>
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 style={{ font: '700 26px/1.2 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.01em', margin: '0 0 8px' }}>One token source, every platform.</h2>
+            <h2 style={{ font: '700 24px/1.2 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.01em', margin: '0 0 8px' }}>One token source, every platform.</h2>
             <p style={{ maxWidth: 560, color: muted, lineHeight: 1.6, margin: 0 }}>
               The same tokens generate CSS variables, SCSS, JS/TS, iOS (Swift), Android (Compose),
               Flutter and React Native. Use the React components, the <code>pix-*</code> classes, or

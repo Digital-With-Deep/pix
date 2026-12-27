@@ -22,6 +22,7 @@ export default function Example() {
         valueTone="danger"
         delta="+0.6pt vs last week"
         deltaType="up"
+        deltaTone="bad"
       />
       <MetricCard
         label="Runs"

@@ -4,8 +4,8 @@ import { ensureBasicsStyle, pixSans, pixMono, srOnly, usePixId, useControllable,
 
 // Literal fallbacks follow the zinc neutral, the default theme.
 const C = {
-  surface: "var(--surface, #fff)", fg1: "var(--fg1, #18181b)", fg2: "var(--fg2, #52525b)", fg3: "var(--fg3, #71717a)",
-  muted: "var(--fg-muted, #a1a1aa)", border: "var(--border, #e4e4e7)", field: "var(--border-field, #8b8580)", divider: "var(--divider, #f4f4f5)",
+  surface: "var(--surface, #fff)", fg1: "var(--fg1, #18181b)", fg2: "var(--fg2, #52525b)", fg3: "var(--fg3, #6f6f7a)",
+  muted: "var(--fg-muted, #8b8b95)", border: "var(--border, #e4e4e7)", field: "var(--border-field, #8b8580)", divider: "var(--divider, #f4f4f5)",
   hover: "var(--bg-muted, #f4f4f5)", pill: "var(--bg-muted, #f4f4f5)", ring: "var(--focus-ring, #047857)", accent: "var(--accent, #10b981)",
   inverse: "var(--fg-inverse, #fff)", shadow: "var(--shadow-lg, 0 10px 30px rgb(0 0 0 / 0.12))",
 };
@@ -27,7 +27,7 @@ function Glyph({ model, size = 20 }) {
   if (model.icon) return <span aria-hidden="true" style={{ width: size, height: size, flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", color: C.fg2 }}>{model.icon}</span>;
   if (model.tile) {
     const t = typeof model.tile === "string" ? { text: model.tile } : model.tile;
-    return <span aria-hidden="true" style={{ width: size, height: size, flexShrink: 0, borderRadius: 4, display: "inline-flex", alignItems: "center", justifyContent: "center",
+    return <span aria-hidden="true" style={{ width: size, height: size, flexShrink: 0, borderRadius: "var(--radius-md, 4px)", display: "inline-flex", alignItems: "center", justifyContent: "center",
       font: `700 ${t.text.length > 2 ? 7 : size > 16 ? 9 : 8}px ${pixSans}`, background: t.color || C.fg1, color: t.color ? "#fff" : C.inverse }}>{t.text}</span>;
   }
   return null;
@@ -60,7 +60,7 @@ function Highlight({ text, tokens }) {
   return out;
 }
 
-const pillStyle = { display: "inline-flex", alignItems: "center", padding: "1px 6px", borderRadius: 3, background: C.pill, color: C.fg2, font: `500 10.5px/16px ${pixSans}`, whiteSpace: "nowrap" };
+const pillStyle = { display: "inline-flex", alignItems: "center", padding: "1px 6px", borderRadius: "var(--radius-md, 4px)", background: C.pill, color: C.fg2, font: `500 11px/16px ${pixSans}`, whiteSpace: "nowrap" };
 
 function Row({ m, i, id, on, hot, off, tokens, compact, onPick, onHover }) {
   const desc = m.description || m.meta;
@@ -69,7 +69,7 @@ function Row({ m, i, id, on, hot, off, tokens, compact, onPick, onHover }) {
   return (
     <div id={`${id}-o${i}`} data-i={i} role="option" aria-selected={on} aria-disabled={off || undefined}
       onMouseMove={() => { if (!off && !hot) onHover(i); }} onMouseDown={(e) => e.preventDefault()} onClick={() => !off && onPick(m)}
-      style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: compact ? "6px 10px" : "8px 10px", borderRadius: 4, cursor: off ? "default" : "pointer",
+      style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: compact ? "6px 10px" : "8px 10px", borderRadius: "var(--radius-md, 4px)", cursor: off ? "default" : "pointer",
         opacity: off ? 0.55 : 1, background: hot && !off ? C.hover : "transparent", scrollMarginTop: 30, scrollMarginBottom: 6 }}>
       {(m.icon || m.tile) && <span style={{ paddingTop: 1, display: "flex" }}><Glyph model={m} /></span>}
       <span style={{ flex: 1, minWidth: 0 }}>
@@ -83,9 +83,9 @@ function Row({ m, i, id, on, hot, off, tokens, compact, onPick, onHover }) {
           <span style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", marginTop: 2, font: `400 12px/1.45 ${pixSans}`, color: C.fg3 }}>{desc}</span>
         )}
         {!compact && (tags.length > 0 || m.detail || extra) && (
-          <span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4, marginTop: 5 }}>
+          <span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 4, marginTop: 6 }}>
             {extra ? <span style={{ font: `500 11px ${pixSans}`, color: C.fg2 }}>{extra}</span> : tags.map((t) => <span key={t} style={pillStyle}>{t}</span>)}
-            {m.detail && <span style={{ font: `400 10.5px/16px ${pixMono}`, color: C.fg3, marginLeft: tags.length || extra ? 2 : 0, whiteSpace: "nowrap" }}>{m.detail}</span>}
+            {m.detail && <span style={{ font: `400 11px/16px ${pixMono}`, color: C.fg3, marginLeft: tags.length || extra ? 2 : 0, whiteSpace: "nowrap" }}>{m.detail}</span>}
           </span>
         )}
       </span>
@@ -136,13 +136,13 @@ function Panel({ id, models, selectedId, onPick, canSearch, q, setQ, active, set
             style={{ flex: 1, minWidth: 0, border: 0, outline: "none", background: "transparent", padding: 0, font: `400 13px ${pixSans}`, color: C.fg1 }} />
           {q ? (
             <button type="button" onClick={() => { setQ(""); refocus(inputRef.current); }} onMouseDown={(e) => e.preventDefault()} aria-label="Clear search" className="pix-o-focus"
-              style={{ border: 0, background: "transparent", padding: "0 2px", cursor: "pointer", font: `400 11px ${pixMono}`, color: C.fg3, borderRadius: 2 }}>
+              style={{ border: 0, background: "transparent", padding: "0 2px", cursor: "pointer", font: `400 11px ${pixMono}`, color: C.fg3, borderRadius: "var(--radius-sm, 2px)" }}>
               {matchCount}/{models.length}
             </button>
           ) : <span aria-hidden="true" style={{ font: `400 11px ${pixMono}`, color: C.fg3 }}>{models.length}</span>}
         </div>
       ) : heading ? (
-        <div style={{ display: "flex", alignItems: "center", padding: "8px 12px 4px", font: `600 10.5px ${pixSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: C.fg3 }}>{heading}</div>
+        <div style={{ display: "flex", alignItems: "center", padding: "8px 12px 4px", font: `600 11px ${pixSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: C.fg3 }}>{heading}</div>
       ) : null}
 
       <div ref={listRef} id={`${id}-list`} role="listbox" aria-label={label} tabIndex={canSearch ? -1 : 0}
@@ -165,9 +165,9 @@ function Panel({ id, models, selectedId, onPick, canSearch, q, setQ, active, set
           return (
             <div key={s.key} role="group" aria-labelledby={headId}>
               <div id={headId} role="presentation" style={{ position: "sticky", top: 0, zIndex: 1, display: "flex", alignItems: "center", gap: 6, margin: "0 -4px", padding: "8px 14px 4px",
-                background: C.surface, font: `600 10.5px ${pixSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: C.fg3 }}>
+                background: C.surface, font: `600 11px ${pixSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: C.fg3 }}>
                 <span style={{ flex: 1 }}>{s.label}</span>
-                <span aria-hidden="true" style={{ font: `400 10.5px ${pixMono}`, letterSpacing: 0, textTransform: "none" }}>{s.items.length}</span>
+                <span aria-hidden="true" style={{ font: `400 11px ${pixMono}`, letterSpacing: 0, textTransform: "none" }}>{s.items.length}</span>
               </div>
               {rows}
             </div>
@@ -345,7 +345,7 @@ function ModelSelectorBase({
 
   if (inline) {
     return (
-      <div style={{ width: width || "100%", maxWidth: "100%", boxSizing: "border-box", background: C.surface, border: `1px solid ${C.border}`, borderRadius: 6, overflow: "hidden", fontFamily: pixSans, ...style }}>
+      <div style={{ width: width || "100%", maxWidth: "100%", boxSizing: "border-box", background: C.surface, border: `1px solid ${C.border}`, borderRadius: "var(--radius-lg, 6px)", overflow: "hidden", fontFamily: pixSans, ...style }}>
         <Panel {...panelProps} listMax={maxHeight} />
       </div>
     );
@@ -354,10 +354,10 @@ function ModelSelectorBase({
 
   const sm = size === "sm";
   const triggerStyle = sm
-    ? { display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 8px", minHeight: 28, boxSizing: "border-box", border: `1px solid ${C.border}`, borderRadius: 3, background: C.surface,
+    ? { display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 8px", minHeight: 28, boxSizing: "border-box", border: `1px solid ${C.border}`, borderRadius: "var(--radius-md, 4px)", background: C.surface,
         cursor: disabled ? "not-allowed" : "pointer", font: `500 11px ${pixSans}`, color: C.fg2, maxWidth: width || 220 }
     : { display: "flex", alignItems: "center", gap: 8, width: width || "100%", minWidth: 200, height: 36, padding: "0 10px", boxSizing: "border-box", border: `1px solid ${isOpen ? C.ring : C.field}`,
-        boxShadow: isOpen ? `0 0 0 1px ${C.ring}` : "none", borderRadius: 4, background: C.surface, cursor: disabled ? "not-allowed" : "pointer", font: `500 13px ${pixSans}`, color: C.fg1, textAlign: "left" };
+        boxShadow: isOpen ? `0 0 0 1px ${C.ring}` : "none", borderRadius: "var(--radius-md, 4px)", background: C.surface, cursor: disabled ? "not-allowed" : "pointer", font: `500 13px ${pixSans}`, color: C.fg1, textAlign: "left" };
 
   return (
     <div ref={host} style={{ position: "relative", display: sm || !width ? "inline-block" : "block", width: sm ? undefined : width, fontFamily: pixSans, ...style }}>
@@ -377,7 +377,7 @@ function ModelSelectorBase({
       {isOpen && (
         <div ref={pop} popover="manual" className="pix-o-fade" style={{ position: "fixed", zIndex: 1000, top: pos ? pos.top : 0, bottom: pos ? pos.bottom : "auto", left: pos ? pos.left : 0, right: "auto",
           margin: 0, padding: 0, width: menuWidth, height: "auto", maxWidth: "calc(100vw - 32px)", boxSizing: "border-box", color: C.fg1, background: C.surface,
-          border: `1px solid ${C.border}`, borderRadius: 6, boxShadow: C.shadow, overflow: "hidden" }}>
+          border: `1px solid ${C.border}`, borderRadius: "var(--radius-lg, 6px)", boxShadow: C.shadow, overflow: "hidden" }}>
           <Panel {...panelProps} listMax={listMax} autoFocusTarget={canSearch ? "input" : "list"} />
         </div>
       )}

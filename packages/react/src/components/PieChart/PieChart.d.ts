@@ -3,7 +3,7 @@ import type React from "react";
 export interface PieChartSlice {
   label: string;
   value: number;
-  /** CSS colour. @default the chart palette, in order */
+  /** CSS color. @default the chart palette, in order */
   color?: string;
 }
 

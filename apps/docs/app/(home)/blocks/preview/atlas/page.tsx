@@ -169,7 +169,7 @@ function SourceCard({ chunk }: { chunk: SourceChunk }) {
         </p>
         <p
           className="px-3 pb-3 text-[11px]"
-          style={{ color: 'var(--fg3, #78716c)', fontFamily: 'var(--font-mono, ui-monospace, Menlo, monospace)' }}
+          style={{ color: 'var(--fg3, #6f6f7a)', fontFamily: 'var(--font-mono, ui-monospace, Menlo, monospace)' }}
         >
           {chunk.id}
         </p>
@@ -242,7 +242,7 @@ function AtlasPageInner() {
         >
           <div
             className="flex items-baseline justify-between px-2 pt-1"
-            style={{ font: '600 10px var(--font-mono, ui-monospace, monospace)', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--fg3, #78716c)' }}
+            style={{ font: '600 11px var(--font-mono, ui-monospace, monospace)', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--fg3, #6f6f7a)' }}
           >
             <span>Collections</span>
             <span style={{ letterSpacing: 0, textTransform: 'none' }}>Search scope</span>
@@ -257,7 +257,7 @@ function AtlasPageInner() {
               <p className="text-sm font-medium" style={{ color: 'var(--fg1, #1c1917)' }}>
                 What&apos;s our data retention window for customer uploads?
               </p>
-              <p className="mt-1 text-xs" style={{ color: 'var(--fg3, #78716c)' }}>
+              <p className="mt-1 text-xs" style={{ color: 'var(--fg3, #6f6f7a)' }}>
                 {scope === 'all'
                   ? 'Searched 2,148 documents across 4 collections · 230ms'
                   : `Searched all 4 collections · 230ms. Your next question searches ${scopeName} only.`}
@@ -311,7 +311,7 @@ function AtlasPageInner() {
           <div className="flex items-center justify-between px-0.5">
             <span
               className="text-[11px] font-semibold uppercase"
-              style={{ letterSpacing: '0.06em', color: 'var(--fg3, #78716c)' }}
+              style={{ letterSpacing: '0.06em', color: 'var(--fg3, #6f6f7a)' }}
             >
               Retrieved sources
             </span>

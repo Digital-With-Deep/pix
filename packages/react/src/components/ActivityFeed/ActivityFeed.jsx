@@ -22,14 +22,14 @@ function Item({ item, last, line, onSelect }) {
       </span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0 8px" }}>
-          <span style={{ minWidth: 0, font: `400 14px/1.5 ${pixSans}`, color: "var(--fg2, #52525b)" }}><b style={{ fontWeight: 600, color: "var(--fg1, #18181b)" }}>{item.actor}</b>{item.agent ? <span style={{ marginLeft: 6, padding: "1px 5px", borderRadius: 3, background: "var(--bg-muted, #f4f4f5)", font: `500 11px/1.5 ${pixSans}`, color: "var(--fg2, #52525b)" }}>Agent</span> : null} {item.action}{target ? <> {target}</> : null}</span>
-          {item.time ? <time dateTime={item.dateTime} style={{ font: `400 12px/1.5 ${pixSans}`, color: "var(--fg3, #71717a)", whiteSpace: "nowrap" }}>{item.time}</time> : null}
+          <span style={{ minWidth: 0, font: `400 14px/1.5 ${pixSans}`, color: "var(--fg2, #52525b)" }}><b style={{ fontWeight: 600, color: "var(--fg1, #18181b)" }}>{item.actor}</b>{item.agent ? <span style={{ marginLeft: 6, padding: "1px 5px", borderRadius: "var(--radius-md, 4px)", background: "var(--bg-muted, #f4f4f5)", font: `500 11px/1.5 ${pixSans}`, color: "var(--fg2, #52525b)" }}>Agent</span> : null} {item.action}{target ? <> {target}</> : null}</span>
+          {item.time ? <time dateTime={item.dateTime} style={{ font: `400 12px/1.5 ${pixSans}`, color: "var(--fg3, #6f6f7a)", whiteSpace: "nowrap" }}>{item.time}</time> : null}
         </div>
         {item.children ? <div style={{ marginTop: 8 }}>{item.children}</div> : null}
-        {item.quote ? <div style={{ marginTop: 8, padding: "9px 12px", border: "1px solid var(--border, #e4e4e7)", borderRadius: 6, background: "var(--bg-subtle, #fafafa)", font: `400 13px/1.55 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{item.quote}</div> : null}
-        {item.file ? <div style={{ display: "inline-flex", alignItems: "center", gap: 9, maxWidth: "100%", marginTop: 8, padding: "7px 11px", boxSizing: "border-box", border: "1px solid var(--border, #e4e4e7)", borderRadius: 6 }}>
+        {item.quote ? <div style={{ marginTop: 8, padding: "9px 12px", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-lg, 6px)", background: "var(--bg-subtle, #fafafa)", font: `400 13px/1.55 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{item.quote}</div> : null}
+        {item.file ? <div style={{ display: "inline-flex", alignItems: "center", gap: 8, maxWidth: "100%", marginTop: 8, padding: "7px 11px", boxSizing: "border-box", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-lg, 6px)" }}>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ flexShrink: 0, color: "var(--fg2, #52525b)" }}><path d="M14 3H7a1 1 0 00-1 1v16a1 1 0 001 1h10a1 1 0 001-1V7zM14 3v4h4" /></svg>
-          <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", font: `500 13px/1.4 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{item.file.name}</span>{item.file.size ? <span style={{ flexShrink: 0, font: `400 12px/1.4 ${pixMono}`, color: "var(--fg3, #71717a)" }}>{item.file.size}</span> : null}</div> : null}
+          <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", font: `500 13px/1.4 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{item.file.name}</span>{item.file.size ? <span style={{ flexShrink: 0, font: `400 12px/1.4 ${pixMono}`, color: "var(--fg3, #6f6f7a)" }}>{item.file.size}</span> : null}</div> : null}
         {item.actions ? <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>{item.actions}</div> : null}
       </div>
     </li>
@@ -48,7 +48,7 @@ export function ActivityFeed({ items = [], label = "Activity", connected = true,
     <div style={{ fontFamily: pixSans, ...style }}>
       {groups.map((g, i) => (
         <div key={i} style={{ marginTop: i ? 20 : 0 }}>
-          {g.name ? <div style={{ marginBottom: 12, font: `600 12px/1.4 ${pixSans}`, color: "var(--fg3, #71717a)" }}>{g.name}</div> : null}
+          {g.name ? <div style={{ marginBottom: 12, font: `600 12px/1.4 ${pixSans}`, color: "var(--fg3, #6f6f7a)" }}>{g.name}</div> : null}
           <ul aria-label={g.name ? `${label}, ${g.name}` : label} style={{ listStyle: "none", margin: 0, padding: 0 }}>{g.items.map((it, j) => <Item key={it.id || j} item={it} last={j === g.items.length - 1} line={connected} onSelect={onSelect} />)}</ul>
         </div>
       ))}

@@ -32,6 +32,8 @@ unstyled. Pair `valueTone` with the delta when the number itself represents a st
 `success` for a healthy pass rate, `danger` for an error rate that's climbing — but reserve
 tone for real signal rather than decoration.
 
+The arrow shows direction and the color shows whether that is good. Up is good by default; pass `deltaTone="bad"` when a rise is bad news, such as errors or cost.
+
 <Preview title="DELTA" name="metric-card-delta" />
 
 ## Loading
@@ -51,6 +53,7 @@ A metric card is a label, a value, and optional context around them:
 - `hint` — a small right-aligned qualifier in the header row, such as `"Today"`.
 - `delta` / `deltaType` — a secondary line under the value showing change, colored and
   prefixed with an arrow by `deltaType`.
+- `deltaTone` — overrides the color: `good`, `bad` or `neutral`.
 - `valueTone` — colors the value itself for `danger`, `warning`, or `success` states.
 - `progress` — a 0–1 completion rule drawn under the value.
 - `footer` — an extra node under the delta, such as a badge or a chip row.

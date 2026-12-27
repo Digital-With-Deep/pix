@@ -4,11 +4,11 @@ const agDsc = window.dsc || (() => () => null);
 const AgDataTable = agDsc("DataTable"), AgButton = agDsc("Button"), AgAlert = agDsc("Alert");
 
 const MORE_AGENTS = [
-  { agent: "FX Revaluation 1.0", vendor: "Internal", entity: "DE10", process: "R2R", control: "C-R2R-011", status: "Certified", certified: "18 Aug 2026", fp: "a920…4c71" },
-  { agent: "WHT Assessor 1.1", vendor: "Kagent", entity: "DE10", process: "P2P", control: "C-P2P-030", status: "Drifted", certified: "11 Aug 2026", fp: "3f8b…d204" },
+  { agent: "FX Revaluation 1.0", vendor: "Internal", entity: "DE10", process: "R2R", control: "C-R2R-011", status: "Certified", certified: "Aug 18, 2026", fp: "a920…4c71" },
+  { agent: "WHT Assessor 1.1", vendor: "Kagent", entity: "DE10", process: "P2P", control: "C-P2P-030", status: "Drifted", certified: "Aug 11, 2026", fp: "3f8b…d204" },
   { agent: "Credit Memo Router 1.3", vendor: "Internal", entity: "DE10", process: "O2C", control: "C-O2C-006", status: "Uncertified", certified: "—", fp: "–" },
   { agent: "Accrual Estimator 0.8", vendor: "SAP", entity: "SG20", process: "R2R", control: "C-R2R-015", status: "Uncertified", certified: "—", fp: "–" },
-  { agent: "Dunning Agent 2.0", vendor: "Kagent", entity: "SG20", process: "O2C", control: "C-O2C-012", status: "Certified", certified: "24 Aug 2026", fp: "b115…9e30" },
+  { agent: "Dunning Agent 2.0", vendor: "Kagent", entity: "SG20", process: "O2C", control: "C-O2C-012", status: "Certified", certified: "Aug 24, 2026", fp: "b115…9e30" },
 ];
 
 const ALL_AGENTS = [...(window.PACT_AGENTS || []), ...MORE_AGENTS];
@@ -74,16 +74,16 @@ function AgentInventory({ view = "All agents" }) {
 }
 
 const GRANTS = [
-  { agent: "AP-Resolver 1.2", action: "clear_for_payment", scope: "US01 · P2P", limit: "$50,000", approval: "Auto", version: "v4", valid: "31 Mar 2027" },
-  { agent: "AP-Resolver 1.2", action: "propose_resolution", scope: "US01 · P2P", limit: "—", approval: "No", version: "v4", valid: "31 Mar 2027" },
-  { agent: "Journal Poster 0.9", action: "post_journal", scope: "US01 · R2R", limit: "$25,000", approval: "Required", version: "v2", valid: "31 Mar 2027" },
-  { agent: "Duplicate Detector 3.0", action: "block_payment", scope: "US01 · P2P", limit: "—", approval: "No", version: "v3", valid: "31 Mar 2027" },
-  { agent: "GR/IR Clearer 1.4", action: "post_journal", scope: "US01 · P2P", limit: "$10,000", approval: "Required", version: "v1", valid: "31 Mar 2027" },
-  { agent: "Vendor Onboarder 2.2", action: "create_vendor", scope: "US01", limit: "—", approval: "Required", version: "v5", valid: "31 Mar 2027" },
-  { agent: "FX Revaluation 1.0", action: "post_journal", scope: "DE10 · R2R", limit: "$100,000", approval: "Required", version: "v2", valid: "31 Mar 2027" },
-  { agent: "WHT Assessor 1.1", action: "propose_resolution", scope: "DE10 · P2P", limit: "—", approval: "No", version: "v1", valid: "31 Mar 2027" },
-  { agent: "Credit Memo Router 1.3", action: "route_document", scope: "DE10 · O2C", limit: "—", approval: "No", version: "v2", valid: "31 Mar 2027" },
-  { agent: "Bank Rec Agent 1.6", action: "match_item", scope: "US01 · R2R", limit: "—", approval: "No", version: "v3", valid: "31 Mar 2027" },
+  { agent: "AP-Resolver 1.2", action: "clear_for_payment", scope: "US01 · P2P", limit: "$50,000", approval: "Auto", version: "v4", valid: "Mar 31, 2027" },
+  { agent: "AP-Resolver 1.2", action: "propose_resolution", scope: "US01 · P2P", limit: "—", approval: "No", version: "v4", valid: "Mar 31, 2027" },
+  { agent: "Journal Poster 0.9", action: "post_journal", scope: "US01 · R2R", limit: "$25,000", approval: "Required", version: "v2", valid: "Mar 31, 2027" },
+  { agent: "Duplicate Detector 3.0", action: "block_payment", scope: "US01 · P2P", limit: "—", approval: "No", version: "v3", valid: "Mar 31, 2027" },
+  { agent: "GR/IR Clearer 1.4", action: "post_journal", scope: "US01 · P2P", limit: "$10,000", approval: "Required", version: "v1", valid: "Mar 31, 2027" },
+  { agent: "Vendor Onboarder 2.2", action: "create_vendor", scope: "US01", limit: "—", approval: "Required", version: "v5", valid: "Mar 31, 2027" },
+  { agent: "FX Revaluation 1.0", action: "post_journal", scope: "DE10 · R2R", limit: "$100,000", approval: "Required", version: "v2", valid: "Mar 31, 2027" },
+  { agent: "WHT Assessor 1.1", action: "propose_resolution", scope: "DE10 · P2P", limit: "—", approval: "No", version: "v1", valid: "Mar 31, 2027" },
+  { agent: "Credit Memo Router 1.3", action: "route_document", scope: "DE10 · O2C", limit: "—", approval: "No", version: "v2", valid: "Mar 31, 2027" },
+  { agent: "Bank Rec Agent 1.6", action: "match_item", scope: "US01 · R2R", limit: "—", approval: "No", version: "v3", valid: "Mar 31, 2027" },
 ];
 
 function AuthorityGrants() {
@@ -118,14 +118,14 @@ function AuthorityGrants() {
 }
 
 const IDENTITIES = [
-  { svc: "SVC_APRES_US01", agent: "AP-Resolver 1.2", entity: "US01", ent: "MIRO, MIR4, FB03", state: "Active", owner: "A. Ruiz", reviewed: "1 Aug 2026" },
-  { svc: "SVC_JRNL_US01", agent: "Journal Poster 0.9", entity: "US01", ent: "FB50, FBV0", state: "Active", owner: "A. Ruiz", reviewed: "1 Aug 2026" },
+  { svc: "SVC_APRES_US01", agent: "AP-Resolver 1.2", entity: "US01", ent: "MIRO, MIR4, FB03", state: "Active", owner: "A. Ruiz", reviewed: "Aug 1, 2026" },
+  { svc: "SVC_JRNL_US01", agent: "Journal Poster 0.9", entity: "US01", ent: "FB50, FBV0", state: "Active", owner: "A. Ruiz", reviewed: "Aug 1, 2026" },
   { svc: "SVC_ICMATCH_US01", agent: "Intercompany Matcher 2.1", entity: "US01", ent: "FBRA, F-03", state: "Active", owner: null, reviewed: "—" },
-  { svc: "SVC_DUP_US01", agent: "Duplicate Detector 3.0", entity: "US01", ent: "MIR4 display", state: "Active", owner: "A. Ruiz", reviewed: "1 Aug 2026" },
-  { svc: "SVC_GRIR_US01", agent: "GR/IR Clearer 1.4", entity: "US01", ent: "MR11, FB03", state: "Active", owner: "A. Ruiz", reviewed: "1 Aug 2026" },
-  { svc: "SVC_VEND_US01", agent: "Vendor Onboarder 2.2", entity: "US01", ent: "XK01, XK02", state: "Active", owner: "T. Beckett", reviewed: "1 Aug 2026" },
+  { svc: "SVC_DUP_US01", agent: "Duplicate Detector 3.0", entity: "US01", ent: "MIR4 display", state: "Active", owner: "A. Ruiz", reviewed: "Aug 1, 2026" },
+  { svc: "SVC_GRIR_US01", agent: "GR/IR Clearer 1.4", entity: "US01", ent: "MR11, FB03", state: "Active", owner: "A. Ruiz", reviewed: "Aug 1, 2026" },
+  { svc: "SVC_VEND_US01", agent: "Vendor Onboarder 2.2", entity: "US01", ent: "XK01, XK02", state: "Active", owner: "T. Beckett", reviewed: "Aug 1, 2026" },
   { svc: "SVC_FXREV_DE10", agent: "FX Revaluation 1.0", entity: "DE10", ent: "FAGL_FCV", state: "Active", owner: null, reviewed: "—" },
-  { svc: "SVC_WHT_DE10", agent: "WHT Assessor 1.1", entity: "DE10", ent: "MIRO display", state: "Active", owner: "A. Ruiz", reviewed: "1 Aug 2026" },
+  { svc: "SVC_WHT_DE10", agent: "WHT Assessor 1.1", entity: "DE10", ent: "MIRO display", state: "Active", owner: "A. Ruiz", reviewed: "Aug 1, 2026" },
 ];
 
 function AgentIdentities() {

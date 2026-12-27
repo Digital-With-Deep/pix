@@ -523,22 +523,25 @@
         "name": "fg2",
         "value": {
           "light": "{zinc-600}",
-          "dark": "#9f9fa9"
-        }
+          "dark": "#b1b1b9"
+        },
+        "usage": "Secondary text: descriptions, labels, supporting lines."
       },
       {
         "name": "fg3",
         "value": {
-          "light": "{zinc-500}",
-          "dark": "#71717b"
-        }
+          "light": "#6f6f7a",
+          "dark": "#8e8e99"
+        },
+        "usage": "Tertiary text: dates, counts, durations. The quietest ink for words, 4.5:1 on every surface."
       },
       {
         "name": "fg-muted",
         "value": {
-          "light": "{zinc-400}",
-          "dark": "#52525c"
-        }
+          "light": "#8b8b95",
+          "dark": "#71717b"
+        },
+        "usage": "Icons, separators and other marks, never words. 3:1 on every surface."
       },
       {
         "name": "fg-inverse",
@@ -590,7 +593,7 @@
           "light": "{emerald-700}",
           "dark": "{emerald-400}"
         },
-        "usage": "Focus outlines and the focused field border. At least 3:1 against every surface in both themes; use it instead of accent, which is a fill colour and too light for a ring on white."
+        "usage": "Focus outlines and the focused field border. At least 3:1 against every surface in both themes; use it instead of accent, which is a fill color and too light for a ring on white."
       },
       {
         "name": "accent",
@@ -621,12 +624,36 @@
         }
       },
       {
+        "name": "accent-solid",
+        "value": {
+          "light": "{emerald-700}",
+          "dark": "{emerald-400}"
+        },
+        "usage": "A fill that carries words or a check mark, such as the filled button. Put on-accent on top of it; accent alone is too light for white text."
+      },
+      {
+        "name": "accent-solid-hover",
+        "value": {
+          "light": "{emerald-800}",
+          "dark": "{emerald-300}"
+        },
+        "usage": "accent-solid on hover and while pressed."
+      },
+      {
+        "name": "on-accent",
+        "value": {
+          "light": "#ffffff",
+          "dark": "#022c22"
+        },
+        "usage": "Text and icons on accent-solid, 4.5:1 at rest and on hover."
+      },
+      {
         "name": "chart-1",
         "value": {
           "light": "#3b82f6",
           "dark": "#3b82f6"
         },
-        "usage": "Chart series colours, used in order for categories such as models or teams, never for a verdict. Neighbours stay apart for colour-blind readers and each reaches 3:1 on the surface."
+        "usage": "Chart series colors, used in order for categories such as models or teams, never for a verdict. Neighbors stay apart for color-blind readers and each reaches 3:1 on the surface."
       },
       {
         "name": "chart-2",
@@ -804,6 +831,14 @@
       {
         "name": "space-16",
         "value": "64px"
+      },
+      {
+        "name": "space-20",
+        "value": "80px"
+      },
+      {
+        "name": "space-24",
+        "value": "96px"
       }
     ]
   },
@@ -843,23 +878,28 @@
     "tokens": [
       {
         "name": "shadow-xs",
-        "value": "0 1px 2px 0 rgb(0 0 0 / 0.04)"
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.04)",
+        "usage": "A control that sits on the page, such as a selected segment."
       },
       {
         "name": "shadow-sm",
-        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05), 0 1px 3px 0 rgb(0 0 0 / 0.04)"
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05), 0 1px 3px 0 rgb(0 0 0 / 0.04)",
+        "usage": "A card that can be pressed or picked up."
       },
       {
         "name": "shadow-md",
-        "value": "0 2px 4px -1px rgb(0 0 0 / 0.06), 0 4px 6px -1px rgb(0 0 0 / 0.05)"
+        "value": "0 2px 4px -1px rgb(0 0 0 / 0.06), 0 4px 6px -1px rgb(0 0 0 / 0.05)",
+        "usage": "Popovers, menus and hover cards."
       },
       {
         "name": "shadow-lg",
-        "value": "0 4px 6px -2px rgb(0 0 0 / 0.05), 0 10px 15px -3px rgb(0 0 0 / 0.08)"
+        "value": "0 4px 6px -2px rgb(0 0 0 / 0.05), 0 10px 15px -3px rgb(0 0 0 / 0.08)",
+        "usage": "Anything that covers part of the page: long menus, a composer, a toast."
       },
       {
         "name": "shadow-xl",
-        "value": "0 10px 15px -3px rgb(0 0 0 / 0.08), 0 20px 25px -5px rgb(0 0 0 / 0.10)"
+        "value": "0 4px 6px -2px rgb(0 0 0 / 0.04), 0 20px 40px -8px rgb(0 0 0 / 0.16)",
+        "usage": "Dialogs and drawers, above everything."
       }
     ]
   },
@@ -887,11 +927,17 @@
     "tokens": [
       {
         "name": "text-2xs",
-        "value": "11px"
+        "value": "11px",
+        "usage": "The smallest size for words: badges, captions, table heads."
       },
       {
         "name": "text-xs",
         "value": "12px"
+      },
+      {
+        "name": "text-ui",
+        "value": "13px",
+        "usage": "Controls, dense rows and supporting lines."
       },
       {
         "name": "text-sm",
@@ -929,6 +975,11 @@
   },
   "lineHeight": {
     "tokens": [
+      {
+        "name": "leading-none",
+        "value": "1",
+        "usage": "Headlines of 48px and up, and single-line controls."
+      },
       {
         "name": "leading-tight",
         "value": "1.2"

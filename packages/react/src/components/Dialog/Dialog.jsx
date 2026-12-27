@@ -69,7 +69,7 @@ export function Dialog({ open: openProp, defaultOpen = false, onOpenChange, trig
         aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : label} aria-describedby={description ? descId : undefined}
         className="pix-o-rise"
         style={{ position: "relative", display: "flex", flexDirection: "column", width: "100%", maxWidth: DLG_WIDTH[size] || DLG_WIDTH.md, maxHeight: "calc(100vh - 32px)", boxSizing: "border-box",
-          background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderRadius: 6, outline: "none",
+          background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderRadius: "var(--radius-lg, 6px)", outline: "none",
           boxShadow: "var(--shadow-xl, 0 20px 25px -5px rgba(0,0,0,.10))", fontFamily: pixSans, color: "var(--fg1, #1c1917)", ...style }}>
         {(title || description || !hideCloseButton) && (
           <div style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "18px 20px 0" }}>
@@ -80,7 +80,7 @@ export function Dialog({ open: openProp, defaultOpen = false, onOpenChange, trig
             {!hideCloseButton && (
               <button type="button" data-pix-dialog-close="" aria-label={closeLabel} onClick={close} className="pix-o-focus"
                 style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, margin: "-4px -6px 0 0", padding: 0,
-                  border: 0, borderRadius: 3, background: "transparent", color: "var(--fg2, #57534e)", cursor: "pointer" }}>
+                  border: 0, borderRadius: "var(--radius-md, 4px)", background: "transparent", color: "var(--fg2, #57534e)", cursor: "pointer" }}>
                 <CloseGlyph size={16} />
               </button>
             )}

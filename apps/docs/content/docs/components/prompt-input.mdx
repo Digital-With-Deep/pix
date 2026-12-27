@@ -62,7 +62,7 @@ In a browser, one way to capture is the Screen Capture API:
 ```tsx
 async function captureScreen() {
   const stream = await navigator.mediaDevices.getDisplayMedia({ video: true }).catch(() => null);
-  if (!stream) return null; // the person cancelled
+  if (!stream) return null; // the person canceled
   const video = document.createElement("video");
   video.srcObject = stream;
   await video.play();

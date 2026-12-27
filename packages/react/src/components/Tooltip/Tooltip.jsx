@@ -49,7 +49,7 @@ export function Tooltip({ content, children, placement = "top", delay = 400, clo
       {!empty && (
         <span role="tooltip" id={id} className={shown ? "pix-o-fade" : undefined}
           style={{ position: "absolute", zIndex: 60, ...(TT_PLACE[placement] || TT_PLACE.top), display: shown ? "block" : "none",
-            width: "max-content", maxWidth, boxSizing: "border-box", padding: "5px 8px", borderRadius: 3,
+            width: "max-content", maxWidth, boxSizing: "border-box", padding: "5px 8px", borderRadius: "var(--radius-md, 4px)",
             background: "var(--zinc-900, #1c1917)", color: "var(--fg-inverse, #fff)", font: `500 12px/1.4 ${pixSans}`, textAlign: "left", whiteSpace: "normal",
             boxShadow: "var(--shadow-md, 0 4px 6px -1px rgba(0,0,0,.08))", ...style }}>
           {content}

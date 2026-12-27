@@ -54,7 +54,7 @@ function SliderBase({ label, hint, error, value, defaultValue, onChange, min = 0
   const format = (v) => (formatValue ? formatValue(v) : v.toLocaleString(undefined, { maximumFractionDigits: places }));
   const shown = format(n);
   const pct = hi > lo ? ((n - lo) / (hi - lo)) * 100 : 0;
-  const fill = disabled ? "var(--fg3, #78716c)" : error ? "var(--red-500, #ef4444)" : "var(--emerald-600, #059669)";
+  const fill = disabled ? "var(--fg3, #6f6f7a)" : error ? "var(--red-500, #ef4444)" : "var(--emerald-600, #059669)";
   const rail = "var(--border-field, #8b8580)";
 
   const hintId = id + "-hint", errorId = id + "-error";
@@ -86,8 +86,8 @@ function SliderBase({ label, hint, error, value, defaultValue, onChange, min = 0
           <span>{format(lo)}</span><span>{format(hi)}</span>
         </div>
       )}
-      {error ? <div id={errorId} style={{ marginTop: 5, font: `500 12px/1.45 ${pixSans}`, color: "var(--claim, #b91c1c)" }}>{error}</div>
-        : hint ? <div id={hintId} style={{ marginTop: 5, font: `400 12px/1.45 ${pixSans}`, color: "var(--fg2, #57534e)" }}>{hint}</div> : null}
+      {error ? <div id={errorId} style={{ marginTop: 6, font: `500 12px/1.45 ${pixSans}`, color: "var(--claim, #b91c1c)" }}>{error}</div>
+        : hint ? <div id={hintId} style={{ marginTop: 6, font: `400 12px/1.45 ${pixSans}`, color: "var(--fg2, #57534e)" }}>{hint}</div> : null}
     </div>
   );
 }

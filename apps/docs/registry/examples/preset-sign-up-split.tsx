@@ -29,19 +29,19 @@ export default function SignUpSplit() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap-reverse", minHeight: 700, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)" }}>
       <aside aria-label="What you get" style={{ flex: "1 1 340px", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 28, padding: "44px clamp(20px, 5vw, 56px)", boxSizing: "border-box", background: "var(--bg-muted, #f4f4f5)" }}>
-        <h2 style={{ margin: 0, maxWidth: 380, font: "650 clamp(24px, 3vw, 32px)/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>An agent your team can check.</h2>
+        <h2 style={{ margin: 0, maxWidth: 380, font: "600 clamp(24px, 3vw, 30px)/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>An agent your team can check.</h2>
         <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 22 }}>
           {POINTS.map(([title, text, d]) => (
             <li key={title} style={{ display: "flex", gap: 14 }}>
               <FeaturedIcon variant="outline" iconPath={d} />
-              <div style={{ maxWidth: 340 }}><h3 style={{ margin: 0, font: "600 15px/1.4 var(--font-sans)" }}>{title}</h3><p style={{ margin: "3px 0 0", fontSize: 14, lineHeight: 1.5, color: "var(--fg2, #52525b)" }}>{text}</p></div>
+              <div style={{ maxWidth: 340 }}><h3 style={{ margin: 0, font: "600 16px/1.4 var(--font-sans)" }}>{title}</h3><p style={{ margin: "3px 0 0", fontSize: 14, lineHeight: 1.5, color: "var(--fg2, #52525b)" }}>{text}</p></div>
             </li>
           ))}
         </ul>
       </aside>
       <div style={{ flex: "1 1 360px", minWidth: 0, display: "grid", placeItems: "center", padding: "44px clamp(20px, 5vw, 56px)", boxSizing: "border-box" }}>
         <form onSubmit={submit} style={{ width: "100%", maxWidth: 360, display: "grid", gap: 16 }}>
-          <div><h1 style={{ margin: 0, font: "650 28px/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>Create an account</h1><p style={{ margin: "8px 0 0", fontSize: 15, color: "var(--fg2, #52525b)" }}>Your first agent takes about five minutes to set up.</p></div>
+          <div><h1 style={{ margin: 0, font: "600 30px/1.2 var(--font-sans)", letterSpacing: "-0.02em" }}>Create an account</h1><p style={{ margin: "8px 0 0", fontSize: 16, color: "var(--fg2, #52525b)" }}>Your first agent takes about five minutes to set up.</p></div>
           <SocialButton provider="Google" action="sign-up" fullWidth onClick={() => {}} />
           <Divider label="or" />
           <TextField label="Name" autoComplete="name" value={form.name} onChange={set("name")} error={errors.name} />

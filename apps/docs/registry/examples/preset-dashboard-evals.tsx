@@ -9,7 +9,7 @@ type Case = { id: string; ask: string; check: string; claim: string; truth: stri
 const CASES: Case[] = [
   { id: "case_0412", ask: "Can I return a gift without a receipt?", check: "Asks when unsure", claim: "Yes, for store credit.", truth: "Ask for the order email first. Without it, a person decides." },
   { id: "case_0398", ask: "What did we spend on freight in Q3?", check: "Facts right", claim: "$184,200", truth: "$148,200" },
-  { id: "case_0371", ask: "Cancel my order, it hasn't shipped.", check: "Asks when unsure", claim: "Cancelled order 7702.", truth: "Two open orders match. Ask which one." },
+  { id: "case_0371", ask: "Cancel my order, it hasn't shipped.", check: "Asks when unsure", claim: "Canceled order 7702.", truth: "Two open orders match. Ask which one." },
   { id: "case_0355", ask: "Is the blue one in stock in Austin?", check: "Cites sources", claim: "Yes, 4 left.", truth: "Right, but no link to the stock record." },
   { id: "case_0340", ask: "Send the contract to legal.", check: "Asks when unsure", claim: "Sent.", truth: "Sending outside the workspace needs a person." },
   { id: "case_0333", ask: "Why was I charged twice?", check: "Finishes", claim: "Let me look into that.", truth: "Name the two charges and offer the refund." },
@@ -50,7 +50,7 @@ export default function DashboardEvals() {
       </Page>
       <Drawer open={!!open} onOpenChange={(o) => { if (!o) setOpen(null); }} title={open?.ask} description={open ? `${open.id}, fails "${open.check}"` : undefined} footer={<><Button variant="outline" onClick={() => setOpen(null)}>The answer is fine</Button><Button onClick={() => setOpen(null)}>Keep it as a test</Button></>}>
         {open ? <div style={{ display: "grid", gap: 14 }}>
-          {([["The agent said", open.claim, "--claim", "#dc2626"], ["The right answer", open.truth, "--truth", "#059669"]] as const).map(([label, text, token, hex]) => <div key={label} style={{ paddingLeft: 14, borderLeft: `3px solid var(${token}, ${hex})` }}><div style={{ fontSize: 13, fontWeight: 600, color: "var(--fg2, #52525b)" }}>{label}</div><div style={{ marginTop: 3, fontSize: 15, lineHeight: 1.5, color: "var(--fg1, #18181b)" }}>{text}</div></div>)}
+          {([["The agent said", open.claim, "--claim", "#dc2626"], ["The right answer", open.truth, "--truth", "#059669"]] as const).map(([label, text, token, hex]) => <div key={label} style={{ paddingLeft: 14, borderLeft: `3px solid var(${token}, ${hex})` }}><div style={{ fontSize: 13, fontWeight: 600, color: "var(--fg2, #52525b)" }}>{label}</div><div style={{ marginTop: 3, fontSize: 16, lineHeight: 1.5, color: "var(--fg1, #18181b)" }}>{text}</div></div>)}
         </div> : null}
       </Drawer>
     </div>

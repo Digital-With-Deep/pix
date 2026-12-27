@@ -96,7 +96,7 @@ function EsRow({ step, animate }) {
 
 function ExecutionStepsBase({
   steps = [], title, meta, label = "Steps", open, defaultOpen = true, onOpenChange,
-  showCurrentWhenCollapsed = true, style,
+  showCurrentWhenCollapsed = true, bare = false, style,
 }) {
   React.useEffect(esEnsureStyle, []);
   const mounted = React.useRef(false);
@@ -131,9 +131,9 @@ function ExecutionStepsBase({
   const peek = !isOpen && showCurrentWhenCollapsed && current;
 
   return (
-    <div className="pix-es" style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", overflow: "hidden", fontFamily: esSans, color: "var(--fg1, #18181b)", ...style }}>
+    <div className="pix-es" style={{ ...(bare ? null : { background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden" }), fontFamily: esSans, color: "var(--fg1, #18181b)", ...style }}>
       <button type="button" className="pix-es-toggle" aria-expanded={isOpen} aria-controls={bodyId} onClick={toggle}
-        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", boxSizing: "border-box", padding: "14px 16px", border: 0, background: "transparent", cursor: "pointer", textAlign: "left", color: "var(--fg2, #52525b)", borderRadius: 3 }}>
+        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", boxSizing: "border-box", padding: bare ? "0 0 10px" : "14px 16px", border: 0, background: "transparent", cursor: "pointer", textAlign: "left", color: "var(--fg2, #52525b)", borderRadius: "var(--radius-md, 4px)" }}>
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: "block", font: `500 14px/1.5 ${esSans}`, color: "var(--fg2, #52525b)", fontVariantNumeric: "tabular-nums" }}>{heading}</span>
           {peek && (
@@ -156,9 +156,9 @@ function ExecutionStepsBase({
       }}>
         <div style={{ overflow: "hidden", minHeight: 0 }}>
           {total === 0
-            ? <p style={{ margin: 0, padding: "0 16px 14px", font: `400 13px ${esSans}`, color: "var(--fg2, #52525b)" }}>No steps yet.</p>
+            ? <p style={{ margin: 0, padding: bare ? 0 : "0 16px 14px", font: `400 13px ${esSans}`, color: "var(--fg2, #52525b)" }}>No steps yet.</p>
             : (
-              <ol aria-label={label} style={{ listStyle: "none", margin: 0, padding: "0 16px 12px" }}>
+              <ol aria-label={label} style={{ listStyle: "none", margin: 0, padding: bare ? 0 : "0 16px 12px" }}>
                 {steps.map((s, i) => <EsRow key={s.id != null ? s.id : i} step={s} animate={animate} />)}
               </ol>
             )}

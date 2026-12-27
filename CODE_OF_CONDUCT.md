@@ -4,4 +4,4 @@ PIX adopts the [Contributor Covenant, version 2.1](https://www.contributor-coven
 
 In short: be respectful, assume good intent, give and accept constructive feedback, and keep discussion focused on the work. Harassment of any kind is not tolerated.
 
-Report unacceptable behaviour to the maintainers at **support@digitalwithdeep.com**. Reports are handled confidentially.
+Report unacceptable behavior to the maintainers at **support@digitalwithdeep.com**. Reports are handled confidentially.

@@ -8,25 +8,25 @@ import { EmptyState } from "../EmptyState/EmptyState.jsx";
 
 const pcfSans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const pcfMono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)";
-const pcfLabel = { display: "block", marginBottom: 6, font: `600 11px ${pcfSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #71717a)" };
-const pcfInput = (err, mono) => ({ width: "100%", boxSizing: "border-box", padding: "8px 12px", borderRadius: 3, outline: "none", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)",
+const pcfLabel = { display: "block", marginBottom: 6, font: `600 11px ${pcfSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" };
+const pcfInput = (err, mono) => ({ width: "100%", boxSizing: "border-box", padding: "8px 12px", borderRadius: "var(--radius-md, 4px)", outline: "none", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)",
   border: `1px solid ${err ? "var(--red-500, #ef4444)" : "var(--border, #e4e4e7)"}`, font: mono ? `400 13px ${pcfMono}` : `400 14px ${pcfSans}` });
-const pcfWell = { background: "var(--bg-subtle, #fafafa)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4 };
-const pcfErr = { marginTop: 5, font: `400 11px/1.4 ${pcfSans}`, color: "var(--claim, #b91c1c)" };
+const pcfWell = { background: "var(--bg-subtle, #fafafa)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)" };
+const pcfErr = { marginTop: 6, font: `400 11px/1.4 ${pcfSans}`, color: "var(--claim, #b91c1c)" };
 const pcfIcon = (d) => <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const PCF_X = "M6 6l12 12M18 6L6 18", PCF_BACK = "M15 19l-7-7 7-7", PCF_PLUS = "M12 5v14M5 12h14", PCF_TRASH = "M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3";
 
 function PcfInput({ mono, error, onFocusRing = true, style, ...rest }) {
   const [f, setF] = React.useState(false);
   return <input {...rest} onFocus={() => setF(true)} onBlur={(e) => { setF(false); if (rest.onBlur) rest.onBlur(e); }}
-    style={{ ...pcfInput(error, mono), ...(f && !error ? { borderColor: "var(--emerald-500, #10b981)", boxShadow: "0 0 0 3px rgba(16,185,129,.15)" } : null), ...style }} />;
+    style={{ ...pcfInput(error, mono), ...(f && !error ? { borderColor: "var(--focus-ring, #047857)", boxShadow: "0 0 0 3px var(--accent-bg, #ecfdf5)" } : null), ...style }} />;
 }
 function PcfIconBtn({ label, d, onClick }) {
-  return <button type="button" aria-label={label} title={label} onClick={onClick} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 34, height: 34, flexShrink: 0, borderRadius: 3,
+  return <button type="button" aria-label={label} title={label} onClick={onClick} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 34, height: 34, flexShrink: 0, borderRadius: "var(--radius-md, 4px)",
     border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)", color: "var(--fg2, #52525b)", cursor: "pointer" }}>{pcfIcon(d)}</button>;
 }
 function PcfAdd({ children, onClick }) {
-  return <button type="button" onClick={onClick} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, width: "100%", padding: "8px 12px", borderRadius: 3, cursor: "pointer",
+  return <button type="button" onClick={onClick} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, width: "100%", padding: "8px 12px", borderRadius: "var(--radius-md, 4px)", cursor: "pointer",
     border: "1px dashed var(--border-strong, #d4d4d8)", background: "var(--surface, #fff)", font: `500 13px ${pcfSans}`, color: "var(--fg2, #52525b)" }}>{pcfIcon(PCF_PLUS)}{children}</button>;
 }
 const pcfIsUrl = (v) => { try { const u = new URL(v); return u.protocol === "https:" || u.protocol === "http:"; } catch (e) { return false; } };
@@ -88,9 +88,9 @@ export function ProviderConfig({ providers = [], value, mode = "create", title, 
   const frame = (children, foot) => (
     <section aria-label={title || "Configure model provider"} aria-busy={loading || undefined} style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0, background: "var(--surface, #fff)", fontFamily: pcfSans, color: "var(--fg1, #18181b)", ...style }}>
       <header style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 20px", borderBottom: "1px solid var(--border, #e4e4e7)", flexShrink: 0 }}>
-        {onBack && <button type="button" aria-label="Back" onClick={onBack} style={{ display: "flex", border: 0, background: "transparent", padding: 4, cursor: "pointer", color: "var(--fg3, #71717a)" }}>{pcfIcon(PCF_BACK)}</button>}
-        <h2 style={{ flex: 1, margin: 0, font: `700 17px/1.3 ${pcfSans}`, letterSpacing: "-0.01em" }}>{title || (mode === "edit" ? "Edit model provider" : "Configure model provider")}</h2>
-        {onCancel && <button type="button" aria-label="Close" onClick={onCancel} style={{ display: "flex", border: 0, background: "transparent", padding: 4, cursor: "pointer", color: "var(--fg3, #71717a)" }}>{pcfIcon(PCF_X)}</button>}
+        {onBack && <button type="button" aria-label="Back" onClick={onBack} style={{ display: "flex", border: 0, background: "transparent", padding: 4, cursor: "pointer", color: "var(--fg3, #6f6f7a)" }}>{pcfIcon(PCF_BACK)}</button>}
+        <h2 style={{ flex: 1, margin: 0, font: `700 18px/1.3 ${pcfSans}`, letterSpacing: "-0.01em" }}>{title || (mode === "edit" ? "Edit model provider" : "Configure model provider")}</h2>
+        {onCancel && <button type="button" aria-label="Close" onClick={onCancel} style={{ display: "flex", border: 0, background: "transparent", padding: 4, cursor: "pointer", color: "var(--fg3, #6f6f7a)" }}>{pcfIcon(PCF_X)}</button>}
       </header>
       {children}
       {foot}
@@ -138,25 +138,25 @@ export function ProviderConfig({ providers = [], value, mode = "create", title, 
               </div>
               {show("secret") && <div style={pcfErr} role="alert">{errors.secret}</div>}
               {test && test.state !== "busy" && <div role="status" style={{ ...pcfErr, color: test.state === "ok" ? "var(--truth, #047857)" : "var(--claim, #b91c1c)" }}>{test.text}</div>}
-              <div style={{ marginTop: 6, font: `400 12px/1.5 ${pcfSans}`, color: "var(--fg3, #71717a)" }}>{secretNote || "Stored encrypted and never shown again. It is used only to run agents under test."}</div>
+              <div style={{ marginTop: 6, font: `400 12px/1.5 ${pcfSans}`, color: "var(--fg3, #6f6f7a)" }}>{secretNote || "Stored encrypted and never shown again. It is used only to run agents under test."}</div>
             </div>
           )}
-          {auth && auth.note && <div style={{ marginTop: 10, font: `400 12px/1.5 ${pcfSans}`, color: "var(--fg3, #71717a)" }}>{auth.note}</div>}
+          {auth && auth.note && <div style={{ marginTop: 10, font: `400 12px/1.5 ${pcfSans}`, color: "var(--fg3, #6f6f7a)" }}>{auth.note}</div>}
         </>}
 
         <div style={{ display: "flex", alignItems: "center", gap: 12, ...h2 }}>
           <span style={{ flex: 1 }}>Request configuration</span>
-          <span role="tablist" aria-label="Edit as" style={{ display: "inline-flex", padding: 2, borderRadius: 4, background: "var(--zinc-100, #f4f4f5)" }}>
+          <span role="tablist" aria-label="Edit as" style={{ display: "inline-flex", padding: 2, borderRadius: "var(--radius-md, 4px)", background: "var(--zinc-100, #f4f4f5)" }}>
             {[["form", "Form"], ["raw", "Raw"]].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => openTab(k)}
-              style={{ border: 0, borderRadius: 3, padding: "4px 12px", cursor: "pointer", font: `${tab === k ? 600 : 500} 12px ${pcfSans}`, background: tab === k ? "var(--surface, #fff)" : "transparent",
-                color: tab === k ? "var(--fg1, #18181b)" : "var(--fg3, #71717a)", boxShadow: tab === k ? "0 1px 2px rgba(0,0,0,.08)" : "none" }}>{l}</button>)}
+              style={{ border: 0, borderRadius: "var(--radius-md, 4px)", padding: "4px 12px", cursor: "pointer", font: `${tab === k ? 600 : 500} 12px ${pcfSans}`, background: tab === k ? "var(--surface, #fff)" : "transparent",
+                color: tab === k ? "var(--fg1, #18181b)" : "var(--fg3, #6f6f7a)", boxShadow: tab === k ? "0 1px 2px rgba(0,0,0,.08)" : "none" }}>{l}</button>)}
           </span>
         </div>
         {tab === "raw" ? (
           <div>
             <textarea value={raw} spellCheck={false} aria-label="Request configuration as JSON" aria-invalid={!!rawErr} onChange={(e) => editRaw(e.target.value)}
               style={{ ...pcfInput(rawErr, true), minHeight: 220, lineHeight: 1.6, resize: "vertical", fontSize: 12 }} />
-            {rawErr ? <div style={pcfErr} role="alert">{rawErr}</div> : <div style={{ ...pcfErr, color: "var(--fg3, #71717a)" }}>The same settings as the form. Secrets are never included here.</div>}
+            {rawErr ? <div style={pcfErr} role="alert">{rawErr}</div> : <div style={{ ...pcfErr, color: "var(--fg3, #6f6f7a)" }}>The same settings as the form. Secrets are never included here.</div>}
           </div>
         ) : (
           <div style={pcfWell}>
@@ -187,31 +187,31 @@ export function ProviderConfig({ providers = [], value, mode = "create", title, 
         <div style={{ ...pcfWell, padding: 16 }}>
           <RadioGroup value={cfg.modelScope} onChange={(v) => set({ modelScope: v })} options={[
             { value: "all", label: "All models", description: `Every ${def.label || "registry"} model this workspace knows about can be pinned in an agent fingerprint.` },
-            // With no registry models in the definition there is nothing to tick, so the choice is All or custom only.
-            ...(models.length ? [{ value: "selected", label: "Selected models", description: "Only the models ticked below can be used for test runs." }] : []),
+            // With no registry models in the definition there is nothing to check, so the choice is All or custom only.
+            ...(models.length ? [{ value: "selected", label: "Selected models", description: "Only the models checked below can be used for test runs." }] : []),
             { value: "none", label: "None", description: "Only the custom models you define below." }]} />
           {cfg.modelScope === "selected" && (
-            <div style={{ marginTop: 14, border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, background: "var(--surface, #fff)", overflow: "hidden" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", borderBottom: "1px solid var(--border, #e4e4e7)", font: `600 11px ${pcfSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #71717a)" }}>
-                <input type="checkbox" checked={allOn} onChange={toggleAll} aria-label={allOn ? "Clear all shown models" : "Select all shown models"} style={{ accentColor: "var(--emerald-600, #059669)" }} />
+            <div style={{ marginTop: 16, border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", background: "var(--surface, #fff)", overflow: "hidden" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", borderBottom: "1px solid var(--border, #e4e4e7)", font: `600 11px ${pcfSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" }}>
+                <input type="checkbox" checked={allOn} onChange={toggleAll} aria-label={allOn ? "Clear all shown models" : "Select all shown models"} style={{ accentColor: "var(--accent-solid, #047857)" }} />
                 <span style={{ flex: 1 }}>Model</span><span style={{ flex: 1 }}>Model ID</span>
                 <input value={mq} onChange={(e) => setMq(e.target.value)} placeholder="Search models" aria-label="Search models" style={{ ...pcfInput(false, false), width: 160, padding: "5px 9px", fontSize: 12, textTransform: "none", letterSpacing: 0 }} />
               </div>
               <div style={{ maxHeight: 232, overflowY: "auto" }}>
                 {shownModels.map((m) => (
                   <label key={m.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", borderTop: "1px solid var(--divider, #f4f4f5)", cursor: "pointer" }}>
-                    <input type="checkbox" checked={cfg.models.includes(m.id)} onChange={() => toggleModel(m.id)} style={{ accentColor: "var(--emerald-600, #059669)" }} />
+                    <input type="checkbox" checked={cfg.models.includes(m.id)} onChange={() => toggleModel(m.id)} style={{ accentColor: "var(--accent-solid, #047857)" }} />
                     <span style={{ flex: 1, minWidth: 0, font: `500 13px ${pcfSans}` }}>{m.name}</span>
-                    <span style={{ flex: 1, minWidth: 0, font: `400 12px ${pcfMono}`, color: "var(--fg3, #71717a)", overflow: "hidden", textOverflow: "ellipsis" }}>{m.id}</span>
+                    <span style={{ flex: 1, minWidth: 0, font: `400 12px ${pcfMono}`, color: "var(--fg3, #6f6f7a)", overflow: "hidden", textOverflow: "ellipsis" }}>{m.id}</span>
                     <span style={{ width: 160 }} />
                   </label>
                 ))}
-                {shownModels.length === 0 && <div style={{ padding: 14, font: `400 12px ${pcfSans}`, color: "var(--fg3, #71717a)" }}>No models match “{mq}”.</div>}
+                {shownModels.length === 0 && <div style={{ padding: 14, font: `400 12px ${pcfSans}`, color: "var(--fg3, #6f6f7a)" }}>No models match “{mq}”.</div>}
               </div>
-              <div style={{ padding: "7px 12px", borderTop: "1px solid var(--border, #e4e4e7)", font: `400 11px ${pcfMono}`, color: "var(--fg3, #71717a)" }}>{cfg.models.length} of {models.length} selected</div>
+              <div style={{ padding: "7px 12px", borderTop: "1px solid var(--border, #e4e4e7)", font: `400 11px ${pcfMono}`, color: "var(--fg3, #6f6f7a)" }}>{cfg.models.length} of {models.length} selected</div>
             </div>
           )}
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 14 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 16 }}>
             {cfg.customModels.map((m, i) => (
               <div key={i} style={{ display: "flex", gap: 8 }}>
                 <PcfInput mono aria-label={`Custom model ${i + 1}`} placeholder="Custom model ID, e.g. ft:wht-resolver-2026-09" value={m} onChange={(e) => set({ customModels: cfg.customModels.map((x, j) => j === i ? e.target.value : x) })} />

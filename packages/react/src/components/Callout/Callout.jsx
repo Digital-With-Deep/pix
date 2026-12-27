@@ -20,7 +20,7 @@ export function Callout({ tone = "info", icon, title, children, body, action, co
   const t = CO_TONES[tone] || CO_TONES.info;
   const glyph = icon === false ? null : CO_ICONS[typeof icon === "string" ? icon : t.icon] || CO_ICONS[t.icon];
   return (
-    <div role={tone === "claim" || tone === "warn" ? "alert" : "note"} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: compact ? "8px 12px" : "12px 14px", borderRadius: 4, background: t.bg, border: `1px solid ${t.border}`, color: t.fg, fontFamily: coSans, ...style }}>
+    <div role={tone === "claim" || tone === "warn" ? "alert" : "note"} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: compact ? "8px 12px" : "12px 14px", borderRadius: "var(--radius-md, 4px)", background: t.bg, border: `1px solid ${t.border}`, color: t.fg, fontFamily: coSans, ...style }}>
       {glyph && <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }}>{glyph}</svg>}
       <div style={{ flex: 1, minWidth: 0, font: `400 ${compact ? 12 : 13}px/1.55 ${coSans}` }}>
         {title && <div style={{ fontWeight: 600, marginBottom: children || body ? 2 : 0 }}>{title}</div>}

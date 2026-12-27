@@ -16,18 +16,18 @@ function Mark({ role, avatar, author }) {
   const initials = (author || (assistant ? "AI" : "You")).split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
   return (
     <span aria-hidden="true" style={{ width: 24, height: 24, borderRadius: assistant ? 3 : 999, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
-      background: assistant ? "var(--zinc-900, #18181b)" : "var(--zinc-200, #e4e4e7)", color: assistant ? "var(--fg-inverse, #fff)" : "var(--fg1, #18181b)", font: `600 10px ${cSans}` }}>{initials}</span>
+      background: assistant ? "var(--zinc-900, #18181b)" : "var(--zinc-200, #e4e4e7)", color: assistant ? "var(--fg-inverse, #fff)" : "var(--fg1, #18181b)", font: `600 11px ${cSans}` }}>{initials}</span>
   );
 }
 
 function Message({ m, showAvatars }) {
   const user = m.role === "user";
   if (m.role === "system") {
-    return <div role="note" style={{ alignSelf: "center", padding: "3px 10px", borderRadius: 999, background: "var(--zinc-100, #f4f4f5)", font: `400 11px ${cSans}`, color: "var(--fg3, #71717a)" }}>{m.content}</div>;
+    return <div role="note" style={{ alignSelf: "center", padding: "3px 10px", borderRadius: 999, background: "var(--zinc-100, #f4f4f5)", font: `400 11px ${cSans}`, color: "var(--fg3, #6f6f7a)" }}>{m.content}</div>;
   }
   const body = typeof m.content === "string"
     ? (user
-      ? <div style={{ padding: "8px 12px", borderRadius: 8, borderTopRightRadius: 2, background: "var(--zinc-100, #f4f4f5)", font: `400 13px/1.6 ${cSans}`, color: "var(--fg1, #18181b)", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{m.content}</div>
+      ? <div style={{ padding: "8px 12px", borderRadius: "var(--radius-xl, 8px)", borderTopRightRadius: 2, background: "var(--zinc-100, #f4f4f5)", font: `400 13px/1.6 ${cSans}`, color: "var(--fg1, #18181b)", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{m.content}</div>
       : <Markdown text={m.content} streaming={!!m.streaming} />)
     : m.content;
   return (
@@ -36,7 +36,7 @@ function Message({ m, showAvatars }) {
       {showAvatars && <Mark role={m.role} avatar={m.avatar} author={m.author} />}
       <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: user ? "flex-end" : "stretch", minWidth: 0, maxWidth: user ? "80%" : "100%", flex: user ? "0 1 auto" : 1 }}>
         {(m.author || m.time) && (
-          <div style={{ display: "flex", gap: 6, font: `400 11px ${cSans}`, color: "var(--fg3, #71717a)" }}>
+          <div style={{ display: "flex", gap: 6, font: `400 11px ${cSans}`, color: "var(--fg3, #6f6f7a)" }}>
             {m.author && <span style={{ fontWeight: 600, color: "var(--fg2, #52525b)" }}>{m.author}</span>}
             {m.time && <span style={{ fontFamily: cMono }}>{m.time}</span>}
           </div>
@@ -85,8 +85,8 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
     <div style={{ position: "relative", display: "flex", flexDirection: "column", minHeight: 0, height, maxHeight, fontFamily: cSans, ...style }}>
       <div ref={scroller} onScroll={onScroll} role="log" aria-label={label} aria-live="polite" tabIndex={0}
         style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "16px 14px", outline: "none" }}>
-        <div ref={content} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          {isEmpty && (empty || <div style={{ padding: "32px 0", textAlign: "center", font: `400 13px ${cSans}`, color: "var(--fg3, #71717a)" }}>No messages yet.</div>)}
+        <div ref={content} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          {isEmpty && (empty || <div style={{ padding: "32px 0", textAlign: "center", font: `400 13px ${cSans}`, color: "var(--fg3, #6f6f7a)" }}>No messages yet.</div>)}
           {messages.map((m, i) => <Message key={m.id || i} m={m} showAvatars={showAvatars} />)}
           {children}
         </div>

@@ -120,13 +120,13 @@ function alFmtBucket(ms, step) {
   const d = new Date(ms), z = n => String(n).padStart(2, "0");
   return step >= 864e5 ? z(d.getUTCMonth() + 1) + "-" + z(d.getUTCDate()) : z(d.getUTCHours()) + ":" + z(d.getUTCMinutes());
 }
-const alBtn = { display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 9px", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3, background: "var(--surface, #fff)", font: `500 11px ${alFont}`, color: "var(--fg2, #52525b)", cursor: "pointer", whiteSpace: "nowrap" };
-const alCap = { font: `600 10px ${alFont}`, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--fg3, #71717a)" };
+const alBtn = { display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 9px", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${alFont}`, color: "var(--fg2, #52525b)", cursor: "pointer", whiteSpace: "nowrap" };
+const alCap = { font: `600 11px ${alFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" };
 
 function AlOutcome({ value }) {
-  const t = AL_OUTCOMES[value]; if (!t) return React.createElement("span", { style: { color: "var(--fg-muted, #a1a1aa)" } }, value || "—");
+  const t = AL_OUTCOMES[value]; if (!t) return React.createElement("span", { style: { color: "var(--fg3, #6f6f7a)" } }, value || "—");
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "1px 6px", borderRadius: 2, background: t.bg, color: t.ink, font: `600 10px ${alMono}`, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "1px 6px", borderRadius: "var(--radius-sm, 2px)", background: t.bg, color: t.ink, font: `600 11px ${alMono}`, textTransform: "uppercase", letterSpacing: "0.06em" }}>
       <span style={{ width: 5, height: 5, borderRadius: 999, background: "currentColor" }} />{value}
     </span>
   );
@@ -134,7 +134,7 @@ function AlOutcome({ value }) {
 function AlKind({ value }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 6, font: `400 11px ${alMono}`, color: "var(--fg2, #52525b)" }}>
-      <span style={{ width: 15, height: 15, borderRadius: 2, display: "inline-flex", alignItems: "center", justifyContent: "center", background: value === "write" || value === "decision" ? "var(--zinc-900, #18181b)" : "var(--zinc-100, #f4f4f5)", color: value === "write" || value === "decision" ? "var(--fg-inverse, #fff)" : "var(--fg2, #52525b)", font: `700 9px ${alMono}` }}>{AL_KINDS[value] || "·"}</span>
+      <span style={{ width: 15, height: 15, borderRadius: "var(--radius-sm, 2px)", display: "inline-flex", alignItems: "center", justifyContent: "center", background: value === "write" || value === "decision" ? "var(--zinc-900, #18181b)" : "var(--zinc-100, #f4f4f5)", color: value === "write" || value === "decision" ? "var(--fg-inverse, #fff)" : "var(--fg2, #52525b)", font: `700 11px ${alMono}` }}>{AL_KINDS[value] || "·"}</span>
       {value}
     </span>
   );
@@ -272,11 +272,11 @@ function AuditLogBase({
   };
 
   return (
-    <div ref={rootRef} onKeyDown={onKey} style={{ display: "flex", flexDirection: "column", height, minWidth: 0, background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, overflow: "hidden", fontFamily: alFont, color: "var(--fg1, #18181b)", ...style }}>
+    <div ref={rootRef} onKeyDown={onKey} style={{ display: "flex", flexDirection: "column", height, minWidth: 0, background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden", fontFamily: alFont, color: "var(--fg1, #18181b)", ...style }}>
       {/* query bar */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, padding: "10px 12px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <span style={alCap}>{title}</span>
-        <label style={{ flex: "1 1 320px", minWidth: 0, display: "flex", alignItems: "center", gap: 7, padding: "0 9px", height: 30, border: `1px solid ${parsed.error ? "var(--red-500, #ef4444)" : "var(--border, #e4e4e7)"}`, borderRadius: 3, background: "var(--surface, #fff)", color: "var(--fg-muted, #a1a1aa)" }}>
+        <label style={{ flex: "1 1 320px", minWidth: 0, display: "flex", alignItems: "center", gap: 8, padding: "0 9px", height: 30, border: `1px solid ${parsed.error ? "var(--red-500, #ef4444)" : "var(--border, #e4e4e7)"}`, borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", color: "var(--fg-muted, #8b8b95)" }}>
           <AlIcon name="search" />
           <input ref={inputRef} value={draft} onChange={e => onDraft(e.target.value)}
             onKeyDown={e => { if (e.key === "Enter") { clearTimeout(timer.current); commit(draft); } e.stopPropagation(); if (e.key === "Escape") e.currentTarget.blur(); }}
@@ -296,7 +296,7 @@ function AuditLogBase({
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", padding: "9px 12px", borderBottom: "1px solid var(--border, #e4e4e7)", background: "var(--zinc-50, #fafafa)", font: `400 11px ${alMono}`, color: "var(--fg2, #52525b)" }}>
           {[["agent:AP-Resolver*", "field match, * wildcard"], ["kind:(read OR write)", "any of"], ["-outcome:ok", "exclude"], ['"cert_valid_to"', "exact phrase"], ["latency_ms>=200", "numeric compare"], ["_exists_:rationale", "field present"]].map(([q, d]) => (
             <button key={q} type="button" onClick={() => { const v = (draft ? draft + " " : "") + q; setDraft(v); commit(v); }} style={{ border: 0, background: "transparent", padding: 0, cursor: "pointer", font: "inherit", color: "inherit", textAlign: "left" }}>
-              <span style={{ color: "var(--fg1, #18181b)", fontWeight: 600 }}>{q}</span> <span style={{ fontFamily: alFont, color: "var(--fg3, #71717a)" }}>{d}</span>
+              <span style={{ color: "var(--fg1, #18181b)", fontWeight: 600 }}>{q}</span> <span style={{ fontFamily: alFont, color: "var(--fg3, #6f6f7a)" }}>{d}</span>
             </button>
           ))}
         </div>
@@ -305,22 +305,22 @@ function AuditLogBase({
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, padding: "7px 12px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
           {parsed.error && <span style={{ font: `400 11px ${alFont}`, color: "var(--claim, #b91c1c)" }}>{parsed.error}</span>}
           {filters.map((f, i) => (
-            <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "2px 4px 2px 8px", borderRadius: 3, boxShadow: "inset 0 0 0 1px var(--zinc-200, #e4e4e7)", background: f.op === "is_not" ? "var(--claim-bg, #fef2f2)" : "var(--surface, #fff)", font: `400 11px ${alMono}`, color: f.op === "is_not" ? "var(--claim, #b91c1c)" : "var(--fg2, #52525b)" }}>
+            <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "2px 4px 2px 8px", borderRadius: "var(--radius-md, 4px)", boxShadow: "inset 0 0 0 1px var(--zinc-200, #e4e4e7)", background: f.op === "is_not" ? "var(--claim-bg, #fef2f2)" : "var(--surface, #fff)", font: `400 11px ${alMono}`, color: f.op === "is_not" ? "var(--claim, #b91c1c)" : "var(--fg2, #52525b)" }}>
               {f.op === "is_not" ? "NOT " : ""}{f.field}: <strong style={{ fontWeight: 600, color: f.op === "is_not" ? "inherit" : "var(--fg1, #18181b)" }}>{f.values.join(" | ")}</strong>
-              <button type="button" onClick={() => setFilters(list => list.map((x, k) => k === i ? Object.assign({}, x, { op: x.op === "is_not" ? "is" : "is_not" }) : x))} title="Invert" aria-label={"Invert filter " + f.field} style={{ border: 0, background: "transparent", cursor: "pointer", color: "inherit", padding: "0 2px", font: `600 10px ${alMono}` }}>≠</button>
+              <button type="button" onClick={() => setFilters(list => list.map((x, k) => k === i ? Object.assign({}, x, { op: x.op === "is_not" ? "is" : "is_not" }) : x))} title="Invert" aria-label={"Invert filter " + f.field} style={{ border: 0, background: "transparent", cursor: "pointer", color: "inherit", padding: "0 2px", font: `600 11px ${alMono}` }}>≠</button>
               <button type="button" onClick={() => dropFilter(i)} aria-label={"Remove filter " + f.field} style={{ display: "flex", border: 0, background: "transparent", cursor: "pointer", color: "inherit", padding: 2 }}><AlIcon name="x" size={10} width={3} /></button>
             </span>
           ))}
-          {filters.length > 0 && <button type="button" onClick={() => setFilters([])} style={{ border: 0, background: "transparent", cursor: "pointer", font: `500 11px ${alFont}`, color: "var(--fg3, #71717a)" }}>Clear all</button>}
+          {filters.length > 0 && <button type="button" onClick={() => setFilters([])} style={{ border: 0, background: "transparent", cursor: "pointer", font: `500 11px ${alFont}`, color: "var(--fg3, #6f6f7a)" }}>Clear all</button>}
         </div>
       )}
 
       {/* histogram */}
       <div style={{ padding: "10px 12px 6px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
-          <span style={{ font: `700 15px ${alFont}`, letterSpacing: "-0.01em" }}>{result.hits.length.toLocaleString()} <span style={{ font: `400 12px ${alFont}`, color: "var(--fg3, #71717a)" }}>{result.hits.length === 1 ? "event" : "events"} of {index.length.toLocaleString()}</span></span>
-          <span suppressHydrationWarning style={{ font: `400 11px ${alMono}`, color: "var(--fg-muted, #a1a1aa)" }}>{loading ? "loading…" : result.ms.toFixed(1) + " ms"}</span>
-          <span style={{ marginLeft: "auto", font: `400 11px ${alMono}`, color: "var(--fg3, #71717a)" }}>
+          <span style={{ font: `700 16px ${alFont}`, letterSpacing: "-0.01em" }}>{result.hits.length.toLocaleString()} <span style={{ font: `400 12px ${alFont}`, color: "var(--fg3, #6f6f7a)" }}>{result.hits.length === 1 ? "event" : "events"} of {index.length.toLocaleString()}</span></span>
+          <span suppressHydrationWarning style={{ font: `400 11px ${alMono}`, color: "var(--fg3, #6f6f7a)" }}>{loading ? "loading…" : result.ms.toFixed(1) + " ms"}</span>
+          <span style={{ marginLeft: "auto", font: `400 11px ${alMono}`, color: "var(--fg3, #6f6f7a)" }}>
             {hover !== null ? alFmtBucket(result.from + hover * result.step, result.step) + " · " + result.buckets[hover] + " events" + (result.bad[hover] ? " · " + result.bad[hover] + " not ok" : "") : alFmtTime(result.from).slice(0, 11) + " → " + alFmtTime(result.to).slice(0, 11) + " UTC"}
           </span>
           {range === "custom" && <button type="button" onClick={() => { setRange(boot.range === "custom" ? "24h" : boot.range); setCustom(null); }} style={{ ...alBtn, padding: "2px 7px" }}>Reset zoom</button>}
@@ -337,9 +337,9 @@ function AuditLogBase({
             </button>
           ))}
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 5, font: `400 10px ${alFont}`, color: "var(--fg3, #71717a)" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--success, #10b981)" }} />ok</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--amber-500, #f59e0b)" }} />flagged, denied or error</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 6, font: `400 11px ${alFont}`, color: "var(--fg3, #6f6f7a)" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 8, height: 8, borderRadius: "var(--radius-sm, 2px)", background: "var(--success, #10b981)" }} />ok</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><span style={{ width: 8, height: 8, borderRadius: "var(--radius-sm, 2px)", background: "var(--amber-500, #f59e0b)" }} />flagged, denied or error</span>
           <span style={{ marginLeft: "auto" }}>Click a bar to zoom</span>
         </div>
       </div>
@@ -353,14 +353,14 @@ function AuditLogBase({
             const open = openFacets[f.key], shown = open ? all : all.slice(0, 5);
             return (
               <div key={f.key} style={{ padding: "6px 12px 8px" }}>
-                <div style={{ ...alCap, display: "flex", marginBottom: 4 }}>{f.label}<span style={{ marginLeft: "auto", fontFamily: alMono, fontWeight: 400, letterSpacing: 0, color: "var(--fg-muted, #a1a1aa)" }}>{all.length}</span></div>
-                {shown.length === 0 && <div style={{ font: `400 11px ${alFont}`, color: "var(--fg-muted, #a1a1aa)" }}>No values</div>}
+                <div style={{ ...alCap, display: "flex", marginBottom: 4 }}>{f.label}<span style={{ marginLeft: "auto", fontFamily: alMono, fontWeight: 400, letterSpacing: 0, color: "var(--fg3, #6f6f7a)" }}>{all.length}</span></div>
+                {shown.length === 0 && <div style={{ font: `400 11px ${alFont}`, color: "var(--fg3, #6f6f7a)" }}>No values</div>}
                 {shown.map(([v, n]) => (
                   <div key={String(v)} className="al-facet" style={{ position: "relative", display: "flex", alignItems: "center", gap: 4, height: 22 }}>
-                    <span style={{ position: "absolute", left: -4, top: 2, bottom: 2, width: `calc(${(n / Math.max(1, result.hits.length)) * 100}% + 4px)`, background: "var(--zinc-100, #f4f4f5)", borderRadius: 2 }} />
+                    <span style={{ position: "absolute", left: -4, top: 2, bottom: 2, width: `calc(${(n / Math.max(1, result.hits.length)) * 100}% + 4px)`, background: "var(--zinc-100, #f4f4f5)", borderRadius: "var(--radius-sm, 2px)" }} />
                     <button type="button" onClick={() => addFilter(f.key, v)} title={"Filter for " + v} style={{ position: "relative", flex: 1, minWidth: 0, border: 0, background: "transparent", padding: 0, textAlign: "left", cursor: "pointer", font: `400 11px ${alMono}`, color: "var(--fg1, #18181b)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{String(v)}</button>
-                    <span style={{ position: "relative", font: `400 10px ${alMono}`, color: "var(--fg3, #71717a)" }}>{n.toLocaleString()}</span>
-                    <button type="button" onClick={() => addFilter(f.key, v, "is_not")} title={"Exclude " + v} aria-label={"Exclude " + v} style={{ position: "relative", display: "flex", border: 0, background: "transparent", padding: 2, cursor: "pointer", color: "var(--fg-muted, #a1a1aa)" }}><AlIcon name="minus" size={11} width={2.5} /></button>
+                    <span style={{ position: "relative", font: `400 11px ${alMono}`, color: "var(--fg3, #6f6f7a)" }}>{n.toLocaleString()}</span>
+                    <button type="button" onClick={() => addFilter(f.key, v, "is_not")} title={"Exclude " + v} aria-label={"Exclude " + v} style={{ position: "relative", display: "flex", border: 0, background: "transparent", padding: 2, cursor: "pointer", color: "var(--fg-muted, #8b8b95)" }}><AlIcon name="minus" size={11} width={2.5} /></button>
                   </div>
                 ))}
                 {all.length > 5 && <button type="button" onClick={() => setOpenFacets(o => Object.assign({}, o, { [f.key]: !open }))} style={{ border: 0, background: "transparent", padding: "3px 0 0", cursor: "pointer", font: `500 11px ${alFont}`, color: "var(--accent-fg, #047857)" }}>{open ? "Show fewer" : "Show all " + all.length}</button>}
@@ -378,7 +378,7 @@ function AuditLogBase({
             {result.hits.length === 0 ? (
               <div style={{ padding: "36px 20px", textAlign: "center" }}>
                 <div style={{ font: `600 13px ${alFont}` }}>No events match</div>
-                <div style={{ marginTop: 4, font: `400 12px ${alFont}`, color: "var(--fg3, #71717a)" }}>Widen the time range or remove a filter. Nothing is hidden — the log is append-only.</div>
+                <div style={{ marginTop: 4, font: `400 12px ${alFont}`, color: "var(--fg3, #6f6f7a)" }}>Widen the time range or remove a filter. Nothing is hidden — the log is append-only.</div>
               </div>
             ) : (
               <div style={{ height: result.hits.length * AL_ROW, position: "relative" }}>
@@ -387,7 +387,7 @@ function AuditLogBase({
                   return (
                     <div key={ev.id} role="option" aria-selected={on} onClick={() => select(on ? null : ev)}
                       style={{ position: "absolute", top: i * AL_ROW, left: 0, right: 0, height: AL_ROW, boxSizing: "border-box", display: "grid", gridTemplateColumns: grid, alignItems: "center", padding: "0 12px", cursor: "pointer", borderBottom: "1px solid var(--divider, #f4f4f5)", background: on ? "var(--accent-bg, #ecfdf5)" : "transparent", boxShadow: on ? "inset 2px 0 0 var(--emerald-500, #10b981)" : bad ? "inset 2px 0 0 var(--amber-500, #f59e0b)" : "none" }}>
-                      <span style={{ font: `400 11px ${alMono}`, color: "var(--fg3, #71717a)", whiteSpace: "nowrap" }}>{alFmtTime(ev._t)}</span>
+                      <span style={{ font: `400 11px ${alMono}`, color: "var(--fg3, #6f6f7a)", whiteSpace: "nowrap" }}>{alFmtTime(ev._t)}</span>
                       {columns.map(c => <span key={c.key} style={{ minWidth: 0, paddingRight: 10, textAlign: c.align || "left", font: `400 12px ${c.key === "message" ? alFont : alMono}`, color: c.key === "message" ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cell(ev, c)}</span>)}
                     </div>
                   );
@@ -401,13 +401,13 @@ function AuditLogBase({
           <div style={{ width: rootW < 1020 ? 320 : 360, maxWidth: "60%", flexShrink: 0, display: "flex", flexDirection: "column", borderLeft: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
               <span style={{ font: `600 12px ${alMono}` }}>{String(sel.id)}</span><AlOutcome value={sel.outcome} />
-              <button type="button" onClick={() => select(null)} aria-label="Close event" style={{ marginLeft: "auto", display: "flex", border: 0, background: "transparent", cursor: "pointer", color: "var(--fg3, #71717a)", padding: 3 }}><AlIcon name="x" /></button>
+              <button type="button" onClick={() => select(null)} aria-label="Close event" style={{ marginLeft: "auto", display: "flex", border: 0, background: "transparent", cursor: "pointer", color: "var(--fg3, #6f6f7a)", padding: 3 }}><AlIcon name="x" /></button>
             </div>
             <div style={{ padding: "10px 12px", borderBottom: "1px solid var(--divider, #f4f4f5)" }}>
               <div style={{ font: `500 13px/1.45 ${alFont}` }}>{sel.message}</div>
-              <div style={{ marginTop: 4, font: `400 11px ${alMono}`, color: "var(--fg3, #71717a)" }}>{alFmtTime(sel._t)} UTC</div>
+              <div style={{ marginTop: 4, font: `400 11px ${alMono}`, color: "var(--fg3, #6f6f7a)" }}>{alFmtTime(sel._t)} UTC</div>
               {sel.rationale && (
-                <div style={{ marginTop: 10, padding: "8px 10px", borderRadius: 3, border: "1px solid var(--border, #e4e4e7)", background: "var(--zinc-50, #fafafa)" }}>
+                <div style={{ marginTop: 10, padding: "8px 10px", borderRadius: "var(--radius-md, 4px)", border: "1px solid var(--border, #e4e4e7)", background: "var(--zinc-50, #fafafa)" }}>
                   <div style={alCap}>Decision rationale</div>
                   <div style={{ marginTop: 4, font: `400 12px/1.55 ${alFont}`, color: "var(--fg2, #52525b)" }}>{sel.rationale}</div>
                 </div>
@@ -419,7 +419,7 @@ function AuditLogBase({
             </div>
             <div style={{ display: "flex", gap: 2, padding: "6px 12px 0", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
               {[["fields", "Fields"], ["json", "JSON"]].map(([k, l]) => (
-                <button key={k} type="button" onClick={() => setTab(k)} aria-pressed={tab === k} style={{ border: 0, background: "transparent", padding: "5px 8px 7px", cursor: "pointer", font: `${tab === k ? 600 : 500} 12px ${alFont}`, color: tab === k ? "var(--fg1, #18181b)" : "var(--fg3, #71717a)", boxShadow: tab === k ? "inset 0 -2px 0 var(--zinc-900, #18181b)" : "none" }}>{l}</button>
+                <button key={k} type="button" onClick={() => setTab(k)} aria-pressed={tab === k} style={{ border: 0, background: "transparent", padding: "5px 8px 7px", cursor: "pointer", font: `${tab === k ? 600 : 500} 12px ${alFont}`, color: tab === k ? "var(--fg1, #18181b)" : "var(--fg3, #6f6f7a)", boxShadow: tab === k ? "inset 0 -2px 0 var(--zinc-900, #18181b)" : "none" }}>{l}</button>
               ))}
             </div>
             <div style={{ flex: 1, minHeight: 0, overflow: "auto" }}>
@@ -430,11 +430,11 @@ function AuditLogBase({
                   const flat = typeof v !== "object";
                   return (
                     <div key={k} style={{ display: "flex", alignItems: "flex-start", gap: 6, padding: "5px 12px", borderBottom: "1px solid var(--divider, #f4f4f5)" }}>
-                      <span style={{ width: 96, flexShrink: 0, font: `400 11px ${alMono}`, color: "var(--fg3, #71717a)", paddingTop: 1 }}>{k}</span>
+                      <span style={{ width: 96, flexShrink: 0, font: `400 11px ${alMono}`, color: "var(--fg3, #6f6f7a)", paddingTop: 1 }}>{k}</span>
                       <span style={{ flex: 1, minWidth: 0, font: `400 11px/1.5 ${alMono}`, color: "var(--fg1, #18181b)", wordBreak: "break-word" }}>{flat ? String(v) : JSON.stringify(v)}</span>
                       {flat && <span style={{ display: "flex", flexShrink: 0 }}>
-                        <button type="button" title={"Filter for " + k} aria-label={"Filter for " + k + " " + v} onClick={() => addFilter(k, v)} style={{ display: "flex", border: 0, background: "transparent", padding: 3, cursor: "pointer", color: "var(--fg-muted, #a1a1aa)" }}><AlIcon name="plus" size={11} width={2.5} /></button>
-                        <button type="button" title={"Exclude " + k} aria-label={"Exclude " + k + " " + v} onClick={() => addFilter(k, v, "is_not")} style={{ display: "flex", border: 0, background: "transparent", padding: 3, cursor: "pointer", color: "var(--fg-muted, #a1a1aa)" }}><AlIcon name="minus" size={11} width={2.5} /></button>
+                        <button type="button" title={"Filter for " + k} aria-label={"Filter for " + k + " " + v} onClick={() => addFilter(k, v)} style={{ display: "flex", border: 0, background: "transparent", padding: 3, cursor: "pointer", color: "var(--fg-muted, #8b8b95)" }}><AlIcon name="plus" size={11} width={2.5} /></button>
+                        <button type="button" title={"Exclude " + k} aria-label={"Exclude " + k + " " + v} onClick={() => addFilter(k, v, "is_not")} style={{ display: "flex", border: 0, background: "transparent", padding: 3, cursor: "pointer", color: "var(--fg-muted, #8b8b95)" }}><AlIcon name="minus" size={11} width={2.5} /></button>
                       </span>}
                     </div>
                   );
@@ -450,6 +450,6 @@ function AuditLogBase({
 
 /** With `loading`, renders a skeleton in this component's own footprint instead of its content. */
 export function AuditLog(props) {
-  if (props.loading && !(props.events || []).length) return <Skeleton label="Loading audit log" style={{ height: props.height || 680, display: "flex", flexDirection: "column", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, overflow: "hidden", ...props.style }}><div style={{ display: "flex", gap: 8, padding: 10, borderBottom: "1px solid var(--border, #e4e4e7)" }}><Skeleton height={32} /><Skeleton width={120} height={32} /></div><div style={{ padding: 10 }}><Skeleton.Chart bars={48} height={70} style={{ border: 0, padding: 0 }} /></div><div style={{ flex: 1 }}><Skeleton.Table columns={5} rows={12} caption={false} style={{ border: 0, borderRadius: 0 }} /></div></Skeleton>;
+  if (props.loading && !(props.events || []).length) return <Skeleton label="Loading audit log" style={{ height: props.height || 680, display: "flex", flexDirection: "column", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", overflow: "hidden", ...props.style }}><div style={{ display: "flex", gap: 8, padding: 10, borderBottom: "1px solid var(--border, #e4e4e7)" }}><Skeleton height={32} /><Skeleton width={120} height={32} /></div><div style={{ padding: 10 }}><Skeleton.Chart bars={48} height={70} style={{ border: 0, padding: 0 }} /></div><div style={{ flex: 1 }}><Skeleton.Table columns={5} rows={12} caption={false} style={{ border: 0, borderRadius: 0 }} /></div></Skeleton>;
   return <AuditLogBase {...props} />;
 }

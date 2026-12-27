@@ -8,7 +8,7 @@ function withoutHighlighted({ highlighted: _highlighted, ...block }: Block & { h
   return block;
 }
 
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const muted = 'var(--fg2, #52525b)';
 const ink = 'var(--fg1, #1c1917)';
 
@@ -21,7 +21,7 @@ export function BlocksPage({ slug }: { slug?: string }) {
       <h1 style={{ font: '700 clamp(30px, 4vw, 44px)/1.1 var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.02em', margin: '12px 0 10px' }}>
         Composition patterns, built from the primitives.
       </h1>
-      <p style={{ maxWidth: 640, fontSize: 17, lineHeight: 1.6, color: muted, margin: '0 0 36px' }}>
+      <p style={{ maxWidth: 640, fontSize: 18, lineHeight: 1.6, color: muted, margin: '0 0 36px' }}>
         Full product UIs assembled entirely from PIX components — no custom one-offs. Preview each at
         any size, read the source, and pull it into your app or coding agent.
       </p>

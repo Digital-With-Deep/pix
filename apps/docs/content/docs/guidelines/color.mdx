@@ -1,0 +1,42 @@
+---
+title: Color with a job
+description: Mostly neutral, one accent, and a few colors that always mean the same thing.
+---
+
+In an AI product color carries meaning that people act on: this was checked, this was only claimed, this is waiting for you. That works only if each color keeps to its job.
+
+## The jobs
+
+<Preview title="Four jobs" name="guide-color-jobs" />
+
+If a page has nothing checked, claimed or waiting on it, it may have no color at all, and that is fine. A different accent theme changes buttons and highlights, while the claim, check and wait colors stay as they are.
+
+- **Do not color by category.** Ten agents do not need ten colors. Use a name, an icon or an [Avatar](/docs/components/avatar).
+- **Good news is quiet.** A finished run is the normal case, so it can stay gray. Save color for the run that needs someone.
+- **Up is not always good.** Use `deltaTone` on [MetricCard](/docs/components/metric-card) when a rising number is bad, such as errors or cost.
+
+## Always add a word
+
+About one person in twelve among men, and far fewer among women, sees red and green differently. A word or an icon beside the color helps them, and it helps everyone who meets your screen for the first time.
+
+<Compare name="guide-status" avoid="is amber slow, late or waiting?" prefer="the word says it. The color helps you find it." />
+
+## Use the ink made for the fill
+
+A color that works as a dot is often too light behind words. PIX has a pair for each case:
+
+| You are drawing | Use |
+| --- | --- |
+| A solid button or a checked box | `--accent-solid` with `--on-accent` on top |
+| Words on a tinted background | `--accent-fg` on `--accent-bg`, `--success-fg` on `--success-bg` |
+| A bar, a dot or a line | `--accent`, `--truth`, `--claim`, `--fault` |
+
+On a colored background, do not use gray for the quieter text. It looks washed out. Take a lighter or darker step of the same color.
+
+## Charts
+
+Use neutral tones for the series people compare against, and one strong tone for the one you are talking about. Label lines directly when there is room. Keep red and emerald out of a chart unless it shows failures and checks.
+
+## Themes and dark mode
+
+Read tokens and never a fixed color, and your screen works with every [color theme](/docs/themes) and in [dark mode](/docs/dark-mode). `pnpm test` in the PIX repository measures the text and button contrast in all of them.

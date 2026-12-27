@@ -34,13 +34,13 @@ function ensureShimmer() {
 
 function SkeletonLine({ width }) {
   return React.createElement("span", { style: {
-    display: "block", height: 10, width, borderRadius: 2,
+    display: "block", height: 10, width, borderRadius: "var(--radius-sm, 2px)",
     background: "linear-gradient(90deg, var(--zinc-100, #f4f4f5) 0px, var(--zinc-200, #e4e4e7) 60px, var(--zinc-100, #f4f4f5) 120px)",
     backgroundSize: "200px 100%", animation: "pixShimmer 1.4s linear infinite",
   } });
 }
 
-const metaText = { font: `400 11px ${rFont}`, color: "var(--fg3, #71717a)" };
+const metaText = { font: `400 11px ${rFont}`, color: "var(--fg3, #6f6f7a)" };
 
 function AIResponseBase({
   status = "done", text, children, thinking, thinkingLabel = "Show thinking",
@@ -51,9 +51,9 @@ function AIResponseBase({
   const [vote, setVote] = useRespState(null);
   ensureShimmer();
 
-  const shell = { background: "var(--surface, #fff)", border: `1px solid ${status === "error" ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`, borderRadius: 4, ...style };
+  const shell = { background: "var(--surface, #fff)", border: `1px solid ${status === "error" ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`, borderRadius: "var(--radius-card, var(--radius-md, 4px))", ...style };
   const head = { display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderBottom: "1px solid var(--divider, #f4f4f5)" };
-  const mark = tone => ({ width: 22, height: 22, borderRadius: 2, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
+  const mark = tone => ({ width: 22, height: 22, borderRadius: "var(--radius-sm, 2px)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
     background: tone === "error" ? "var(--red-50, #fef2f2)" : "var(--zinc-900, #18181b)", color: tone === "error" ? "var(--red-700, #b91c1c)" : "var(--fg-inverse, #fff)" });
 
   if (status === "generating") {
@@ -65,8 +65,8 @@ function AIResponseBase({
           {model && <span style={metaText}>{model}</span>}
           <span style={{ flex: 1 }} />
           {onStop && (
-            <button onClick={onStop} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
-              borderRadius: 3, background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
+            <button onClick={onStop} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
+              borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
               <RIcon path={R_STOP} size={11} />Stop
             </button>
           )}
@@ -77,7 +77,7 @@ function AIResponseBase({
               const label = typeof s === "string" ? s : s.label;
               const done = typeof s === "object" && s.done;
               return (
-                <li key={label} style={{ display: "flex", alignItems: "center", gap: 7, font: `400 11px ${rFont}`, color: done ? "var(--fg2, #52525b)" : "var(--fg3, #71717a)" }}>
+                <li key={label} style={{ display: "flex", alignItems: "center", gap: 8, font: `400 11px ${rFont}`, color: done ? "var(--fg2, #52525b)" : "var(--fg3, #6f6f7a)" }}>
                   <span style={{ width: 5, height: 5, borderRadius: 999, flexShrink: 0, background: done ? "var(--success, #10b981)" : "var(--zinc-300, #d4d4d8)",
                     animation: done ? "none" : "pixPulse 1.4s ease-in-out infinite" }} />
                   {label}
@@ -86,7 +86,7 @@ function AIResponseBase({
             })}
           </ul>
         )}
-        <div style={{ padding: "14px", display: "flex", flexDirection: "column", gap: 9 }}>
+        <div style={{ padding: "14px", display: "flex", flexDirection: "column", gap: 8 }}>
           <SkeletonLine width="92%" /><SkeletonLine width="100%" /><SkeletonLine width="78%" />
           <SkeletonLine width="88%" /><SkeletonLine width="46%" />
         </div>
@@ -102,8 +102,8 @@ function AIResponseBase({
           <span style={{ font: `600 12px ${rFont}`, color: "var(--red-700, #b91c1c)" }}>Generation failed</span>
           <span style={{ flex: 1 }} />
           {onRetry && (
-            <button onClick={onRetry} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
-              borderRadius: 3, background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
+            <button onClick={onRetry} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
+              borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
               <RIcon path={R_REDO} size={11} />Retry
             </button>
           )}
@@ -125,8 +125,8 @@ function AIResponseBase({
         {duration && <span style={metaText}>· {duration}</span>}
         {tokens && <span style={metaText}>· {tokens}</span>}
         {streaming && onStop && (
-          <button onClick={onStop} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
-            borderRadius: 3, background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
+          <button onClick={onStop} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
+            borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
             <RIcon path={R_STOP} size={11} />Stop
           </button>
         )}
@@ -147,11 +147,11 @@ function AIResponseBase({
             const Tag = href ? "a" : "span";
             return (
               <Tag key={label} href={href || undefined} title={note || undefined}
-                style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 7px", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3,
+                style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "3px 7px", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)",
                   background: "var(--zinc-50, #fafafa)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", textDecoration: "none", cursor: href ? "pointer" : "default" }}>
-                <span style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", fontSize: 10, color: "var(--fg-muted, #a1a1aa)" }}>{i + 1}</span>
+                <span style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)", fontSize: 11, color: "var(--fg3, #6f6f7a)" }}>{i + 1}</span>
                 <span style={{ fontFamily: "var(--font-mono, ui-monospace, monospace)" }}>{label}</span>
-                {href && <span style={{ color: "var(--fg-muted, #a1a1aa)", display: "flex" }}><RIcon path={R_LINK} size={11} /></span>}
+                {href && <span style={{ color: "var(--fg-muted, #8b8b95)", display: "flex" }}><RIcon path={R_LINK} size={11} /></span>}
               </Tag>
             );
           })}
@@ -174,14 +174,14 @@ function AIResponseBase({
       {!streaming && showActions && !actions && (onCopy || onRetry || onFeedback) && (
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, padding: "0 14px 12px" }}>
           {onCopy && (
-            <button onClick={onCopy} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
-              borderRadius: 3, background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
+            <button onClick={onCopy} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
+              borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
               <RIcon path={R_COPY} size={11} />Copy
             </button>
           )}
           {onRetry && (
-            <button onClick={onRetry} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
-              borderRadius: 3, background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
+            <button onClick={onRetry} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 8px", border: "1px solid var(--border, #e4e4e7)",
+              borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${rFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
               <RIcon path={R_REDO} size={11} />Regenerate
             </button>
           )}
@@ -195,15 +195,15 @@ function AIResponseBase({
                 return (
                   <button key={dir} title={label} aria-label={label} aria-pressed={on}
                     onClick={() => { const next = on ? null : dir; setVote(next); onFeedback(next); }}
-                    style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, padding: 0, borderRadius: 3,
+                    style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 26, height: 26, padding: 0, borderRadius: "var(--radius-md, 4px)",
                       border: `1px solid ${on ? ink : "var(--border, #e4e4e7)"}`, background: on ? bg : "var(--surface, #fff)",
-                      color: on ? ink : "var(--fg-muted, #a8a29e)", cursor: "pointer" }}>
+                      color: on ? ink : "var(--fg-muted, #8b8b95)", cursor: "pointer" }}>
                     <RIcon path={path} size={13} />
                   </button>
                 );
               })}
               {vote && (
-                <span style={{ font: `400 11px ${rFont}`, color: "var(--fg3, #78716c)" }}>
+                <span style={{ font: `400 11px ${rFont}`, color: "var(--fg3, #6f6f7a)" }}>
                   {vote === "up" ? "Marked helpful" : "Marked not helpful — this response is logged for review"}
                 </span>
               )}

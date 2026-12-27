@@ -7,7 +7,7 @@ export default function Example() {
         <span style={{ fontSize: 14, fontWeight: 600, color: "var(--fg1, #18181b)" }}>
           Nightly regression suite
         </span>
-        <span style={{ fontSize: 12, color: "var(--fg3, #71717a)" }}>Last run 12 min ago</span>
+        <span style={{ fontSize: 12, color: "var(--fg3, #6f6f7a)" }}>Last run 12 min ago</span>
       </Stack>
       <Stack direction="row" gap={8}>
         <Button variant="outline" size="sm">

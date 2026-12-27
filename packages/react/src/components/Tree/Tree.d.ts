@@ -21,9 +21,9 @@ export interface TreeItem {
   textValue?: string;
   /** Leading icon, any node (16px in `md`, 14px in `sm`). Decorative: hidden from assistive tech. */
   icon?: React.ReactNode;
-  /** SVG path `d` for a 24px outline leading icon, drawn with the current colour. Ignored when `icon` is set. */
+  /** SVG path `d` for a 24px outline leading icon, drawn with the current color. Ignored when `icon` is set. */
   iconPath?: string;
-  /** Colour of the leading icon, as a token: `"var(--violet-700, #6d28d9)"`. @default fg3, or fg1 when selected */
+  /** Color of the leading icon, as a token: `"var(--violet-700, #6d28d9)"`. @default fg3, or fg1 when selected */
   iconColor?: string;
   /** Child items, nested one level deeper with an elbow guide. */
   children?: TreeItem[];

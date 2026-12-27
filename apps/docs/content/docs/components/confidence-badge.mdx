@@ -1,9 +1,9 @@
 ---
 title: ConfidenceBadge
-description: How far to trust an AI answer, in words, colour and icon.
+description: How far to trust an AI answer, in words, color and icon.
 ---
 
-ConfidenceBadge tells the reader how much weight an answer can bear. Each of its four states has its own colour, icon and label, and it can carry a score, what the confidence rests on, and a reason in a tooltip.
+ConfidenceBadge tells the reader how much weight an answer can bear. Each of its four states has its own color, icon and label, and it can carry a score, what the confidence rests on, and a reason in a tooltip.
 
 <Preview name="confidence-badge-states" />
 
@@ -16,14 +16,14 @@ ConfidenceBadge tells the reader how much weight an answer can bear. Each of its
 
 ## States
 
-| State | Label | Colour |
+| State | Label | Color |
 | --- | --- | --- |
 | `confident` | Confident | Emerald (`--confidence-high`) |
 | `low` | Low confidence | Amber (`--confidence-low`) |
 | `review` | Needs review | Blue |
 | `failed` | Check failed | Red (`--claim`) |
 
-`score` adds a monospace percentage (0.62 shows "62%"). `label` overrides the words, but keep them in words: the colour is never the only signal.
+`score` adds a monospace percentage (0.62 shows "62%"). `label` overrides the words, but keep them in words: the color is never the only signal.
 
 `size="standalone"` is a larger block for a summary panel, with the scope on its own line.
 

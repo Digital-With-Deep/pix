@@ -14,5 +14,5 @@ export interface IllustrationProps {
   style?: React.CSSProperties;
 }
 
-/** A small line drawing for empty, error and success screens, coloured by the theme. */
+/** A small line drawing for empty, error and success screens, colored by the theme. */
 export declare function Illustration(props: IllustrationProps): React.JSX.Element;

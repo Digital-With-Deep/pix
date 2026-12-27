@@ -54,7 +54,7 @@ function RailItem({ item, k, active, onPick, linkAs, dotLabel }) {
       <span aria-hidden="true" style={{ display: "inline-flex", width: 20, height: 20, alignItems: "center", justifyContent: "center" }}>{icon}</span>
       {dot && <span aria-hidden="true" style={{ position: "absolute", top: 7, right: 7, width: 8, height: 8, borderRadius: 999, background: "var(--blue-700, #1d4ed8)", boxShadow: "0 0 0 2px var(--surface, #fff)" }} />}
       {count != null && (
-        <span aria-hidden="true" style={{ position: "absolute", top: 2, right: 0, minWidth: 16, height: 16, padding: "0 4px", boxSizing: "border-box", borderRadius: 999, background: "var(--fg1, #18181b)", color: "var(--fg-inverse, #fff)", font: "600 10px/16px " + nrMono, textAlign: "center", boxShadow: "0 0 0 2px var(--surface, #fff)" }}>{count}</span>
+        <span aria-hidden="true" style={{ position: "absolute", top: 2, right: 0, minWidth: 16, height: 16, padding: "0 4px", boxSizing: "border-box", borderRadius: 999, background: "var(--fg1, #18181b)", color: "var(--fg-inverse, #fff)", font: "600 11px/16px " + nrMono, textAlign: "center", boxShadow: "0 0 0 2px var(--surface, #fff)" }}>{count}</span>
       )}
       <span className="pix-rail-tip" aria-hidden="true" style={{
         position: "absolute", left: "calc(100% + 8px)", top: "50%", marginTop: -13, zIndex: 20, whiteSpace: "nowrap",
@@ -114,7 +114,7 @@ export function NavRail(props) {
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, width: props.width || 56, flexShrink: 0, boxSizing: "border-box", height: "100%", padding: "12px 0", background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e4e4e7)", ...props.style }}>
         <Skeleton label="Loading navigation">
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
-            {Array.from({ length: n }, (_, i) => <span key={i} className="ds-sk" style={{ display: "block", width: 28, height: 28, borderRadius: 8 }} />)}
+            {Array.from({ length: n }, (_, i) => <span key={i} className="ds-sk" style={{ display: "block", width: 28, height: 28, borderRadius: "var(--radius-xl, 8px)" }} />)}
           </div>
         </Skeleton>
       </div>

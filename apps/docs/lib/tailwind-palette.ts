@@ -1,5 +1,5 @@
-// The Tailwind CSS colour palette (v4, MIT), as shipped by @pix-ui/tokens/themes —
-// the source the theme designer and the colour themes page pick from.
+// The Tailwind CSS color palette (v4, MIT), as shipped by @pix-ui/tokens/themes —
+// the source the theme designer and the color themes page pick from.
 // One source: the docs read the same values the packages publish.
 import { palette as source, ACCENTS as accents, NEUTRALS as neutrals } from '@pix-ui/tokens/themes';
 

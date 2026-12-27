@@ -27,7 +27,7 @@ import {
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surface = 'var(--surface, #ffffff)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
@@ -298,8 +298,8 @@ function CopilotInner() {
       {/* Top bar */}
       <header style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 20px', borderBottom: `1px solid ${line}`, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-          <span style={{ fontWeight: 650, letterSpacing: '-0.01em' }}>Copilot</span>
-          <span style={{ fontSize: 12.5, color: faint }}>Fernhill Outfitters · Support operations</span>
+          <span style={{ fontWeight: 600, letterSpacing: '-0.01em' }}>Copilot</span>
+          <span style={{ fontSize: 13, color: faint }}>Fernhill Outfitters · Support operations</span>
         </div>
         <Badge tone={state.tone} dot>{state.label}</Badge>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
@@ -363,12 +363,12 @@ function CopilotInner() {
               ].map(([k, v]) => (
                 <React.Fragment key={k}>
                   <dt style={{ color: faint }}>{k}</dt>
-                  <dd style={{ margin: 0, font: `12.5px ${mono}`, color: ink, textAlign: 'right' }}>{v}</dd>
+                  <dd style={{ margin: 0, font: `13px ${mono}`, color: ink, textAlign: 'right' }}>{v}</dd>
                 </React.Fragment>
               ))}
             </dl>
           </Card>
-          <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.55, color: muted, padding: '10px 12px', borderRadius: 8, border: `1px solid ${line}`, background: surface }}>
+          <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: muted, padding: '10px 12px', borderRadius: 8, border: `1px solid ${line}`, background: surface }}>
             Operator reads orders and carrier quotes on its own. Anything that moves money or contacts a customer waits for a person.
           </p>
         </aside>

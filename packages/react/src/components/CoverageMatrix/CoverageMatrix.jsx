@@ -9,20 +9,20 @@ const CM_STATE = {
 };
 
 function CoverageMatrixBase({ assertions = [], rows = [], legend = true, legendOrder = ["tested", "stale", "none", "na"], style }) {
-  const th = { padding: "8px 10px", font: `600 10px ${cmFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #71717a)", whiteSpace: "nowrap" };
+  const th = { padding: "8px 10px", font: `600 11px ${cmFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)", whiteSpace: "nowrap" };
   return (
     <div style={{ fontFamily: cmFont, ...style }}>
       {legend && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 12 }}>
           {legendOrder.map(k => (
             <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6, font: `400 11px ${cmFont}`, color: "var(--fg2, #52525b)" }}>
-              <span style={{ width: 10, height: 10, borderRadius: 2, background: CM_STATE[k].bg, border: `1px solid ${k === "na" ? "var(--border, #e4e4e7)" : CM_STATE[k].fg}` }} />
+              <span style={{ width: 10, height: 10, borderRadius: "var(--radius-sm, 2px)", background: CM_STATE[k].bg, border: `1px solid ${k === "na" ? "var(--border, #e4e4e7)" : CM_STATE[k].fg}` }} />
               {CM_STATE[k].label}
             </span>
           ))}
         </div>
       )}
-      <div style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, overflowX: "auto" }}>
+      <div style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflowX: "auto" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 640 }}>
           <thead>
             <tr>
@@ -42,7 +42,7 @@ function CoverageMatrixBase({ assertions = [], rows = [], legend = true, legendO
                   return (
                     <td key={i} style={{ borderTop: "1px solid var(--divider, #f4f4f5)", padding: "9px 10px", textAlign: "center" }}>
                       <span title={`${assertions[i] || ""} · ${s.label}`}
-                        style={{ display: "inline-flex", width: 20, height: 20, borderRadius: 3, background: s.bg, color: s.fg, alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>{s.glyph}</span>
+                        style={{ display: "inline-flex", width: 20, height: 20, borderRadius: "var(--radius-md, 4px)", background: s.bg, color: s.fg, alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>{s.glyph}</span>
                     </td>
                   );
                 })}

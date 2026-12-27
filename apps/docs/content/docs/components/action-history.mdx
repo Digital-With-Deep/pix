@@ -19,7 +19,7 @@ Each action has a `status`, shown as a monospace pill in words:
 
 - `done` — the action took effect. While `undoUntil` is in the future, the row shows the time left and an Undo button; afterwards it shows "Locked". With no `undoUntil`, the action cannot be undone and the column stays empty.
 - `undone` — reversed. Neutral.
-- `failed` — did not take effect. Claim colour, with a red bar on the row.
+- `failed` — did not take effect. Claim color, with a red bar on the row.
 - `pending` — waiting on something. Amber, with an amber bar.
 
 The clock ticks every second while any window is open. Pass `now` to fix it, as in the example above, for screenshots and tests. Here the windows start from your clock, so the first one locks within a minute:
@@ -38,7 +38,7 @@ The clock ticks every second while any window is open. Pass `now` to fix it, as 
 
 - The filters are native selects with accessible names.
 - Each Undo button names what it reverses ("Undo: Applied late fee to INV-20417"), and the time left is written beside it.
-- Status is written in words, never colour alone, and text meets 4.5:1 in light and dark.
+- Status is written in words, never color alone, and text meets 4.5:1 in light and dark.
 - The countdown is not announced each second; it is read with the row.
 
 ## Props

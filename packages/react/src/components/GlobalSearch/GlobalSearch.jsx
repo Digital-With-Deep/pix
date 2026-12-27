@@ -4,15 +4,15 @@ import { ensureBasicsStyle, ensureStyle, pixSans, pixMono, srOnly, usePixId, use
 
 // Literal fallbacks follow the zinc neutral, the default theme.
 const C = {
-  surface: "var(--surface, #fff)", fg1: "var(--fg1, #18181b)", fg2: "var(--fg2, #52525b)", fg3: "var(--fg3, #71717a)",
+  surface: "var(--surface, #fff)", fg1: "var(--fg1, #18181b)", fg2: "var(--fg2, #52525b)", fg3: "var(--fg3, #6f6f7a)",
   border: "var(--border, #e4e4e7)", field: "var(--border-field, #8b8580)", hover: "var(--bg-muted, #f4f4f5)",
   accent: "var(--accent, #10b981)", shadow: "var(--shadow-lg, 0 10px 30px rgb(0 0 0 / 0.12))",
 };
 
-const CSS = `.pix-gs-dialog{padding:0;border:1px solid var(--border,#e4e4e7);border-radius:10px;background:var(--surface,#fff);color:var(--fg1,#18181b);box-shadow:var(--shadow-lg,0 10px 30px rgb(0 0 0 / .12));width:min(640px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 96px));margin:12vh auto auto;overflow:hidden}
+const CSS = `.pix-gs-dialog{padding:0;border:1px solid var(--border,#e4e4e7);border-radius:var(--radius-2xl,10px);background:var(--surface,#fff);color:var(--fg1,#18181b);box-shadow:var(--shadow-lg,0 10px 30px rgb(0 0 0 / .12));width:min(640px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 96px));margin:12vh auto auto;overflow:hidden}
 .pix-gs-dialog::backdrop{background:rgb(0 0 0 / .4)}
 .pix-gs-dialog[open]{display:flex;flex-direction:column}
-.pix-gs-trigger:hover{border-color:var(--fg3,#71717a)}`;
+.pix-gs-trigger:hover{border-color:var(--fg3,#6f6f7a)}`;
 
 const SearchGlyph = ({ size = 16 }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
@@ -21,7 +21,7 @@ const Enter = () => (
   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M9 10l-5 5 5 5" /><path d="M20 4v7a4 4 0 0 1-4 4H4" /></svg>
 );
 
-const kbdStyle = { display: "inline-flex", alignItems: "center", gap: 2, padding: "0 5px", minWidth: 18, height: 18, borderRadius: 4, border: `1px solid ${C.border}`, background: C.surface,
+const kbdStyle = { display: "inline-flex", alignItems: "center", gap: 2, padding: "0 5px", minWidth: 18, height: 18, borderRadius: "var(--radius-md, 4px)", border: `1px solid ${C.border}`, background: C.surface,
   font: `500 11px/16px ${pixSans}`, color: C.fg3, whiteSpace: "nowrap" };
 
 const tokenize = (q) => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -176,16 +176,16 @@ export function GlobalSearch({
       {variant === "icon" ? (
         <button ref={trigger} type="button" onClick={show} disabled={disabled} aria-haspopup="dialog" aria-label={label} aria-keyshortcuts={shortcutText}
           title={keys ? `${label} (${keys.join(mac ? "" : "+")})` : label} className="pix-o-focus"
-          style={{ display: "inline-grid", placeItems: "center", width: 36, height: 36, border: 0, borderRadius: 6, background: "transparent", color: C.fg2, cursor: disabled ? "not-allowed" : "pointer", ...style }}>
+          style={{ display: "inline-grid", placeItems: "center", width: 36, height: 36, border: 0, borderRadius: "var(--radius-lg, 6px)", background: "transparent", color: C.fg2, cursor: disabled ? "not-allowed" : "pointer", ...style }}>
           <SearchGlyph size={18} />
         </button>
       ) : (
         <button ref={trigger} type="button" onClick={show} disabled={disabled} aria-haspopup="dialog" aria-keyshortcuts={shortcutText} className="pix-o-focus pix-gs-trigger"
           style={{ display: "flex", alignItems: "center", gap: 8, width: width || 240, maxWidth: "100%", height: 36, padding: "0 8px 0 10px", boxSizing: "border-box",
-            border: `1px solid ${C.field}`, borderRadius: 6, background: C.surface, color: C.fg3, cursor: disabled ? "not-allowed" : "pointer", font: `400 13px ${pixSans}`, textAlign: "left", ...style }}>
+            border: `1px solid ${C.field}`, borderRadius: "var(--radius-lg, 6px)", background: C.surface, color: C.fg3, cursor: disabled ? "not-allowed" : "pointer", font: `400 13px ${pixSans}`, textAlign: "left", ...style }}>
           <SearchGlyph />
           <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{placeholder}</span>
-          {keys ? <span aria-hidden="true" style={{ display: "inline-flex", gap: 3 }}>{keys.map((k) => <kbd key={k} style={kbdStyle}>{k}</kbd>)}</span> : null}
+          {keys ? <span aria-hidden="true" style={{ display: "inline-flex", gap: 4 }}>{keys.map((k) => <kbd key={k} style={kbdStyle}>{k}</kbd>)}</span> : null}
         </button>
       )}
 
@@ -223,7 +223,7 @@ export function GlobalSearch({
                       return (
                         <div key={`${s.key}:${it.id}`} id={`${id}-o${i}`} data-i={i} role="option" aria-selected={hot} aria-disabled={it.disabled || undefined}
                           onMouseMove={() => { if (!hot && !it.disabled) setActive(i); }} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(it)}
-                          style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: 6, cursor: it.disabled ? "default" : "pointer",
+                          style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", borderRadius: "var(--radius-lg, 6px)", cursor: it.disabled ? "default" : "pointer",
                             opacity: it.disabled ? 0.55 : 1, background: hot ? C.hover : "transparent", scrollMarginTop: 28 }}>
                           {it.icon ? <span aria-hidden="true" style={{ display: "inline-flex", width: 20, justifyContent: "center", color: C.fg2, flexShrink: 0 }}>{it.icon}</span> : null}
                           <span style={{ flex: 1, minWidth: 0 }}>
@@ -241,7 +241,7 @@ export function GlobalSearch({
                 );
               })}
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "8px 14px", borderTop: `1px solid ${C.border}`, font: `400 12px ${pixSans}`, color: C.fg3 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "8px 14px", borderTop: `1px solid ${C.border}`, font: `400 12px ${pixSans}`, color: C.fg3 }}>
               {footer || (
                 <>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><kbd style={kbdStyle}>↑</kbd><kbd style={kbdStyle}>↓</kbd> to move</span>

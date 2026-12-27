@@ -26,7 +26,7 @@ export default function Example() {
                 style={{
                   fontSize: 13,
                   fontWeight: 600,
-                  color: i === 0 ? "var(--accent, #6d28d9)" : "var(--fg3, #71717a)",
+                  color: i === 0 ? "var(--accent, #6d28d9)" : "var(--fg3, #6f6f7a)",
                   paddingBottom: 10,
                   borderBottom: i === 0 ? "2px solid var(--accent, #6d28d9)" : "2px solid transparent",
                 }}

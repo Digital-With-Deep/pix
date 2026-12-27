@@ -8,7 +8,7 @@ export interface StageFlowStage {
   note?: React.ReactNode;
   /** Fill fraction of the stage's rule, 0–1. */
   progress?: number;
-  /** `alert` tints the stage amber (where the estate stalls); `idle` greys an unreached stage. Default derives from `value`. */
+  /** `alert` tints the stage amber (where the estate stalls); `idle` grays an unreached stage. Default derives from `value`. */
   tone?: "neutral" | "alert" | "idle";
 }
 

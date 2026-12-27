@@ -15,6 +15,7 @@ export function baseOptions(): BaseLayoutProps {
     },
     links: [
       { text: 'Docs', url: '/docs' },
+      { text: 'Guidelines', url: '/docs/guidelines' },
       { text: 'Blocks', url: '/blocks' },
       { text: 'Presets', url: '/presets' },
       { text: 'Themes', url: '/themes' },

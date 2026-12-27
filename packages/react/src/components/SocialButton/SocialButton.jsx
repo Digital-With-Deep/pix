@@ -21,11 +21,11 @@ export function SocialButton({ provider = "", icon, action = "continue", label, 
     <Tag {...rest} href={link || undefined} type={link ? undefined : "button"} disabled={link ? undefined : disabled || busy} aria-busy={busy || undefined} onClick={onClick} aria-label={iconOnly ? text : undefined} title={iconOnly ? text : undefined}
       className="pix-so pix-o-focus"
       style={{ display: fullWidth ? "flex" : "inline-flex", alignItems: "center", justifyContent: "center", gap: 10, width: iconOnly ? h : fullWidth ? "100%" : undefined, height: h, boxSizing: "border-box", padding: iconOnly ? 0 : "0 16px",
-        border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: 4, background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", textDecoration: "none", whiteSpace: "nowrap",
+        border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", color: "var(--fg1, #18181b)", textDecoration: "none", whiteSpace: "nowrap",
         font: `600 ${size === "sm" ? 13 : 14}px/1 ${pixSans}`, cursor: disabled ? "not-allowed" : busy ? "progress" : "pointer", opacity: disabled ? 0.5 : 1, ...style }}>
       <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 18, height: 18, flexShrink: 0 }}>
         {busy ? <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" style={{ animation: "pix-so-spin 800ms linear infinite" }}><path d="M21 12a9 9 0 11-6.2-8.56" /></svg>
-          : icon || <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 18, height: 18, borderRadius: 4, background: "var(--zinc-900, #18181b)", color: "var(--fg-inverse, #fff)", font: `700 11px/1 ${pixSans}` }}>{(provider[0] || "?").toUpperCase()}</span>}
+          : icon || <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 18, height: 18, borderRadius: "var(--radius-md, 4px)", background: "var(--zinc-900, #18181b)", color: "var(--fg-inverse, #fff)", font: `700 11px/1 ${pixSans}` }}>{(provider[0] || "?").toUpperCase()}</span>}
       </span>
       {iconOnly ? null : text}
     </Tag>

@@ -6,7 +6,7 @@ const snSans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const snMono = "var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)";
 
 const SN_CSS = ".pix-snav-row{outline:none;background:transparent;color:var(--fg2, #52525b);font-weight:500}"
-  + ".pix-snav-icon{color:var(--fg3, #71717a)}"
+  + ".pix-snav-icon{color:var(--fg3, #6f6f7a)}"
   + ".pix-snav-action{background:transparent;color:var(--fg2, #52525b)}"
   + ".pix-snav-row:hover:not([aria-disabled=\"true\"]){background:var(--bg-subtle, #fafafa);color:var(--fg1, #18181b)}"
   + ".pix-snav-row[aria-current=\"page\"],.pix-snav-row[aria-current=\"page\"]:hover{background:var(--bg-muted, #f4f4f5);color:var(--fg1, #18181b);font-weight:600}"
@@ -149,10 +149,10 @@ function SnSkeleton({ width = 240, rows, style }) {
     <div style={{ width, flexShrink: 0, boxSizing: "border-box", height: "100%", background: "var(--surface, #fff)", borderRight: "1px solid var(--border, #e4e4e7)", ...style }}>
       <Skeleton label="Loading navigation">
         <div style={{ padding: "18px 18px 14px" }}>{bar(110, 14)}{bar(150, 10, { marginTop: 8 })}</div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "6px 20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, padding: "6px 20px" }}>
           {Array.from({ length: rows }, (_, i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              {bar(18, 18, { borderRadius: 4, flexShrink: 0 })}{bar(50 + (i * 23) % 40 + "%", 11)}<span style={{ flex: 1 }} />{bar(18, 14, { borderRadius: 999 })}
+              {bar(18, 18, { borderRadius: "var(--radius-md, 4px)", flexShrink: 0 })}{bar(50 + (i * 23) % 40 + "%", 11)}<span style={{ flex: 1 }} />{bar(18, 14, { borderRadius: 999 })}
             </div>
           ))}
         </div>

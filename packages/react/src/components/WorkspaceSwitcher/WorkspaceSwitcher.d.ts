@@ -12,7 +12,7 @@ export interface Workspace {
   logo?: string;
   /** Up to two letters for the tile when there is no logo. */
   initials?: string;
-  /** Tile colour when there is no logo. @default "solid" */
+  /** Tile color when there is no logo. @default "solid" */
   tone?: AvatarProps["tone"];
   /** Short text at the end of the row, such as an unread count. */
   badge?: React.ReactNode;

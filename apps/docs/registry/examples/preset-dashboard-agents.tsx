@@ -28,17 +28,17 @@ export default function DashboardAgents() {
   const [find, setFind] = React.useState("");
   const d = DATA[range];
   return (
-    <div style={{ containerType: "inline-size", width: "100%" }}>
+    <div style={{ "--radius-card": "12px", containerType: "inline-size", width: "100%" } as React.CSSProperties}>
     <div className="preset-agents" style={{ display: "flex", minHeight: 860, background: "var(--bg, #fff)", color: "var(--fg1, #18181b)" }}>
       <div className="preset-agents-nav" style={{ flexShrink: 0 }}>
         <Sidebar items={NAV} activeKey={at} onNavigate={setAt} width={232} style={{ height: "100%" }}
-          header={<div style={{ display: "grid", gap: 14, padding: "18px 14px 10px" }}><div style={{ display: "flex", alignItems: "center", gap: 9, font: "650 15px var(--font-sans)" }}><span style={{ width: 22, height: 22, borderRadius: 6, background: "var(--fg1, #18181b)" }} />Northwind</div><TextField type="search" aria-label="Search" value={find} onChange={setFind} placeholder="Search" /></div>}
+          header={<div style={{ display: "grid", gap: 14, padding: "18px 14px 10px" }}><div style={{ display: "flex", alignItems: "center", gap: 9, font: "600 16px var(--font-sans)" }}><span style={{ width: 22, height: 22, borderRadius: 6, background: "var(--fg1, #18181b)" }} />Northwind</div><TextField type="search" aria-label="Search" value={find} onChange={setFind} placeholder="Search" /></div>}
           footer={<div style={{ display: "flex", alignItems: "center", gap: 10, padding: 6, fontSize: 13 }}><Avatar name="Dana Ortiz" size={32} /><span style={{ minWidth: 0 }}><b style={{ display: "block", fontWeight: 600 }}>Dana Ortiz</b><span style={{ color: "var(--fg2, #52525b)" }}>Operations</span></span></div>} />
       </div>
       <main style={{ flex: 1, minWidth: 0, padding: "24px clamp(16px, 3vw, 32px) 40px", display: "grid", gap: 20, alignContent: "start" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
           <span className="preset-agents-menu" style={{ display: "none", flexBasis: "100%" }}><Drawer side="left" size="sm" title="Northwind" open={menu} onOpenChange={setMenu} trigger={<Button variant="outline" size="sm" iconPath="M4 7h16M4 12h16M4 17h16">Menu</Button>}><Sidebar items={NAV} activeKey={at} onNavigate={(k) => { setAt(k); setMenu(false); }} style={{ width: "100%", border: 0 }} /></Drawer></span>
-          <div style={{ flex: "1 1 260px" }}><h1 style={{ margin: 0, font: "650 24px/1.3 var(--font-sans)", letterSpacing: "-0.015em" }}>Good morning, Dana</h1><p style={{ margin: "3px 0 0", fontSize: 14, color: "var(--fg2, #52525b)" }}>Two refunds need your answer. Everything else is running.</p></div>
+          <div style={{ flex: "1 1 260px" }}><h1 style={{ margin: 0, font: "600 24px/1.3 var(--font-sans)", letterSpacing: "-0.015em" }}>Good morning, Dana</h1><p style={{ margin: "3px 0 0", fontSize: 14, color: "var(--fg2, #52525b)" }}>Two refunds need your answer. Everything else is running.</p></div>
           <Button variant="outline" onClick={() => {}}>Export</Button><Button onClick={() => {}}>New agent</Button>
         </div>
         {offer ? <InlineCTA title="Let the support agent close simple returns" onDismiss={() => setOffer(false)} actions={<Button size="sm" onClick={() => setOffer(false)}>Review the rule</Button>}>You approved 48 of the last 48. A rule for returns under $50 would save about 20 minutes a day.</InlineCTA> : null}
@@ -50,8 +50,8 @@ export default function DashboardAgents() {
           <LineChart caption="Finished runs" height={236} data={DAYS[range].map((label, i) => ({ label, values: [d.alone[i], d.asked[i]] }))} series={[{ label: "On its own" }, { label: "Asked a person" }]} />
           <div style={{ display: "grid", gap: 12 }}>
             {d.kpis.map(([label, value, note, trend]) => (
-              <div key={label} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 10, border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)" }}>
-                <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 13, color: "var(--fg2, #52525b)" }}>{label}</div><div style={{ font: "650 22px/1.3 var(--font-sans)", fontVariantNumeric: "tabular-nums" }}>{value}</div><div style={{ fontSize: 12, color: "var(--fg2, #52525b)" }}>{note}</div></div>
+              <div key={label} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: "var(--radius-card)", border: "1px solid var(--border, #e4e4e7)", background: "var(--surface, #fff)" }}>
+                <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 13, color: "var(--fg2, #52525b)" }}>{label}</div><div style={{ font: "600 24px/1.3 var(--font-sans)", fontVariantNumeric: "tabular-nums" }}>{value}</div><div style={{ fontSize: 12, color: "var(--fg2, #52525b)" }}>{note}</div></div>
                 <Sparkline values={trend} width={72} height={32} />
               </div>
             ))}

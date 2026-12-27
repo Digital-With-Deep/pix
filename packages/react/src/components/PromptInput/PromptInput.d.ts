@@ -39,7 +39,7 @@ export interface PromptAttachment {
   error?: string;
 }
 
-/** What `onAddScreenshot` resolves to: a captured image, a ready-made attachment, or nothing when the person cancelled. */
+/** What `onAddScreenshot` resolves to: a captured image, a ready-made attachment, or nothing when the person canceled. */
 export type PromptScreenshotResult = File | Blob | PromptAttachment | null | undefined;
 
 export interface PromptSubmission {

@@ -20,7 +20,7 @@ export function Toast({ tone = "info", title, description, children, action, onD
   const body = children != null ? children : description;
   return (
     <div {...rest} style={{ display: "flex", alignItems: "flex-start", gap: 10, boxSizing: "border-box", width: "100%", padding: "11px 10px 11px 12px",
-      background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderLeft: `3px solid ${t.ink}`, borderRadius: 4,
+      background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderLeft: `3px solid ${t.ink}`, borderRadius: "var(--radius-md, 4px)",
       boxShadow: "var(--shadow-lg, 0 10px 15px -3px rgba(0,0,0,.08))", fontFamily: pixSans, color: "var(--fg1, #1c1917)", textAlign: "left", ...style }}>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke={t.ink} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ flexShrink: 0, marginTop: 1 }}>{t.glyph}</svg>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -28,13 +28,13 @@ export function Toast({ tone = "info", title, description, children, action, onD
         {body && <div style={{ marginTop: title ? 2 : 0, font: `400 13px/1.5 ${pixSans}`, color: title ? "var(--fg2, #57534e)" : "var(--fg1, #1c1917)" }}>{body}</div>}
         {action && action.label && (
           <button type="button" className="pix-o-focus" onClick={(e) => { if (action.onClick) action.onClick(e); if (onDismiss) onDismiss(); }}
-            style={{ ...toastBtn, marginTop: 8, padding: "4px 10px", borderRadius: 3, border: "1px solid var(--border-strong, #d6d3d1)", background: "var(--surface, #fff)",
+            style={{ ...toastBtn, marginTop: 8, padding: "4px 10px", borderRadius: "var(--radius-md, 4px)", border: "1px solid var(--border-strong, #d6d3d1)", background: "var(--surface, #fff)",
               font: `600 12px/1.3 ${pixSans}`, color: "var(--fg1, #1c1917)" }}>{action.label}</button>
         )}
       </div>
       {onDismiss && (
         <button type="button" className="pix-o-focus" aria-label={dismissLabel} onClick={onDismiss}
-          style={{ ...toastBtn, flexShrink: 0, width: 24, height: 24, margin: "-2px 0 0", padding: 0, borderRadius: 3, color: "var(--fg2, #57534e)" }}>
+          style={{ ...toastBtn, flexShrink: 0, width: 24, height: 24, margin: "-2px 0 0", padding: 0, borderRadius: "var(--radius-md, 4px)", color: "var(--fg2, #57534e)" }}>
           <CloseGlyph size={14} />
         </button>
       )}

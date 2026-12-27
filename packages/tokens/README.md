@@ -21,9 +21,9 @@ npm i @pix-ui/tokens
 
 Native files are plain source: copy them into your app (or add a build step that copies from `node_modules/@pix-ui/tokens/dist`).
 
-## Colour themes
+## Color themes
 
-Every family of the [Tailwind CSS palette](https://tailwindcss.com/docs/colors) ships as a theme: 17 accents (red to rose) and 9 neutrals (slate to olive), in light and dark. Each step that carries text, a field border or a focus ring is picked by contrast, so all 306 combinations meet WCAG 2.1. Themes never change the claim, truth, fault or control colours.
+Every family of the [Tailwind CSS palette](https://tailwindcss.com/docs/colors) ships as a theme: 17 accents (red to rose) and 9 neutrals (slate to olive), in light and dark. Each step that carries text, a field border or a focus ring is picked by contrast, so all 306 combinations meet WCAG 2.1. Themes never change the claim, truth, fault or control colors.
 
 | Use | Import / file |
 | --- | --- |
@@ -37,4 +37,4 @@ The palette values are Tailwind's, used under the MIT License (see `THIRD_PARTY_
 
 ## Changing tokens
 
-Edit `src/pix.tokens.json`, then `npm run build`. Colour values may be hex, `rgb()`/`rgba()`, or an alias `{other-token}`; a colour with `{ "light": …, "dark": … }` differs per theme, a plain string applies to both.
+Edit `src/pix.tokens.json`, then `npm run build`. Color values may be hex, `rgb()`/`rgba()`, or an alias `{other-token}`; a color with `{ "light": …, "dark": … }` differs per theme, a plain string applies to both.

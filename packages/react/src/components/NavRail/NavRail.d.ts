@@ -5,7 +5,7 @@ export interface NavRailItem {
   key?: string;
   /** Accessible name and the tooltip shown on hover and keyboard focus. Required: the rail shows icons only. */
   label: string;
-  /** SVG path `d` for a 24px outline icon (Heroicons outline), drawn at 20px with the current colour. */
+  /** SVG path `d` for a 24px outline icon (Heroicons outline), drawn at 20px with the current color. */
   iconPath?: string;
   /** Any icon node, used instead of `iconPath`. Decorative: hidden from assistive tech. */
   icon?: React.ReactNode;

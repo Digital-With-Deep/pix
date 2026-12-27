@@ -18,12 +18,12 @@ const themesEsm = await import("../packages/tokens/dist/js/themes.js");
 const themesCjs = require("../tokens/dist/js/themes.cjs");
 ok(themesEsm.ACCENTS.length + themesEsm.NEUTRALS.length === Object.keys(themesEsm.palette).length && themesCjs.palette.indigo[600].hex === themesEsm.palette.indigo[600].hex, `tokens/themes: ESM + CJS load, ${themesEsm.ACCENTS.length} accents and ${themesEsm.NEUTRALS.length} neutrals cover every palette family`);
 const tv = themesEsm.themeVars("indigo", "slate", "dark");
-ok(tv.accent === themesEsm.accentThemes.indigo.dark.accent && tv.bg === themesEsm.neutralThemes.slate.dark.bg && Object.keys(tv).every((k) => k in tokensEsm.tokens.color.dark), "tokens/themes: themeVars merges accent over neutral and only sets known colour tokens");
+ok(tv.accent === themesEsm.accentThemes.indigo.dark.accent && tv.bg === themesEsm.neutralThemes.slate.dark.bg && Object.keys(tv).every((k) => k in tokensEsm.tokens.color.dark), "tokens/themes: themeVars merges accent over neutral and only sets known color tokens");
 const themeCss = readFileSync("packages/tokens/dist/css/themes.css", "utf8");
 ok(themesEsm.ACCENTS.every((a) => themeCss.includes(`[data-accent="${a}"]`)) && themesEsm.NEUTRALS.every((n) => themeCss.includes(`[data-neutral="${n}"]`)) && /Tailwind Labs/.test(themeCss), "tokens/themes: themes.css has every accent and neutral, with the Tailwind MIT notice");
-ok(!["truth", "claim", "fault", "control"].some((k) => [...Object.values(themesEsm.accentThemes), ...Object.values(themesEsm.neutralThemes)].some((t) => k in t.light || k in t.dark)), "tokens/themes: no theme changes the claim, truth, fault or control colours");
+ok(!["truth", "claim", "fault", "control"].some((k) => [...Object.values(themesEsm.accentThemes), ...Object.values(themesEsm.neutralThemes)].some((t) => k in t.light || k in t.dark)), "tokens/themes: no theme changes the claim, truth, fault or control colors");
 const rnThemes = await import("../packages/tokens/dist/react-native/themes.js");
-ok(!JSON.stringify(rnThemes.accentThemes).includes(" / "), "react-native themes: translucent colours use rgba()");
+ok(!JSON.stringify(rnThemes.accentThemes).includes(" / "), "react-native themes: translucent colors use rgba()");
 
 const pixEsm = await import("../packages/react/dist/index.js");
 const pixCjs = require("./dist/index.cjs");
@@ -54,7 +54,7 @@ if (crashed.length) console.log("   needs required props (expected for data-driv
 const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
 const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));
 ok(/<nav[^>]*aria-label="Breadcrumb"/.test(crumbs) && /<ol/.test(crumbs) && (crumbs.match(/aria-current="page"/g) || []).length === 1 && />Run</.test(crumbs),
-  "react: Breadcrumb is a labelled nav around an ordered list, with aria-current on the last item only");
+  "react: Breadcrumb is a labeled nav around an ordered list, with aria-current on the last item only");
 ok(/aria-label="Show 2 more levels"/.test(crumbs) && !/>Evals</.test(crumbs) && !/>Suite</.test(crumbs) && />Case</.test(crumbs),
   "react: Breadcrumb collapses the middle of a long trail behind an expand button");
 const pageCrumbs = renderToString(React.createElement(pixEsm.Page, { title: "Run", breadcrumb: [{ label: "Runs", href: "/runs" }, { label: "Run" }] }));
@@ -213,7 +213,7 @@ ok(iconNames.length >= 2000 && Object.keys(iconsCjs).length === Object.keys(icon
     "icons: title names the icon, and spin loops by default");
   const drawn = renderToString(React.createElement(iconsEsm.AgentIcon, { animation: "draw", trigger: "hover", duration: 900 }));
   ok((drawn.match(/pathLength="1"/g) || []).length === 2 && /pix-icon--draw pix-icon--hover/.test(drawn) && /--pix-icon-dur:900ms/.test(drawn),
-    "icons: draw gives every shape pathLength, trigger and duration are honoured");
+    "icons: draw gives every shape pathLength, trigger and duration are honored");
   const skeleton = renderToString(React.createElement(iconsEsm.BellIcon, { loading: true, size: 24 }));
   ok(/<span[^>]*aria-hidden="true"[^>]*width:24px;height:24px/.test(skeleton) && !/<svg/.test(skeleton), "icons: loading renders a placeholder in the icon's footprint");
   const anims = readFileSync("packages/icons/dist/animations.css", "utf8");
@@ -271,9 +271,9 @@ const cards = ssr("RadioGroup", { variant: "cards", label: "Level", value: "a", 
 ok((cards.match(/type="radio"/g) || []).length === 2, "react: RadioGroup cards are still radio buttons");
 const cssDist = readFileSync("packages/css/dist/pix.css", "utf8");
 const count = (n) => (cssDist.match(new RegExp(`--chart-${n}:`, "g")) || []).length;
-ok([1, 2, 3, 4, 5, 6].every((n) => count(n) >= 1) && [4, 5, 6].every((n) => count(n) >= 2), "css: six chart colours, with their own steps in dark where they need them");
+ok([1, 2, 3, 4, 5, 6].every((n) => count(n) >= 1) && [4, 5, 6].every((n) => count(n) >= 2), "css: six chart colors, with their own steps in dark where they need them");
 
-// React clears the colour of a background that sits beside an undefined backgroundColor when it renders in the browser.
+// React clears the color of a background that sits beside an undefined backgroundColor when it renders in the browser.
 const jsxFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? jsxFiles(`${dir}/${d.name}`) : d.name.endsWith(".jsx") ? [`${dir}/${d.name}`] : []));
 const clashing = jsxFiles("packages/react/src").filter((f) => /backgroundColor: [^,}]*\bundefined\b/.test(readFileSync(f, "utf8")));
 ok(!clashing.length, `react: no style mixes background with an undefined backgroundColor ${clashing.join(", ")}`);

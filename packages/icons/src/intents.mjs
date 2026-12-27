@@ -140,9 +140,9 @@ export const INTENTS = {
   search: { does: "Scans around", dur: "1s", parts: [[ALL, "scan", C]] },
 
   // State and feedback
-  check: { does: "Draws its tick", dur: ".6s", parts: [[1, "draw", C]] },
-  "circle-check": { does: "Draws its tick", dur: ".7s", parts: [[2, "draw", C]] },
-  "shield-check": { does: "Draws its tick inside the shield", dur: ".7s", parts: [[2, "draw", C]] },
+  check: { does: "Draws its check mark", dur: ".6s", parts: [[1, "draw", C]] },
+  "circle-check": { does: "Draws its check mark", dur: ".7s", parts: [[2, "draw", C]] },
+  "shield-check": { does: "Draws its check mark inside the shield", dur: ".7s", parts: [[2, "draw", C]] },
   x: { does: "Turns a quarter", dur: ".5s", parts: [[ALL, "turn-90", C]] },
   plus: { does: "Turns a quarter", dur: ".5s", parts: [[ALL, "turn-90", C]] },
   heart: { does: "Beats twice", dur: "1s", parts: [[ALL, "heartbeat", "12px 13px"]] },
@@ -180,12 +180,12 @@ export const INTENTS = {
   "context-window": { does: "The window opens out, and its lines fill in", dur: "1s", parts: [[1, "corner-tl", C], [2, "corner-tr", C], [3, "corner-br", C], [4, "corner-bl", C], [5, "step-1", C], [6, "step-2", C], [7, "step-3", C]] },
   grounded: { does: "The spark settles onto the ground", dur: ".8s", parts: [[1, "settle", C]] },
   claim: { does: "The question mark tilts, asking", dur: ".9s", parts: [[2, "ask", "12px 11px"], [3, "ask", "12px 11px"]] },
-  "claim-verified": { does: "Draws its tick", dur: ".7s", parts: [[2, "draw", C]] },
+  "claim-verified": { does: "Draws its check mark", dur: ".7s", parts: [[2, "draw", C]] },
   "claim-refuted": { does: "Strikes through, one line then the other", dur: ".8s", parts: [[2, "draw-a", C], [3, "draw-b", C]] },
   fault: { does: "Shakes while the crack runs through", dur: ".9s", parts: [[1, "shake", C], [2, "draw", C]] },
   eval: { does: "Marks each case in turn", dur: "1s", parts: [[2, "draw-a", C], [3, "step-2", C], [4, "draw-b", C], [5, "draw-b", C], [6, "step-3", C]] },
   guardrail: { does: "Takes the push and holds", dur: ".8s", parts: [[1, "hold", C], [4, "hold", C], [5, "hold", C]] },
-  "approval-gate": { does: "Raises its arm, then ticks", dur: "1.2s", parts: [[3, "arm-lift", "6px 8px"], [4, "draw-late", C]] },
+  "approval-gate": { does: "Raises its arm, then draws a check mark", dur: "1.2s", parts: [[3, "arm-lift", "6px 8px"], [4, "draw-late", C]] },
   "human-in-loop": { does: "The loop turns around the person", dur: "1s", parts: [[1, "turn-half", C], [2, "turn-half", C], [3, "turn-half", C], [4, "turn-half", C]] },
 };
 

@@ -2,10 +2,10 @@
    Every class is prefixed `pix-`; modifiers use `pix-<block>--<modifier>`. */
 
 /* ---------- Button ---------- */
-.pix-btn { display: inline-flex; align-items: center; gap: 7px; font: 600 14px/1 var(--font-sans); padding: 9px 16px; border-radius: 3px; border: 1px solid transparent; white-space: nowrap; cursor: pointer; transition: all var(--dur-fast) var(--ease); background: var(--zinc-900); color: var(--fg-inverse); border-color: var(--zinc-900); }
+.pix-btn { display: inline-flex; align-items: center; gap: 8px; font: 600 14px/1 var(--font-sans); padding: 9px 16px; border-radius: var(--radius-md); border: 1px solid transparent; white-space: nowrap; cursor: pointer; transition: all var(--dur-fast) var(--ease); background: var(--zinc-900); color: var(--fg-inverse); border-color: var(--zinc-900); }
 .pix-btn:hover { background: var(--zinc-800); border-color: var(--zinc-800); }
-.pix-btn--filled { background: var(--emerald-500); color: #fff; border-color: var(--emerald-500); }
-.pix-btn--filled:hover { background: var(--emerald-600); border-color: var(--emerald-600); }
+.pix-btn--filled { background: var(--accent-solid); color: var(--on-accent); border-color: var(--accent-solid); }
+.pix-btn--filled:hover { background: var(--accent-solid-hover); border-color: var(--accent-solid-hover); }
 .pix-btn--secondary { background: var(--zinc-100); color: var(--zinc-900); border-color: var(--zinc-100); }
 .pix-btn--secondary:hover { background: var(--zinc-200); border-color: var(--zinc-200); }
 .pix-btn--outline { background: var(--surface); color: var(--fg1); border-color: var(--border); }
@@ -15,13 +15,13 @@
 .pix-btn--ghost { background: transparent; color: var(--fg2); border-color: transparent; padding: 9px 10px; }
 .pix-btn--ghost:hover { background: var(--bg-muted); color: var(--fg1); }
 .pix-btn--sm { padding: 6px 12px; font-size: 13px; }
-.pix-btn--lg { padding: 11px 20px; font-size: 15px; }
+.pix-btn--lg { padding: 11px 20px; font-size: 16px; }
 .pix-btn:disabled, .pix-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .pix-btn[aria-busy="true"] { opacity: .5; cursor: progress; }
 .pix-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
 /* ---------- Badge ---------- */
-.pix-badge { display: inline-flex; align-items: center; gap: 5px; font: 600 11px/1.4 var(--font-sans); padding: 2px 8px; border-radius: var(--radius-full); background: var(--bg-muted); color: var(--fg2); white-space: nowrap; }
+.pix-badge { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1.4 var(--font-sans); padding: 2px 8px; border-radius: var(--radius-full); background: var(--bg-muted); color: var(--fg2); white-space: nowrap; }
 .pix-badge--accent { background: var(--accent-bg); color: var(--accent-fg); }
 .pix-badge--success { background: var(--success-bg); color: var(--success-fg); }
 .pix-badge--warning { background: var(--amber-50); color: var(--amber-700); }
@@ -31,23 +31,27 @@
 .pix-badge__dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
 
 /* ---------- Card / MetricCard ---------- */
-.pix-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4); }
+.pix-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card, var(--radius-md)); padding: var(--space-4); }
 .pix-card__header { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
 .pix-card__heading { flex: 1; min-width: 0; }
-.pix-card__title { margin: 0; font: 600 15px/1.35 var(--font-sans); color: var(--fg1); }
+.pix-card__title { margin: 0; font: 600 16px/1.35 var(--font-sans); color: var(--fg1); }
 .pix-card__description { margin: 2px 0 0; font: 400 13px/1.5 var(--font-sans); color: var(--fg2); }
 .pix-card__action { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-2); }
 .pix-card__body { font: 400 14px/1.55 var(--font-sans); color: var(--fg1); }
 .pix-card__footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); background: var(--bg-subtle); border-radius: 0 0 var(--radius-md) var(--radius-md); }
-.pix-metric { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+.pix-metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card, var(--radius-md)); padding: 20px; }
 .pix-metric__label { font: 600 11px var(--font-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--fg3); }
 .pix-metric__value { font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin-top: 8px; color: var(--fg1); }
 .pix-metric__delta { font-size: 12px; font-weight: 600; margin-top: 4px; color: var(--fg3); }
-.pix-metric__delta--up { color: var(--success-ink); }
-.pix-metric__delta--down { color: var(--red-600); }
+.pix-metric__delta--up, .pix-metric__delta--good { color: var(--success-fg); }
+.pix-metric__delta--down, .pix-metric__delta--bad { color: var(--red-700); }
+/* A rise that is bad news, or a fall that is good news: add --bad or --good after --up or --down. */
+.pix-metric__delta--down.pix-metric__delta--good { color: var(--success-fg); }
+.pix-metric__delta--up.pix-metric__delta--bad { color: var(--red-700); }
+.pix-metric__hint { font-size: 12px; margin-top: 4px; color: var(--fg3); }
 
 /* ---------- Callout / Alert ---------- */
-.pix-callout { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 4px; border: 1px solid var(--blue-100); background: var(--blue-50); color: var(--blue-800); font: 400 13px/1.55 var(--font-sans); }
+.pix-callout { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--blue-100); background: var(--blue-50); color: var(--blue-800); font: 400 13px/1.55 var(--font-sans); }
 .pix-callout--note { background: var(--bg-subtle); border-color: var(--border); color: var(--fg1); }
 .pix-callout--warn { background: var(--amber-50); border-color: var(--amber-200); color: var(--amber-800); }
 .pix-callout--truth { background: var(--truth-bg); border-color: var(--truth-border); color: var(--truth-ink); }
@@ -59,8 +63,8 @@
 .pix-field__label { font: 500 13px var(--font-sans); color: var(--fg1); }
 .pix-field__hint { font: 400 12px var(--font-sans); color: var(--fg3); }
 .pix-field__error { font: 500 12px var(--font-sans); color: var(--red-700); }
-.pix-input, .pix-select, .pix-textarea { width: 100%; font: 400 14px/1.4 var(--font-sans); color: var(--fg1); background: var(--surface); border: 1px solid var(--border-field); border-radius: 3px; padding: 8px 10px; transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
-.pix-input::placeholder, .pix-textarea::placeholder { color: var(--fg-muted); }
+.pix-input, .pix-select, .pix-textarea { width: 100%; font: 400 14px/1.4 var(--font-sans); color: var(--fg1); background: var(--surface); border: 1px solid var(--border-field); border-radius: var(--radius-md); padding: 8px 10px; transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.pix-input::placeholder, .pix-textarea::placeholder { color: var(--fg3); }
 .pix-input:hover, .pix-select:hover, .pix-textarea:hover { border-color: var(--border-field-hover); }
 .pix-input:focus, .pix-select:focus, .pix-textarea:focus { outline: none; border-color: var(--focus-ring); box-shadow: 0 0 0 1px var(--focus-ring), 0 0 0 4px var(--accent-bg); }
 .pix-input[aria-invalid="true"], .pix-select[aria-invalid="true"], .pix-textarea[aria-invalid="true"] { border-color: var(--danger); }
@@ -75,10 +79,10 @@
 
 /* ---------- Checkbox (use on <input type="checkbox">; set .indeterminate from script for the mixed state) ---------- */
 .pix-checkbox { display: flex; align-items: flex-start; gap: 10px; font-family: var(--font-sans); cursor: pointer; }
-.pix-checkbox__input { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 16px; height: 16px; margin: 1px 0 0; border: 1.5px solid var(--border-field); border-radius: 3px; background: var(--surface); cursor: pointer; transition: background var(--dur-fast), border-color var(--dur-fast); }
-.pix-checkbox__input:checked, .pix-checkbox__input:indeterminate { background: var(--emerald-600); border-color: var(--emerald-600); }
-.pix-checkbox__input:checked::after { content: ""; position: absolute; left: 3.5px; top: 0.5px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.pix-checkbox__input:indeterminate::after { content: ""; position: absolute; left: 2.5px; top: 5px; width: 8px; height: 2px; border: 0; border-radius: 1px; background: #fff; transform: none; }
+.pix-checkbox__input { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 16px; height: 16px; margin: 1px 0 0; border: 1.5px solid var(--border-field); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; transition: background var(--dur-fast), border-color var(--dur-fast); }
+.pix-checkbox__input:checked, .pix-checkbox__input:indeterminate { background: var(--accent-solid); border-color: var(--accent-solid); }
+.pix-checkbox__input:checked::after { content: ""; position: absolute; left: 3.5px; top: 0.5px; width: 4px; height: 8px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.pix-checkbox__input:indeterminate::after { content: ""; position: absolute; left: 2.5px; top: 5px; width: 8px; height: 2px; border: 0; border-radius: 1px; background: var(--on-accent); transform: none; }
 .pix-checkbox__input:hover:not(:checked):not(:indeterminate):not(:disabled):not([aria-invalid="true"]) { border-color: var(--border-field-hover); }
 .pix-checkbox__input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .pix-checkbox__input[aria-invalid="true"] { border-color: var(--danger); }
@@ -104,20 +108,20 @@
 .pix-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; padding: 0; list-style: none; min-width: 0; font: 500 13px/1.4 var(--font-sans); }
 .pix-breadcrumb__item { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--fg2); }
 .pix-breadcrumb__link, .pix-breadcrumb__current { display: inline-block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
-.pix-breadcrumb__link { color: var(--fg2); font-weight: 500; text-decoration: none; text-underline-offset: 3px; border-radius: 2px; transition: color var(--dur-fast) var(--ease); }
+.pix-breadcrumb__link { color: var(--fg2); font-weight: 500; text-decoration: none; text-underline-offset: 3px; border-radius: var(--radius-sm); transition: color var(--dur-fast) var(--ease); }
 .pix-breadcrumb__link:hover { color: var(--fg1); text-decoration: underline; }
 .pix-breadcrumb__current { max-width: 308px; color: var(--fg1); font-weight: 600; }
 .pix-breadcrumb__separator { display: inline-flex; flex-shrink: 0; color: var(--fg-muted); }
 .pix-breadcrumb__separator svg { width: 14px; height: 14px; }
-.pix-breadcrumb__more { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 5px; border: 0; border-radius: 3px; background: transparent; color: var(--fg2); font: 600 13px/1 var(--font-sans); cursor: pointer; }
+.pix-breadcrumb__more { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 5px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--fg2); font: 600 13px/1 var(--font-sans); cursor: pointer; }
 .pix-breadcrumb__more:hover { background: var(--bg-muted); color: var(--fg1); }
 .pix-breadcrumb--sm .pix-breadcrumb__list { gap: 4px 6px; font-size: 12px; }
 .pix-breadcrumb--sm .pix-breadcrumb__item { gap: 6px; }
 .pix-breadcrumb--sm .pix-breadcrumb__separator svg { width: 12px; height: 12px; }
 
 /* ---------- Execution steps (<details class="pix-execution" open><summary class="pix-execution__summary">9 of 11 steps done</summary><ol class="pix-execution__list" aria-label="Steps">; each <li class="pix-execution__step" data-status="done|running|pending|failed|skipped"> holds <span class="pix-execution__icon" aria-hidden="true"></span> and the label; put the status in words in <span class="pix-execution__status">) ---------- */
-.pix-execution { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); font-family: var(--font-sans); color: var(--fg1); }
-.pix-execution__summary { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; list-style: none; font: 500 14px/1.5 var(--font-sans); color: var(--fg2); font-variant-numeric: tabular-nums; border-radius: 3px; }
+.pix-execution { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card, var(--radius-md)); font-family: var(--font-sans); color: var(--fg1); }
+.pix-execution__summary { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; list-style: none; font: 500 14px/1.5 var(--font-sans); color: var(--fg2); font-variant-numeric: tabular-nums; border-radius: var(--radius-md); }
 .pix-execution__summary::-webkit-details-marker { display: none; }
 .pix-execution__summary::after { content: ""; width: 7px; height: 7px; margin: 0 4px 0 auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform var(--dur-base) var(--ease); }
 .pix-execution[open] > .pix-execution__summary::after { transform: translateY(-2px) rotate(45deg); }
@@ -206,29 +210,29 @@
 
 /* ---------- Avatar ---------- */
 .pix-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: var(--bg-muted); color: var(--fg2); font: 600 12px var(--font-sans); overflow: hidden; flex-shrink: 0; }
-.pix-avatar--sm { width: 24px; height: 24px; font-size: 10px; }
+.pix-avatar--sm { width: 24px; height: 24px; font-size: 11px; }
 .pix-avatar--lg { width: 40px; height: 40px; font-size: 14px; }
-.pix-avatar--square { border-radius: 3px; }
+.pix-avatar--square { border-radius: var(--radius-md); }
 .pix-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Table ---------- */
 .pix-table { width: 100%; border-collapse: collapse; font: 400 13px var(--font-sans); }
-.pix-table th { text-align: left; padding: 8px 12px; font: 600 10px var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--fg3); background: var(--bg-subtle); }
+.pix-table th { text-align: left; padding: 8px 12px; font: 600 11px var(--font-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--fg3); background: var(--bg-subtle); }
 .pix-table td { padding: 9px 12px; color: var(--fg2); border-top: 1px solid var(--divider); }
 .pix-table td.pix-num { text-align: right; font-family: var(--font-mono); color: var(--fg1); }
 
 /* ---------- Skeleton ---------- */
-.pix-skeleton { display: block; border-radius: 3px; background: linear-gradient(90deg, var(--bg-muted) 25%, var(--bg-subtle) 50%, var(--bg-muted) 75%); background-size: 200% 100%; animation: pix-shimmer 1.4s ease-in-out infinite; min-height: 12px; }
+.pix-skeleton { display: block; border-radius: var(--radius-md); background: linear-gradient(90deg, var(--bg-muted) 25%, var(--bg-subtle) 50%, var(--bg-muted) 75%); background-size: 200% 100%; animation: pix-shimmer 1.4s ease-in-out infinite; min-height: 12px; }
 @keyframes pix-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 /* ---------- AI: message, response, prompt ---------- */
-.pix-ask { align-self: flex-end; max-width: 70%; background: var(--zinc-900); color: var(--fg-inverse); font: 400 13px/1.55 var(--font-sans); padding: 10px 13px; border-radius: 4px; }
-.pix-response { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; font: 400 14px/1.6 var(--font-sans); color: var(--fg1); }
+.pix-ask { align-self: flex-end; max-width: 70%; background: var(--zinc-900); color: var(--fg-inverse); font: 400 13px/1.55 var(--font-sans); padding: 10px 13px; border-radius: var(--radius-md); }
+.pix-response { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card, var(--radius-md)); padding: 14px 16px; font: 400 14px/1.6 var(--font-sans); color: var(--fg1); }
 .pix-response__meta { display: flex; gap: 8px; align-items: center; font: 500 11px var(--font-mono); color: var(--fg3); margin-bottom: 8px; }
 .pix-response__body { white-space: pre-wrap; }
-.pix-citation { display: inline-flex; align-items: center; gap: 4px; font: 500 11px var(--font-mono); color: var(--fg2); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 3px; padding: 2px 6px; }
+.pix-citation { display: inline-flex; align-items: center; gap: 4px; font: 500 11px var(--font-mono); color: var(--fg2); background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 2px 6px; }
 .pix-thinking { border-left: 2px solid var(--border); padding: 4px 0 4px 12px; font: 400 12px/1.6 var(--font-mono); color: var(--fg3); white-space: pre-wrap; }
-.pix-prompt { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--border-field); border-radius: 6px; padding: 10px 12px; }
+.pix-prompt { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--border-field); border-radius: var(--radius-lg); padding: 10px 12px; }
 .pix-prompt:hover { border-color: var(--border-field-hover); }
 .pix-prompt:focus-within { border-color: var(--focus-ring); box-shadow: 0 0 0 1px var(--focus-ring), 0 0 0 4px var(--accent-bg); }
 .pix-prompt textarea { border: 0; outline: 0; resize: none; background: transparent; font: 400 14px/1.5 var(--font-sans); color: var(--fg1); }
@@ -237,12 +241,12 @@
 
 /* ---------- Attachments (chips above a prompt; wrap them in <ul class="pix-attachments">) ---------- */
 .pix-attachments { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.pix-attachment { position: relative; display: inline-flex; align-items: center; gap: 7px; max-width: 260px; padding: 4px 7px 4px 4px; overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 3px; font-family: var(--font-sans); }
-.pix-attachment__thumb { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; overflow: hidden; border-radius: 2px; background: var(--bg-muted); border: 1px solid var(--border); font: 700 8px var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg3); }
+.pix-attachment { position: relative; display: inline-flex; align-items: center; gap: 8px; max-width: 260px; padding: 4px 7px 4px 4px; overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); font-family: var(--font-sans); }
+.pix-attachment__thumb { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex-shrink: 0; overflow: hidden; border-radius: var(--radius-sm); background: var(--bg-muted); border: 1px solid var(--border); /* mark-text */ font: 700 8px var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg3); }
 .pix-attachment__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pix-attachment__name { display: block; min-width: 0; font: 500 11px var(--font-sans); color: var(--fg1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pix-attachment__meta { display: block; font: 400 10px var(--font-sans); color: var(--fg3); }
-.pix-attachment__remove { display: inline-flex; flex-shrink: 0; padding: 2px; margin: -2px; border: 0; border-radius: 2px; background: transparent; color: var(--fg3); cursor: pointer; }
+.pix-attachment__meta { display: block; font: 400 11px var(--font-sans); color: var(--fg3); }
+.pix-attachment__remove { display: inline-flex; flex-shrink: 0; padding: 2px; margin: -2px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--fg3); cursor: pointer; }
 .pix-attachment__remove:hover { color: var(--fg1); background: var(--bg-muted); }
 .pix-attachment__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--border); }
 .pix-attachment__progress > span { display: block; height: 100%; background: var(--accent); }
@@ -251,7 +255,7 @@
 
 /* ---------- Message actions (icon buttons under an agent message; set aria-pressed on the thumbs) ---------- */
 .pix-message-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
-.pix-message-action { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--fg3); cursor: pointer; }
+.pix-message-action { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--fg3); cursor: pointer; }
 .pix-message-action:hover { background: var(--bg-muted); color: var(--fg1); }
 .pix-message-action:disabled { opacity: 0.5; cursor: not-allowed; }
 .pix-message-action--up[aria-pressed="true"] { background: var(--truth-bg); color: var(--truth); }

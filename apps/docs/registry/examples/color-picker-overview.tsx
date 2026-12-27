@@ -5,7 +5,7 @@ export default function Example() {
   const [color, setColor] = React.useState("#0f766e");
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-start" }}>
-      <ColorPicker label="Widget colour" value={color} onChange={setColor} contrastWith="#ffffff"
+      <ColorPicker label="Widget color" value={color} onChange={setColor} contrastWith="#ffffff"
         swatches={[{ value: "#0f766e", label: "Teal" }, { value: "#1d4ed8", label: "Blue" }, { value: "#6d28d9", label: "Violet" }, { value: "#be123c", label: "Rose" }, { value: "#18181b", label: "Ink" }, { value: "#facc15", label: "Yellow" }]} />
       <div style={{ width: 230, borderRadius: 12, overflow: "hidden", border: "1px solid var(--border, #e4e4e7)" }}>
         <div style={{ padding: "14px 16px", background: color, color: "#ffffff", font: "600 14px var(--font-sans)" }}>Ask the support agent</div>

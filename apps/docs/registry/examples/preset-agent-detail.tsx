@@ -12,7 +12,7 @@ export default function AgentDetail() {
   const [text, setText] = React.useState("You help customers with **orders and returns**.\n\n- Look up the order before you answer.\n- Link the policy you relied on.\n- If two orders match, ask which one.\n");
   const fact = (k: string, v: React.ReactNode) => <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "9px 0", fontSize: 14 }}><dt style={{ color: "var(--fg2, #52525b)" }}>{k}</dt><dd style={{ margin: 0, textAlign: "right" }}>{v}</dd></div>;
   return (
-    <div style={{ minHeight: 860, background: "var(--bg, #fff)" }}>
+    <div style={{ "--radius-card": "12px", minHeight: 860, background: "var(--bg, #fff)" } as React.CSSProperties}>
       <Page breadcrumb={[{ label: "Agents", href: "#agents" }, { label: "Support" }]} title="Support" secondary="Answers questions about orders, returns and billing in chat and email."
         meta={<><Badge tone={on ? "success" : "neutral"} dot>{on ? "Working" : "Paused"}</Badge><Badge tone="outline">Version 13</Badge></>}
         actions={<><Button variant="outline" onClick={() => setOn(!on)}>{on ? "Pause" : "Resume"}</Button><Button onClick={() => {}}>Talk to it</Button><Menu trigger={<IconButton label="More" iconPath="M6 12h.01M12 12h.01M18 12h.01" />} items={[{ label: "Duplicate", onSelect: () => {} }, { label: "Export", onSelect: () => {} }, { separator: true }, { label: "Delete", tone: "danger", onSelect: () => {} }]} /></>}
@@ -23,7 +23,7 @@ export default function AgentDetail() {
               <>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
                   {([["Conversations", "1,204", "this week", [140, 162, 171, 90, 84, 180, 201]], ["Handed to a person", "9%", "was 14%", [14, 13, 13, 12, 11, 10, 9]], ["Typical answer", "6 s", "was 9 s", [9, 9, 8, 8, 7, 6, 6]]] as [string, string, string, number[]][]).map(([l, v, n, t]) => (
-                    <div key={l} style={{ padding: "14px 16px", borderRadius: 10, border: "1px solid var(--border, #e4e4e7)" }}><div style={{ fontSize: 13, color: "var(--fg2, #52525b)" }}>{l}</div><div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 8, marginTop: 4 }}><b style={{ font: "650 24px/1.2 var(--font-sans)" }}>{v}</b><Sparkline values={t} width={64} height={26} /></div><div style={{ fontSize: 12, color: "var(--fg2, #52525b)" }}>{n}</div></div>
+                    <div key={l} style={{ padding: "14px 16px", borderRadius: "var(--radius-card)", border: "1px solid var(--border, #e4e4e7)" }}><div style={{ fontSize: 13, color: "var(--fg2, #52525b)" }}>{l}</div><div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 8, marginTop: 4 }}><b style={{ font: "600 24px/1.2 var(--font-sans)" }}>{v}</b><Sparkline values={t} width={64} height={26} /></div><div style={{ fontSize: 12, color: "var(--fg2, #52525b)" }}>{n}</div></div>
                   ))}
                 </div>
                 <Card title="What it did"><ActivityFeed items={[

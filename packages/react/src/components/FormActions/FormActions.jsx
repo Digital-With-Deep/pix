@@ -36,7 +36,7 @@ export function FormActions({ children, summary, status, position = "auto", tone
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, padding: "12px 18px", fontFamily: faSans,
       background: "var(--surface, #fff)", borderTop: pinned === "bottom" || !pinned ? "1px solid var(--border, #e4e4e7)" : "none", borderBottom: pinned === "top" ? "1px solid var(--border, #e4e4e7)" : "none",
       boxShadow: pinned ? (pinned === "top" ? "0 6px 16px -8px rgba(0,0,0,.18)" : "0 -6px 16px -8px rgba(0,0,0,.18)") : "none" }}>
-      {(summary || status) && <span style={{ minWidth: 0, font: `400 12px/1.4 ${faSans}`, color: tone === "claim" ? "var(--claim, #b91c1c)" : tone === "truth" ? "var(--truth, #047857)" : "var(--fg3, #71717a)" }} role={tone === "claim" ? "alert" : "status"}>{summary || status}</span>}
+      {(summary || status) && <span style={{ minWidth: 0, font: `400 12px/1.4 ${faSans}`, color: tone === "claim" ? "var(--claim, #b91c1c)" : tone === "truth" ? "var(--truth, #047857)" : "var(--fg3, #6f6f7a)" }} role={tone === "claim" ? "alert" : "status"}>{summary || status}</span>}
       <span style={{ flex: 1 }} />
       {children}
     </div>

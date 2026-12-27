@@ -70,7 +70,7 @@ const SUBNAV = {
     { title: "Configuration", items: ["Harness versions", "Ontology reference"] },
   ],
   Settings: [
-    { title: "Organisation", items: ["Organization", "Entities", "Periods", "Materiality"] },
+    { title: "Organization", items: ["Organization", "Entities", "Periods", "Materiality"] },
     { title: "Platform", items: ["Integrations", "Users & roles"] },
     { title: "Account", items: ["License & usage", "Billing"] },
   ],

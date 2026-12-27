@@ -1,10 +1,10 @@
 // Maps a {accent, neutral, radius, font} choice to the CSS variables PIX
-// components read. The colours come from the accent and neutral themes that
+// components read. The colors come from the accent and neutral themes that
 // @pix-ui/tokens ships (the same values as data-accent / data-neutral in
 // @pix-ui/css/themes.css), so the designer previews exactly what an app gets.
 // Each theme sets the semantic tokens (--fg*, --surface, --border, --accent…)
 // and the raw scales components read directly (--emerald-*, --zinc-*, --stone-*),
-// per mode. The meaning colours (--claim red, --truth emerald, --fault amber)
+// per mode. The meaning colors (--claim red, --truth emerald, --fault amber)
 // are left untouched, so a theme never collapses the claim-vs-truth distinction.
 import { themeVars, ACCENTS, NEUTRALS, type PixAccentTheme, type PixNeutralTheme } from '@pix-ui/tokens/themes';
 
@@ -60,8 +60,8 @@ function radiusScale(base: number): Record<string, string> {
 
 export interface ComputedTheme {
   common: Record<string, string>; // radius + font (mode-independent)
-  light: Record<string, string>; // colours, light
-  dark: Record<string, string>; // colours, dark (complete, not a diff)
+  light: Record<string, string>; // colors, light
+  dark: Record<string, string>; // colors, dark (complete, not a diff)
 }
 
 const prefix = (m: Record<string, string>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [`--${k}`, v]));

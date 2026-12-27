@@ -32,7 +32,7 @@ A confirmation uses `role="alertdialog"`, says what will happen in the `descript
 
 ## Accessibility
 
-- The panel has `role="dialog"` (or `alertdialog`) and `aria-modal="true"`, is labelled by `title` through `aria-labelledby` and described by `description` through `aria-describedby`. Without a visible title, pass `label`.
+- The panel has `role="dialog"` (or `alertdialog`) and `aria-modal="true"`, is labeled by `title` through `aria-labelledby` and described by `description` through `aria-describedby`. Without a visible title, pass `label`.
 - On open, focus moves to `initialFocusRef`, else the first focusable element in the body or footer, else the close button. Tab and Shift+Tab cycle inside the panel.
 - Escape closes the dialog, and focus returns to the element that opened it.
 - Page scroll is locked while the dialog is open. The fade and rise animations are skipped when the user prefers reduced motion.

@@ -32,7 +32,7 @@ function AutonomySettingBase({ value, defaultValue = "propose", onChange, label 
         {levels.map((l, i) => {
           const on = l.value === current;
           return (
-            <label key={l.value} style={{ position: "relative", display: "flex", flexDirection: "column", gap: 8, padding: "10px 11px", borderRadius: 4, cursor: disabled ? "default" : "pointer",
+            <label key={l.value} style={{ position: "relative", display: "flex", flexDirection: "column", gap: 8, padding: "10px 11px", borderRadius: "var(--radius-md, 4px)", cursor: disabled ? "default" : "pointer",
               background: on ? "var(--surface, #fff)" : "var(--surface-alt, #fafafa)", border: `1px solid ${on ? "var(--fg1, #18181b)" : "var(--border, #e4e4e7)"}`,
               boxShadow: on ? "inset 0 0 0 1px var(--fg1, #18181b)" : "none", outline: focus === l.value ? "2px solid var(--accent, #10b981)" : "none", outlineOffset: 2, transition: "background 120ms, border-color 120ms" }}>
               <input type="radio" name={group} value={l.value} checked={on} disabled={disabled} onChange={() => pick(l.value)}
@@ -42,12 +42,12 @@ function AutonomySettingBase({ value, defaultValue = "propose", onChange, label 
                   <span key={k} style={{ width: 5, height: 5 + k * 3, borderRadius: 1, background: k <= i ? (on ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)") : "var(--border-strong, #d4d4d8)" }} />
                 ))}
               </span>
-              <span style={{ font: `${on ? 600 : 500} 12.5px/1.35 ${asSans}`, color: on ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)" }}>{l.label}</span>
+              <span style={{ font: `${on ? 600 : 500} 13px/1.35 ${asSans}`, color: on ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)" }}>{l.label}</span>
             </label>
           );
         })}
       </div>
-      <p id={group + "-s"} aria-live="polite" style={{ margin: "10px 0 0", font: `400 12.5px/1.5 ${asSans}`, color: "var(--fg1, #18181b)" }}>
+      <p id={group + "-s"} aria-live="polite" style={{ margin: "10px 0 0", font: `400 13px/1.5 ${asSans}`, color: "var(--fg1, #18181b)" }}>
         {chosen ? chosen.summary : "Choose how much the agent may do on its own."}
       </p>
     </div>

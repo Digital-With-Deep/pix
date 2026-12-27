@@ -13,7 +13,7 @@ export default function Example() {
         onFeedbackReason={setLast}
         feedbackReasons={["Wrong numbers", "Out of date", "Missed the question", "Too long"]}
       />
-      <span style={{ font: "400 12px var(--font-sans, system-ui)", color: "var(--fg3, #71717a)" }}>
+      <span style={{ font: "400 12px var(--font-sans, system-ui)", color: "var(--fg3, #6f6f7a)" }}>
         {last ? `Reported: ${last.reason ?? "no reason"}${last.comment ? ` · "${last.comment}"` : ""}` : "Press thumbs down to see the reason picker."}
       </span>
     </div>

@@ -20,7 +20,7 @@ export default function Example() {
             border: "1px solid var(--border, #e4e4e7)",
           }}
         >
-          <div style={{ fontSize: 12, color: "var(--fg3, #71717a)" }}>{card.label}</div>
+          <div style={{ fontSize: 12, color: "var(--fg3, #6f6f7a)" }}>{card.label}</div>
           <div style={{ fontSize: 20, fontWeight: 600, color: "var(--fg1, #18181b)", marginTop: 4 }}>
             {card.value}
           </div>

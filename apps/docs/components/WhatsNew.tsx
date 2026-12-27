@@ -18,7 +18,7 @@ import { saveTheme, useThemeChoice } from '@/lib/use-pix-theme';
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const sans = 'var(--font-sans, ui-sans-serif, system-ui)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
@@ -35,7 +35,7 @@ function Tile({ eyebrow, title, body, href, cta, wide, children }: {
       style={{ display: 'flex', flexDirection: 'column', minWidth: 0, border: `1px solid ${line}`, borderRadius: 12, background: 'var(--surface, #fff)', overflow: 'hidden' }}>
       <div style={{ padding: '18px 18px 0' }}>
         <div style={{ font: `600 11px ${mono}`, letterSpacing: '0.06em', textTransform: 'uppercase', color: faint }}>{eyebrow}</div>
-        <h3 style={{ font: `650 17px/1.3 ${sans}`, margin: '8px 0 6px', color: ink }}>{title}</h3>
+        <h3 style={{ font: `600 18px/1.3 ${sans}`, margin: '8px 0 6px', color: ink }}>{title}</h3>
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>{body}</p>
       </div>
       <div style={{ flex: 1, padding: 18, display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', minWidth: 0 }}>{children}</div>
@@ -164,7 +164,7 @@ function NavDemo() {
           { label: AREAS.find((a) => a.key === area)?.label ?? '', href: '#whats-new' },
           { label: VIEWS.find((v) => v.key === view)?.label ?? '' },
         ]} />
-        <div style={{ font: `650 16px ${sans}`, color: ink, margin: '12px 0 4px' }}>
+        <div style={{ font: `600 16px ${sans}`, color: ink, margin: '12px 0 4px' }}>
           #{String(PROJECTS.flatMap((p) => p.children ?? []).find((c) => c.id === project)?.label ?? 'month-end-close')}
         </div>
         <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: muted }}>Pick an area, a view or a project. The breadcrumb follows.</p>
@@ -209,7 +209,7 @@ function IconsDemo() {
   );
 }
 
-// Colour themes: a swatch themes the whole page, the Starter above included.
+// Color themes: a swatch themes the whole page, the Starter above included.
 const ACCENT_SWATCHES = ['emerald', 'blue', 'violet', 'rose', 'orange', 'teal', 'indigo', 'amber'];
 
 function ThemesDemo() {
@@ -219,7 +219,7 @@ function ThemesDemo() {
   const [on, setOn] = React.useState(true);
   return (
     <div>
-      <div role="group" aria-label="Accent colour" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
+      <div role="group" aria-label="Accent color" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {ACCENT_SWATCHES.map((n) => (
           <button key={n} type="button" title={n} aria-label={n} aria-pressed={accent === n} onClick={() => saveTheme({ ...theme, accent: n })}
             style={{ width: 24, height: 24, borderRadius: 999, padding: 0, cursor: 'pointer', background: palette[n][500], border: accent === n ? `2px solid ${ink}` : '2px solid transparent', boxShadow: accent === n ? '0 0 0 2px var(--bg, #fff)' : 'inset 0 0 0 1px rgb(0 0 0 / 0.12)' }} />
@@ -383,7 +383,7 @@ export function WhatsNew() {
           {BLOCK_SHOWCASE.map((b) => (
             <li key={b.slug}>
               <Link href={`/blocks/${b.slug}/`} style={{ display: 'block', height: '100%', padding: 14, borderRadius: 10, border: `1px solid ${line}`, background: 'var(--surface-alt, #fafaf9)', color: ink, textDecoration: 'none' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 8, font: `650 15px ${sans}` }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 8, font: `600 16px ${sans}` }}>
                   {b.title} {b.slug === 'starter' ? <Badge tone="success" size="sm">New pages</Badge> : null}
                 </span>
                 <span style={{ display: 'block', marginTop: 6, fontSize: 13, lineHeight: 1.5, color: muted }}>{b.note}</span>

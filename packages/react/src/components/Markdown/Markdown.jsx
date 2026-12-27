@@ -23,14 +23,14 @@ function inline(text, keyBase) {
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     const k = `${keyBase}-${i++}`;
-    if (m[1]) out.push(<code key={k} style={{ font: `400 0.92em ${mMono}`, padding: "1px 4px", borderRadius: 3, background: "var(--zinc-100, #f4f4f5)", color: "var(--fg1, #18181b)" }}>{m[2]}</code>);
+    if (m[1]) out.push(<code key={k} style={{ font: `400 0.92em ${mMono}`, padding: "1px 4px", borderRadius: "var(--radius-md, 4px)", background: "var(--zinc-100, #f4f4f5)", color: "var(--fg1, #18181b)" }}>{m[2]}</code>);
     else if (m[3] || m[4]) out.push(<strong key={k} style={{ fontWeight: 600, color: "var(--fg1, #18181b)" }}>{inline(m[3] || m[4], k)}</strong>);
     else if (m[5]) out.push(<del key={k}>{inline(m[5], k)}</del>);
     else if (m[6] || m[7]) out.push(<em key={k}>{inline(m[6] || m[7], k)}</em>);
     else if (m[8]) {
       const href = safeHref(m[9]);
       out.push(href
-        ? <a key={k} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" style={{ color: "var(--accent-ink, var(--emerald-700, #047857))", textDecoration: "underline", textUnderlineOffset: 2 }}>{inline(m[8], k)}</a>
+        ? <a key={k} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" style={{ color: "var(--accent-fg, var(--emerald-700, #047857))", textDecoration: "underline", textUnderlineOffset: 2 }}>{inline(m[8], k)}</a>
         : <span key={k}>{m[8]}</span>);
     }
     last = re.lastIndex;
@@ -128,13 +128,13 @@ function render(blocks, keyBase = "md") {
       }
       case "hr": return <hr key={k} style={{ ...gap, border: 0, borderTop: "1px solid var(--divider, #f4f4f5)" }} />;
       case "code": return (
-        <pre key={k} data-lang={b.lang || undefined} style={{ ...gap, padding: "10px 12px", borderRadius: 4, overflowX: "auto", background: "var(--zinc-50, #fafafa)", border: "1px solid var(--divider, #f4f4f5)", font: `400 12px/1.6 ${mMono}`, color: "var(--fg1, #18181b)" }}><code>{b.text}</code></pre>
+        <pre key={k} data-lang={b.lang || undefined} style={{ ...gap, padding: "10px 12px", borderRadius: "var(--radius-md, 4px)", overflowX: "auto", background: "var(--zinc-50, #fafafa)", border: "1px solid var(--divider, #f4f4f5)", font: `400 12px/1.6 ${mMono}`, color: "var(--fg1, #18181b)" }}><code>{b.text}</code></pre>
       );
       case "quote": return <blockquote key={k} style={{ ...gap, padding: "2px 0 2px 12px", borderLeft: "3px solid var(--border, #e4e4e7)", color: "var(--fg2, #52525b)" }}>{render(b.children, k)}</blockquote>;
       case "list": {
         const Tag = b.ordered ? "ol" : "ul";
         return (
-          <Tag key={k} start={b.ordered && b.start !== 1 ? b.start : undefined} style={{ ...gap, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 3 }}>
+          <Tag key={k} start={b.ordered && b.start !== 1 ? b.start : undefined} style={{ ...gap, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 4 }}>
             {b.items.map((it, j) => (
               <li key={`${k}-${j}`}>
                 {inline(it.text, `${k}-${j}`)}

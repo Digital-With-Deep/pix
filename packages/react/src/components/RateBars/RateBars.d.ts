@@ -20,6 +20,8 @@ export interface RateBarsProps {
   hint?: React.ReactNode;
   /** Values below this render red. Default 90. */
   threshold?: number;
+  /** Leaves out the frame and its padding, for use inside a card that already has them. @default false */
+  bare?: boolean;
   style?: React.CSSProperties;
 }
 export declare function RateBars(props: RateBarsProps): React.JSX.Element;

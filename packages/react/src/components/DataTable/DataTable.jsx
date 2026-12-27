@@ -78,21 +78,21 @@ function DataTableBase({
   });
 
   return (
-    <div style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, overflow: "hidden", ...style }}>
+    <div style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden", ...style }}>
       {(searchable || filters.length > 0 || caption) && (
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, padding: "10px 14px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
           {caption && <span style={{ font: `600 12px ${tblFont}`, color: "var(--fg1, #18181b)", marginRight: 4 }}>{caption}</span>}
           {searchable && (
-            <div style={{ display: "flex", alignItems: "center", gap: 6, flex: "1 1 180px", minWidth: 0, padding: "5px 8px", background: "var(--zinc-50, #fafafa)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3 }}>
-              <span style={{ color: "var(--fg-muted, #a1a1aa)", display: "flex" }}><TIcon path={T_SEARCH} /></span>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, flex: "1 1 180px", minWidth: 0, padding: "5px 8px", background: "var(--zinc-50, #fafafa)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)" }}>
+              <span style={{ color: "var(--fg-muted, #8b8b95)", display: "flex" }}><TIcon path={T_SEARCH} /></span>
               <input value={q} onChange={e => setQ(e.target.value)} placeholder={searchPlaceholder}
                 style={{ flex: 1, minWidth: 0, border: 0, outline: "none", background: "transparent", font: `400 12px ${tblFont}`, color: "var(--fg1, #18181b)" }} />
-              {q && <button onClick={() => setQ("")} style={{ border: 0, background: "transparent", padding: 0, cursor: "pointer", color: "var(--fg-muted, #a1a1aa)", display: "flex" }}><TIcon path={T_CLOSE} size={12} /></button>}
+              {q && <button onClick={() => setQ("")} style={{ border: 0, background: "transparent", padding: 0, cursor: "pointer", color: "var(--fg-muted, #8b8b95)", display: "flex" }}><TIcon path={T_CLOSE} size={12} /></button>}
             </div>
           )}
           {filters.map(f => (
-            <label key={f.key} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 8px", background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3 }}>
-              <span style={{ color: "var(--fg-muted, #a1a1aa)", display: "flex" }}><TIcon path={T_FILTER} size={12} /></span>
+            <label key={f.key} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 8px", background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)" }}>
+              <span style={{ color: "var(--fg-muted, #8b8b95)", display: "flex" }}><TIcon path={T_FILTER} size={12} /></span>
               <select aria-label={"Filter by " + String((columns.find(c => c.key === f.key) || {}).label || f.key).toLowerCase()} value={picked[f.key] ?? f.allLabel ?? "All"} onChange={e => setPicked(p => ({ ...p, [f.key]: e.target.value }))}
                 style={{ border: 0, outline: "none", background: "transparent", font: `500 12px ${tblFont}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
                 {[f.allLabel ?? "All", ...f.options].map(o => <option key={o} value={o}>{o}</option>)}
@@ -100,7 +100,7 @@ function DataTableBase({
             </label>
           ))}
           {rowCount && (
-            <span style={{ font: `400 11px ${tblFont}`, color: "var(--fg3, #71717a)", marginLeft: "auto", whiteSpace: "nowrap" }}>
+            <span style={{ font: `400 11px ${tblFont}`, color: "var(--fg3, #6f6f7a)", marginLeft: "auto", whiteSpace: "nowrap" }}>
               {view.length === rows.length ? `${rows.length} rows` : `${view.length} of ${rows.length}`}
             </span>
           )}
@@ -119,8 +119,8 @@ function DataTableBase({
                 const on = sort && sort.key === c.key;
                 return (
                   <th key={c.key} onClick={() => toggleSort(c)}
-                    style={{ textAlign: c.align || "left", padding: "8px 14px", font: `600 10px ${tblFont}`, textTransform: "uppercase", letterSpacing: "0.06em",
-                      color: on ? "var(--fg1, #18181b)" : "var(--fg3, #71717a)", cursor: c.sortable ? "pointer" : "default", whiteSpace: "nowrap", userSelect: "none" }}>
+                    style={{ textAlign: c.align || "left", padding: "8px 14px", font: `600 11px ${tblFont}`, textTransform: "uppercase", letterSpacing: "0.06em",
+                      color: on ? "var(--fg1, #18181b)" : "var(--fg3, #6f6f7a)", cursor: c.sortable ? "pointer" : "default", whiteSpace: "nowrap", userSelect: "none" }}>
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 4, justifyContent: c.align === "right" ? "flex-end" : "flex-start" }}>
                       {c.label}
                       {c.sortable && <span style={{ color: on ? "var(--fg1, #18181b)" : "var(--zinc-300, #d4d4d8)", display: "flex" }}>
@@ -137,7 +137,7 @@ function DataTableBase({
               <DataTableRow key={r.id ?? i} r={r} columns={columns} onRowClick={onRowClick} />
             ))}
             {view.length === 0 && (
-              <tr><td colSpan={columns.length} style={{ ...cell, textAlign: "center", color: "var(--fg3, #71717a)", padding: "28px 14px" }}>{emptyMessage}</td></tr>
+              <tr><td colSpan={columns.length} style={{ ...cell, textAlign: "center", color: "var(--fg3, #6f6f7a)", padding: "28px 14px" }}>{emptyMessage}</td></tr>
             )}
           </tbody>
         </table>

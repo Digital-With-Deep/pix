@@ -18,7 +18,7 @@
 
 ### Minor Changes
 
-- ff17110: Add 26 colour themes from the Tailwind CSS palette: 17 accents and 9 neutrals, each in light and dark, picked by `data-accent` and `data-neutral`. Every combination meets WCAG 2.1 contrast. New exports: `@pix-ui/tokens/themes`, `@pix-ui/tokens/react-native/themes`, `@pix-ui/tokens/css/themes` (plus per-theme files) and `@pix-ui/css/themes.css`. New fixed tokens (`--truth-border`, `--truth-ink`, `--success-bg`, `--success-bg-strong`, `--success-ink`, `--success-fg`) keep truth and success colours the same under every theme; React components and CSS classes now use them.
+- ff17110: Add 26 color themes from the Tailwind CSS palette: 17 accents and 9 neutrals, each in light and dark, picked by `data-accent` and `data-neutral`. Every combination meets WCAG 2.1 contrast. New exports: `@pix-ui/tokens/themes`, `@pix-ui/tokens/react-native/themes`, `@pix-ui/tokens/css/themes` (plus per-theme files) and `@pix-ui/css/themes.css`. New fixed tokens (`--truth-border`, `--truth-ink`, `--success-bg`, `--success-bg-strong`, `--success-ink`, `--success-fg`) keep truth and success colors the same under every theme; React components and CSS classes now use them.
 
   PIX's default neutral is now Tailwind's zinc (cool gray) instead of warm stone, in light and dark: `--bg`, surfaces, text, borders and the `--zinc-*` scale take zinc's values. The `--stone-*` scale keeps Tailwind's stone values, and `data-neutral="stone"` brings the warm look back.
 
@@ -39,4 +39,4 @@
 
 - b9420d0: Form field borders now meet 3:1 non-text contrast (WCAG, Web Content Accessibility Guidelines, 2.1 success criterion 1.4.11) on every surface in light and dark. `@pix-ui/tokens` adds `border-field` (3.34:1 or more in light, 3.40:1 or more in dark), `border-field-hover` and `focus-ring`. Text fields, selects, multi-selects, search fields, checkboxes, radios, the off switch track and the prompt input use them in `@pix-ui/react`, `@pix-ui/css` and `@pix-ui/react-native`, and focus borders and outlines move from `accent` (2.54:1 on white) to `focus-ring`. Decorative borders on cards, tables and dividers are unchanged.
 
-  `Switch` without a `label` now passes `aria-label` and `aria-labelledby` to its track, so a bare switch has an accessible name, and each `AuditLog` histogram bar is labelled with its time bucket and event count.
+  `Switch` without a `label` now passes `aria-label` and `aria-labelledby` to its track, so a bare switch has an accessible name, and each `AuditLog` histogram bar is labeled with its time bucket and event count.

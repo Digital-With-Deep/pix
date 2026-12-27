@@ -16,17 +16,17 @@ export default function Onboarding() {
         <Stepper steps={STEPS} current={step} onStepClick={(i) => i < step && setStep(i)} />
         {step === 0 ? (
           <div style={{ display: "grid", gap: 14 }}>
-            <h1 style={{ margin: 0, font: "650 20px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Name your workspace</h1>
+            <h1 style={{ margin: 0, font: "600 20px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Name your workspace</h1>
             <TextField label="Workspace name" value={name} onChange={setName} hint="You can change this later in Settings." />
           </div>
         ) : step === 1 ? (
           <div style={{ display: "grid", gap: 14 }}>
-            <h1 style={{ margin: 0, font: "650 20px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Invite your team</h1>
+            <h1 style={{ margin: 0, font: "600 20px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>Invite your team</h1>
             <TextField label="Email addresses" value={emails} onChange={setEmails} placeholder="kenji@northwind.example, lea@northwind.example" hint="Separate addresses with commas. You can skip this." />
           </div>
         ) : (
           <div style={{ display: "grid", gap: 12 }}>
-            <h1 style={{ margin: 0, font: "650 20px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>What should we set up first?</h1>
+            <h1 style={{ margin: 0, font: "600 20px/1.3 var(--font-sans)", color: "var(--fg1, #18181b)" }}>What should we set up first?</h1>
             <Checkbox checked={goals.includes("dashboards")} onChange={() => toggle("dashboards")} label="Dashboards" description="Charts and KPIs for your team." />
             <Checkbox checked={goals.includes("agents")} onChange={() => toggle("agents")} label="Agents" description="Jobs that run on their own and ask before risky steps." />
             <Checkbox checked={goals.includes("alerts")} onChange={() => toggle("alerts")} label="Alerts" description="Tell people when a number moves." />

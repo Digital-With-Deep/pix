@@ -31,7 +31,7 @@ One-time setup, repeated for each package — `@pix-ui/tokens`, `@pix-ui/css`, `
    - **Repository:** `pix`
    - **Workflow filename:** `release.yml`
    - **Environment name:** leave empty
-   - **Allowed actions:** tick `npm publish` (changesets runs a plain publish)
+   - **Allowed actions:** check `npm publish` (changesets runs a plain publish)
 3. Save. npm doesn't check these values when you save, so a typo only shows up as a failed publish. A new trusted publisher must be used for a publish within 2 days or it expires, so add them shortly before a release.
 
 After the first release publishes this way:

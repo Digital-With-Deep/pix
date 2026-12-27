@@ -319,10 +319,10 @@ function ExampleInner() {
               style={{
                 padding: '10px 14px',
                 borderBottom: '1px solid var(--border, #e7e5e4)',
-                font: `600 10px ${mono}`,
+                font: `600 11px ${mono}`,
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
-                color: 'var(--fg3, #78716c)',
+                color: 'var(--fg3, #6f6f7a)',
               }}
             >
               Recent runs
@@ -361,7 +361,7 @@ function ExampleInner() {
                     <span style={{ font: '400 12px var(--font-sans, ui-sans-serif, system-ui, sans-serif)', color: 'var(--fg2, #57534e)' }}>
                       {r.batch}
                     </span>
-                    <span style={{ font: `400 11px ${mono}`, color: 'var(--fg3, #78716c)' }}>{r.startedAt}</span>
+                    <span style={{ font: `400 11px ${mono}`, color: 'var(--fg3, #6f6f7a)' }}>{r.startedAt}</span>
                   </button>
                 );
               })}
@@ -423,10 +423,10 @@ function ExampleInner() {
                     style={{
                       padding: '10px 14px',
                       borderBottom: '1px solid var(--border, #e7e5e4)',
-                      font: `600 10px ${mono}`,
+                      font: `600 11px ${mono}`,
                       textTransform: 'uppercase',
                       letterSpacing: '0.08em',
-                      color: 'var(--fg3, #78716c)',
+                      color: 'var(--fg3, #6f6f7a)',
                     }}
                   >
                     Run budget

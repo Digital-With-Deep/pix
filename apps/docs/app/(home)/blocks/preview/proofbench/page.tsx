@@ -191,7 +191,7 @@ function ProofbenchPageInner() {
             >
               P
             </div>
-            <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--fg1, #18181b)' }}>
+            <span style={{ fontWeight: 600, fontSize: 16, color: 'var(--fg1, #18181b)' }}>
               Proofbench
             </span>
             <Badge tone="outline" size="md">
@@ -250,7 +250,7 @@ function ExperimentsView({
           label="Cost per run"
           value="$0.020"
           delta="+$0.002 vs v13"
-          deltaType="down"
+          deltaType="up" deltaTone="bad"
           valueTone="warning"
           style={cardStyle}
         />
@@ -274,7 +274,7 @@ function ExperimentsView({
             font: '600 11px var(--font-sans, ui-sans-serif, system-ui, sans-serif)',
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
-            color: 'var(--fg3, #71717a)',
+            color: 'var(--fg3, #6f6f7a)',
             marginBottom: 10,
           }}
         >

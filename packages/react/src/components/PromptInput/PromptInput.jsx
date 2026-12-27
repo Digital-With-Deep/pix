@@ -47,15 +47,15 @@ const EXT_TINT = {
 };
 
 function AttachThumb({ file }) {
-  const box = { width: 28, height: 28, borderRadius: 2, flexShrink: 0, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" };
+  const box = { width: 28, height: 28, borderRadius: "var(--radius-sm, 2px)", flexShrink: 0, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" };
   if (file.preview) {
     return React.createElement("span", { style: { ...box, border: "1px solid var(--border, #e4e4e7)", background: "var(--zinc-100, #f4f4f5)" } },
       React.createElement("img", { src: file.preview, alt: "", style: { width: "100%", height: "100%", objectFit: "cover", display: "block" } }));
   }
   const ext = (file.name.split(".").pop() || "").toLowerCase();
-  const tint = EXT_TINT[ext] || { bg: "var(--zinc-100, #f4f4f5)", fg: "var(--fg3, #71717a)" };
+  const tint = EXT_TINT[ext] || { bg: "var(--zinc-100, #f4f4f5)", fg: "var(--fg3, #6f6f7a)" };
   return React.createElement("span", { style: { ...box, background: file.error ? "var(--red-100, #fee2e2)" : tint.bg, border: `1px solid ${file.error ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`,
-      font: `700 8px ${pFont}`, letterSpacing: "0.04em", color: file.error ? "var(--red-700, #b91c1c)" : tint.fg, textTransform: "uppercase" } },
+      font: `700 8px ${pFont}`, letterSpacing: "0.04em" /* mark-text: the file type inside its icon */, color: file.error ? "var(--red-700, #b91c1c)" : tint.fg, textTransform: "uppercase" } },
     ext.slice(0, 4) || React.createElement(PIcon, { path: P_DOC, size: 13 }));
 }
 
@@ -230,14 +230,14 @@ function PromptInputBase({
 
   const iconBtn = {
     display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, flexShrink: 0,
-    border: "1px solid var(--border, #e4e4e7)", borderRadius: 3, background: "var(--surface, #fff)", color: "var(--fg2, #52525b)", cursor: "pointer", padding: 0,
+    border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", color: "var(--fg2, #52525b)", cursor: "pointer", padding: 0,
   };
   const footerMessage = error || notice;
 
   return (
     <div style={{ width, font: `400 13px ${pFont}`, ...style }}>
-      <div {...dropHandlers} style={{ position: "relative", background: "var(--surface, #fff)", border: `1px solid ${footerMessage ? "var(--danger, #ef4444)" : focused ? "var(--focus-ring, #047857)" : "var(--border-field, #8b8580)"}`, borderRadius: 4,
-        boxShadow: footerMessage ? "0 0 0 3px rgba(239,68,68,0.12)" : focused ? "0 0 0 1px var(--focus-ring, #047857)" : "var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05))", opacity: disabled ? 0.6 : 1 }}>
+      <div {...dropHandlers} style={{ position: "relative", background: "var(--surface, #fff)", border: `1px solid ${footerMessage ? "var(--danger, #ef4444)" : focused ? "var(--focus-ring, #047857)" : "var(--border-field, #8b8580)"}`, borderRadius: "var(--radius-md, 4px)",
+        boxShadow: footerMessage ? "0 0 0 3px var(--claim-bg, #fef2f2)" : focused ? "0 0 0 1px var(--focus-ring, #047857)" : "var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05))", opacity: disabled ? 0.6 : 1 }}>
         {allowFiles && files.length > 0 && (
           <div ref={chipsRef} role="list" aria-label="Attachments" style={{ display: "flex", flexWrap: "wrap", gap: 6, padding: "10px 12px 0" }}>
             {files.map((f, i) => {
@@ -247,20 +247,20 @@ function PromptInputBase({
               const meta = failed ? (f.error || "Upload failed") : busy ? (pct !== null ? `Uploading ${pct}%` : "Uploading…") : fmtSize(f.size);
               return (
                 <span key={f.id !== undefined ? f.id : `${f.name}-${i}`} role="listitem" title={failed ? meta : undefined} data-pix-attachment={failed ? "error" : busy ? "uploading" : "ready"}
-                  style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 7, maxWidth: 260, padding: "4px 7px 4px 4px", overflow: "hidden",
-                    background: failed ? "var(--red-50, #fef2f2)" : "var(--zinc-50, #fafafa)", border: `1px solid ${failed ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`, borderRadius: 3 }}>
+                  style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 8, maxWidth: 260, padding: "4px 7px 4px 4px", overflow: "hidden",
+                    background: failed ? "var(--red-50, #fef2f2)" : "var(--zinc-50, #fafafa)", border: `1px solid ${failed ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`, borderRadius: "var(--radius-md, 4px)" }}>
                   <AttachThumb file={failed && !f.error ? { ...f, error: meta } : f} />
                   <span style={{ minWidth: 0 }}>
                     <span title={f.name} style={{ display: "block", font: `500 11px ${pFont}`, color: failed ? "var(--red-700, #b91c1c)" : "var(--fg1, #18181b)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{f.name}</span>
                     {meta && (
-                      <span style={{ display: "flex", alignItems: "center", gap: 4, font: `400 10px ${pFont}`, color: failed ? "var(--red-700, #b91c1c)" : "var(--fg3, #71717a)" }}>
+                      <span style={{ display: "flex", alignItems: "center", gap: 4, font: `400 11px ${pFont}`, color: failed ? "var(--red-700, #b91c1c)" : "var(--fg3, #6f6f7a)" }}>
                         {failed && <PIcon path={P_ALERT} size={10} />}{meta}
                       </span>
                     )}
                   </span>
                   <button type="button" data-pix-remove="" className="pix-o-focus" onClick={() => removeAttachment(f, i)} disabled={disabled}
                     aria-label={`Remove ${f.name}`} title="Remove"
-                    style={{ border: 0, background: "transparent", padding: 2, margin: -2, borderRadius: 2, cursor: disabled ? "not-allowed" : "pointer", color: "var(--fg3, #71717a)", display: "flex", flexShrink: 0 }}>
+                    style={{ border: 0, background: "transparent", padding: 2, margin: -2, borderRadius: "var(--radius-sm, 2px)", cursor: disabled ? "not-allowed" : "pointer", color: "var(--fg3, #6f6f7a)", display: "flex", flexShrink: 0 }}>
                     <PIcon path={P_CLOSE} size={12} />
                   </button>
                   {busy && (
@@ -290,15 +290,15 @@ function PromptInputBase({
               </button>
               {plusOpen && (
                 <div style={{ position: "absolute", left: 0, bottom: "calc(100% + 6px)", width: 258, background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)",
-                  borderRadius: 3, boxShadow: "var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.08))", zIndex: 50, padding: "4px 0" }}>
-                  <div style={{ padding: "6px 12px 4px", font: `600 10px ${pFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #71717a)" }}>Add context</div>
+                  borderRadius: "var(--radius-md, 4px)", boxShadow: "var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.08))", zIndex: 50, padding: "4px 0" }}>
+                  <div style={{ padding: "6px 12px 4px", font: `600 11px ${pFont}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg3, #6f6f7a)" }}>Add context</div>
                   {plusItems.map(it => (
                     <button type="button" key={it.label} onClick={() => runPlus(it)}
-                      style={{ width: "100%", display: "flex", alignItems: "center", gap: 9, padding: "7px 12px", border: 0, background: "transparent", cursor: "pointer", textAlign: "left" }}>
-                      <span style={{ color: "var(--fg-muted, #a1a1aa)", display: "flex" }}><PIcon path={PLUS_ICONS[it.icon] || P_DOC} size={14} /></span>
+                      style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "7px 12px", border: 0, background: "transparent", cursor: "pointer", textAlign: "left" }}>
+                      <span style={{ color: "var(--fg-muted, #8b8b95)", display: "flex" }}><PIcon path={PLUS_ICONS[it.icon] || P_DOC} size={14} /></span>
                       <span style={{ flex: 1, minWidth: 0 }}>
                         <span style={{ display: "block", font: `500 12px ${pFont}`, color: "var(--fg1, #18181b)" }}>{it.label}</span>
-                        {it.meta && <span style={{ display: "block", font: `400 10px ${pFont}`, color: "var(--fg3, #71717a)" }}>{it.meta}</span>}
+                        {it.meta && <span style={{ display: "block", font: `400 11px ${pFont}`, color: "var(--fg3, #6f6f7a)" }}>{it.meta}</span>}
                       </span>
                     </button>
                   ))}
@@ -328,7 +328,7 @@ function PromptInputBase({
             const on = activeTools.indexOf(t) !== -1;
             return (
               <button type="button" key={t} onClick={() => onToggleTool && onToggleTool(t)} disabled={disabled}
-                style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 9px", borderRadius: 3, cursor: "pointer", flexShrink: 0,
+                style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 9px", borderRadius: "var(--radius-md, 4px)", cursor: "pointer", flexShrink: 0,
                   border: `1px solid ${on ? "var(--emerald-500, #10b981)" : "var(--border, #e4e4e7)"}`,
                   background: on ? "var(--emerald-50, #ecfdf5)" : "var(--surface, #fff)",
                   color: on ? "var(--emerald-700, #047857)" : "var(--fg2, #52525b)", font: `500 11px ${pFont}` }}>
@@ -348,16 +348,16 @@ function PromptInputBase({
           )}
 
           <button type="button" onClick={send} disabled={!canSend} title={uploading ? "Waiting for uploads to finish" : undefined}
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 11px", border: 0, borderRadius: 3, flexShrink: 0,
+            style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 11px", border: 0, borderRadius: "var(--radius-md, 4px)", flexShrink: 0,
               background: canSend ? "var(--zinc-900, #18181b)" : "var(--zinc-200, #e4e4e7)",
-              color: canSend ? "var(--fg-inverse, #fff)" : "var(--fg-muted, #a1a1aa)",
+              color: canSend ? "var(--fg-inverse, #fff)" : "var(--fg-muted, #8b8b95)",
               font: `600 12px ${pFont}`, cursor: canSend ? "pointer" : "not-allowed" }}>
             {sendLabel}<PIcon path={P_SEND} size={13} />
           </button>
         </div>
 
         {dragging && (
-          <div aria-hidden="true" style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: 4, zIndex: 40,
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, borderRadius: "var(--radius-md, 4px)", zIndex: 40,
             border: "2px dashed var(--accent, #10b981)", background: "var(--accent-bg, rgba(236,253,245,0.94))", color: "var(--accent-fg, #047857)", font: `600 12px ${pFont}`, pointerEvents: "none" }}>
             <PIcon path={P_UPLOAD} size={16} />{dropLabel}
           </div>
@@ -370,11 +370,11 @@ function PromptInputBase({
       )}
       <span aria-live="polite" style={srOnly}>{announcement}</span>
       {footerMessage ? (
-        <div id={hintId} style={{ display: "flex", alignItems: "flex-start", gap: 5, marginTop: 6, paddingLeft: 2, font: `500 11px ${pFont}`, color: "var(--red-700, #b91c1c)" }}>
+        <div id={hintId} style={{ display: "flex", alignItems: "flex-start", gap: 6, marginTop: 6, paddingLeft: 2, font: `500 11px ${pFont}`, color: "var(--red-700, #b91c1c)" }}>
           <span style={{ display: "flex", marginTop: 1 }}><PIcon path={P_ALERT} size={12} /></span>{footerMessage}
         </div>
       ) : showHint && hint ? (
-        <div id={hintId} style={{ font: `400 10px ${pFont}`, color: "var(--fg3, #71717a)", marginTop: 6, paddingLeft: 2 }}>{hint}</div>
+        <div id={hintId} style={{ font: `400 11px ${pFont}`, color: "var(--fg3, #6f6f7a)", marginTop: 6, paddingLeft: 2 }}>{hint}</div>
       ) : null}
     </div>
   );

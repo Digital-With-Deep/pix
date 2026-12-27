@@ -34,7 +34,7 @@ function InlineCitationBase({ index = 1, id, title, snippet, href, type, state, 
     onKeyDown: (e) => { if (e.key === "Escape") setOpen(false); },
     onClick: () => { setOpen(false); if (onSelect) onSelect(key); },
     style: { display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 16, height: 16, padding: "0 4px", margin: "0 1px", boxSizing: "border-box",
-      borderRadius: 3, border: 0, verticalAlign: "super", textDecoration: "none", cursor: "pointer", font: `600 10px/1 ${icMono}`,
+      borderRadius: "var(--radius-md, 4px)", border: 0, verticalAlign: "super", textDecoration: "none", cursor: "pointer", font: `600 11px/1 ${icMono}`,
       background: active ? "var(--zinc-900, #18181b)" : "var(--zinc-100, #f4f4f5)", color: active ? "var(--fg-inverse, #fff)" : "var(--fg1, #18181b)" },
   };
   const trigger = link
@@ -46,12 +46,12 @@ function InlineCitationBase({ index = 1, id, title, snippet, href, type, state, 
       {trigger}
       {(t || sn) && (
         <span id={tid} role="tooltip" style={open ? { position: "absolute", zIndex: 30, bottom: "calc(100% + 4px)", left: "50%", transform: "translateX(-50%)", display: "block",
-          width: "max-content", maxWidth: 300, padding: "10px 12px", borderRadius: 4, background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)",
+          width: "max-content", maxWidth: 300, padding: "10px 12px", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)",
           boxShadow: "var(--shadow-lg, 0 4px 6px -2px rgb(0 0 0 / 0.05), 0 10px 15px -3px rgb(0 0 0 / 0.08))", textAlign: "left", whiteSpace: "normal", fontStyle: "normal", textIndent: 0 } : icHidden}>
           <span style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-            <span style={{ font: `600 10px ${icMono}`, color: "var(--fg2, #52525b)" }}>[{index}]</span>
+            <span style={{ font: `600 11px ${icMono}`, color: "var(--fg2, #52525b)" }}>[{index}]</span>
             {kind && <span style={{ font: `500 11px ${icSans}`, color: "var(--fg2, #52525b)" }}>{kind}</span>}
-            {st && <span style={{ padding: "1px 6px", borderRadius: 2, background: st.bg, color: st.ink, font: `600 10px ${icSans}` }}>{st.label}</span>}
+            {st && <span style={{ padding: "1px 6px", borderRadius: "var(--radius-sm, 2px)", background: st.bg, color: st.ink, font: `600 11px ${icSans}` }}>{st.label}</span>}
           </span>
           {t && <span style={{ display: "block", marginTop: 4, font: `600 12px/1.45 ${icSans}`, color: "var(--fg1, #18181b)" }}>{t}</span>}
           {sn && <span style={{ display: "block", marginTop: 4, font: `400 12px/1.5 ${icSans}`, color: "var(--fg2, #52525b)" }}>{sn}</span>}

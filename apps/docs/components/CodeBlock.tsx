@@ -10,7 +10,7 @@ export function CodeBlock({ code, highlighted, lang = "tsx", filename, embedded 
   return (
     <div className="pix-code" style={{ borderRadius: embedded ? 0 : 8, border: embedded ? 0 : "1px solid var(--border, #e4e4e7)", overflow: "hidden", background: "var(--surface-alt, #fafaf9)" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 8px 0 14px", height: 40, borderBottom: "1px solid var(--border, #e4e4e7)" }}>
-        <span style={{ font: "500 12px var(--font-mono, ui-monospace, Menlo, monospace)", color: "var(--fg3, #78716c)" }}>{filename ?? lang}</span>
+        <span style={{ font: "500 12px var(--font-mono, ui-monospace, Menlo, monospace)", color: "var(--fg3, #6f6f7a)" }}>{filename ?? lang}</span>
         <button type="button" onClick={copy} aria-label="Copy code"
           style={{ display: "inline-flex", alignItems: "center", gap: 6, font: "500 12px var(--font-sans, ui-sans-serif, system-ui)", padding: "5px 9px", borderRadius: 6, border: "1px solid transparent", background: "transparent", color: "var(--fg2, #52525b)", cursor: "pointer" }}>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

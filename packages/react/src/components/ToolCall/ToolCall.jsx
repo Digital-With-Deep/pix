@@ -5,7 +5,7 @@ const { useState, useEffect, useId } = React;
 const tSans = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 const tMono = "var(--font-mono, ui-monospace, Menlo, monospace)";
 const STATUS = {
-  queued: { label: "Queued", fg: "var(--fg3, #71717a)", dot: "var(--zinc-300, #d4d4d8)" },
+  queued: { label: "Queued", fg: "var(--fg3, #6f6f7a)", dot: "var(--zinc-300, #d4d4d8)" },
   running: { label: "Running", fg: "var(--blue-800, #1e40af)", dot: "var(--blue-500, #3b82f6)" },
   done: { label: "Done", fg: "var(--truth, #047857)", dot: "var(--success, #10b981)" },
   failed: { label: "Failed", fg: "var(--claim, #b91c1c)", dot: "var(--claim, #b91c1c)" },
@@ -38,11 +38,11 @@ function pretty(v) {
 function Block({ label, value, tone }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-      <div style={{ font: `600 10px ${tSans}`, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--fg3, #71717a)" }}>{label}</div>
-      <pre style={{ margin: 0, padding: "8px 10px", maxHeight: 220, overflow: "auto", borderRadius: 3,
+      <div style={{ font: `600 11px ${tSans}`, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--fg3, #6f6f7a)" }}>{label}</div>
+      <pre style={{ margin: 0, padding: "8px 10px", maxHeight: 220, overflow: "auto", borderRadius: "var(--radius-md, 4px)",
         background: tone === "error" ? "var(--claim-bg, #fef2f2)" : "var(--zinc-50, #fafafa)",
         border: `1px solid ${tone === "error" ? "var(--red-200, #fecaca)" : "var(--divider, #f4f4f5)"}`,
-        font: `400 11.5px/1.55 ${tMono}`, color: tone === "error" ? "var(--claim, #b91c1c)" : "var(--fg1, #18181b)", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{value}</pre>
+        font: `400 12px/1.55 ${tMono}`, color: tone === "error" ? "var(--claim, #b91c1c)" : "var(--fg1, #18181b)", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{value}</pre>
     </div>
   );
 }
@@ -61,16 +61,16 @@ function ToolCallBase({ name, status = "done", input, output, error, duration, d
   const bodyId = `${uid}-body`;
 
   return (
-    <div style={{ border: `1px solid ${status === "failed" ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`, borderRadius: 4, background: "var(--surface, #fff)", fontFamily: tSans, ...style }}>
+    <div style={{ border: `1px solid ${status === "failed" ? "var(--red-200, #fecaca)" : "var(--border, #e4e4e7)"}`, borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", fontFamily: tSans, ...style }}>
       <button type="button" aria-expanded={open} aria-controls={bodyId} onClick={toggle}
         style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", border: 0, background: "transparent", cursor: "pointer", textAlign: "left", color: "var(--fg1, #18181b)" }}>
-        <Ico d={P.chev} size={12} style={{ color: "var(--fg3, #71717a)", transform: open ? "rotate(90deg)" : "none", transition: "transform 120ms" }} />
+        <Ico d={P.chev} size={12} style={{ color: "var(--fg3, #6f6f7a)", transform: open ? "rotate(90deg)" : "none", transition: "transform 120ms" }} />
         <span style={{ display: "flex", color: "var(--fg2, #52525b)" }}><Ico d={P.wrench} /></span>
         <span style={{ font: `600 12px ${tMono}`, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name || "tool"}</span>
-        {description && <span style={{ font: `400 12px ${tSans}`, color: "var(--fg3, #71717a)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>{description}</span>}
+        {description && <span style={{ font: `400 12px ${tSans}`, color: "var(--fg3, #6f6f7a)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>{description}</span>}
         <span style={{ flex: 1 }} />
-        {duration && <span style={{ font: `400 11px ${tMono}`, color: "var(--fg3, #71717a)" }}>{duration}</span>}
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, font: `500 11px ${tSans}`, color: s.fg }}>
+        {duration && <span style={{ font: `400 11px ${tMono}`, color: "var(--fg3, #6f6f7a)" }}>{duration}</span>}
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, font: `500 11px ${tSans}`, color: s.fg }}>
           <span data-pix-pulse="" style={{ width: 6, height: 6, borderRadius: 999, background: s.dot, animation: status === "running" ? "pixToolPulse 1.2s ease-in-out infinite" : "none" }} />
           {s.label}
         </span>
@@ -80,11 +80,11 @@ function ToolCallBase({ name, status = "done", input, output, error, duration, d
           {inText !== "" && <Block label="Input" value={inText} />}
           {status === "failed" && (error || outText) && <Block label="Error" value={error || outText} tone="error" />}
           {status !== "failed" && outText !== "" && <Block label="Output" value={outText} />}
-          {status === "running" && outText === "" && <div role="status" style={{ font: `400 12px ${tSans}`, color: "var(--fg3, #71717a)" }}>Waiting for the tool to return…</div>}
+          {status === "running" && outText === "" && <div role="status" style={{ font: `400 12px ${tSans}`, color: "var(--fg3, #6f6f7a)" }}>Waiting for the tool to return…</div>}
           {children}
           {status === "failed" && onRetry && (
             <div>
-              <button type="button" onClick={onRetry} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 9px", border: "1px solid var(--border, #e4e4e7)", borderRadius: 3, background: "var(--surface, #fff)", font: `500 11px ${tSans}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
+              <button type="button" onClick={onRetry} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 9px", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-md, 4px)", background: "var(--surface, #fff)", font: `500 11px ${tSans}`, color: "var(--fg2, #52525b)", cursor: "pointer" }}>
                 <Ico d={P.redo} size={11} />Retry
               </button>
             </div>

@@ -187,7 +187,7 @@ export function ThemeInUse() {
             rows={[{ run: 'wht-treaty-001', control: 'O-WHT-01', verdict: 'Pass', amount: '$4,820.00' }, { run: 'wht-treaty-003', control: 'O-WHT-01', verdict: 'Fail', amount: '$4,820.00' }]} />
         </Panel>
       </div>
-      <p style={{ margin: '16px 0 0', font: `12px ${mono}`, color: 'var(--fg3, #78716c)' }}>Claim stays red and truth stays emerald in every theme.</p>
+      <p style={{ margin: '16px 0 0', font: `12px ${mono}`, color: 'var(--fg3, #6f6f7a)' }}>Claim stays red and truth stays emerald in every theme.</p>
       <style>{`
         .theme-panels { columns: 3 290px; column-gap: 12px; }
         .theme-panel { break-inside: avoid; margin-bottom: 12px; }

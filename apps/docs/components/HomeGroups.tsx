@@ -94,7 +94,7 @@ export function HomeGroups() {
             <article key={g.id} className={pages ? 'lg:col-span-3' : 'lg:col-span-2'} style={{ display: 'flex', flexDirection: 'column', minWidth: 0, border: `1px solid ${line}`, borderRadius: 12, background: 'var(--surface, #fff)', overflow: 'hidden' }}>
               <div style={{ padding: '18px 18px 0' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                  <h3 style={{ margin: 0, font: `650 17px/1.3 ${sans}`, color: ink }}>{g.title}</h3>
+                  <h3 style={{ margin: 0, font: `600 18px/1.3 ${sans}`, color: ink }}>{g.title}</h3>
                   <Badge tone="outline" size="sm"><span style={{ fontFamily: mono }}>{count}</span></Badge>
                 </div>
                 <p style={{ margin: '6px 0 0', fontSize: 14, lineHeight: 1.55, color: muted }}>{g.blurb}</p>

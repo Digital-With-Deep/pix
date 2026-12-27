@@ -12,7 +12,7 @@ import { GROUPS } from '@/scripts/component-groups.mjs';
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 
@@ -54,7 +54,7 @@ function Pill({ active, children, onClick }: { active: boolean; children: React.
 
 // The preview is themed by the CSS variables on its wrapper, with a scoped rule
 // that also applies the chosen radius to surfaces that set their own. The mode
-// class gives it the light or dark values of the colours a theme doesn't change.
+// class gives it the light or dark values of the colors a theme doesn't change.
 function Preview({ vars, mode, square }: { vars: Record<string, string>; mode: 'light' | 'dark'; square: boolean }) {
   const [at, setAt] = React.useState('use');
   const view = VIEWS.find((v) => v.value === at)!;

@@ -132,7 +132,7 @@ const PACT_AGENTS = [
 ];
 
 /* Resolves a design-system export at render time. A missing or renamed export
-   degrades to one labelled panel instead of white-screening the kit. */
+   degrades to one labeled panel instead of white-screening the kit. */
 function dsc(name) {
   return function DSComponent(props) {
     const C = (window.PIX || {})[name];

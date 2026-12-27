@@ -355,7 +355,7 @@ function BeaconPageInner() {
             >
               B
             </div>
-            <span style={{ fontWeight: 600, fontSize: 15, color: 'var(--fg1, #18181b)' }}>
+            <span style={{ fontWeight: 600, fontSize: 16, color: 'var(--fg1, #18181b)' }}>
               Beacon
             </span>
             <Badge tone="outline" size="md">
@@ -430,7 +430,7 @@ function OverviewView() {
           label="p95 latency"
           value="847ms"
           delta="+96ms vs 7-day avg"
-          deltaType="down"
+          deltaType="up" deltaTone="bad"
           valueTone="warning"
           style={cardStyle}
         />
@@ -438,14 +438,14 @@ function OverviewView() {
           label="Cost (24h)"
           value="$1,284"
           delta="+$186 vs yesterday"
-          deltaType="down"
+          deltaType="up" deltaTone="bad"
           style={cardStyle}
         />
         <MetricCard
           label="Error rate"
           value="2.9%"
           delta="+1.4 pts vs yesterday"
-          deltaType="down"
+          deltaType="up" deltaTone="bad"
           valueTone="danger"
           style={cardStyle}
         />
@@ -477,7 +477,7 @@ function OverviewView() {
             font: '600 11px var(--font-sans, ui-sans-serif, system-ui, sans-serif)',
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
-            color: 'var(--fg3, #71717a)',
+            color: 'var(--fg3, #6f6f7a)',
             marginBottom: 10,
           }}
         >
@@ -530,7 +530,7 @@ function CostView() {
             font: '600 11px var(--font-sans, ui-sans-serif, system-ui, sans-serif)',
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
-            color: 'var(--fg3, #71717a)',
+            color: 'var(--fg3, #6f6f7a)',
           }}
         >
           Monthly budget
@@ -556,7 +556,7 @@ function CostView() {
             font: '600 11px var(--font-sans, ui-sans-serif, system-ui, sans-serif)',
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
-            color: 'var(--fg3, #71717a)',
+            color: 'var(--fg3, #6f6f7a)',
             marginBottom: 10,
           }}
         >

@@ -47,7 +47,7 @@ const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 const sans = 'var(--font-sans, ui-sans-serif, system-ui)';
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surface = 'var(--surface, #ffffff)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
@@ -266,7 +266,7 @@ const SEED: PendingItem[] = [
     subject: 'Apology and service credit after outage',
     snippet: 'Our workspace was down for most of Tuesday and it cost us a launch.',
     context:
-      'Enterprise customer affected by the Oct 7 regional outage (4h 12m), asking for acknowledgement. Operator proposes a goodwill credit inside the standard band.',
+      'Enterprise customer affected by the Oct 7 regional outage (4h 12m), asking for acknowledgment. Operator proposes a goodwill credit inside the standard band.',
     risk: 'medium',
     actionKind: 'Outbound email',
     tool: 'accounts.apply_credit',
@@ -816,7 +816,7 @@ function RelayInner() {
         <Avatar name={it.requester} initials={initials(it.requester)} size="sm" tone="neutral" />
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-            <span style={{ fontWeight: 650, fontSize: 13.5, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.requester}</span>
+            <span style={{ fontWeight: 600, fontSize: 14, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.requester}</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, font: `11px ${mono}`, color: over ? fault : faint, fontWeight: over ? 650 : 400, flex: '0 0 auto' }}>
               <span className="relay-pulse" style={{ width: 6, height: 6, borderRadius: 999, background: over ? fault : truth }} />
               {waitLabel(wait)}
@@ -824,7 +824,7 @@ function RelayInner() {
           </span>
           <span style={{ display: 'block', fontWeight: 600, fontSize: 13, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.subject}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
-            <span style={{ flex: 1, minWidth: 0, fontSize: 12.5, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.snippet}</span>
+            <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.snippet}</span>
             <Badge tone={RISK_TONE[it.risk]} size="sm">{it.risk}</Badge>
             {over ? <span title="Over SLA" aria-label="Over SLA" style={{ color: fault, display: 'inline-flex' }}><Glyph d={ICON.flag} size={13} /></span> : null}
           </span>
@@ -849,12 +849,12 @@ function RelayInner() {
         <Avatar name={d.requester} initials={initials(d.requester)} size="sm" tone="neutral" />
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-            <span style={{ fontWeight: 650, fontSize: 13.5, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.requester}</span>
+            <span style={{ fontWeight: 600, fontSize: 14, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.requester}</span>
             <span style={{ font: `11px ${mono}`, color: faint, flex: '0 0 auto' }}>{waitLabel(d.latencySec)}</span>
           </span>
           <span style={{ display: 'block', fontWeight: 600, fontSize: 13, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.subject}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
-            <span style={{ flex: 1, minWidth: 0, fontSize: 12.5, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.actionKind} · {d.channel}</span>
+            <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.actionKind} · {d.channel}</span>
             {x?.state === 'undone' ? <Badge tone="neutral" size="sm" dot>Undone</Badge> : x?.state === 'running' ? <Badge tone="info" size="sm" dot>Running</Badge> : <Badge tone={meta.tone} size="sm" dot>{d.edited ? 'Edited' : meta.label}</Badge>}
           </span>
         </span>
@@ -884,8 +884,8 @@ function RelayInner() {
             <Glyph d={ICON.inbox} size={17} stroke="var(--bg, #fff)" />
           </span>
           <div>
-            <div style={{ fontWeight: 650, letterSpacing: '-0.01em', lineHeight: 1.1 }}>Relay</div>
-            <div style={{ fontSize: 11.5, color: faint }}>Human-in-the-loop approvals</div>
+            <div style={{ fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.1 }}>Relay</div>
+            <div style={{ fontSize: 12, color: faint }}>Human-in-the-loop approvals</div>
           </div>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginLeft: 4, padding: '3px 9px', borderRadius: 999, border: `1px solid ${line}`, background: surfaceAlt, fontSize: 12, color: muted }}>
             <span className="relay-pulse" style={{ width: 7, height: 7, borderRadius: 999, background: truth }} />Live
@@ -946,7 +946,7 @@ function RelayInner() {
             })}
           </div>
           {railOpen ? (
-            <div style={{ marginTop: 'auto', padding: '12px 14px', borderTop: `1px solid ${line}`, fontSize: 11.5, color: faint, lineHeight: 1.5 }}>
+            <div style={{ marginTop: 'auto', padding: '12px 14px', borderTop: `1px solid ${line}`, fontSize: 12, color: faint, lineHeight: 1.5 }}>
               Signed in as<br /><span style={{ color: muted, fontWeight: 600 }}>{REVIEWER}</span>
             </div>
           ) : null}
@@ -965,7 +965,7 @@ function RelayInner() {
               <>
                 <ListHeader title="Executed" meta={`${actions.length} actions · ${openUndo} can be undone`} />
                 <div style={{ flex: 1, minWidth: 0, overflowY: 'auto', padding: 16, display: 'grid', gap: 10, alignContent: 'start' }}>
-                  <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: 680 }}>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: muted, maxWidth: 680 }}>
                     What {AGENT} carried out, after your approval or inside its own autonomy. Reversible actions keep an Undo button for {UNDO_MIN} minutes, then lock.
                   </p>
                   <ActionHistory title="Done by Operator" actions={actions} now={clock} onUndo={undo} />
@@ -975,7 +975,7 @@ function RelayInner() {
               <>
                 <ListHeader title="Autonomy" meta={`${Object.values(autonomy).filter((l) => l === 'autonomous').length} kinds run on their own`} />
                 <div style={{ flex: 1, minWidth: 0, overflowY: 'auto', padding: 16, display: 'grid', gap: 20, alignContent: 'start' }}>
-                  <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: 680 }}>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: muted, maxWidth: 680 }}>
                     How far {AGENT} may go before it asks. Set a kind to act on its own and new requests of that kind skip your inbox and land in Executed. Try it with Escalation, then use Simulate incoming.
                   </p>
                   {AUTONOMY.map((a) => (
@@ -1023,8 +1023,8 @@ function RelayInner() {
               ) : (
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: faint, padding: 24, textAlign: 'center' }}>
                   <span style={{ color: truth, marginBottom: 12 }}><Glyph d={ICON.check} size={34} width={1.4} /></span>
-                  <div style={{ fontWeight: 650, color: muted, fontSize: 15 }}>{folder === 'inbox' ? 'Inbox zero' : 'Nothing selected'}</div>
-                  <div style={{ fontSize: 13.5, marginTop: 6, maxWidth: 340, lineHeight: 1.6 }}>
+                  <div style={{ fontWeight: 600, color: muted, fontSize: 16 }}>{folder === 'inbox' ? 'Inbox zero' : 'Nothing selected'}</div>
+                  <div style={{ fontSize: 14, marginTop: 6, maxWidth: 340, lineHeight: 1.6 }}>
                     {folder === 'inbox' ? <>Every request has been reviewed. Use <span style={{ color: ink, fontWeight: 600 }}>Simulate incoming</span> to watch a new approval land.</> : 'Pick a request from the list to read it.'}
                   </div>
                 </div>
@@ -1050,7 +1050,7 @@ function RelayInner() {
 function ListHeader({ title, meta, tone }: { title: string; meta: string; tone?: BadgeProps['tone'] }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '11px 14px', borderBottom: `1px solid ${line}`, background: surface }}>
-      <span style={{ fontWeight: 650, fontSize: 14 }}>{title}</span>
+      <span style={{ fontWeight: 600, fontSize: 14 }}>{title}</span>
       {tone ? <Badge tone={tone} dot>{meta}</Badge> : <span style={{ font: `12px ${mono}`, color: faint }}>{meta}</span>}
     </div>
   );
@@ -1060,7 +1060,7 @@ function EmptyList({ label, sub }: { label: string; sub: string }) {
   return (
     <div style={{ padding: '40px 20px', textAlign: 'center', color: faint }}>
       <span style={{ color: truth, display: 'inline-flex', marginBottom: 10 }}><Glyph d={ICON.check} size={26} width={1.5} /></span>
-      <div style={{ fontWeight: 650, color: muted }}>{label}</div>
+      <div style={{ fontWeight: 600, color: muted }}>{label}</div>
       <div style={{ fontSize: 13, marginTop: 4, lineHeight: 1.5 }}>{sub}</div>
     </div>
   );
@@ -1070,7 +1070,7 @@ function ReaderHeader({ subject, requester, channel, actionKind, risk, right, ex
   return (
     <div style={{ padding: '16px 20px', borderBottom: `1px solid ${line}` }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <h2 style={{ font: `650 17px ${sans}`, margin: 0, letterSpacing: '-0.01em' }}>{subject}</h2>
+        <h2 style={{ font: `600 18px ${sans}`, margin: 0, letterSpacing: '-0.01em' }}>{subject}</h2>
         {right}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 12, flexWrap: 'wrap' }}>
@@ -1104,7 +1104,7 @@ function PendingReader({ it, wait, onDecide, note }: { it: PendingItem; wait: nu
         extra={<ConfidenceBadge state={conf.state} score={it.confidence} scope={`${passed} of ${counted} checks passed`} reason={conf.reason} />}
         right={
           <div style={{ textAlign: 'right' }}>
-            <div style={{ font: `650 18px ${mono}`, color: over ? fault : ink }}>{waitLabel(wait)}</div>
+            <div style={{ font: `600 18px ${mono}`, color: over ? fault : ink }}>{waitLabel(wait)}</div>
             <div style={{ fontSize: 11, color: faint }}>waiting · SLA {waitLabel(it.slaSec)}</div>
           </div>
         }

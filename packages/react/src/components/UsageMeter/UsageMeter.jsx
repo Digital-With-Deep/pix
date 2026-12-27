@@ -8,7 +8,7 @@ function UsageMeterBase({ label, used = 0, limit = null, nearAt = 0.8, note, div
   const pct = unlimited || !limit ? 0 : Math.min(100, (used / limit) * 100);
   const state = unlimited ? "ok" : used >= limit ? "full" : pct >= nearAt * 100 ? "near" : "ok";
   const fill = { ok: "var(--success, #10b981)", near: "var(--amber-500, #f59e0b)", full: "var(--red-500, #ef4444)" }[state];
-  const noteColor = { ok: "var(--fg3, #71717a)", near: "var(--fault, #b45309)", full: "var(--claim, #b91c1c)" }[state];
+  const noteColor = { ok: "var(--fg3, #6f6f7a)", near: "var(--fault, #b45309)", full: "var(--claim, #b91c1c)" }[state];
   const auto = state === "full" ? "At the limit — adding more is blocked until the license is raised." : state === "near" ? `${(limit - used).toLocaleString()} left on this license.` : null;
   const text = note === undefined ? auto : note;
   return (
@@ -21,8 +21,8 @@ function UsageMeterBase({ label, used = 0, limit = null, nearAt = 0.8, note, div
       </div>
       {!unlimited && (
         <div role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={limit} aria-valuenow={used}
-          style={{ marginTop: 8, height: 6, borderRadius: 3, background: "var(--zinc-100, #f4f4f5)", overflow: "hidden" }}>
-          <span style={{ display: "block", height: "100%", width: pct + "%", borderRadius: 3, background: fill }} />
+          style={{ marginTop: 8, height: 6, borderRadius: "var(--radius-md, 4px)", background: "var(--zinc-100, #f4f4f5)", overflow: "hidden" }}>
+          <span style={{ display: "block", height: "100%", width: pct + "%", borderRadius: "var(--radius-md, 4px)", background: fill }} />
         </div>
       )}
       {text && <div style={{ marginTop: 6, font: `400 11px ${umSans}`, color: noteColor }}>{text}</div>}

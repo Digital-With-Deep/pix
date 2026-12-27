@@ -112,7 +112,7 @@ function FieldLabel({ children }: { children: React.ReactNode }) {
         font: '600 11px var(--font-sans, ui-sans-serif, system-ui, sans-serif)',
         textTransform: 'uppercase',
         letterSpacing: '0.06em',
-        color: 'var(--fg3, #78716c)',
+        color: 'var(--fg3, #6f6f7a)',
         marginBottom: 6,
       }}
     >
@@ -221,7 +221,7 @@ function ComparisonColumn({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-baseline gap-2">
-          <span className="text-xs font-semibold" style={{ color: 'var(--fg3, #78716c)' }}>
+          <span className="text-xs font-semibold" style={{ color: 'var(--fg3, #6f6f7a)' }}>
             {run}
           </span>
           <span className="text-sm font-semibold" style={{ fontFamily: MONO, color: 'var(--fg1, #1c1917)' }}>

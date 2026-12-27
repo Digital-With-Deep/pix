@@ -4,7 +4,7 @@ export interface RadarChartSeries {
   label: string;
   /** One score per axis. */
   values: number[];
-  /** CSS colour. @default the chart palette, in order */
+  /** CSS color. @default the chart palette, in order */
   color?: string;
 }
 

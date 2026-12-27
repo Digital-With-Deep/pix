@@ -14,7 +14,7 @@ InferenceChain renders the chain of custody behind a conclusion — agent, contr
 
 ## States
 
-`deficiency` drives the footer's colour and default sentence: `"none"`, `"control_deficiency"`, `"significant_deficiency"`, or `"material_weakness"`. A separate `loading` prop renders a skeleton in the component's footprint while the chain is still being assembled.
+`deficiency` drives the footer's color and default sentence: `"none"`, `"control_deficiency"`, `"significant_deficiency"`, or `"material_weakness"`. A separate `loading` prop renders a skeleton in the component's footprint while the chain is still being assembled.
 
 ### No deficiency
 
@@ -39,14 +39,14 @@ With `exceptions` and `materiality` both pushing past the threshold and no `comp
 - **Chain** — `chain`, an ordered array of `ChainRung` (`label`, `value`, `meta`), rendered indented one level per rung: agent → control → objective → assertions.
 - **Findings** — `findings`, rendered as amber observations that bear on the conclusion.
 - **Assertions** — `assertions`, the named assertions the findings affect (for example `accuracy_valuation`, `completeness`).
-- **Exception volume** — `exceptions` (annualised count) and `materiality` (how that volume sits against the threshold).
+- **Exception volume** — `exceptions` (annualized count) and `materiality` (how that volume sits against the threshold).
 - **Compensating control** — `compensating`, either the control that offsets the exceptions or the explicit statement that none was identified.
 - **Footer** — the `deficiency` verdict, or `deficiencyNote` to replace the default sentence entirely.
 
 ## Accessibility
 
 - The chain's indentation is conveyed through real DOM structure and spacing, with each rung's `label`, `value`, and `meta` as plain text — not an image of a hierarchy.
-- The deficiency verdict is stated in text (`deficiencyNote` or the default sentence) in addition to the footer's colour, so the conclusion doesn't depend on colour perception.
+- The deficiency verdict is stated in text (`deficiencyNote` or the default sentence) in addition to the footer's color, so the conclusion doesn't depend on color perception.
 - All content — chain, findings, assertions, exceptions, and the verdict — renders as static text, so it is fully available to screen readers and keyboard navigation without any interactive disclosure to operate.
 
 ## Props

@@ -6,7 +6,7 @@ import { HandoffButtons } from './HandoffButtons';
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const sans = 'var(--font-sans, ui-sans-serif, system-ui)';
 
@@ -28,8 +28,8 @@ export function PresetComposer() {
   const groups = [...new Set(PRESETS.map((p) => p.group))];
   return (
     <section id="composer" aria-labelledby="composer-title" style={{ border: `1px solid ${line}`, borderRadius: 14, background: 'var(--surface, #fff)', padding: 'clamp(18px, 3vw, 28px)', scrollMarginTop: 80 }}>
-      <h2 id="composer-title" style={{ margin: 0, font: `700 22px/1.25 ${sans}`, color: ink }}>Compose an app</h2>
-      <p style={{ margin: '6px 0 16px', fontSize: 15, lineHeight: 1.55, color: muted }}>Describe the app in your own words, pick the screens it needs, and copy one prompt for your coding agent.</p>
+      <h2 id="composer-title" style={{ margin: 0, font: `700 24px/1.25 ${sans}`, color: ink }}>Compose an app</h2>
+      <p style={{ margin: '6px 0 16px', fontSize: 16, lineHeight: 1.55, color: muted }}>Describe the app in your own words, pick the screens it needs, and copy one prompt for your coding agent.</p>
       <label htmlFor="composer-text" style={{ display: 'block', font: `600 13px ${sans}`, color: ink, marginBottom: 6 }}>Your app</label>
       <textarea id="composer-text" value={description} onChange={(e) => setDescription(e.target.value)} rows={2}
         style={{ width: '100%', boxSizing: 'border-box', resize: 'vertical', padding: '10px 12px', borderRadius: 8, border: '1px solid var(--border-field, #8b8580)', background: 'var(--surface, #fff)', font: `400 16px/1.45 ${sans}`, color: ink }} />

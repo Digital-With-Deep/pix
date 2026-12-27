@@ -23,7 +23,7 @@ long run can sit in a chat thread without taking it over.
 Pass new `steps` as the agent moves on. Each change is animated:
 
 - The running step has a spinning ring and bold text.
-- When a step finishes, its check pops in and its text settles to the secondary colour.
+- When a step finishes, its check pops in and its text settles to the secondary color.
 - The done count in the header ticks up.
 - Steps appended to the list fade in. Give every step a stable `id` so only rows that changed
   animate.
@@ -52,9 +52,13 @@ elapsed time, at the right of the header.
 ## Failed and skipped steps
 
 A `failed` step has a filled claim-red mark and says "Failed" in words, and the header adds the
-failed count in the same colour. A `skipped` step keeps a dashed mark and is struck through.
+failed count in the same color. A `skipped` step keeps a dashed mark and is struck through.
 
 <Preview title="STOPPED AT A FAILED STEP" name="execution-steps-failed" />
+
+## Inside a card
+
+Pass `bare` to leave out the frame when the component already sits in a [Card](/docs/components/card), so there is one border and not two. See [One frame per group](/docs/guidelines/space-and-surfaces#one-frame-per-group).
 
 ## Loading
 

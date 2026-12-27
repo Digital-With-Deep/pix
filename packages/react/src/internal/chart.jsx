@@ -2,9 +2,9 @@
 import * as React from "react";
 import { pixSans, pixMono, srOnly } from "./basics.jsx";
 
-/** Series colours in fixed order. Neighbours stay apart for colour-blind readers; none is a claim, truth or fault colour. */
+/** Series colors in fixed order. Neighbors stay apart for color-blind readers; none is a claim, truth or fault color. */
 export const CHART_COLORS = ["var(--chart-1, #3b82f6)", "var(--chart-2, #ea580c)", "var(--chart-3, #0d9488)", "var(--chart-4, #8b5cf6)", "var(--chart-5, #a16207)", "var(--chart-6, #db2777)"];
-/** Past six series, colours stop meaning anything: the rest are grey. */
+/** Past six series, colors stop meaning anything: the rest are gray. */
 export const seriesColor = (s, i) => (s && s.color) || CHART_COLORS[i] || "var(--zinc-400, #9f9fa9)";
 
 /** Round axis values from 0 (or below it) to at least `max`. */
@@ -43,7 +43,7 @@ export function useWidth(initial) {
 
 export function ChartFrame({ caption, hint, bare, children, label, style }) {
   return (
-    <figure aria-label={label} style={{ margin: 0, minWidth: 0, fontFamily: pixSans, ...(bare ? null : { background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4 }), ...style }}>
+    <figure aria-label={label} style={{ margin: 0, minWidth: 0, fontFamily: pixSans, ...(bare ? null : { background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))" }), ...style }}>
       {caption || hint ? (
         <figcaption style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 8, padding: bare ? "0 0 10px" : "12px 16px 0" }}>
           {caption ? <span style={{ font: `600 14px/1.4 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{caption}</span> : null}
@@ -60,7 +60,7 @@ export function Legend({ items, line = false, style }) {
     <ul style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", listStyle: "none", margin: 0, padding: 0, ...style }}>
       {items.map((s) => (
         <li key={s.label} style={{ display: "inline-flex", alignItems: "center", gap: 6, font: `500 12px/1.5 ${pixSans}`, color: "var(--fg2, #52525b)" }}>
-          <span aria-hidden="true" style={{ width: line ? 14 : 9, height: line ? 3 : 9, borderRadius: 2, background: s.color }} />{s.label}
+          <span aria-hidden="true" style={{ width: line ? 14 : 9, height: line ? 3 : 9, borderRadius: "var(--radius-sm, 2px)", background: s.color }} />{s.label}
         </li>
       ))}
     </ul>
@@ -71,12 +71,12 @@ export function Legend({ items, line = false, style }) {
 export function ChartTip({ x, y, width, title, rows }) {
   const left = x > width / 2;
   return (
-    <div aria-hidden="true" style={{ position: "absolute", top: y, left: left ? undefined : x + 12, right: left ? width - x + 12 : undefined, zIndex: 5, pointerEvents: "none", minWidth: 120, padding: "8px 10px", borderRadius: 4,
+    <div aria-hidden="true" style={{ position: "absolute", top: y, left: left ? undefined : x + 12, right: left ? width - x + 12 : undefined, zIndex: 5, pointerEvents: "none", minWidth: 120, padding: "8px 10px", borderRadius: "var(--radius-md, 4px)",
       background: "var(--surface, #fff)", border: "1px solid var(--border-strong, #d4d4d8)", boxShadow: "var(--shadow-md, 0 4px 10px rgb(0 0 0 / 0.08))", color: "var(--fg1, #18181b)" }}>
       {title != null ? <div style={{ marginBottom: 4, font: `500 11px/1.4 ${pixSans}`, color: "var(--fg2, #52525b)" }}>{title}</div> : null}
       {rows.map((r) => (
-        <div key={r.label} style={{ display: "flex", alignItems: "center", gap: 7, whiteSpace: "nowrap", font: `400 12px/1.6 ${pixSans}`, color: "var(--fg2, #52525b)" }}>
-          <span style={{ width: 10, height: 3, borderRadius: 2, background: r.color }} />
+        <div key={r.label} style={{ display: "flex", alignItems: "center", gap: 8, whiteSpace: "nowrap", font: `400 12px/1.6 ${pixSans}`, color: "var(--fg2, #52525b)" }}>
+          <span style={{ width: 10, height: 3, borderRadius: "var(--radius-sm, 2px)", background: r.color }} />
           <b style={{ font: `600 12px/1.6 ${pixMono}`, color: "var(--fg1, #18181b)" }}>{r.value}</b>{r.label}
         </div>
       ))}

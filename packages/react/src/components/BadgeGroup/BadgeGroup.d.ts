@@ -7,7 +7,7 @@ export interface BadgeGroupProps {
   badge?: React.ReactNode;
   /** The news itself, on one line. Truncates with an ellipsis. */
   children?: React.ReactNode;
-  /** Colour of the tag. @default "neutral" */
+  /** Color of the tag. @default "neutral" */
   tone?: "neutral" | "accent" | "info" | "warning" | "danger";
   /** Show a status dot in the tag. @default false */
   dot?: boolean;

@@ -14,7 +14,7 @@ export function ThemedShell({ children }: { children: React.ReactNode }) {
   const neutral = choice?.neutral;
 
   // Dialogs, menus and toasts are drawn outside this wrapper, in <body>, so the
-  // page gets the same colours the way an app would set them.
+  // page gets the same colors the way an app would set them.
   React.useEffect(() => {
     if (!accent || !neutral) return;
     const root = document.documentElement;

@@ -69,12 +69,12 @@ export function MarkdownEditor({ value, defaultValue = "", onChange, label, hint
   const border = error ? "var(--danger, #ef4444)" : focus ? "var(--focus-ring, #047857)" : disabled ? "var(--border-strong, #d4d4d8)" : "var(--border-field, #8b8b95)";
   const tab = (key, name) => (
     <button key={key} type="button" aria-pressed={(key === "write") === writing} onClick={() => setView(key)} className="pix-o-focus"
-      style={{ padding: "5px 10px", border: 0, borderRadius: 3, background: (key === "write") === writing ? "var(--bg-muted, #f4f4f5)" : "transparent", color: (key === "write") === writing ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)", font: `500 13px/1.3 ${pixSans}`, cursor: "pointer" }}>{name}</button>
+      style={{ padding: "5px 10px", border: 0, borderRadius: "var(--radius-md, 4px)", background: (key === "write") === writing ? "var(--bg-muted, #f4f4f5)" : "transparent", color: (key === "write") === writing ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)", font: `500 13px/1.3 ${pixSans}`, cursor: "pointer" }}>{name}</button>
   );
   return (
     <div style={{ fontFamily: pixSans, ...style }}>
       {label != null && label !== "" ? <label htmlFor={id} style={{ display: "block", marginBottom: 6, font: `500 13px/1.4 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{label}{required ? <span aria-hidden="true" style={{ marginLeft: 2, color: "var(--fg2, #52525b)" }}>*</span> : null}</label> : null}
-      <div style={{ border: `1px solid ${border}`, boxShadow: focus ? `0 0 0 1px ${border}` : "none", borderRadius: 4, background: disabled ? "var(--bg-subtle, #fafafa)" : "var(--surface, #fff)", overflow: "hidden" }}>
+      <div style={{ border: `1px solid ${border}`, boxShadow: focus ? `0 0 0 1px ${border}` : "none", borderRadius: "var(--radius-md, 4px)", background: disabled ? "var(--bg-subtle, #fafafa)" : "var(--surface, #fff)", overflow: "hidden" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, padding: 5, borderBottom: "1px solid var(--border, #e4e4e7)" }}>
           <div role="group" aria-label="View" style={{ display: "inline-flex", gap: 2 }}>{tab("write", "Write")}{tab("preview", "Preview")}</div>
           {shown.length ? (
@@ -82,7 +82,7 @@ export function MarkdownEditor({ value, defaultValue = "", onChange, label, hint
               {shown.map((k, i) => {
                 const t = TOOLS[k];
                 return <button key={k} type="button" tabIndex={i === Math.min(stop, shown.length - 1) ? 0 : -1} aria-label={t.label} title={t.label + (t.key ? ` (Ctrl or Cmd + ${t.key.toUpperCase()})` : "")} onMouseDown={(e) => e.preventDefault()} onFocus={() => setStop(i)} onClick={() => insert(t.run)} className="pix-me-tool pix-o-focus"
-                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, padding: 0, border: 0, borderRadius: 3, background: "transparent", color: "var(--fg2, #52525b)", cursor: "pointer" }}>
+                  style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, padding: 0, border: 0, borderRadius: "var(--radius-md, 4px)", background: "transparent", color: "var(--fg2, #52525b)", cursor: "pointer" }}>
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={t.d} /></svg></button>;
               })}
             </div>
@@ -104,13 +104,13 @@ export function MarkdownEditor({ value, defaultValue = "", onChange, label, hint
               <span style={{ font: `500 12px/1.4 ${pixSans}`, color: "var(--fg2, #52525b)" }}>Insert</span>
               {variables.map((v) => { const n = typeof v === "string" ? v : v.name; return (
                 <button key={n} type="button" title={typeof v === "string" ? undefined : v.description} onMouseDown={(e) => e.preventDefault()} onClick={() => insert(() => ({ text: `{{${n}}}`, from: n.length + 4, len: 0 }))} className="pix-me-tool pix-o-focus"
-                  style={{ padding: "2px 6px", border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: 3, background: "transparent", color: "var(--fg2, #52525b)", font: `500 11px/1.5 ${pixMono}`, cursor: "pointer" }}>{n}</button>); })}
+                  style={{ padding: "2px 6px", border: "1px solid var(--border-strong, #d4d4d8)", borderRadius: "var(--radius-md, 4px)", background: "transparent", color: "var(--fg2, #52525b)", font: `500 11px/1.5 ${pixMono}`, cursor: "pointer" }}>{n}</button>); })}
             </> : null}
             {maxLength != null ? <span style={{ marginLeft: "auto", font: `500 11px ${pixMono}`, color: src.length >= maxLength ? "var(--fault, #b45309)" : "var(--fg2, #52525b)" }}>{src.length}/{maxLength}</span> : null}
           </div>
         ) : null}
       </div>
-      {error || hint ? <div id={id + "-msg"} style={{ marginTop: 5, font: `${error ? 500 : 400} 12px/1.45 ${pixSans}`, color: error ? "var(--claim, #b91c1c)" : "var(--fg2, #52525b)" }}>{error || hint}</div> : null}
+      {error || hint ? <div id={id + "-msg"} style={{ marginTop: 6, font: `${error ? 500 : 400} 12px/1.45 ${pixSans}`, color: error ? "var(--claim, #b91c1c)" : "var(--fg2, #52525b)" }}>{error || hint}</div> : null}
     </div>
   );
 }

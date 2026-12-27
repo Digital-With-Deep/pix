@@ -37,7 +37,7 @@ import {
 
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surface = 'var(--surface, #ffffff)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
@@ -600,12 +600,12 @@ function HelmInner() {
       {/* Top bar */}
       <header style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 24px', borderBottom: `1px solid ${line}`, flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-          <span style={{ fontWeight: 650, letterSpacing: '-0.01em' }}>Helm</span>
-          <span style={{ fontSize: 12.5, color: faint }}>{COMPANY} · {EXEC}, COO (Chief Operating Officer)</span>
+          <span style={{ fontWeight: 600, letterSpacing: '-0.01em' }}>Helm</span>
+          <span style={{ fontSize: 13, color: faint }}>{COMPANY} · {EXEC}, COO (Chief Operating Officer)</span>
         </div>
         <Badge tone="accent" dot>System of action</Badge>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <span style={{ font: `12.5px ${mono}`, color: muted }} aria-label={`Time in London ${hhmm(now)}`}>Tue Nov 24 · {hhmm(now)} GMT</span>
+          <span style={{ font: `13px ${mono}`, color: muted }} aria-label={`Time in London ${hhmm(now)}`}>Tue Nov 24 · {hhmm(now)} GMT</span>
           <Button variant="outline" size="sm" iconPath={ICON.refresh} onClick={replay}>Replay day</Button>
           <Button variant="filled" size="sm" iconPath={ICON.chat} onClick={() => setDrawer((o) => !o)}>
             Ask the chief of staff
@@ -618,7 +618,7 @@ function HelmInner() {
         <h1 style={{ margin: 0, font: `700 clamp(22px, 2.6vw, 30px)/1.2 ${sans}`, letterSpacing: '-0.02em' }}>
           Good morning, Priya. Agents did {OVERNIGHT} things overnight. <span style={{ color: pending.length ? fault : truth }}>{headline}</span>
         </h1>
-        <p style={{ margin: 0, maxWidth: 820, fontSize: 14.5, lineHeight: 1.6, color: muted }}>
+        <p style={{ margin: 0, maxWidth: 820, fontSize: 14, lineHeight: 1.6, color: muted }}>
           A system of action, not just a system of intelligence. The agents do not stop at an insight or a dashboard: they do the work, log every
           step with an undo window, and bring forward only the decisions a person has to make. Your job today is to decide.
         </p>
@@ -660,14 +660,14 @@ function HelmInner() {
                         width: 9,
                         height: 9,
                         borderRadius: '50%',
-                        background: state === 'now' ? accent : state === 'past' ? 'var(--fg3, #78716c)' : surface,
+                        background: state === 'now' ? accent : state === 'past' ? 'var(--fg3, #6f6f7a)' : surface,
                         border: `1px solid ${state === 'later' ? 'var(--border-strong, #d4d4d8)' : 'transparent'}`,
                         boxShadow: state === 'now' ? '0 0 0 3px var(--accent-bg, #d1fae5)' : 'none',
                       }}
                     />
                   </span>
                   <span style={{ paddingBottom: 12 }}>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: state === 'now' ? 650 : 550, fontSize: 13, color: state === 'later' ? muted : ink }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: state === 'now' ? 600 : 500, fontSize: 13, color: state === 'later' ? muted : ink }}>
                       {slot.title}
                       {state === 'now' ? <Badge tone="accent">Now</Badge> : null}
                     </span>
@@ -685,7 +685,7 @@ function HelmInner() {
         {/* Decision queue */}
         <section aria-label="Decision queue" style={{ display: 'flex', flexDirection: 'column', gap: 14, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-            <h2 style={{ margin: 0, font: `650 15px ${sans}` }}>Decision queue</h2>
+            <h2 style={{ margin: 0, font: `600 16px ${sans}` }}>Decision queue</h2>
             <span style={{ font: `12px ${mono}`, color: faint }}>{pending.length} waiting · largest stake first</span>
           </div>
           {pending.length === 0 ? (
@@ -724,7 +724,7 @@ function HelmInner() {
         {/* Running now */}
         <aside aria-label="Running now" className="helm-running" style={{ display: 'flex', flexDirection: 'column', gap: 12, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <h2 style={{ margin: 0, font: `650 15px ${sans}` }}>Running now</h2>
+            <h2 style={{ margin: 0, font: `600 16px ${sans}` }}>Running now</h2>
             <Badge tone="info" dot>{working} working</Badge>
           </div>
           <StageFlow
@@ -825,7 +825,7 @@ function HelmInner() {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px 10px 16px', borderBottom: `1px solid ${line}` }}>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 650 }}>Ask the chief of staff</div>
+              <div style={{ fontWeight: 600 }}>Ask the chief of staff</div>
               <div style={{ fontSize: 12, color: faint }}>Knows every agent, decision and action today</div>
             </div>
             <Button variant="ghost" size="sm" iconPath={ICON.x} onClick={() => setDrawer(false)}>

@@ -19,7 +19,7 @@ const A_TONES = {
   claim: { bg: "var(--claim-bg, #fef2f2)", border: "var(--red-200, #fecaca)", title: "var(--red-700, #b91c1c)", body: "var(--red-700, #b91c1c)", mark: "var(--red-700, #b91c1c)", markInk: "var(--fg-inverse, #fff)", cite: "var(--red-700, #b91c1c)" },
   /** Ground truth, objective met. */
   truth: { bg: "var(--truth-bg, #ecfdf5)", border: "var(--truth-border, #a7f3d0)", title: "var(--truth-ink, #065f46)", body: "var(--truth-ink, #065f46)", mark: "var(--truth, #047857)", markInk: "var(--fg-inverse, #fff)", cite: "var(--truth, #047857)" },
-  neutral: { bg: "var(--surface, #fff)", border: "var(--border, #e7e5e4)", title: "var(--fg1, #1c1917)", body: "var(--fg2, #57534e)", mark: "var(--zinc-100, #f5f5f4)", markInk: "var(--fg2, #57534e)", cite: "var(--fg3, #78716c)" },
+  neutral: { bg: "var(--surface, #fff)", border: "var(--border, #e7e5e4)", title: "var(--fg1, #1c1917)", body: "var(--fg2, #57534e)", mark: "var(--zinc-100, #f5f5f4)", markInk: "var(--fg2, #57534e)", cite: "var(--fg3, #6f6f7a)" },
 };
 
 function AlertBase({
@@ -30,7 +30,7 @@ function AlertBase({
 
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 16,
-      background: t.bg, border: `1px solid ${t.border}`, borderRadius: "var(--radius-md, 4px)",
+      background: t.bg, border: `1px solid ${t.border}`, borderRadius: "var(--radius-card, var(--radius-md, 4px))",
       padding: "18px 22px", ...style }}>
       {path && (
         <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 32, height: 32, flexShrink: 0,
@@ -41,7 +41,7 @@ function AlertBase({
         </span>
       )}
       <div style={{ minWidth: 0, flex: "1 1 360px" }}>
-        {title && <div style={{ font: `600 15px ${aFont}`, letterSpacing: "-0.01em", color: t.title }}>{title}</div>}
+        {title && <div style={{ font: `600 16px ${aFont}`, letterSpacing: "-0.01em", color: t.title }}>{title}</div>}
         {(children || body) && (
           <p style={{ margin: title ? "6px 0 0" : 0, font: `400 13px ${aFont}`, lineHeight: 1.6, color: t.body, maxWidth: "70ch" }}>
             {children || body}

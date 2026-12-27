@@ -17,7 +17,7 @@ function spEnsureStyle() {
 function SpIcon({ path, size = 12 }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, display: "block" }}><path d={path} /></svg>;
 }
-const spCap = { font: `600 10px ${spSans}`, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--fg2, #52525b)" };
+const spCap = { font: `600 11px ${spSans}`, textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--fg2, #52525b)" };
 
 function SourcePanelBase({ sources = [], title = "Sources", activeId, defaultActiveId, onSelect, emptyLabel = "No sources were cited for this answer.", style }) {
   const controlled = activeId !== undefined;
@@ -39,7 +39,7 @@ function SourcePanelBase({ sources = [], title = "Sources", activeId, defaultAct
   const summary = ["verified", "contradicted", "unverified"].filter((k) => counts[k]).map((k) => counts[k] + " " + SP_STATES[k].label.toLowerCase()).join(" · ");
 
   return (
-    <section className="pix-sp" aria-label={typeof title === "string" ? title : "Sources"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: 4, overflow: "hidden", fontFamily: spSans, color: "var(--fg1, #18181b)", ...style }}>
+    <section className="pix-sp" aria-label={typeof title === "string" ? title : "Sources"} style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden", fontFamily: spSans, color: "var(--fg1, #18181b)", ...style }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 10, padding: "10px 14px", borderBottom: "1px solid var(--border, #e4e4e7)" }}>
         <span style={spCap}>{title}</span>
         <span style={{ font: `400 11px ${spMono}`, color: "var(--fg2, #52525b)" }}>{sources.length}</span>
@@ -56,7 +56,7 @@ function SourcePanelBase({ sources = [], title = "Sources", activeId, defaultAct
               <li key={s.id != null ? s.id : i} ref={(el) => { rows.current[s.id] = el; }} aria-current={on ? "true" : undefined}
                 style={{ display: "flex", gap: 10, padding: "11px 14px", borderTop: i ? "1px solid var(--divider, #f4f4f5)" : "none",
                   background: on ? "var(--bg-muted, #f4f4f5)" : "transparent", boxShadow: on ? "inset 2px 0 0 var(--fg1, #18181b)" : "none", transition: "background 160ms" }}>
-                <span style={{ flexShrink: 0, width: 20, height: 20, marginTop: 1, borderRadius: 3, display: "inline-flex", alignItems: "center", justifyContent: "center",
+                <span style={{ flexShrink: 0, width: 20, height: 20, marginTop: 1, borderRadius: "var(--radius-md, 4px)", display: "inline-flex", alignItems: "center", justifyContent: "center",
                   font: `600 11px ${spMono}`, background: on ? "var(--zinc-900, #18181b)" : "var(--zinc-100, #f4f4f5)", color: on ? "var(--fg-inverse, #fff)" : "var(--fg1, #18181b)" }}>{i + 1}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
@@ -66,13 +66,13 @@ function SourcePanelBase({ sources = [], title = "Sources", activeId, defaultAct
                     </button>
                     {s.href && (
                       <a href={s.href} target="_blank" rel="noreferrer" aria-label={"Open source " + (i + 1) + (s.title ? ": " + s.title : "") + " (opens in a new tab)"}
-                        style={{ flexShrink: 0, display: "inline-flex", padding: 3, marginTop: -1, borderRadius: 3, color: "var(--fg2, #52525b)" }}>
+                        style={{ flexShrink: 0, display: "inline-flex", padding: 3, marginTop: -1, borderRadius: "var(--radius-md, 4px)", color: "var(--fg2, #52525b)" }}>
                         <SpIcon path={SP_LINK} size={13} />
                       </a>
                     )}
                   </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 5 }}>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "1px 6px", borderRadius: 2, background: st.bg, color: st.ink, font: `600 11px/1.5 ${spSans}` }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 6 }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "1px 6px", borderRadius: "var(--radius-sm, 2px)", background: st.bg, color: st.ink, font: `600 11px/1.5 ${spSans}` }}>
                       <SpIcon path={st.icon} size={11} />{st.label}
                     </span>
                     {s.type && <span style={{ font: `400 11px ${spMono}`, color: "var(--fg2, #52525b)" }}>{s.type}</span>}

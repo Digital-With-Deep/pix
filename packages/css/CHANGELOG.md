@@ -23,11 +23,11 @@
 
 ### Minor Changes
 
-- e2e24e3: Add `SecondaryNav` and `NavRail`, a two-level sidebar. `NavRail` is a narrow column of icon-only destinations for an app's top-level areas: each has a tooltip on hover and keyboard focus, an active state with `aria-current="page"`, and a `badge` that shows a dot (`true`) or a count, added to the accessible name. `footerItems`, `header` and `footer` hold bottom destinations, a brand mark and an avatar. `SecondaryNav` is the titled panel of views inside one area, with `subtitle`, icon `actions`, rows with an icon, a monospace count (`badge`) and a `tag` pill such as "AI", `heading` rows that start labelled sections, a `children` slot for a `Tree` of groups and a pinned `footer`. Pass `rail` to draw a `NavRail` beside it. Both are `nav` landmarks of native links and buttons, controlled or not, with `href`, `linkAs`, `disabled` and `loading`. `@pix-ui/css` adds matching `pix-rail` and `pix-snav` classes.
+- e2e24e3: Add `SecondaryNav` and `NavRail`, a two-level sidebar. `NavRail` is a narrow column of icon-only destinations for an app's top-level areas: each has a tooltip on hover and keyboard focus, an active state with `aria-current="page"`, and a `badge` that shows a dot (`true`) or a count, added to the accessible name. `footerItems`, `header` and `footer` hold bottom destinations, a brand mark and an avatar. `SecondaryNav` is the titled panel of views inside one area, with `subtitle`, icon `actions`, rows with an icon, a monospace count (`badge`) and a `tag` pill such as "AI", `heading` rows that start labeled sections, a `children` slot for a `Tree` of groups and a pinned `footer`. Pass `rail` to draw a `NavRail` beside it. Both are `nav` landmarks of native links and buttons, controlled or not, with `href`, `linkAs`, `disabled` and `loading`. `@pix-ui/css` adds matching `pix-rail` and `pix-snav` classes.
 
   Also, `Tree` rows no longer pick up extra space from a surrounding prose style.
 
-- ff17110: Add 26 colour themes from the Tailwind CSS palette: 17 accents and 9 neutrals, each in light and dark, picked by `data-accent` and `data-neutral`. Every combination meets WCAG 2.1 contrast. New exports: `@pix-ui/tokens/themes`, `@pix-ui/tokens/react-native/themes`, `@pix-ui/tokens/css/themes` (plus per-theme files) and `@pix-ui/css/themes.css`. New fixed tokens (`--truth-border`, `--truth-ink`, `--success-bg`, `--success-bg-strong`, `--success-ink`, `--success-fg`) keep truth and success colours the same under every theme; React components and CSS classes now use them.
+- ff17110: Add 26 color themes from the Tailwind CSS palette: 17 accents and 9 neutrals, each in light and dark, picked by `data-accent` and `data-neutral`. Every combination meets WCAG 2.1 contrast. New exports: `@pix-ui/tokens/themes`, `@pix-ui/tokens/react-native/themes`, `@pix-ui/tokens/css/themes` (plus per-theme files) and `@pix-ui/css/themes.css`. New fixed tokens (`--truth-border`, `--truth-ink`, `--success-bg`, `--success-bg-strong`, `--success-ink`, `--success-fg`) keep truth and success colors the same under every theme; React components and CSS classes now use them.
 
   PIX's default neutral is now Tailwind's zinc (cool gray) instead of warm stone, in light and dark: `--bg`, surfaces, text, borders and the `--zinc-*` scale take zinc's values. The `--stone-*` scale keeps Tailwind's stone values, and `data-neutral="stone"` brings the warm look back.
 
@@ -70,7 +70,7 @@
 
 - 8f3df37: Add the basics pack: eight everyday components that AI product screens need around the AI-specific ones.
 
-  - `Dialog` — modal panel rendered into `document.body` after mount, with focus trapping, Escape to close, scroll lock, focus returned to the opener, `aria-modal` and a title-labelled `role="dialog"` (or `alertdialog`). Controlled (`open`/`onOpenChange`) or self-managed with a `trigger`.
+  - `Dialog` — modal panel rendered into `document.body` after mount, with focus trapping, Escape to close, scroll lock, focus returned to the opener, `aria-modal` and a title-labeled `role="dialog"` (or `alertdialog`). Controlled (`open`/`onOpenChange`) or self-managed with a `trigger`.
   - `Popover` — non-modal panel anchored to its child trigger; closes on outside click, Escape or focus leaving, and returns focus to the trigger.
   - `Tooltip` — short `role="tooltip"` label wired with `aria-describedby`, opening after a hover delay or immediately on keyboard focus, in four placements.
   - `Toast`, `ToastProvider` and `useToast()` — a queued stack in a polite live region with auto-dismiss that pauses on hover and focus, an optional action button, and `info`/`truth`/`claim`/`warn` tones.
@@ -91,7 +91,7 @@
 
 - b9420d0: Form field borders now meet 3:1 non-text contrast (WCAG, Web Content Accessibility Guidelines, 2.1 success criterion 1.4.11) on every surface in light and dark. `@pix-ui/tokens` adds `border-field` (3.34:1 or more in light, 3.40:1 or more in dark), `border-field-hover` and `focus-ring`. Text fields, selects, multi-selects, search fields, checkboxes, radios, the off switch track and the prompt input use them in `@pix-ui/react`, `@pix-ui/css` and `@pix-ui/react-native`, and focus borders and outlines move from `accent` (2.54:1 on white) to `focus-ring`. Decorative borders on cards, tables and dividers are unchanged.
 
-  `Switch` without a `label` now passes `aria-label` and `aria-labelledby` to its track, so a bare switch has an accessible name, and each `AuditLog` histogram bar is labelled with its time bucket and event count.
+  `Switch` without a `label` now passes `aria-label` and `aria-labelledby` to its track, so a bare switch has an accessible name, and each `AuditLog` histogram bar is labeled with its time bucket and event count.
 
 - Updated dependencies [b9420d0]
   - @pix-ui/tokens@0.2.0

@@ -12,11 +12,11 @@ function CardBase({ title, description, action, children, footer, headingLevel =
   const level = Math.min(6, Math.max(2, headingLevel | 0 || 3));
   return (
     <div {...rest} role={rest.role || (title != null ? "group" : undefined)} aria-labelledby={rest["aria-labelledby"] || (title != null && !rest["aria-label"] ? id + "-t" : undefined)}
-      style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderRadius: 4, fontFamily: pixSans, color: "var(--fg1, #1c1917)", overflow: "hidden", ...style }}>
+      style={{ background: "var(--surface, #fff)", border: "1px solid var(--border, #e7e5e4)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", fontFamily: pixSans, color: "var(--fg1, #1c1917)", overflow: "hidden", ...style }}>
       {hasHeader && (
         <div style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: `${edge}px ${edge}px 0` }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            {title != null && React.createElement(`h${level}`, { id: id + "-t", style: { margin: 0, font: `600 15px/1.35 ${pixSans}`, color: "var(--fg1, #1c1917)" } }, title)}
+            {title != null && React.createElement(`h${level}`, { id: id + "-t", style: { margin: 0, font: `600 16px/1.35 ${pixSans}`, color: "var(--fg1, #1c1917)" } }, title)}
             {description != null && <p style={{ margin: title != null ? "2px 0 0" : 0, font: `400 13px/1.5 ${pixSans}`, color: "var(--fg2, #57534e)" }}>{description}</p>}
           </div>
           {action != null && <div style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 8 }}>{action}</div>}

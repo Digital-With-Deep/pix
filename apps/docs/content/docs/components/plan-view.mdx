@@ -25,7 +25,7 @@ PlanView shows what an agent intends to do before it does anything, and gives th
 
 <Preview title="DONE" name="plan-view-done" />
 
-`failed` names the step that stopped the run in the claim colour and says how far it got. Steps after it stay not started.
+`failed` names the step that stopped the run in the claim color and says how far it got. Steps after it stay not started.
 
 <Preview title="FAILED" name="plan-view-failed" />
 
@@ -42,10 +42,10 @@ Pass `loading` to render a skeleton in the card's footprint while the plan is be
 
 ## Accessibility
 
-- The card is a labelled `section`; steps are an ordered list, and the running step carries `aria-current="step"`.
-- Every step's status is written in words, visibly for running, failed and skipped steps and as screen-reader text for the rest, so colour and icons are never the only signal.
+- The card is a labeled `section`; steps are an ordered list, and the running step carries `aria-current="step"`.
+- Every step's status is written in words, visibly for running, failed and skipped steps and as screen-reader text for the rest, so color and icons are never the only signal.
 - A polite live region announces the current step as it changes, and the summary when the plan finishes.
-- The pulse turns off under `prefers-reduced-motion`; the running marker stays filled and labelled.
+- The pulse turns off under `prefers-reduced-motion`; the running marker stays filled and labeled.
 - The three actions are real buttons with a visible focus ring.
 
 ## Props

@@ -1,0 +1,37 @@
+---
+title: Every state
+description: First use, loading, partial, failed, full and all clear. Design all six, not only the full one.
+---
+
+The full table is the state you will demo. People will spend their first day in the empty one and their worst day in the failed one.
+
+## Six states of one table
+
+Switch between them. The columns and the place on the page stay the same, so nothing jumps.
+
+<Preview title="Invoice exceptions" name="guide-states" />
+
+| State | It has to say | Use |
+| --- | --- | --- |
+| First use | What this will do, and the one step that starts it | [EmptyState](/docs/components/empty-state) with one button |
+| Loading | What shape is coming | `loading` on any PIX component |
+| Partial | What is missing, and that the rest can be trusted | [Alert](/docs/components/alert) above the data |
+| Failed | What stopped, what did not happen, how to go on | [EmptyState](/docs/components/empty-state) with a way to retry |
+| Full | The rows that matter first, at any length | [DataTable](/docs/components/data-table) |
+| All clear | That there is nothing to do, and when to look again | A compact [EmptyState](/docs/components/empty-state) |
+
+## Partial is the one people forget
+
+Agents call many systems, and one of them is usually slow. Show what arrived, name what did not, and never let a partial total look like a full one.
+
+## Failing honestly
+
+An agent that failed halfway leaves a question that ordinary software does not: *what did it already do?* Answer it first. *Nothing was paid or changed* is the most useful sentence on the screen, when it is true.
+
+## Hide what cannot work yet
+
+In the first-use state, leave out the filters, tabs and export button. They come back with the first row.
+
+## Do not perform
+
+Loading states should be as short as the work. Do not add a delay to make an answer look considered, and do not stream text that is already complete.

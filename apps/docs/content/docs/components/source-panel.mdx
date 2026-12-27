@@ -17,11 +17,11 @@ SourcePanel lists the documents an AI answer cites, in citation order, and says 
 
 Each source has a `state`, always written out next to an icon:
 
-- `verified` uses the truth colour (`--truth`, `--truth-bg`).
-- `contradicted` uses the claim colour (`--claim`, `--claim-bg`), and its `note` is set in the claim colour too.
+- `verified` uses the truth color (`--truth`, `--truth-bg`).
+- `contradicted` uses the claim color (`--claim`, `--claim-bg`), and its `note` is set in the claim color too.
 - `unverified` stays neutral.
 
-The two colours are never shared, and the header counts each state in words.
+The two colors are never shared, and the header counts each state in words.
 
 Selecting a source highlights it with a neutral bar, so selection never looks like verification. `activeId` makes the panel controlled; omit it (or set `defaultActiveId`) and it tracks its own selection. Here the markers and the panel share one state:
 
@@ -39,10 +39,10 @@ Pass `loading` to render a skeleton list in the panel's footprint.
 
 ## Accessibility
 
-- The panel is a labelled `section` and the sources an ordered list, so numbers match the markers in the text.
+- The panel is a labeled `section` and the sources an ordered list, so numbers match the markers in the text.
 - Each title is a button with `aria-pressed`; the highlighted row carries `aria-current`.
 - The open link names the source and says it opens in a new tab.
-- State is written in words beside its icon, never colour alone; text meets 4.5:1 in light and dark.
+- State is written in words beside its icon, never color alone; text meets 4.5:1 in light and dark.
 - A newly selected source scrolls into view if it is outside the panel.
 
 ## Props

@@ -46,23 +46,23 @@ export function TagsInput({ value, defaultValue = [], onChange, label, hint, err
     <div style={{ fontFamily: pixSans, ...style }}>
       {label != null && label !== "" ? <label htmlFor={id} style={{ display: "block", marginBottom: 6, font: `500 13px/1.4 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{label}{required ? <span aria-hidden="true" style={{ marginLeft: 2, color: "var(--fg2, #52525b)" }}>*</span> : null}</label> : null}
       <div onMouseDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); refocus(input.current); } }}
-        style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, minHeight: 40, boxSizing: "border-box", padding: "5px 8px", border: `1px solid ${border}`, boxShadow: focus ? `0 0 0 1px ${border}` : "none", borderRadius: 3, background: disabled ? "var(--bg-subtle, #fafafa)" : "var(--surface, #fff)", cursor: disabled ? "not-allowed" : "text" }}>
+        style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, minHeight: 40, boxSizing: "border-box", padding: "5px 8px", border: `1px solid ${border}`, boxShadow: focus ? `0 0 0 1px ${border}` : "none", borderRadius: "var(--radius-md, 4px)", background: disabled ? "var(--bg-subtle, #fafafa)" : "var(--surface, #fff)", cursor: disabled ? "not-allowed" : "text" }}>
         {list.map((t, i) => (
-          <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 4, maxWidth: "100%", padding: disabled ? "3px 8px" : "3px 3px 3px 8px", borderRadius: 3, background: "var(--bg-muted, #f4f4f5)", color: "var(--fg1, #18181b)", font: `500 12px/1.5 ${mono ? pixMono : pixSans}` }}>
+          <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 4, maxWidth: "100%", padding: disabled ? "3px 8px" : "3px 3px 3px 8px", borderRadius: "var(--radius-md, 4px)", background: "var(--bg-muted, #f4f4f5)", color: "var(--fg1, #18181b)", font: `500 12px/1.5 ${mono ? pixMono : pixSans}` }}>
             <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t}</span>
-            {disabled ? null : <button type="button" aria-label={`Remove ${t}`} onClick={() => remove(i)} className="pix-o-focus" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 18, height: 18, padding: 0, border: 0, borderRadius: 2, background: "transparent", color: "var(--fg2, #52525b)", cursor: "pointer" }}><CloseGlyph size={11} /></button>}
+            {disabled ? null : <button type="button" aria-label={`Remove ${t}`} onClick={() => remove(i)} className="pix-o-focus" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 18, height: 18, padding: 0, border: 0, borderRadius: "var(--radius-sm, 2px)", background: "transparent", color: "var(--fg2, #52525b)", cursor: "pointer" }}><CloseGlyph size={11} /></button>}
           </span>
         ))}
         <input ref={input} id={id} value={text} disabled={disabled} required={required && !list.length} placeholder={list.length ? "" : placeholder} onChange={(e) => type(e.target.value)} onKeyDown={onKeyDown}
           onFocus={() => setFocus(true)} onBlur={() => { setFocus(false); if (text.trim() && add([text])) setText(""); }} aria-invalid={message ? true : undefined} aria-describedby={message || hint ? id + "-msg" : undefined}
           className="pix-f-control" autoComplete="off"
           style={{ flex: "1 1 90px", minWidth: 60, padding: "4px 2px", border: 0, outline: "none", background: "transparent", color: "var(--fg1, #18181b)", font: `400 14px/1.4 ${mono ? pixMono : pixSans}` }} />
-        {max != null ? <span aria-hidden="true" style={{ font: `500 11px ${pixMono}`, color: full ? "var(--fault, #b45309)" : "var(--fg3, #71717a)" }}>{list.length}/{max}</span> : null}
+        {max != null ? <span aria-hidden="true" style={{ font: `500 11px ${pixMono}`, color: full ? "var(--fault, #b45309)" : "var(--fg3, #6f6f7a)" }}>{list.length}/{max}</span> : null}
       </div>
-      {message || hint ? <div id={id + "-msg"} style={{ marginTop: 5, font: `${message ? 500 : 400} 12px/1.45 ${pixSans}`, color: message ? "var(--claim, #b91c1c)" : "var(--fg2, #52525b)" }}>{message || hint}</div> : null}
+      {message || hint ? <div id={id + "-msg"} style={{ marginTop: 6, font: `${message ? 500 : 400} 12px/1.45 ${pixSans}`, color: message ? "var(--claim, #b91c1c)" : "var(--fg2, #52525b)" }}>{message || hint}</div> : null}
       {open.length && !disabled && !full ? (
         <div role="group" aria-label="Suggestions" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
-          {open.map((s) => <button key={s} type="button" onClick={() => add([s])} className="pix-o-focus" style={{ padding: "3px 8px", border: "1px dashed var(--border-field, #8b8b95)", borderRadius: 3, background: "transparent", color: "var(--fg2, #52525b)", font: `500 12px/1.4 ${mono ? pixMono : pixSans}`, cursor: "pointer" }}><span aria-hidden="true">+ </span>{s}</button>)}
+          {open.map((s) => <button key={s} type="button" onClick={() => add([s])} className="pix-o-focus" style={{ padding: "3px 8px", border: "1px dashed var(--border-field, #8b8b95)", borderRadius: "var(--radius-md, 4px)", background: "transparent", color: "var(--fg2, #52525b)", font: `500 12px/1.4 ${mono ? pixMono : pixSans}`, cursor: "pointer" }}><span aria-hidden="true">+ </span>{s}</button>)}
         </div>
       ) : null}
       <span role="status" style={srOnly}>{said}</span>

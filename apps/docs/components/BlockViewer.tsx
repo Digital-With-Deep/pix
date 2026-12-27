@@ -10,7 +10,7 @@ export type Block = {
 };
 export type BlockTab = { slug: string; title: string };
 
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const muted = 'var(--fg2, #52525b)';
 const ink = 'var(--fg1, #1c1917)';
 const line = 'var(--border, #e4e4e7)';

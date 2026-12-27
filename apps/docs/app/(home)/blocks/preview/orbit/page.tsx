@@ -44,7 +44,7 @@ const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 const sans = 'var(--font-sans, ui-sans-serif, system-ui)';
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surface = 'var(--surface, #ffffff)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
@@ -113,7 +113,7 @@ const CHANNELS: Channel[] = [
   },
   {
     id: 'refunds', name: 'refunds', project: 'Support', agent: 'Concierge', model: 'gemini-flash',
-    status: 'done', goal: 'Refund the duplicate charges from 14 Dec', started: '07:15',
+    status: 'done', goal: 'Refund the duplicate charges from Dec 14', started: '07:15',
     steps: [
       { label: 'Find duplicate charges', detail: '17 found', ms: 0 },
       { label: 'Refund each through the payments API', detail: '17 refunded', ms: 0 },
@@ -291,7 +291,7 @@ export default function OrbitPage() {
                 <div style={{ maxWidth: 720, margin: '0 auto', display: 'grid', gap: 16 }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <h1 style={{ margin: 0, font: `650 20px/1.3 ${sans}`, color: ink }}>{channel.goal}</h1>
+                      <h1 style={{ margin: 0, font: `600 20px/1.3 ${sans}`, color: ink }}>{channel.goal}</h1>
                       <div style={{ marginTop: 6, fontSize: 13, color: muted }}>
                         <span style={{ fontFamily: mono }}>{channel.agent}</span> on <span style={{ fontFamily: mono }}>{channel.model}</span>
                       </div>

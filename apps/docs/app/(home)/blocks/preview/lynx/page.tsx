@@ -19,7 +19,7 @@ import {
 const mono = 'var(--font-mono, ui-monospace, Menlo, monospace)';
 const ink = 'var(--fg1, #1c1917)';
 const muted = 'var(--fg2, #52525b)';
-const faint = 'var(--fg3, #78716c)';
+const faint = 'var(--fg3, #6f6f7a)';
 const line = 'var(--border, #e4e4e7)';
 const surface = 'var(--surface, #ffffff)';
 const surfaceAlt = 'var(--surface-alt, #fafaf9)';
@@ -130,7 +130,7 @@ function Card({ title, right, children }: { title: string; right?: React.ReactNo
   return (
     <div style={{ border: `1px solid ${line}`, borderRadius: 12, background: surface, padding: 16, minWidth: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-        <span style={{ fontWeight: 650, fontSize: 14 }}>{title}</span>
+        <span style={{ fontWeight: 600, fontSize: 14 }}>{title}</span>
         <span style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 12 }}>{right}</span>
       </div>
       {children}
@@ -140,7 +140,7 @@ function Card({ title, right, children }: { title: string; right?: React.ReactNo
 
 function LegendDot({ color, label }: { color: string; label: string }) {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, color: muted }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: muted }}>
       <span style={{ width: 8, height: 8, borderRadius: 999, background: color }} />{label}
     </span>
   );
@@ -193,7 +193,7 @@ function LynxInner() {
             <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(var(--zinc-200, #e4e4e7) 1px, transparent 1px)', backgroundSize: '16px 16px', opacity: 0.4, WebkitMaskImage: 'radial-gradient(ellipse 60% 70% at center, #000, transparent 70%)', maskImage: 'radial-gradient(ellipse 60% 70% at center, #000, transparent 70%)', pointerEvents: 'none' }} />
             <div style={{ position: 'relative' }}>
               <h1 style={{ font: '700 24px var(--font-sans, ui-sans-serif, system-ui)', letterSpacing: '-0.02em', margin: '0 0 6px' }}>Good morning, Jeremy</h1>
-              <p style={{ margin: '0 0 22px', color: muted, fontSize: 14.5 }}>Your supply chain, summarized and ready to explore.</p>
+              <p style={{ margin: '0 0 22px', color: muted, fontSize: 14 }}>Your supply chain, summarized and ready to explore.</p>
               <div style={{ maxWidth: 560, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px 8px 16px', borderRadius: 999, border: `1px solid ${line}`, background: surface, boxShadow: '0 1px 2px rgb(0 0 0 / 0.04)' }}>
                 <input value={ask} onChange={(e) => setAsk(e.target.value)} placeholder="Ask anything to AI…" aria-label="Ask AI" style={{ flex: 1, minWidth: 0, border: 0, outline: 0, background: 'transparent', color: ink, font: '14px var(--font-sans, ui-sans-serif, system-ui)' }} />
                 <span style={{ color: faint, display: 'inline-flex' }}><Glyph d={ICON.at} size={16} /></span>
@@ -211,15 +211,15 @@ function LynxInner() {
 
           {/* Quick summary */}
           <section style={{ marginTop: 8 }}>
-            <h2 style={{ font: '650 15px var(--font-sans, ui-sans-serif, system-ui)', margin: '0 0 10px' }}>Quick summary</h2>
-            <p style={{ margin: '0 0 8px', fontSize: 13.5, lineHeight: 1.65, color: muted }}>
+            <h2 style={{ font: '600 16px var(--font-sans, ui-sans-serif, system-ui)', margin: '0 0 10px' }}>Quick summary</h2>
+            <p style={{ margin: '0 0 8px', fontSize: 14, lineHeight: 1.65, color: muted }}>
               Your supply chain is managing <b style={{ color: ink }}>149 orders</b> worth <b style={{ color: ink }}>$30,006</b> across <b style={{ color: ink }}>8 global locations</b> with <b style={{ color: ink }}>301 SKUs</b> in inventory. The overall fulfillment rate sits at <b style={{ color: ink }}>39.4%</b>, signaling a significant backlog. <b style={{ color: ink }}>45 active order holds</b> and <b style={{ color: ink }}>20 open inbound ASNs</b> (33,318 units awaiting receipt) are key areas requiring attention.
             </p>
-            <p style={{ margin: '0 0 16px', fontSize: 13.5, lineHeight: 1.65, color: muted }}>Recommend reviewing inbound supply for the <b style={{ color: ink }}>next 5 days.</b></p>
+            <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.65, color: muted }}>Recommend reviewing inbound supply for the <b style={{ color: ink }}>next 5 days.</b></p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 40px' }}>
               {STATS.map((s) => (
                 <div key={s.label}>
-                  <div style={{ font: `650 20px var(--font-sans, ui-sans-serif, system-ui)`, color: ink, letterSpacing: '-0.01em' }}>{s.value}</div>
+                  <div style={{ font: `600 20px var(--font-sans, ui-sans-serif, system-ui)`, color: ink, letterSpacing: '-0.01em' }}>{s.value}</div>
                   <div style={{ fontSize: 12, color: faint, marginTop: 1 }}>{s.label}</div>
                 </div>
               ))}
@@ -234,7 +234,7 @@ function LynxInner() {
           <section style={{ marginTop: 22, border: `1px solid ${line}`, borderRadius: 12, background: surface }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 16px', borderBottom: `1px solid ${line}` }}>
               <span style={{ color: 'var(--claim, #dc2626)', display: 'inline-flex' }}><Glyph d={ICON.warn} size={15} /></span>
-              <span style={{ fontWeight: 650, fontSize: 14 }}>Critical alerts</span>
+              <span style={{ fontWeight: 600, fontSize: 14 }}>Critical alerts</span>
               <Badge tone="danger" size="sm">3</Badge>
             </div>
             {ALERTS.map((a, i) => (
@@ -243,8 +243,8 @@ function LynxInner() {
                   <Glyph d={a.icon} size={15} />
                 </span>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 600, color: ink }}>{a.title}</div>
-                  <div style={{ fontSize: 12.5, color: muted, marginTop: 2, lineHeight: 1.5 }}>{a.body}</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: ink }}>{a.title}</div>
+                  <div style={{ fontSize: 13, color: muted, marginTop: 2, lineHeight: 1.5 }}>{a.body}</div>
                 </div>
                 <span style={{ flexShrink: 0, font: `11px ${mono}`, color: faint }}>{a.when}</span>
               </div>

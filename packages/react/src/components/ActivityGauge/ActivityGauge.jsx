@@ -28,8 +28,8 @@ export function ActivityGauge({ items = [], size = 176, center, centerLabel, lab
       </div>
       <ul style={{ flex: "1 1 150px", minWidth: 0, listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10, ...(showList ? null : { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0,0,0,0)" }) }}>
         {rings.map((it, i) => (
-          <li key={it.label} style={{ display: "flex", alignItems: "flex-start", gap: 9 }}>
-            <span aria-hidden="true" style={{ width: 9, height: 9, marginTop: 5, flexShrink: 0, borderRadius: 999, background: seriesColor(it, i) }} />
+          <li key={it.label} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+            <span aria-hidden="true" style={{ width: 9, height: 9, marginTop: 6, flexShrink: 0, borderRadius: 999, background: seriesColor(it, i) }} />
             <span style={{ minWidth: 0 }}><span style={{ display: "block", font: `500 13px/1.45 ${pixSans}`, color: "var(--fg1, #18181b)" }}>{it.label}</span>
               <span style={{ font: `400 12px/1.45 ${pixMono}`, color: "var(--fg2, #52525b)" }}>{(it.format || formatValue)(it.value)} of {(it.format || formatValue)(it.max || 100)}</span></span>
           </li>

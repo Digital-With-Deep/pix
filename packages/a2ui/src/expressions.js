@@ -78,7 +78,7 @@ export function callFunction(call, scope, resolvedArgs) {
 
 // ---- formatString -------------------------------------------------------------------------------------------
 
-/** Find the index of the "}" that closes a "${" opened just before `start`, honouring nesting and quotes. */
+/** Find the index of the "}" that closes a "${" opened just before `start`, honoring nesting and quotes. */
 function closeOf(s, start) {
   let depth = 1, quote = null;
   for (let i = start; i < s.length; i++) {

@@ -2,7 +2,7 @@ import type React from "react";
 export interface ThinkingStep {
   /** `thought` — a reasoning line. `tool` — a named tool call. `read` — a pull from a system of record. `write` — a push/write-back. All but `thought` render monospace. */
   kind?: "thought" | "tool" | "read" | "write";
-  /** System or store the `read`/`write` step touches, e.g. "SAP S/4HANA", "SharePoint". A monogram mark is derived from the name (SAP, SharePoint, PowerPoint, Excel, ServiceNow, S3 and others are recognised). */
+  /** System or store the `read`/`write` step touches, e.g. "SAP S/4HANA", "SharePoint". A monogram mark is derived from the name (SAP, SharePoint, PowerPoint, Excel, ServiceNow, S3 and others are recognized). */
   system?: string;
   /** Override the derived mark: an image URL, or your own element. */
   logo?: string | React.ReactNode;

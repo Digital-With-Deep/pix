@@ -224,7 +224,7 @@ function TreeBase({
     const icon = isAdd ? <TrGlyph path={TR_PATHS.add} size={s.icon} />
       : item.icon != null ? item.icon
       : item.iconPath ? <TrGlyph path={item.iconPath} size={s.icon} /> : null;
-    const iconColor = isAdd ? "var(--fg3, #78716c)" : item.iconColor || (isSelected ? "var(--fg1, #1c1917)" : "var(--fg3, #78716c)");
+    const iconColor = isAdd ? "var(--fg3, #6f6f7a)" : item.iconColor || (isSelected ? "var(--fg1, #1c1917)" : "var(--fg3, #6f6f7a)");
 
     const labelStyle = {
       minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
@@ -267,7 +267,7 @@ function TreeBase({
           {icon != null && <span aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0, width: s.icon, height: s.icon, alignItems: "center", justifyContent: "center", color: iconColor }}>{icon}</span>}
           <span id={labelId} title={text || undefined} style={labelStyle}>{labelInner}</span>
           {collapsible && (
-            <span className="pix-tree-chev" aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0, padding: 2, margin: "0 -2px", borderRadius: 3, color: "var(--fg3, #78716c)" }}>
+            <span className="pix-tree-chev" aria-hidden="true" style={{ display: "inline-flex", flexShrink: 0, padding: 2, margin: "0 -2px", borderRadius: "var(--radius-md, 4px)", color: "var(--fg3, #6f6f7a)" }}>
               <TrGlyph path={TR_PATHS.chevron} size={s.icon - 2} strokeWidth={2}
                 style={{ transform: open ? "none" : "rotate(-90deg)", transition: "transform " + TR_DUR + "ms " + trEase }} />
             </span>

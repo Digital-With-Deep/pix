@@ -42,14 +42,14 @@ export function Button({ variant = "primary", size = "md", loading, disabled, on
   const k = t.color;
   const map: Record<ButtonVariant, { bg: string; fg: string; border: string; pressed: string }> = {
     primary: { bg: k["zinc-900"], fg: k["fg-inverse"], border: k["zinc-900"], pressed: k["zinc-800"] },
-    filled: { bg: k["emerald-500"], fg: "#ffffff", border: k["emerald-500"], pressed: k["emerald-600"] },
+    filled: { bg: k["accent-solid"], fg: k["on-accent"], border: k["accent-solid"], pressed: k["accent-solid-hover"] },
     secondary: { bg: k["zinc-100"], fg: k["zinc-900"], border: k["zinc-100"], pressed: k["zinc-200"] },
     outline: { bg: k.surface, fg: k.fg1, border: k.border, pressed: k["bg-subtle"] },
     destructive: { bg: k["red-600"], fg: "#ffffff", border: k["red-600"], pressed: k["red-700"] },
     ghost: { bg: "transparent", fg: k.fg2, border: "transparent", pressed: k["bg-muted"] },
   };
   const m = map[variant];
-  const pad = { sm: [6, 12, 13], md: [9, 16, 14], lg: [11, 20, 15] }[size];
+  const pad = { sm: [6, 12, 13], md: [9, 16, 14], lg: [11, 20, 16] }[size];
   const inert = disabled || loading;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} accessibilityState={{ disabled: !!inert, busy: !!loading }} disabled={inert} onPress={onPress}
@@ -83,18 +83,21 @@ export function Card({ children, style }: { children?: React.ReactNode; style?: 
   return <View style={[{ backgroundColor: t.color.surface, borderWidth: 1, borderColor: t.color.border, borderRadius: t.radius["radius-md"], padding: t.space["space-4"] }, style]}>{children}</View>;
 }
 
-export interface MetricCardProps { label: string; value: React.ReactNode; delta?: string; deltaType?: "up" | "down" | "neutral"; hint?: string; progress?: number; style?: StyleProp<ViewStyle> }
-export function MetricCard({ label, value, delta, deltaType = "neutral", hint, progress, style }: MetricCardProps) {
-  const k = usePixTheme().color;
-  const dc = deltaType === "up" ? k["emerald-600"] : deltaType === "down" ? k["red-600"] : k.fg3;
+export interface MetricCardProps { label: string; value: React.ReactNode; delta?: string; deltaType?: "up" | "down" | "neutral"; /** What the delta means, when a rise is bad news or a fall is good news. */ deltaTone?: "good" | "bad" | "neutral"; hint?: string; progress?: number; style?: StyleProp<ViewStyle> }
+export function MetricCard({ label, value, delta, deltaType = "neutral", deltaTone, hint, progress, style }: MetricCardProps) {
+  const t = usePixTheme();
+  const k = t.color;
+  const tone = deltaTone ?? (deltaType === "up" ? "good" : deltaType === "down" ? "bad" : "neutral");
+  const dc = tone === "good" ? k["success-fg"] : tone === "bad" ? k["red-700"] : k.fg2;
   return (
-    <View style={[{ backgroundColor: k.surface, borderWidth: 1, borderColor: k.border, borderRadius: 16, padding: 20 }, style]}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <Text variant="label">{label}</Text>{hint ? <Text variant="meta">{hint}</Text> : null}
+    <View style={[{ backgroundColor: k.surface, borderWidth: 1, borderColor: k.border, borderRadius: t.radius["radius-md"], padding: 20 }, style]}>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
+        <Text variant="label" style={{ flexShrink: 1 }}>{label}</Text>{hint && delta ? <Text variant="meta">{hint}</Text> : null}
       </View>
       <RNText style={{ fontSize: 30, fontWeight: "700", letterSpacing: -0.6, color: k.fg1, marginTop: 8 }}>{value}</RNText>
       {progress != null && <View style={{ marginTop: 10, height: 3, backgroundColor: k["bg-muted"], borderRadius: 2, overflow: "hidden" }}><View style={{ width: `${Math.max(0, Math.min(1, progress)) * 100}%`, height: 3, backgroundColor: k["emerald-500"] }} /></View>}
       {delta ? <RNText style={{ fontSize: 12, fontWeight: "600", marginTop: 4, color: dc }}>{deltaType === "up" ? "▲ " : deltaType === "down" ? "▼ " : ""}{delta}</RNText> : null}
+      {hint && !delta ? <Text variant="meta" style={{ marginTop: 4 }}>{hint}</Text> : null}
     </View>
   );
 }
@@ -150,9 +153,9 @@ export function TextField({ label, hint, error, value, onChangeText, placeholder
   return (
     <View style={[{ gap: 6 }, style]}>
       {label ? <Text variant="small" style={{ fontWeight: "500", color: k.fg1 }}>{label}</Text> : null}
-      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={k["fg-muted"]} multiline={multiline} secureTextEntry={secureTextEntry}
+      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={k.fg3} multiline={multiline} secureTextEntry={secureTextEntry}
         accessibilityLabel={label} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
-        style={{ minHeight: 44, color: k.fg1, fontSize: 15, backgroundColor: k.surface, borderWidth: 1, borderRadius: 3, paddingHorizontal: 10, paddingVertical: 8, borderColor: error ? k.danger : focus ? k["focus-ring"] : k["border-field"] }} />
+        style={{ minHeight: 44, color: k.fg1, fontSize: 16, backgroundColor: k.surface, borderWidth: 1, borderRadius: 3, paddingHorizontal: 10, paddingVertical: 8, borderColor: error ? k.danger : focus ? k["focus-ring"] : k["border-field"] }} />
       {error ? <RNText style={{ color: k["red-700"], fontSize: 12, fontWeight: "500" }}>{error}</RNText> : hint ? <Text variant="meta">{hint}</Text> : null}
     </View>
   );
@@ -212,7 +215,7 @@ export function AIResponse({ status = "done", text, children, thinking, model, d
       </View>}
       {status === "done" && <>
         {thinking ? <ThinkingTrace steps={thinking} /> : null}
-        {children ?? <RNText selectable style={{ color: k.fg1, fontSize: 15, lineHeight: 23 }}>{text}</RNText>}
+        {children ?? <RNText selectable style={{ color: k.fg1, fontSize: 16, lineHeight: 23 }}>{text}</RNText>}
         {citations?.length ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
           {citations.map((c, i) => { const l = typeof c === "string" ? c : c.label; return (
             <View key={i} style={{ flexDirection: "row", gap: 4, borderWidth: 1, borderColor: k.border, backgroundColor: k["bg-subtle"], borderRadius: 3, paddingHorizontal: 6, paddingVertical: 2 }}>
@@ -239,8 +242,8 @@ export function PromptInput({ value, onChangeText, onSubmit, placeholder = "Ask 
   const send = () => { if (!v.trim() || busy) return; onSubmit?.(v); if (value === undefined) setLocal(""); };
   return (
     <View style={[{ backgroundColor: k.surface, borderWidth: 1, borderColor: focus ? k["focus-ring"] : k["border-field"], borderRadius: 6, padding: 10, gap: 8 }, style]}>
-      <TextInput value={v} onChangeText={set} placeholder={placeholder} placeholderTextColor={k["fg-muted"]} multiline accessibilityLabel={placeholder}
-        onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} style={{ minHeight: 44, color: k.fg1, fontSize: 15, textAlignVertical: "top" }} />
+      <TextInput value={v} onChangeText={set} placeholder={placeholder} placeholderTextColor={k.fg3} multiline accessibilityLabel={placeholder}
+        onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} style={{ minHeight: 44, color: k.fg1, fontSize: 16, textAlignVertical: "top" }} />
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
         {hint ? <Text variant="meta" style={{ flex: 1 }}>{hint}</Text> : <View style={{ flex: 1 }} />}
         <Button size="sm" onPress={send} loading={busy} disabled={!v.trim()} accessibilityLabel="Send">Send</Button>
@@ -254,7 +257,7 @@ export type ConfidenceState = "confident" | "low" | "review" | "failed";
 export interface ConfidenceBadgeProps {
   /** Render a skeleton in the badge's footprint. */
   loading?: boolean;
-  /** How far to trust the answer; each state has its own colour, glyph and label. Default "confident". */
+  /** How far to trust the answer; each state has its own color, glyph and label. Default "confident". */
   state?: ConfidenceState;
   /** Optional score from 0 to 1, shown in monospace as a whole percentage. */
   score?: number;

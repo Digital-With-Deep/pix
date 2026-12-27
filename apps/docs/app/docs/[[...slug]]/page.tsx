@@ -50,7 +50,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
-  const neighbours = findNeighbour(docsTree, page.url);
+  const neighbors = findNeighbour(docsTree, page.url);
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
@@ -63,8 +63,8 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
           githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}
         />
         <div className="ms-auto flex items-center gap-1.5">
-          {neighbours.previous ? <NavArrow dir="prev" url={neighbours.previous.url} name={neighbours.previous.name} /> : null}
-          {neighbours.next ? <NavArrow dir="next" url={neighbours.next.url} name={neighbours.next.name} /> : null}
+          {neighbors.previous ? <NavArrow dir="prev" url={neighbors.previous.url} name={neighbors.previous.name} /> : null}
+          {neighbors.next ? <NavArrow dir="next" url={neighbors.next.url} name={neighbors.next.name} /> : null}
         </div>
       </div>
       <DocsBody>
