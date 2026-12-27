@@ -1,20 +1,30 @@
 ---
 title: Illustration
-description: Small line drawings for empty, error and success screens, colored by the theme.
+description: Small line drawings for empty, error, waiting and success screens, colored by the theme.
 ---
 
-Eight scenes drawn from the same cards, bars and one accent mark, so an empty screen feels finished
+Thirty-six scenes drawn from the same cards, bars and one accent mark, so an empty screen feels finished
 without a stock picture. They follow light, dark and every color theme.
 
-<Preview title="ALL EIGHT" name="illustration-overview" />
+<Preview title="ALL SCENES" name="illustration-overview" />
 
 ## When to use
 
 - For a whole screen or panel with nothing in it. In a small space, use `EmptyState` with its icon.
+- Pick the scene that shows what will be there, like `calendar` for a schedule with nothing on it.
+- One to a screen. If two parts are empty, only the first gets a drawing.
+- Leave it out when a filter finds nothing or everything is done. A short line is quicker to read there.
 
 ## In an empty screen
 
 <Preview title="IN AN EMPTY SCREEN" name="illustration-empty" />
+
+## Motion
+
+Hover a drawing and it acts out what it shows, once: the letter slides out of its envelope, the lock is tried and holds. It also plays when the link or button around it is hovered or focused.
+
+- Put the `pix-illustration-trigger` class on a card or an empty screen to play it from anywhere inside.
+- Pass `animation="none"` to keep a drawing still. With reduced motion on, every drawing is.
 
 ## Loading
 
