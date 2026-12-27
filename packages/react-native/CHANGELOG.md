@@ -1,5 +1,16 @@
 # @pix-ui/react-native
 
+## 0.3.0
+
+### Minor Changes
+
+- bfe11d0: `Button` `filled` and quiet text meet 4.5:1 in light and dark. `MetricCard` gets `deltaTone`, smaller corners, and shows a `hint` with no `delta` under the value.
+
+### Patch Changes
+
+- Updated dependencies [bfe11d0]
+  - @pix-ui/tokens@0.6.0
+
 ## 0.2.3
 
 ### Patch Changes
