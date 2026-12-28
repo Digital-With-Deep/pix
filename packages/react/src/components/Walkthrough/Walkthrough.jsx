@@ -129,6 +129,13 @@ export function Walkthrough({ steps = [], open: openProp, defaultOpen = false, o
       if (!at || at === document.body || !document.contains(at)) refocus(opener);
     };
   }, [active]);
+  // When the focused button goes away, like Back on the first step, the main button takes over.
+  const held = React.useRef(null);
+  useIsoLayoutEffect(() => {
+    if (!active || !held.current || held.current.isConnected) return;
+    held.current = null;
+    if (!document.activeElement || document.activeElement === document.body) refocus(main());
+  });
   React.useEffect(() => { if (active && !loading && document.activeElement === card.current) refocus(main()); }, [active, loading]);
   React.useEffect(() => {
     if (!active || !spotlight) return;
@@ -146,7 +153,6 @@ export function Walkthrough({ steps = [], open: openProp, defaultOpen = false, o
 
   const go = (i) => {
     if (i === undefined) return;
-    if (shown.indexOf(i) <= 0) refocus(main()); // Back is about to go away; do not lose focus with it
     if (stepProp === undefined) setInnerStep(i);
     if (onStepChange) onStepChange(i);
   };
@@ -166,11 +172,12 @@ export function Walkthrough({ steps = [], open: openProp, defaultOpen = false, o
   const line = "1px solid var(--border, #e7e5e4)";
   return createPortal(
     <div ref={root} data-pix-walkthrough="" style={{ display: "contents" }}>
-      {spotlight && <div aria-hidden="true" style={{ position: "fixed", inset: 0, zIndex: Z }} />}
+      {spotlight && <div aria-hidden="true" onMouseDown={(e) => e.preventDefault()} style={{ position: "fixed", inset: 0, zIndex: Z }} />}
       <div ref={hole} aria-hidden="true" className="pix-o-fade"
         style={{ position: "fixed", zIndex: Z, boxSizing: "border-box", pointerEvents: "none", border: "2px solid var(--focus-ring, #047857)", borderRadius: "var(--radius-lg, 6px)",
           boxShadow: spotlight ? "0 0 0 200vmax var(--pix-overlay, rgba(12, 10, 9, 0.55))" : undefined }} />
       <div ref={card} role="dialog" data-pix-dialog="" aria-modal={spotlight || undefined} tabIndex={-1} onKeyDown={onKeyDown} className="pix-o-fade"
+        onFocus={(e) => { held.current = e.target; }} onBlur={() => { held.current = null; }}
         aria-labelledby={loading ? undefined : titleId} aria-label={loading ? "Loading walkthrough" : undefined} aria-describedby={current.body ? bodyId : undefined}
         style={{ position: "fixed", left: 0, top: 0, zIndex: Z, width, maxWidth: "calc(100vw - 24px)", maxHeight: "calc(100vh - 24px)", boxSizing: "border-box", display: "flex", flexDirection: "column", outline: "none",
           background: "var(--surface, #fff)", border: line, borderRadius: "var(--radius-lg, 6px)", boxShadow: "var(--shadow-xl, 0 20px 25px -5px rgba(0,0,0,.10))", fontFamily: pixSans, color: "var(--fg1, #1c1917)", textAlign: "left", ...style }}>
