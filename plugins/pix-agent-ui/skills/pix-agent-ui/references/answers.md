@@ -10,7 +10,7 @@ A good answer is shaped: the result, what it rests on, then how it got there for
 
 ## Claim and check
 
-Give the model's claim and the verified fact different colors, never shared with anything else, and a word each: "Model said 14.2%. Ledger shows 12.9%." In PIX these are `--claim` and `--truth`. If nothing was verified, nothing wears the checked color.
+Give the model's claim and the verified fact different colors, and a word each: "Model said 14.2%. Ledger shows 12.9%." In PIX these are `--claim` and `--truth`. If nothing was verified, nothing wears the checked color, and neither does a button beside a claim. Color a claim where it is compared with a checked fact. For an agent's reason, its name in front is enough: "The agent says".
 
 ## Layout
 

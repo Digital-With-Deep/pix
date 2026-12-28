@@ -11,7 +11,7 @@ import "@pix-ui/react/styles.css"; // once, at the app root
 import { ApprovalCard } from "@pix-ui/react";
 ```
 
-For Vue, Svelte, Angular or plain HTML use `@pix-ui/css` and its `pix-*` classes. For Expo and React Native use `@pix-ui/react-native`, which has fewer components.
+For Vue, Svelte, Angular or plain HTML use `@pix-ui/css` and its `pix-*` classes: see [html.md](html.md). For Expo and React Native use `@pix-ui/react-native`, which has fewer components.
 
 ## Which component
 

@@ -15,7 +15,7 @@ When something will not stand out, make three neighbors quieter before making it
 - App text 14px, reading text 16px, dense tables 13px, captions 12px, nothing under 11px.
 - Weights 400 and 600, with 500 for controls.
 - Drop the label when the value speaks: "Finished in 4.2 s" needs no "Status".
-- Numbers people compare are right aligned with equal decimals and tabular digits. The unit goes in the header.
+- Numbers people compare are right aligned with equal decimals and tabular digits. In a table the unit goes in the header. On its own, an amount keeps its sign: $184.00.
 - Monospace for ids, amounts people reconcile, model names and tool names. Nothing else.
 
 ## Space and frames
@@ -33,12 +33,12 @@ Mostly neutral, one accent, and a few colors with a fixed job: checked, claimed,
 
 | State | It has to say |
 | --- | --- |
-| First use | What this will do, and the one step that starts it. Hide filters that cannot work yet |
+| First use | What this will do, and the one step that starts it, if the reader has one. Hide filters that cannot work yet |
 | Loading | The shape that is coming. No artificial delay |
 | Partial | What is missing, and that the rest can be trusted. Never let a partial total look full |
 | Failed | What stopped, what did not happen, how to go on |
 | Full | The rows that matter first, at any length |
-| All clear | That there is nothing to do, and when to look again |
+| All clear | That there is nothing to do, and when to look again if you know it |
 
 ## Access
 
