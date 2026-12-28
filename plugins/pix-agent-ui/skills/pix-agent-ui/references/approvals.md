@@ -18,35 +18,36 @@ Avoid: a dialog titled "Are you sure?", the text "The agent wants to use a tool.
 
 ## Weight
 
-- Approve is the one solid button. Reject is an outline. Edit is quieter still.
-- For a dangerous action, do not make approval look celebratory. Name the consequence in the button: "Delete 214 records".
-- Set risk in words, such as "Medium risk", with a color beside it. Tie the level to a rule people can read, not to the model's mood. If you were given no rule, show the fact instead: "Over the agent's $500.00 limit".
-- Keep the evidence open and fold the trace. Two to four checks, each with what it found and where.
+- The solid button is the act you would recommend with what is known now. With no open doubt that is approve, reject is an outline and edit is quieter still.
+- With an open doubt (changed bank details, a likely duplicate, a discount nobody approved), the safe act is solid: "Hold and call Brightline". Approve stays off until the doubt is settled, and the screen says what would settle it.
+- For a dangerous action, repeat the danger beside the button and name the consequence in it: "Delete 188 flags".
+- Show risk as a fact, not a mood: "Over the agent's $500.00 limit". Use a level such as "Medium risk" only with a rule people can read.
+- Show the two or three facts that could change the answer, first the one that speaks against it. Leave out checks that only reassure, and fold the trace.
 
 ## A queue
 
-Most approval screens are a list. Open one request and keep the rest as single rows: what, on what, how much, and the reason it waits. Only the open one has a frame and a solid button.
+- **Trouble first and open.** Two or three problems sit open together at the top, each with its before and after side by side. Do not make people open them one at a time. With more than about five, open the first and keep the rest as rows that say what is wrong.
+- **The safe batch comes after them,** as one line with the count and the total.
+- **Order:** about to expire first, then the costliest mistake.
+- **Keep them moving.** "Approve and go to next" is one press. The outcome stays as a line above the next item, with undo. Turn the buttons off while an answer is being sent, and ignore presses for half a second after the layout moves.
+- **Record every answer.** A hold or a rejection is submitted and shown like an approval.
+- **The end** says what went out, what is held and what happens next, with amounts.
 
-- **Order:** about to expire first, with the time left. Then over a limit or changed since it was proposed, then the largest amount.
-- **After an answer:** show the outcome in place, with undo if there is one, and offer the next request as the solid button. Do not slide the next one under the same finger: turn the buttons off while an answer is being sent, and ignore presses for half a second after the layout moves.
-- **Focus:** move it to the outcome, then to the title of the next request when it opens.
-- **The end:** answered requests leave the list for the history. An empty list says that nothing is waiting.
-
-Before you build a long queue of small items, ask why they wait at all. A limit the agent may act under is often the better screen.
+Before you build a long queue of small items, ask why they wait at all. Let the agent act under a limit, and show the count and the closest calls instead.
 
 ## A batch
 
-- Group what is alike and safe: "8 refunds under $50", with the list one press away.
-- The button has the count and the total: "Refund 8 orders, $201.12". Both change when someone leaves one out.
-- Never put a high-risk or changed item inside a batch. It gets its own request.
-- Allow rejecting the batch, or taking one item out to look at it.
+- Group by risk, not by team or date: "9 look like kill switches", "17 are still in the code", "188 are not used anywhere".
+- Risky or changed items start unselected, even when the agent proposed all of them. Say so: "188 of 214 selected".
+- The button has the count and the total: "Pay 39 invoices, $147,475.65". Both change when someone leaves one out.
 - If one changes before it is sent, take it out, send nothing, and show the new count and total.
 - If one fails, say which ones went through. Keep the failed one waiting.
+- Send or delete in a way that can be stopped: a small first group, a delay, or a restore, if the system has one.
 
 ## Rejecting and editing
 
-- Reject opens the reason in place, with three or four to pick from and room to type. Say what the reason is for: the agent uses it next time. While it is open, "Reject refund" is the solid button, in the same neutral ink as approve.
-- Edit changes one value. Show its limit, and update the after value and the button as it changes. The record keeps both numbers.
+- When staff review an agent's work, reject opens the reason in place, with three or four to pick from and room to type. Say what the reason is for. When a customer or traveler says no, take the no at once and ask why afterwards, if at all.
+- Edit changes one value. Show its limit, and update the after value and the button as it changes. Offer the likely smaller choice as a button: "Pay the order amount, $18,500.00". The record keeps both numbers.
 
 ## When it is stale
 
@@ -54,7 +55,12 @@ Prices, stock and balances move while a request waits. Check again when the requ
 
 ## Autonomy
 
-Let people choose how far an agent may go, one kind of task at a time, in words: suggest only, plan and propose, act with confirmation, act on its own. Show the consequence of each level in one sentence. The default for anything new is to ask.
+Let people choose how far an agent may go, one kind of task at a time, in words: off, ask first, or on its own. Put all the kinds on one page, each set in one press.
+
+- Show what a choice means in last week's numbers: "12 replies would have gone out without you reading them".
+- Show the record that supports it: "You approved 38 of its 42 replies unchanged".
+- Add limits that work without watching: a wait before a message leaves, a daily cap, people it always asks about, and one pause for everything.
+- The default for anything new is to ask. Giving more freedom takes a second look, and giving less does not.
 
 ## After the answer
 
