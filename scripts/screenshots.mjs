@@ -19,7 +19,7 @@
 // example without the tab bar). The script screenshots each pane, named
 //   <component>--<variant>--<theme>.png   e.g. approval-card--pending--light.png
 // where <variant> is the example name without the component prefix.
-// Dialog, Popover and Tooltip also get an `--open` shot with the overlay shown.
+// Dialog, Popover, Tooltip and Walkthrough also get an `--open` shot with the overlay shown.
 // Blocks: a full-page screenshot of the full-screen demo at
 // /blocks/preview/<slug>/, named
 //   block--<slug>--<theme>.png
@@ -49,6 +49,7 @@ export const COMPONENTS = [
   ["dialog"],
   ["popover"],
   ["tooltip"],
+  ["walkthrough", ["walkthrough-overview"]],
   ["toast"],
   ["text-field"],
   ["textarea"],
@@ -64,7 +65,7 @@ export const COMPONENTS = [
 ];
 
 // Overlay components: also capture the first preview with its overlay open.
-const OPEN_SHOTS = { dialog: "click", popover: "click", tooltip: "focus" };
+const OPEN_SHOTS = { dialog: "click", popover: "click", tooltip: "focus", walkthrough: "click" };
 
 export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", "relay", "lumen", "starter", "orbit", "sentinel", "forge", "atlas"];
 // Marketing sections of the home page, captured as one element each.

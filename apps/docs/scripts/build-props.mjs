@@ -33,8 +33,9 @@ export const COMPONENTS = [
   // Core parts
   "BadgeGroup", "ButtonGroup", "ContextMenu", "FeaturedIcon", "IconButton", "Illustration", "MarkdownEditor", "PaymentCard", "Progress", "QRCode", "Rating", "SocialButton", "TagsInput", "VerificationCodeInput", "VideoPlayer",
   // Application UI
-  "ActivityFeed", "ActivityGauge", "Calendar", "Carousel", "ColorPicker", "DatePicker", "Divider", "Drawer", "FileUpload", "GradientPicker", "HeaderNav", "ImagePicker", "InlineCTA", "LineChart", "Pagination", "PieChart", "RadarChart", "SectionHeader", "Spinner",
+  "ActivityFeed", "ActivityGauge", "Calendar", "Carousel", "ColorPicker", "DatePicker", "Divider", "Drawer", "FileUpload", "GradientPicker", "HeaderNav", "ImagePicker", "InlineCTA", "LineChart", "Pagination", "PieChart", "RadarChart", "SectionHeader", "Spinner", "Walkthrough",
   // Multi-export directories
+  { name: "WalkthroughStep", file: "Walkthrough/Walkthrough.d.ts", iface: "WalkthroughStep" },
   { name: "CopyButton", file: "IconButton/IconButton.d.ts", iface: "CopyButtonProps" },
   { name: "CloseButton", file: "IconButton/IconButton.d.ts", iface: "CloseButtonProps" },
   { name: "Sparkline", file: "LineChart/LineChart.d.ts", iface: "SparklineProps" },
