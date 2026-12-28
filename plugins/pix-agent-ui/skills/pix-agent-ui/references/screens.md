@@ -33,7 +33,7 @@ Mostly neutral, one accent, and a few colors with a fixed job: checked, claimed,
 
 | State | It has to say |
 | --- | --- |
-| First use | What this will do, and the one step that starts it. Hide filters that cannot work yet |
+| First use | What this will do, and the one step that starts it, if the reader has one. Hide filters that cannot work yet |
 | Loading | The shape that is coming. No artificial delay |
 | Partial | What is missing, and that the rest can be trusted. Never let a partial total look full |
 | Failed | What stopped, what did not happen, how to go on |

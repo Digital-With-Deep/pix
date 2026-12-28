@@ -33,7 +33,7 @@ An agent is quick, sometimes wrong, and often working while nobody watches. The 
 
 ## Rules that hold everywhere
 
-- **One solid button per screen.** It is the action most people should take. Everything else is an outline, plain text or in a menu. In a list of requests, only the open one has it.
+- **One solid button per screen.** It is the action most people should take. Everything else is an outline, plain text or in a menu. In a list of requests only the open one has it, and after an answer it moves to the button for the next request.
 - **Buttons say what they do.** "Refund $184.00", not "Yes", "OK" or "Confirm".
 - **Stop for a person** when the action spends money, reaches someone outside, deletes something or passes a limit they set. Do not stop for reading, searching or drafting: an agent that asks about everything teaches people to press yes.
 - **Say whether it can be undone** before it happens, and for how long.

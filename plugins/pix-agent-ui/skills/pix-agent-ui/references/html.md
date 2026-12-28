@@ -20,8 +20,8 @@ These are PIX's own values. Text passes 4.5:1 and field borders 3:1 on `--surfac
   --bg: #ffffff; --surface: #ffffff; --bg-subtle: #fafafa;
   --border: #e4e4e7; --border-field: #8b8b95; --focus-ring: #047857;
   --fg1: #18181b; --fg2: #52525c; --fg3: #6f6f7a;
-  --accent-solid: #047857; --on-accent: #ffffff;
-  --claim: #b91c1c; --truth: #047857; --fault: #b45309;
+  --solid: #18181b; --on-solid: #ffffff;
+  --claim: #b91c1c; --truth: #047857; --fault: #b45309; --failed: #b91c1c;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -29,11 +29,13 @@ These are PIX's own values. Text passes 4.5:1 and field borders 3:1 on `--surfac
     --bg: #09090b; --surface: #18181b; --bg-subtle: #18181b;
     --border: #27272a; --border-field: #71717b; --focus-ring: #34d399;
     --fg1: #f4f4f5; --fg2: #b1b1b9; --fg3: #8e8e99;
-    --accent-solid: #34d399; --on-accent: #022c22;
-    --claim: #f87171; --truth: #34d399; --fault: #fbbf24;
+    --solid: #f4f4f5; --on-solid: #18181b;
+    --claim: #f87171; --truth: #34d399; --fault: #fbbf24; --failed: #f87171;
   }
 }
 ```
+
+The solid button is neutral, because green already means checked. Claim and failed are the same red, so do not use both on one screen: on an approval, leave the agent's reason uncolored and keep the red for a failure.
 
 ## An approval card
 
@@ -67,7 +69,7 @@ These are PIX's own values. Text passes 4.5:1 and field borders 3:1 on `--surfac
 .ask dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .ask button { min-height: 40px; padding: 0 16px; font: 500 14px/1 system-ui, sans-serif; color: var(--fg1); background: transparent; border: 1px solid var(--border-field); border-radius: 6px; cursor: pointer; }
-.ask .solid { color: var(--on-accent); background: var(--accent-solid); border-color: var(--accent-solid); }
+.ask .solid { color: var(--on-solid); background: var(--solid); border-color: var(--solid); }
 .ask button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 ```
 

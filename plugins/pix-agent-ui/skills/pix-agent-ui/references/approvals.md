@@ -28,7 +28,7 @@ Avoid: a dialog titled "Are you sure?", the text "The agent wants to use a tool.
 Most approval screens are a list. Open one request and keep the rest as single rows: what, on what, how much, and the reason it waits. Only the open one has a frame and a solid button.
 
 - **Order:** about to expire first, with the time left. Then over a limit or changed since it was proposed, then the largest amount.
-- **After an answer:** show the outcome in place, with undo if there is one, and offer the next request as a button. Do not slide the next one under the same finger: a second press would answer it.
+- **After an answer:** show the outcome in place, with undo if there is one, and offer the next request as the solid button. Do not slide the next one under the same finger: turn the buttons off while an answer is being sent, and ignore presses for half a second after the layout moves.
 - **Focus:** move it to the outcome, then to the title of the next request when it opens.
 - **The end:** answered requests leave the list for the history. An empty list says that nothing is waiting.
 
@@ -40,11 +40,12 @@ Before you build a long queue of small items, ask why they wait at all. A limit 
 - The button has the count and the total: "Refund 8 orders, $201.12". Both change when someone leaves one out.
 - Never put a high-risk or changed item inside a batch. It gets its own request.
 - Allow rejecting the batch, or taking one item out to look at it.
+- If one changes before it is sent, take it out, send nothing, and show the new count and total.
 - If one fails, say which ones went through. Keep the failed one waiting.
 
 ## Rejecting and editing
 
-- Reject opens the reason in place, with three or four to pick from and room to type. Say what the reason is for: the agent uses it next time. While it is open, "Reject refund" is the solid button.
+- Reject opens the reason in place, with three or four to pick from and room to type. Say what the reason is for: the agent uses it next time. While it is open, "Reject refund" is the solid button, in the same neutral ink as approve.
 - Edit changes one value. Show its limit, and update the after value and the button as it changes. The record keeps both numbers.
 
 ## When it is stale
@@ -58,3 +59,5 @@ Let people choose how far an agent may go, one kind of task at a time, in words:
 ## After the answer
 
 The request keeps its record, on the screen or in the history: who decided, when, and the reason if it was rejected. If the act then fails, say so on the same card.
+
+No reply is not a failure. If a payment or a send gets no answer, say "Payment not confirmed" and offer to check it. Do not offer to try again until the check shows that nothing went through, or it may happen twice.
