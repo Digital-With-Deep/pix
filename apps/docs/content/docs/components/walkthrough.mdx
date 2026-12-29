@@ -1,0 +1,101 @@
+---
+title: Walkthrough
+description: A floating card that shows a new user around, one part of the screen at a time, with Next, Back and Skip.
+---
+
+Walkthrough points at real parts of your app and says what each one is for. It scrolls the part into view, dims the rest, and follows it if the page moves. People can go back, or skip at any point.
+
+<Preview title="THREE STOPS" name="walkthrough-overview" />
+
+## When to use
+
+- The first time someone lands on a screen with a few parts they need to know before they start.
+- After a release, to show one thing that moved or is new. One step is enough.
+- Prefer `GettingStarted` when the person has to do something, such as connect an account. A walkthrough shows; a checklist gets done.
+- Prefer Tooltip or Popover for help that should be there every day.
+
+Keep it to three to five steps. Point at things the person will use today, and say what they can do there, not what the part is called.
+
+## A welcome, then the tour
+
+A step without a `target` is centered, which suits a welcome with a picture in `media`. Use `onStepChange` to open the tab, page or panel the next step needs. The card waits for the target and moves to it when it appears.
+
+<Preview title="WELCOME, THEN ACROSS TABS" name="walkthrough-welcome" />
+
+## Leave the page usable
+
+With `spotlight={false}` nothing is dimmed. A ring marks the target and the person can use the page while the card is open.
+
+<Preview title="ONE NEW THING" name="walkthrough-plain" />
+
+## Loading
+
+If the steps come from your server, pass `loading` until they arrive. The card is centered with a skeleton, and Skip still works.
+
+<Preview title="LOADING" name="walkthrough-loading" />
+
+## Show it once
+
+Walkthrough does not store anything. Save that the person has seen it in both `onFinish` and `onSkip`, on their account rather than in the browser, so it does not come back on another computer. Keep a way to start it again, such as "Show me around" in the help menu.
+
+```tsx
+<Walkthrough
+  steps={steps}
+  open={open}
+  onOpenChange={setOpen}
+  onFinish={() => saveSeen("home-tour")}
+  onSkip={() => saveSeen("home-tour")}
+/>
+```
+
+## Anatomy
+
+- `steps` — each has a `title`, usually a one or two sentence `body`, and a `target`: a CSS selector, a ref, or a function that returns the element.
+- `placement` on a step asks for a side. The card picks another when that side has no room.
+- `optional` on a step leaves it out, and out of the count, while its target is not on screen. Use it for a sidebar that a phone hides. A step that is not optional is centered instead.
+- The main button says Next, then Done. Set `nextLabel` on a step when a clearer verb fits.
+
+## On a phone
+
+The card stays at least 12px from each edge, narrowing on very small screens, and sits above or below the target. When the target is too tall for that, the card sits at the freer end of the screen. Buttons are at least 40px tall on touch screens. When a selector matches both a desktop and a phone version of the same control, the one on screen is used.
+
+## Accessibility
+
+- The card is a `dialog` named by the step's title and described by its body. Each new step is announced.
+- Focus starts on the main button, so Enter walks through. Tab reaches Skip and Back. With the spotlight on, focus stays in the card.
+- Escape skips. Pressing the dimmed page does nothing, so nobody loses their place by accident.
+- When it ends, focus goes back to whatever opened it.
+- With reduced motion the card and the ring do not glide, and the page jumps to each target instead of scrolling smoothly.
+
+## Plain HTML and other frameworks
+
+`@pix-ui/css` has the same card as `pix-walkthrough` classes. Your code sets the text and the positions.
+
+```html
+<div class="pix-walkthrough">
+  <div class="pix-walkthrough__shield"></div>
+  <div class="pix-walkthrough__ring" style="left: 24px; top: 90px; width: 212px; height: 48px"></div>
+  <div class="pix-walkthrough__card" role="dialog" aria-modal="true" aria-labelledby="wt-title" aria-describedby="wt-body"
+    tabindex="-1" data-side="bottom" style="left: 24px; top: 150px; --caret: 106px">
+    <div class="pix-walkthrough__text" aria-live="polite" aria-atomic="true">
+      <div class="pix-walkthrough__count">1 of 3</div>
+      <h2 class="pix-walkthrough__title" id="wt-title">Your agents</h2>
+      <div class="pix-walkthrough__body" id="wt-body">Each card shows what an agent did last.</div>
+    </div>
+    <div class="pix-walkthrough__actions">
+      <button type="button" class="pix-btn pix-btn--ghost pix-btn--sm pix-walkthrough__skip">Skip</button>
+      <button type="button" class="pix-btn pix-btn--sm">Next</button>
+    </div>
+  </div>
+</div>
+```
+
+Add `pix-walkthrough--plain` for no dimming, `pix-walkthrough__ring--none` on a step with no target, and `pix-walkthrough--moving` for a moment when the card should glide to the next target.
+
+## Props
+
+<PropsTable component="Walkthrough" />
+
+### A step
+
+<PropsTable component="WalkthroughStep" />

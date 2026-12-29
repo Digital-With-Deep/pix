@@ -41,6 +41,30 @@ The assistant cites its sources inline with [`InlineCitation`](/docs/components/
 
 <Preview title="SUPPORT HAND-OFF" name="conversation-support-handoff" />
 
+## Forms a person acts on
+
+An agent often needs more than a yes. Put an [`ActionForm`](/docs/components/action-form) in a turn's `content` and the person can read a draft, change it, send it and take it back, all in the thread. Give that turn `hoverActions: false`, since it has its own buttons.
+
+While someone is typing in a form, the thread stops following new messages, so the field does not move away from them.
+
+### Send an email
+
+Press Edit, change a line and send it. The first try fails on purpose, so you can see that nothing is lost.
+
+<Preview title="SEND AN EMAIL" name="conversation-email" />
+
+### Block time on a calendar
+
+The day beside the form moves with the time. Start at 2:30 PM and the clash goes away.
+
+<Preview title="BLOCK TIME" name="conversation-calendar" />
+
+### Answer, confirm and rate
+
+One run that stops three times: for an answer only the person has, for a list to confirm item by item, and for a rating at the end.
+
+<Preview title="THREE KINDS OF FEEDBACK" name="conversation-feedback" />
+
 ## Reply, react and more
 
 Point at a turn and a small bar appears beside it, with React, Reply and a More menu. Each one is off until you pass its handler, so a thread without them looks and works as before.

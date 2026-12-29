@@ -1,5 +1,5 @@
 import * as React from "react";
-import { AIResponse, Conversation, MessageActions, PromptInput, toggleReaction, type ConversationMenuItem, type ConversationMessage, type ConversationReply, type MessageFeedbackVote, type PromptAttachment } from "../src/index";
+import { ActionForm, AIResponse, Conversation, DaySchedule, MessageActions, PromptInput, scheduleConflicts, toggleReaction, type ConversationMenuItem, type ConversationMessage, type ConversationReply, type MessageFeedbackVote, type PromptAttachment } from "../src/index";
 
 export const ChatActionsDemo = () => {
   const [files, setFiles] = React.useState<PromptAttachment[]>([]);
@@ -43,3 +43,17 @@ export const HoverBarDemo = () => {
     </div>
   );
 };
+
+export const ActionFormDemo = () => (
+  <div>
+    <ActionForm loading />
+    <ActionForm kind="event" title="Block time" status="stale" message="Replaced" expiresAt={new Date()} onShowLatest={() => {}} undoFor={10} onUndo={async (v) => void v.start}
+      fields={[{ name: "start", label: "Starts", type: "time", value: "14:00", half: true, required: "Pick a time", validate: (v, all) => (v === all.end ? "Too short" : null) },
+        { name: "own", label: "Own", render: ({ id, value, onChange, error, disabled }) => <input id={id} aria-invalid={!!error} disabled={disabled} value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} /> }]}
+      preview={(v) => <DaySchedule date="2027-01-06" events={[]} proposed={{ title: "Mine", start: String(v.start), end: "16:00" }} />}
+      notice={(v) => (scheduleConflicts([], String(v.start), "16:00").length ? "Overlaps" : null)}
+      onSubmit={async (values, { edited, edits, original }) => (edited ? `${edits.start?.from} to ${values.start}` : String(original.start))}
+      onDismiss={() => {}} onRestore={() => {}} dismissReasons={["Not needed"]} onDismissReason={(r) => void r.length}
+      secondaryActions={[{ label: "Another time", onSelect: (v) => void v.start }]} labels={{ done: "Booked", unfinished: (t) => t }} copy={(v) => String(v.start)} />
+  </div>
+);

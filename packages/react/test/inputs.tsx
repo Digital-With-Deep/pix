@@ -1,6 +1,6 @@
 // Type-level checks for Slider, DateField and RadioGroup's error (run by `pnpm typecheck`).
 import * as React from "react";
-import { DateField, RadioGroup, Slider } from "../src/index";
+import { DateField, RadioGroup, Slider, Walkthrough, type WalkthroughStep } from "../src/index";
 
 export const InputsDemo = () => {
   const [budget, setBudget] = React.useState(40);
@@ -16,4 +16,14 @@ export const InputsDemo = () => {
       <RadioGroup label="Plan" options={[{ value: "a", label: "A" }]} value="a" error="Choose a plan" hint="Billed monthly" />
     </>
   );
+};
+
+export const TourDemo = () => {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const steps: WalkthroughStep[] = [
+    { title: "Welcome", nextLabel: "Show me" },
+    { target: ref, title: "Runs", body: "Every run is here.", placement: "right" },
+    { target: () => document.body, title: "Page", optional: true },
+  ];
+  return <div ref={ref}><Walkthrough steps={steps} defaultOpen onStepChange={(i) => i.toFixed()} onSkip={(i) => i.toFixed()} onFinish={() => {}} spotlight={false} formatProgress={(n, total) => `${n}/${total}`} /></div>;
 };

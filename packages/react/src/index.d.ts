@@ -1,4 +1,5 @@
 // PIX — Primitives for Intelligent eXperiences · React component types
+export * from "./components/ActionForm/ActionForm";
 export * from "./components/ActionHistory/ActionHistory";
 export * from "./components/ActivityFeed/ActivityFeed";
 export * from "./components/ActivityGauge/ActivityGauge";
@@ -28,6 +29,7 @@ export * from "./components/CoverageMatrix/CoverageMatrix";
 export * from "./components/DataTable/DataTable";
 export * from "./components/DateField/DateField";
 export * from "./components/DatePicker/DatePicker";
+export * from "./components/DaySchedule/DaySchedule";
 export * from "./components/Dialog/Dialog";
 export * from "./components/Disclosure/Disclosure";
 export * from "./components/Divider/Divider";
@@ -105,4 +107,5 @@ export * from "./components/Tree/Tree";
 export * from "./components/UsageMeter/UsageMeter";
 export * from "./components/VerificationCodeInput/VerificationCodeInput";
 export * from "./components/VideoPlayer/VideoPlayer";
+export * from "./components/Walkthrough/Walkthrough";
 export * from "./components/WorkspaceSwitcher/WorkspaceSwitcher";

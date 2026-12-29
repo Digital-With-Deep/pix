@@ -1,0 +1,98 @@
+---
+title: ActionForm
+description: An email to send, time to block or a question to answer, as a form a person changes and acts on inside the conversation.
+---
+
+An action form holds what an agent wants to do next, ready to read. The person can change it, send it, take it back or say no, without leaving the thread. It keeps their changes apart from the agent's draft, and shows what became of the press.
+
+<Preview name="action-form-overview" />
+
+## When to use
+
+- When the agent has written something a person will send as their own: an email, an invite, a post, a ticket.
+- When the agent needs something from the person: an answer, a choice, a corrected value, a rating.
+- Use [`ApprovalCard`](/docs/components/approval-card) when the person only says yes or no to a change in a record, and the risk and the before and after matter most.
+- Use a [`Dialog`](/docs/components/dialog) with fields for something the person started. ActionForm is for something an agent proposed.
+
+## Six kinds of feedback
+
+`kind` sets the icon and the words of the buttons and outcomes. `layout="review"` opens as a preview with Edit, for a draft. `layout="form"` opens with the fields, for a question.
+
+| `kind` | The person | Main button | Once done |
+| --- | --- | --- | --- |
+| `email` | Changes and sends a draft | Send | Sent |
+| `event` | Picks the time | Add to calendar | Added to calendar |
+| `question` | Answers what only they know | Send answer | Answered |
+| `checklist` | Confirms a list, item by item | Apply | Applied |
+| `correction` | Fixes what the agent got wrong | Save | Saved |
+| `feedback` | Rates a finished run | Send feedback | Feedback sent |
+
+See the email, the calendar and a run that asks three times on the [Conversation](/docs/components/conversation#forms-a-person-acts-on) page. Here the agent asks for two values it could not read:
+
+<Preview title="CORRECT A VALUE" name="action-form-correction" />
+
+## After the press
+
+Return a promise from `onSubmit` and the form follows it. While it is pending the fields are locked and a second press does nothing. When it resolves the form folds into one line, and a string becomes its message. When it rejects, the reason is shown and everything typed is still there.
+
+```tsx
+<ActionForm
+  kind="email"
+  title="Note to Priya"
+  fields={fields}
+  onSubmit={async (values, { edits }) => {
+    await sendEmail(values);                       // throw to show the failed state
+    tellAgent({ sent: values, changedByPerson: edits });
+    return `To ${values.to.join(", ")}`;
+  }}
+  onUndo={(values) => recallEmail(values)}
+  undoFor={20}
+/>
+```
+
+Send `values`, not the agent's draft, and tell the agent what changed. Otherwise it will go on as if its own words went out.
+
+<Preview title="EVERY STATE" name="action-form-states" />
+
+| Status | Set by | What the person sees |
+| --- | --- | --- |
+| `drafting` | You | The text as it arrives. The buttons wait |
+| `ready` | The form | Preview, Edit and the main button |
+| `working` | The form | Fields locked, the button says what is happening |
+| `failed` | The form | The reason, their version, Try again |
+| `done` | The form | One line, with Undo if you allow it |
+| `dismissed` | The form | One line, with Bring back and an optional reason |
+| `stale` | You, or `expiresAt` | One line that says why, and their edits to copy |
+
+Set `status` yourself when the outcome lives in your app: for past turns in a saved thread, while the agent is still writing, and when a newer draft replaces this one. A `status` you set always wins, so leave it out again to hand control back to the form.
+
+## When both change it
+
+An agent may improve its draft while the person is editing. A field the person has not touched follows the agent. A field they changed keeps their words, says that the agent changed it too, and offers the newer version. Nothing the person typed is replaced without a press.
+
+## Warn, or stop
+
+- `required` and `validate` stop the press. The form opens for editing and focus goes to the first field with a problem.
+- `notice` only warns, for a clash on the calendar or a missing attachment. [`DaySchedule`](/docs/components/day-schedule) shows the day and finds the clash. It gets the current values, so it goes away once the person fixes it.
+- A name typed into an email list and never added also stops the press, so nobody is left out without a word.
+
+## Loading
+
+<Preview title="LOADING" name="action-form-loading" />
+
+## Accessibility
+
+- The form is a region named by its title.
+- Edit moves focus to the first field, and Preview moves it back to Edit.
+- Control and Enter, or Command and Enter, press the main button from any field.
+- When a press changes the form, focus stays on it, and the new state is announced once.
+- Every state has a word and an icon, not only a color.
+- An edited field is marked in words, with a button to take the agent's version back.
+
+## Props
+
+<PropsTable component="ActionForm" />
+
+### ActionField
+
+<PropsTable component="ActionField" />
