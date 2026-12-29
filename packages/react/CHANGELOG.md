@@ -1,5 +1,16 @@
 # @pix-ui/react
 
+## 0.13.0
+
+### Minor Changes
+
+- e307b0d: **Walkthrough:** a floating card that shows a new user around, one part of the screen at a time, with Next, Back and Skip. It scrolls each target into view, dims the rest of the page (or leaves it usable with `spotlight={false}`), follows the target when the page moves, and works by keyboard, on phones and with reduced motion. `@pix-ui/css` has the same card as `pix-walkthrough` classes.
+
+### Patch Changes
+
+- Updated dependencies [e307b0d]
+  - @pix-ui/css@0.9.0
+
 ## 0.12.0
 
 ### Minor Changes

@@ -1,5 +1,14 @@
 # @pix-ui/docs
 
+## 0.0.48
+
+### Patch Changes
+
+- e307b0d: Add the Walkthrough page with a tour, a welcome that crosses tabs, a single new feature and a loading card.
+- Updated dependencies [e307b0d]
+  - @pix-ui/react@0.13.0
+  - @pix-ui/css@0.9.0
+
 ## 0.0.47
 
 ### Patch Changes
