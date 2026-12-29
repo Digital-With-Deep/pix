@@ -35,6 +35,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // [docs page slug, optional list of example names to keep]
 export const COMPONENTS = [
   ["approval-card"],
+  ["action-form"],
+  ["day-schedule"],
   ["tool-call"],
   ["conversation"],
   ["markdown"],
@@ -86,6 +88,13 @@ export const SECTIONS = [
   { slug: "docs-illustration-phone", path: "/docs/components/illustration/", selector: "article", width: 390 },
   { slug: "docs-introduction", path: "/docs/", selector: "article" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
+  { slug: "action-form-editing", path: "/docs/components/action-form/", selector: "[data-preview='action-form-overview']", open: "[data-preview='action-form-overview'] button[data-pix-edit]" },
+  { slug: "action-form-phone", path: "/docs/components/action-form/", selector: "article", width: 390 },
+  { slug: "conversation-email-editing", path: "/docs/components/conversation/", selector: "[data-preview='conversation-email']", open: "[data-preview='conversation-email'] button[data-pix-edit]" },
+  { slug: "conversation-email-editing-phone", path: "/docs/components/conversation/", selector: "[data-preview='conversation-email']", open: "[data-preview='conversation-email'] button[data-pix-edit]", width: 390 },
+  { slug: "conversation-calendar-phone", path: "/docs/components/conversation/", selector: "[data-preview='conversation-calendar']", width: 390 },
+  { slug: "conversation-feedback-phone", path: "/docs/components/conversation/", selector: "[data-preview='conversation-feedback']", width: 390 },
+  { slug: "a2ui-action-forms", path: "/docs/a2ui/", selector: "[data-preview='a2ui-action-forms']" },
 ];
 export const THEMES = ["light", "dark"];
 const WIDTH = 1600;
