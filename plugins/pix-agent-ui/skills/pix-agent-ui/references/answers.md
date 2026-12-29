@@ -2,7 +2,7 @@
 
 A good answer is shaped: the result, what it rests on, then how it got there for anyone who wants it.
 
-- **Lead with the result.** The first line should work alone in a notification.
+- **Lead with the result, and its doubt.** The first line should work alone in a notification. If something unread could change the answer, the first line says so: "Probably not. The returns page did not load." Never let a firm answer flip later.
 - **Cite in place.** Put the source beside the claim it supports. A list of links at the end asks the reader to match them up.
 - **Fold the reasoning.** Closed by default. Open it only when the reasoning is the product.
 - **Say how sure, and why.** "The contract is signed and newer" tells people more than "87%".
@@ -11,6 +11,17 @@ A good answer is shaped: the result, what it rests on, then how it got there for
 ## Claim and check
 
 Give the model's claim and the verified fact different colors, and a word each: "Model said 14.2%. Ledger shows 12.9%." In PIX these are `--claim` and `--truth`. If nothing was verified, nothing wears the checked color, and neither does a button beside a claim. Color a claim where it is compared with a checked fact. For an agent's reason, its name in front is enough: "The agent says".
+
+When they disagree, the headline settles it: "Churn was 12.9% last quarter, not 14.2%". Then explain the gap, or say that nobody knows it yet and offer to find out. "Check again" that returns the same number teaches nothing. Do not repeat the wrong number in a section of its own.
+
+## Drafted text
+
+When a person checks what an agent wrote before it goes out:
+
+- Tie each fact to its source with a number on the exact phrase. Mark a phrase with no source: "15% off: no source found".
+- A draft with an open flag cannot be approved. Editing the words does not clear the flag unless the fact is gone or has a source.
+- Show the message whole and editable, never behind "Read the letter".
+- Approve and go to the next in one press, then send together, with time to stop it.
 
 ## Layout
 

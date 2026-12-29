@@ -12,7 +12,7 @@ When something will not stand out, make three neighbors quieter before making it
 
 ## Text and numbers
 
-- App text 14px, reading text 16px, dense tables 13px, captions 12px, nothing under 11px.
+- App text 14px, reading text 16px, dense tables 13px, captions 12px, nothing under 11px. Anything that decides the answer is at least 14px and not in the quietest ink.
 - Weights 400 and 600, with 500 for controls.
 - Drop the label when the value speaks: "Finished in 4.2 s" needs no "Status".
 - Numbers people compare are right aligned with equal decimals and tabular digits. In a table the unit goes in the header. On its own, an amount keeps its sign: $184.00.
@@ -29,7 +29,9 @@ When something will not stand out, make three neighbors quieter before making it
 
 Mostly neutral, one accent, and a few colors with a fixed job: checked, claimed, waiting, failed. Do not color by category. Good news can stay gray, so save color for what needs someone. On a colored background, use a step of the same color for quiet text, not gray.
 
-## Six states
+## Other states
+
+Build these after the main view, and only the ones that can happen here. A chat, a history and a single card each need fewer.
 
 | State | It has to say |
 | --- | --- |
