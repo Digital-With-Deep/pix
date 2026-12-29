@@ -1,6 +1,6 @@
 {
   "name": "@pix-ui/a2ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Render A2UI (Agent-to-User Interface) v1.0 surfaces with PIX (Primitives for Intelligent eXperiences) components: a PIX component catalog and a React renderer.",
   "license": "MIT",
   "author": "Mandeep Sidhu (#digitalwithdeep)",
