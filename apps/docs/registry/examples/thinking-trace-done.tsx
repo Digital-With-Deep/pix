@@ -20,7 +20,7 @@ export default function Example() {
         },
         { kind: "read", system: "SAP S/4HANA", label: "Pulled the bound slip for the current period", duration: "340ms" },
         { kind: "tool", label: "Checked certificate of currency expiry", detail: "expiry=2026-08-31, bindingDate=2026-09-14", duration: "88ms" },
-        { kind: "write", system: "ServiceNow", verb: "FILED", label: "Filed the lapse as a renewal blocker", duration: "151ms" },
+        { kind: "write", system: "ServiceNow", verb: "Filed", label: "Filed the lapse as a renewal blocker", duration: "151ms" },
       ]}
     />
   );

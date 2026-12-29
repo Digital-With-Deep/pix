@@ -97,6 +97,23 @@ ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page r
   ok(/aria-expanded="false"/.test(esClosed) && /visibility:hidden/.test(esClosed), "react: ExecutionSteps collapses and hides the list from assistive tech");
 }
 {
+  // ThinkingTrace inlines its icons: they must still be the paths of the icon set, and stay put when the run ends.
+  const src = readFileSync("packages/react/src/internal/trace-icons.jsx", "utf8");
+  const file = /const FILE = "([^"]+)"/.exec(src)[1];
+  const icons = [...src.matchAll(/^  "?([a-z-]+)"?: (FILE \+ )?"([^"]+)"/gm)].map((m) => [m[1], (m[2] ? file : "") + m[3]]);
+  const abs = (d) => d.replace(/^m([\d.]+)[ ,]?(-?[\d.]+)[ ]?/, (_, x, y) => `M${x} ${y}l`);
+  const drift = icons.filter(([name, d]) => [...readFileSync(`packages/icons/dist/svg/${name}.svg`, "utf8").matchAll(/<path d="([^"]+)"/g)].some((m) => !d.includes(abs(m[1])))).map(([name]) => name);
+  ok(icons.length >= 15 && drift.length === 0, "react: ThinkingTrace draws the icons of @pix-ui/icons" + (drift.length ? ", but not " + drift.join(", ") : ""));
+  const ttSteps = [{ label: "Compared the terms" }, { kind: "tool", label: "get_invoice" }, { kind: "read", system: "SharePoint", label: "Opened the file" }, { kind: "write", system: "ServiceNow", verb: "Filed", label: "Logged it" }];
+  const tt = (p) => renderToString(React.createElement(pixEsm.ThinkingTrace, { steps: ttSteps, revealed: 4, ...p }));
+  const live = tt({ status: "streaming" }), end = tt({ status: "done" });
+  const marks = (html) => [...html.slice(html.indexOf("<ol"), html.indexOf("</ol>")).matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]);
+  ok(marks(live).length === 6 && new Set(marks(live)).size === 6 && marks(live).join() === marks(end).join(), "react: ThinkingTrace gives each kind of step its own icon, the same while streaming and once done");
+  const words = end.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  ok(/Read from SharePoint/.test(words) && /Filed to ServiceNow/.test(words) && (live.match(/aria-current="step"/g) || []).length === 1 && !/aria-current/.test(end),
+    "react: ThinkingTrace says what was read and written, and marks the current step only while streaming");
+}
+{
   const trItems = [
     { id: "all", label: "Everything", collapsible: false, unread: true, children: [{ id: "a", label: "design-system" }, { id: "b", label: "billing-app", badge: 3 }] },
     { id: "g", label: "Launch plan", actions: [{ label: "More options" }, { label: "New channel", icon: "add" }], addLabel: "New channel", onAdd() {},

@@ -40,6 +40,7 @@ export const COMPONENTS = [
   ["markdown"],
   ["ai-response", ["ai-response-streaming"]],
   ["plan-view"],
+  ["thinking-trace"],
   ["execution-steps", ["execution-steps-overview", "execution-steps-collapsed", "execution-steps-failed", "execution-steps-loading"]],
   ["inline-citation"],
   ["source-panel"],
