@@ -3,6 +3,7 @@ import { ThemedShell } from '@/components/ThemedShell';
 import * as React from 'react';
 import '@pix-ui/css/themes.css';
 import {
+  ActivityFeed,
   AutonomySetting,
   Avatar,
   AvatarGroup,
@@ -10,6 +11,7 @@ import {
   Breadcrumb,
   Button,
   Checkbox,
+  Conversation,
   CopyButton,
   DataTable,
   Dialog,
@@ -38,17 +40,23 @@ import {
   Textarea,
   TextField,
   ToastProvider,
+  toggleReaction,
   Tree,
   UsageMeter,
   useToast,
   VerificationCodeInput,
   WorkspaceSwitcher,
+  type ActivityFeedItem,
   type AutonomyLevel,
   type AvatarProps,
   type BadgeProps,
   type BreadcrumbItem,
+  type ConversationMessage,
+  type ConversationReaction,
+  type ConversationReply,
   type ExecutionStep,
   type GlobalSearchItem,
+  type IllustrationName,
   type MenuItem,
   type ModelOption,
   type NavRailItem,
@@ -99,7 +107,8 @@ import {
 // (#/agents/running, #/agents/p/finance/month-end-close) so links, refresh and
 // the Back button work. Under 768px the sidebar becomes a drawer behind a menu
 // button. Settings > Appearance switches light, dark or the system theme, and
-// the accent and gray colors.
+// the accent and gray colors. In a channel you can reply to a message or to one
+// line of it, react, and turn it into a task.
 //
 // Around the app are the pages every product needs: sign in (#/sign-in), a code
 // by email, two-step sign-in, sign up, verify, set up a workspace, accept an
@@ -156,7 +165,7 @@ const TEAM: { name: string; role: string; status: 'online' | 'away' | 'busy' | '
 
 // --- data ------------------------------------------------------------------
 type Status = 'running' | 'review' | 'done';
-type Message = { who: string; text: string; at: string; agent?: boolean };
+type Message = { id: string; who: string; text: string; at: string; agent?: boolean; replyTo?: ConversationReply; reactions?: ConversationReaction[] };
 type Channel = {
   id: string;
   name: string;
@@ -195,8 +204,9 @@ const PROJECTS: Project[] = [
         note: 'Ledger posts each journal entry to the review queue before it reaches the ledger.',
         people: ['Ana Ruiz', 'Kenji Mori', 'Lea Park'], calls: 412,
         messages: [
-          { who: 'Kenji Mori', text: 'Can you hold the Dublin accruals until the late invoices land?', at: '09:14' },
-          { who: 'Ledger', text: 'Holding them. I will book the other three entities first and come back to Dublin at 11:00.', at: '09:14', agent: true },
+          { id: 'c1', who: 'Kenji Mori', text: 'Can you hold the Dublin accruals until the late invoices land?', at: '09:14' },
+          { id: 'c2', who: 'Ledger', text: 'Holding them. I will book the other three entities first and come back to Dublin at 11:00.', at: '09:14', agent: true,
+            replyTo: { id: 'c1', author: 'Kenji Mori', text: 'Can you hold the Dublin accruals until the late invoices land?' }, reactions: [{ emoji: '👍', by: ['Kenji Mori'] }] },
         ],
       },
       {
@@ -212,7 +222,9 @@ const PROJECTS: Project[] = [
         note: 'Releasing payment needs a person. 52 invoices worth $184,220.00 are waiting.',
         people: ['Kenji Mori', 'Sam Okafor'], calls: 268,
         messages: [
-          { who: 'Matcher', text: '52 of 61 exceptions now match a purchase order. Releasing them needs your approval.', at: '09:31', agent: true },
+          { id: 'e1', who: 'Matcher', text: '**52 of 61** exceptions now match a purchase order. Releasing them needs your approval.\n\nThe other 9 need a supplier to answer:\n\n- 5 have a different quantity on the invoice.\n- 3 have no purchase order number.\n- 1 was billed twice.', at: '09:31', agent: true },
+          { id: 'e2', who: 'Sam Okafor', text: 'I know that supplier. I will call them about it.', at: '09:36',
+            replyTo: { id: 'e1', author: 'Matcher', text: '1 was billed twice.', part: 4 }, reactions: [{ emoji: '✅', by: ['Kenji Mori'] }] },
         ],
       },
     ],
@@ -234,8 +246,8 @@ const PROJECTS: Project[] = [
         note: 'All 17 customers were refunded and told. Nothing is waiting.',
         people: ['Lea Park'], calls: 96,
         messages: [
-          { who: 'Concierge', text: 'All 17 duplicate charges are refunded and each customer has a reply.', at: '08:02', agent: true },
-          { who: 'Lea Park', text: 'Thanks. Closing the incident.', at: '08:10' },
+          { id: 'r1', who: 'Concierge', text: 'All 17 duplicate charges are refunded and each customer has a reply.', at: '08:02', agent: true, reactions: [{ emoji: '🎉', by: ['Lea Park'] }] },
+          { id: 'r2', who: 'Lea Park', text: 'Thanks. Closing the incident.', at: '08:10' },
         ],
       },
       {
@@ -251,7 +263,7 @@ const PROJECTS: Project[] = [
         note: 'One draft offered a refund outside policy, so Concierge stopped before sending.',
         people: ['Sam Okafor', 'Ana Ruiz'], calls: 141,
         messages: [
-          { who: 'Concierge', text: 'I stopped before sending. The macro for late deliveries offers a refund above the $50 limit.', at: '10:41', agent: true },
+          { id: 's1', who: 'Concierge', text: 'I stopped before sending. The macro for late deliveries offers a refund above the $50 limit.', at: '10:41', agent: true },
         ],
       },
     ],
@@ -260,6 +272,8 @@ const PROJECTS: Project[] = [
 
 const CHANNELS = PROJECTS.flatMap((p) => p.channels.map((c) => ({ ...c, project: p })));
 type ChannelWithProject = (typeof CHANNELS)[number];
+type Chats = Record<string, Message[]>;
+const CHATS: Chats = Object.fromEntries(CHANNELS.map((c) => [c.id, c.messages]));
 /** Channels the person can see but not open. They lead to the no access page. */
 const LOCKED = [{ id: 'payroll', name: 'payroll', project: 'finance', owner: 'Kenji Mori', reason: 'The payroll agent reads salaries, so only people its owner chose can open it.' }];
 const findLocked = (id?: string) => LOCKED.find((c) => c.id === id);
@@ -294,13 +308,13 @@ const TASKS: Task[] = [
   { id: 't6', title: 'Close the duplicate charge incident', owner: 'Lea Park', due: 'Done', channel: 'refunds', done: true },
 ];
 
-const ACTIVITY: { at: string; who: string; agent?: boolean; text: string; channel: string }[] = [
-  { at: '10:41', who: 'Concierge', agent: true, text: 'stopped before sending a macro that failed the refund policy check', channel: 'escalations' },
+const ACTIVITY: { at: string; who: string; agent?: boolean; text: string; channel: string; tone?: ActivityFeedItem['tone'] }[] = [
+  { at: '10:41', who: 'Concierge', agent: true, text: 'stopped before sending a macro that failed the refund policy check', channel: 'escalations', tone: 'fault' },
   { at: '09:31', who: 'Matcher', agent: true, text: 'matched 52 of 61 invoice exceptions and asked for approval', channel: 'invoice-exceptions' },
   { at: '09:16', who: 'Kenji Mori', text: 'asked to hold the Dublin accruals', channel: 'month-end-close' },
   { at: '09:02', who: 'Ledger', agent: true, text: 'started the November close for 4 EU entities', channel: 'month-end-close' },
   { at: '08:10', who: 'Lea Park', text: 'closed the duplicate charge incident', channel: 'refunds' },
-  { at: '08:02', who: 'Concierge', agent: true, text: 'refunded 17 duplicate charges and replied to each ticket', channel: 'refunds' },
+  { at: '08:02', who: 'Concierge', agent: true, text: 'refunded 17 duplicate charges and replied to each ticket', channel: 'refunds', tone: 'truth' },
 ];
 
 // --- navigation ------------------------------------------------------------
@@ -308,8 +322,8 @@ type AreaKey = 'home' | 'agents' | 'inbox' | 'tasks' | 'settings';
 
 const VIEWS: Record<AreaKey, SecondaryNavItem[]> = {
   home: [
-    { key: 'overview', label: 'Overview', icon: <HouseIcon size={18} /> },
-    { key: 'activity', label: 'Activity', icon: <TraceIcon size={18} /> },
+    { key: 'overview', label: 'Overview', icon: <HouseIcon size={18} animation="intent" /> },
+    { key: 'activity', label: 'Activity', icon: <TraceIcon size={18} animation="intent" /> },
   ],
   agents: [
     { key: 'running', label: 'Running', icon: <RefreshCwIcon size={18} animation="intent" /> },
@@ -317,24 +331,24 @@ const VIEWS: Record<AreaKey, SecondaryNavItem[]> = {
     { key: 'done', label: 'Done', icon: <CircleCheckIcon size={18} animation="intent" /> },
   ],
   inbox: [
-    { key: 'all', label: 'All', icon: <InboxIcon size={18} /> },
-    { key: 'mentions', label: 'Mentions', icon: <AtSignIcon size={18} /> },
-    { key: 'approvals', label: 'Approvals', icon: <ApprovalGateIcon size={18} /> },
+    { key: 'all', label: 'All', icon: <InboxIcon size={18} animation="intent" /> },
+    { key: 'mentions', label: 'Mentions', icon: <AtSignIcon size={18} animation="intent" /> },
+    { key: 'approvals', label: 'Approvals', icon: <ApprovalGateIcon size={18} animation="intent" /> },
   ],
   tasks: [
-    { key: 'mine', label: 'My tasks', icon: <ListTodoIcon size={18} /> },
-    { key: 'team', label: 'Team', icon: <UsersIcon size={18} /> },
-    { key: 'completed', label: 'Completed', icon: <ListChecksIcon size={18} /> },
+    { key: 'mine', label: 'My tasks', icon: <ListTodoIcon size={18} animation="intent" /> },
+    { key: 'team', label: 'Team', icon: <UsersIcon size={18} animation="intent" /> },
+    { key: 'completed', label: 'Completed', icon: <ListChecksIcon size={18} animation="intent" /> },
   ],
   settings: [
-    { key: 'profile', label: 'Profile', icon: <UserIcon size={18} /> },
-    { key: 'security', label: 'Security', icon: <ShieldCheckIcon size={18} /> },
-    { key: 'appearance', label: 'Appearance', icon: <PaletteIcon size={18} /> },
-    { key: 'notifications', label: 'Notifications', icon: <BellIcon size={18} /> },
+    { key: 'profile', label: 'Profile', icon: <UserIcon size={18} animation="intent" /> },
+    { key: 'security', label: 'Security', icon: <ShieldCheckIcon size={18} animation="intent" /> },
+    { key: 'appearance', label: 'Appearance', icon: <PaletteIcon size={18} animation="intent" /> },
+    { key: 'notifications', label: 'Notifications', icon: <BellIcon size={18} animation="intent" /> },
     { heading: true, label: 'Workspace' },
-    { key: 'team', label: 'Team', icon: <UsersIcon size={18} /> },
-    { key: 'ai', label: 'AI and data', icon: <SlidersHorizontalIcon size={18} /> },
-    { key: 'usage', label: 'Usage', icon: <ChartColumnIcon size={18} /> },
+    { key: 'team', label: 'Team', icon: <UsersIcon size={18} animation="intent" /> },
+    { key: 'ai', label: 'AI and data', icon: <SlidersHorizontalIcon size={18} animation="intent" /> },
+    { key: 'usage', label: 'Usage', icon: <ChartColumnIcon size={18} animation="intent" /> },
   ],
 };
 
@@ -438,6 +452,18 @@ function Panel({ title, action, children, pad = true }: { title?: React.ReactNod
       ) : null}
       <div style={pad ? { padding: 16 } : undefined}>{children}</div>
     </section>
+  );
+}
+
+/** A page with nothing on it: a line drawing that moves on hover, what it means and what happens next. */
+function Blank({ scene, title, body, action }: { scene: IllustrationName; title: string; body: string; action?: React.ReactNode }) {
+  return (
+    <div className="pix-illustration-trigger" style={{ display: 'grid', justifyItems: 'center', gap: 6, padding: '32px 16px 40px', textAlign: 'center' }}>
+      <Illustration name={scene} size={170} />
+      <h2 style={{ margin: '8px 0 0', font: `600 16px/1.4 ${sans}`, color: ink }}>{title}</h2>
+      <p style={{ margin: 0, maxWidth: 360, fontSize: 14, lineHeight: 1.55, color: muted }}>{body}</p>
+      {action ? <div style={{ marginTop: 10 }}>{action}</div> : null}
+    </div>
   );
 }
 
@@ -681,6 +707,9 @@ type PageProps = {
   setInbox: React.Dispatch<React.SetStateAction<InboxItem[]>>;
   tasks: Task[];
   setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  /** Messages by channel. They outlive the page, so a reply is still there when you come back. */
+  chats: Chats;
+  setChats: React.Dispatch<React.SetStateAction<Chats>>;
   decided: Record<string, 'approved' | 'rejected'>;
   decide: (id: string, verdict: 'approved' | 'rejected') => void;
   theme: Theme;
@@ -800,27 +829,12 @@ function HomeActivity({ go, headingRef }: PageProps) {
   return (
     <>
       <PageHeader headingRef={headingRef} title="Activity" lead="Everything people and agents did in the workspace today, newest first." />
-      <Panel pad={false}>
-        <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-          {ACTIVITY.map((a, i) => {
-            const c = findChannel(a.channel)!;
-            return (
-              <li key={i} style={{ display: 'flex', gap: 14, padding: '14px 16px', borderTop: i ? `1px solid ${line}` : 'none' }}>
-                <span style={{ font: `500 12px ${mono}`, color: faint, width: 40, flexShrink: 0, paddingTop: 2 }}>{a.at}</span>
-                <span style={{ flexShrink: 0 }}><Avatar {...face(a.who)} size="sm" /></span>
-                <span style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>
-                  <Who name={a.who} agent={a.agent} /> {a.text}
-                  <span style={{ display: 'block', marginTop: 2 }}>
-                    <button type="button" onClick={() => go(channelRoute(c, 'home'))} className="pxs-link"
-                      style={{ padding: 0, border: 'none', background: 'none', color: muted, cursor: 'pointer', font: `500 12px ${mono}` }}>
-                      #{c.name}
-                    </button>
-                  </span>
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+      <Panel>
+        <ActivityFeed label="Today" onSelect={(item) => go(channelRoute(findChannel(ACTIVITY[Number(item.id)].channel)!, 'home'))}
+          items={ACTIVITY.map((a, i) => ({
+            id: String(i), actor: a.who, agent: a.agent, avatar: PHOTOS[a.who], action: `${a.text} in`,
+            target: <span style={{ fontFamily: mono, fontSize: 13 }}>#{a.channel}</span>, time: a.at, tone: a.tone,
+          }))} />
       </Panel>
     </>
   );
@@ -862,7 +876,7 @@ function AgentsView({ go, headingRef, route }: PageProps) {
           ))}
         </div>
       ) : (
-        <EmptyState bordered icon="check" title="No jobs here" body="Jobs move here as your agents work." />
+        <Blank scene="agent" title="No jobs here" body="Jobs move here as your agents work." />
       )}
     </>
   );
@@ -941,7 +955,7 @@ function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: 
           ) : null}
         </div>
       ) : (
-        <EmptyState bordered icon="inbox" title="You are all caught up" body="New messages from your channels show up here." />
+        <Blank scene="inbox" title="You are all caught up" body="New messages from your channels show up here." />
       )}
     </>
   );
@@ -997,7 +1011,7 @@ function TasksView({ headingRef, route, tasks, setTasks }: PageProps) {
           </ul>
         </Panel>
       ) : (
-        <EmptyState bordered icon={view === 'completed' ? 'file' : 'check'} title={view === 'completed' ? 'Nothing finished yet' : 'No open tasks'} body={view === 'mine' ? 'Add one above, or enjoy the quiet.' : 'Tasks show up here as people add them.'} />
+        <Blank scene={view === 'completed' ? 'documents' : 'done'} title={view === 'completed' ? 'Nothing finished yet' : 'No open tasks'} body={view === 'mine' ? 'Add one above, or enjoy the quiet.' : 'Tasks show up here as people add them.'} />
       )}
     </>
   );
@@ -1423,11 +1437,32 @@ function ProjectPage({ go, headingRef, route }: PageProps) {
   );
 }
 
-function ChannelPage({ headingRef, route }: PageProps) {
+/** One message as a Conversation turn: yours on the right, everyone else's on the left. */
+const asTurn = (m: Message): ConversationMessage => ({
+  id: m.id, role: m.who === ME ? 'user' : 'assistant', author: m.who, time: m.at, content: m.text,
+  avatar: <Avatar {...face(m.who)} size={24} />, replyTo: m.replyTo, reactions: m.reactions,
+});
+
+function ChannelPage({ go, headingRef, route, chats, setChats, setTasks }: PageProps) {
   const c = findChannel(route.channel)!;
   const [tab, setTab] = React.useState('plan');
-  const [messages, setMessages] = React.useState<Message[]>(c.messages);
+  const messages = chats[c.id];
   const [draft, setDraft] = React.useState('');
+  const [replyTo, setReplyTo] = React.useState<ConversationReply | null>(null);
+  const { toast } = useToast();
+  const change = (to: (all: Message[]) => Message[]) => setChats((all) => ({ ...all, [c.id]: to(all[c.id]) }));
+  const send = (text: string) => {
+    if (!text) return;
+    // `replyTo` holds the quoted words, so your agent can be told what is being answered.
+    change((all) => [...all, { id: `me${all.length}`, who: ME, text, at: 'now', replyTo: replyTo ?? undefined }]);
+    setDraft('');
+    setReplyTo(null);
+  };
+  const makeTask = (text: string) => {
+    const title = text.length > 90 ? `${text.slice(0, 89).trimEnd()}…` : text;
+    setTasks((all) => [{ id: `m${all.length}`, title, owner: ME, due: 'This week', channel: c.id, done: false }, ...all]);
+    toast({ tone: 'truth', title: 'Added to your tasks', description: title, action: { label: 'Open', onClick: () => go({ area: 'tasks', view: 'mine' }) } });
+  };
   const status = STATUS[c.status];
   return (
     <>
@@ -1447,29 +1482,31 @@ function ChannelPage({ headingRef, route }: PageProps) {
         </div>
       ) : null}
       {tab === 'messages' ? (
-        <div style={{ display: 'grid', gap: 12, maxWidth: 760 }}>
-          {messages.map((m, i) => (
-            <div key={i} style={{ display: 'flex', gap: 10 }}>
-              <Avatar {...face(m.who)} size="sm" />
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 13 }}><Who name={m.who} agent={m.agent} /> <span style={{ font: `500 12px ${mono}`, color: faint }}>{m.at}</span></div>
-                <p style={{ margin: '2px 0 0', fontSize: 14, lineHeight: 1.55, color: muted }}>{m.text}</p>
-              </div>
-            </div>
-          ))}
-          <PromptInput
-            value={draft}
-            onChange={setDraft}
-            onSubmit={(s) => { const text = s.text.trim(); if (text) { setMessages((all) => [...all, { who: ME, text, at: 'now' }]); setDraft(''); } }}
-            placeholder={`Message #${c.name}`}
-            label={`Message #${c.name}`}
-            showPlusMenu={false}
-            showModelSelector={false}
-            allowFiles={false}
-            rows={2}
-            hint="Enter to send · Shift+Enter for a new line"
+        <section aria-label={`Messages in #${c.name}`} style={{ maxWidth: 760, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface, overflow: 'hidden' }}>
+          {/* Point at a message, or at one line of a list, to reply to it, react, or make it a task. */}
+          <Conversation
+            label={`#${c.name}`}
+            height="clamp(360px, calc(100dvh - 320px), 640px)"
+            messages={messages.map(asTurn)}
+            replyTo={replyTo}
+            onReplyToChange={setReplyTo}
+            onReact={({ message }, emoji) => change((all) => all.map((m) => (m.id === message.id ? { ...m, reactions: toggleReaction(m.reactions, emoji, ME) } : m)))}
+            menuItems={(target) => [{ label: 'Make it a task', onSelect: () => makeTask(target.text) }]}
+            footer={
+              <PromptInput
+                value={draft}
+                onChange={setDraft}
+                onSubmit={(s) => send(s.text.trim())}
+                placeholder={`Message #${c.name}`}
+                label={`Message #${c.name}`}
+                showPlusMenu={false}
+                showModelSelector={false}
+                allowFiles={false}
+                rows={2}
+              />
+            }
           />
-        </div>
+        </section>
       ) : null}
       {tab === 'details' ? (
         <Panel>
@@ -1720,7 +1757,7 @@ function AccountPages({ page, go, headingRef, me, setMe, twoStep, enter, createW
   if (page === 'sign-in-code') {
     return (
       <AccountFrame width={360}>
-        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl"><MailIcon size={24} /></FeaturedIcon></div>
+        <div style={{ justifySelf: 'center' }}>{sent === 'code' ? <Illustration name="mail" size={150} /> : <FeaturedIcon variant="outline" size="xl"><MailIcon size={24} /></FeaturedIcon>}</div>
         {sent === 'code' ? (
           <>
             <Title headingRef={headingRef} center lead={<>We sent a six-digit code to <strong style={{ color: ink, overflowWrap: 'anywhere' }}>{email}</strong>. It works for 10 minutes.</>}>Check your email</Title>
@@ -1794,7 +1831,7 @@ function AccountPages({ page, go, headingRef, me, setMe, twoStep, enter, createW
     const to = email || me.email;
     return (
       <AccountFrame width={380}>
-        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl"><MailIcon size={24} /></FeaturedIcon></div>
+        <div style={{ justifySelf: 'center' }}><Illustration name="mail" size={150} /></div>
         <Title headingRef={headingRef} center lead={<>We sent a six-digit code to <strong style={{ color: ink, overflowWrap: 'anywhere' }}>{to}</strong>. Agents can email you once it’s verified.</>}>Verify your email</Title>
         <CodeStep title="Verification code" email={to} error={errors.code ?? ''} setError={() => setErrors({})}
           onCode={(code) => run('check', 'code', () => auth.checkCode(code), () => go({ page: 'set-up' }))} onResend={() => auth.sendCode(to)} />
@@ -1806,7 +1843,7 @@ function AccountPages({ page, go, headingRef, me, setMe, twoStep, enter, createW
   if (page === 'forgot-password') {
     return (
       <AccountFrame width={360}>
-        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl">{sent === 'reset' ? <MailIcon size={24} /> : <KeyIcon size={24} />}</FeaturedIcon></div>
+        <div style={{ justifySelf: 'center' }}>{sent === 'reset' ? <Illustration name="mail" size={150} /> : <FeaturedIcon variant="outline" size="xl"><KeyIcon size={24} /></FeaturedIcon>}</div>
         {sent === 'reset' ? (
           <>
             {/* The same answer whether or not the address has an account, so nobody can fish for one. */}
@@ -1934,6 +1971,7 @@ function StarterApp() {
   const [searching, setSearching] = React.useState(false);
   const [inbox, setInbox] = React.useState(INBOX);
   const [tasks, setTasks] = React.useState(TASKS);
+  const [chats, setChats] = React.useState(CHATS);
   const [decided, setDecided] = React.useState<Record<string, 'approved' | 'rejected'>>({});
   const [theme, setTheme] = React.useState<Theme>('system');
   const [look, setLook] = React.useState<Look>({});
@@ -2067,7 +2105,7 @@ function StarterApp() {
     { key: 'home', label: 'Home', icon: <HouseIcon size={20} animation="intent" /> },
     { key: 'agents', label: 'Agents', icon: <AgentIcon size={20} animation="intent" />, badge: reviewCount || undefined },
     { key: 'inbox', label: 'Inbox', icon: <InboxIcon size={20} animation="intent" />, badge: unread || undefined },
-    { key: 'tasks', label: 'Tasks', icon: <ListTodoIcon size={20} /> },
+    { key: 'tasks', label: 'Tasks', icon: <ListTodoIcon size={20} animation="intent" /> },
   ];
   const footerAreas: NavRailItem[] = [{ key: 'settings', label: 'Settings', icon: <SettingsIcon size={20} animation="intent" /> }];
 
@@ -2143,7 +2181,7 @@ function StarterApp() {
     })),
   ];
 
-  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, decided, decide, theme, setTheme, look, setLook, route, workspace, me, setMe, twoStep, setTwoStep, members, setMembers, inviting, setInviting, invite, ai, setAi, search: () => setSearching(true) };
+  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, chats, setChats, decided, decide, theme, setTheme, look, setLook, route, workspace, me, setMe, twoStep, setTwoStep, members, setMembers, inviting, setInviting, invite, ai, setAi, search: () => setSearching(true) };
   let page: React.ReactNode;
   if (route.missing) page = <NotFoundPage {...props} />;
   else if (locked) page = <NoAccessPage key={locked.id} {...props} />;

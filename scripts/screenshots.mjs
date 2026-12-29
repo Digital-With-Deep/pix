@@ -86,6 +86,11 @@ export const SECTIONS = [
   { slug: "docs-illustration-phone", path: "/docs/components/illustration/", selector: "article", width: 390 },
   { slug: "docs-introduction", path: "/docs/", selector: "article" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
+  // Pages inside the Starter, by their address.
+  { slug: "starter-channel", path: "/blocks/preview/starter/#/home/p/finance/invoice-exceptions", selector: ".pxs", open: "#pxs-content button:has-text('Messages')" },
+  { slug: "starter-channel-phone", path: "/blocks/preview/starter/#/home/p/finance/invoice-exceptions", selector: ".pxs", open: "#pxs-content button:has-text('Messages')", width: 390 },
+  { slug: "starter-activity", path: "/blocks/preview/starter/#/home/activity", selector: ".pxs" },
+  { slug: "starter-verify-email", path: "/blocks/preview/starter/#/verify-email", selector: ".pxs" },
 ];
 export const THEMES = ["light", "dark"];
 const WIDTH = 1600;
