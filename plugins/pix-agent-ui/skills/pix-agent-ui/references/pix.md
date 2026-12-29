@@ -29,6 +29,8 @@ For Vue, Svelte, Angular or plain HTML use `@pix-ui/css` and its `pix-*` classes
 | A full trace | `ExecutionTrace` |
 | Tables, numbers, empty states | `DataTable`, `MetricCard`, `EmptyState` |
 
+`ApprovalCard` has no state for sending, no reply or a changed price, and it always shows a risk level, "medium" unless you set another. When you need those, compose `Card`, `Button` and `Callout` instead.
+
 Do not guess props. With the `pix` MCP server connected, call `get_component` first. Without it, read `https://pixui.digitalwithdeep.com/llms.mdx/docs/components/<name>/content.md`, for example `approval-card`. If you have neither, read the `.d.ts` files in `node_modules/@pix-ui/react/dist`.
 
 ```jsx
@@ -51,7 +53,7 @@ Do not guess props. With the `pix` MCP server connected, call `get_component` fi
 - Read tokens with a fallback: `var(--fg1, #1c1917)`. Never a bare hex.
 - Text inks: `--fg1` lead, `--fg2` support, `--fg3` detail. `--fg-muted` is for icons only.
 - `--claim` for what a model said, `--truth` for what was verified, `--fault` for a known fault.
-- Dark mode is `data-theme="dark"` on `<html>`.
+- Dark mode is `data-theme="dark"` on `<html>`. To follow the system, set it from `matchMedia("(prefers-color-scheme: dark)")`.
 - `loading` on any component draws its skeleton in the same footprint.
 
 ## Whole screens

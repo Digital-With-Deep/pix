@@ -10,7 +10,10 @@ Three to seven numbered steps in plain verbs. Say where it will stop: "Waive eac
 
 - Start each step with a verb a colleague would use. Tool and function names belong in a trace, one press away, in monospace.
 - Add the result to the step when it finishes: "List fees charged in November: 14 fees".
-- Mark exactly one current step. The next one is already visible.
+- Mark what is running now. The next step is already visible.
+- When one step fails and the rest go on, lead with what needs a person. Then say what waits for it and what does not: "Steps 5 to 7 wait for this file. The close can finish without the two invoices."
+- Put a progress bar or a timed log under the steps when people watch for minutes.
+- End with the result in amounts, and hand it over in a way that can be taken back: "Send 4 entries for approval", not "Post to the ledger".
 - Show elapsed time after about ten seconds. Do not guess the time left.
 - Keep a way to stop in view. Say what stopping leaves behind.
 - Text and rows that arrive must not move what someone is reading.
@@ -19,11 +22,11 @@ Avoid: "Thinking…", "Working on it", a percentage with nothing behind it.
 
 ## Tool calls
 
-Collapsed by default: a plain name, the status as a word, and the duration. Expanded: inputs and output, with secrets removed. A failed call says what failed and whether it will be tried again. Group ten calls of the same kind into one row with a count.
+Collapsed by default: a plain name, the status as a word, and the duration. Expanded: inputs and output, with secrets removed. A failed call says what failed and whether it will be tried again. A call that timed out has an unknown result: say "We don't know if 4.12.0 deployed", let the agent look first when looking changes nothing, and check again right before anyone repeats it. Say "Do not deploy again yet" where nobody can miss it. When two sources disagree, or only one answered, say which. Group ten calls of the same kind into one row with a count.
 
 ## History, after
 
-Newest first. Each row: what was done, to what, by which agent, when. Show Undo while it works, with the time left. Afterwards say that it can't be undone now, rather than hiding the button.
+Newest first. Each row: what was done, to what, by which agent, when. Lead with the count that still matters: "8 actions today, 6 can still be undone", and show the first one to close. Show Undo while it works, with the time left. Before it runs, say what it would cause: "This overlaps Board prep", "Tom gets a second email". Offer the fix as well as the reversal: another time, a follow-up. Afterwards say that it can't be undone now, rather than hiding the button.
 
 ## Several agents
 
