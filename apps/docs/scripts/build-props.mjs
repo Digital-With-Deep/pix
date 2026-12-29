@@ -17,7 +17,7 @@ export const COMPONENTS = [
   // Curated set
   "Button", "Badge", "Callout", "Alert", "Tabs", "Select", "DataTable", "MetricCard", "AIResponse", "PromptInput",
   // Agent interfaces
-  "ApprovalCard", "ToolCall", "Conversation", "Markdown", "MessageActions",
+  "ApprovalCard", "ActionForm", "ToolCall", "Conversation", "Markdown", "MessageActions",
   // AI, trace and evaluation
   "ThinkingTrace", "ExecutionTrace", "InferenceChain", "FingerprintDiff", "InvariantPanel", "CoverageMatrix", "StageFlow", "TaxonomyTree",
   // Trust loop: plans, sources, confidence, and what agents did
@@ -33,9 +33,10 @@ export const COMPONENTS = [
   // Core parts
   "BadgeGroup", "ButtonGroup", "ContextMenu", "FeaturedIcon", "IconButton", "Illustration", "MarkdownEditor", "PaymentCard", "Progress", "QRCode", "Rating", "SocialButton", "TagsInput", "VerificationCodeInput", "VideoPlayer",
   // Application UI
-  "ActivityFeed", "ActivityGauge", "Calendar", "Carousel", "ColorPicker", "DatePicker", "Divider", "Drawer", "FileUpload", "GradientPicker", "HeaderNav", "ImagePicker", "InlineCTA", "LineChart", "Pagination", "PieChart", "RadarChart", "SectionHeader", "Spinner", "Walkthrough",
+  "ActivityFeed", "ActivityGauge", "Calendar", "Carousel", "ColorPicker", "DatePicker", "DaySchedule", "Divider", "Drawer", "FileUpload", "GradientPicker", "HeaderNav", "ImagePicker", "InlineCTA", "LineChart", "Pagination", "PieChart", "RadarChart", "SectionHeader", "Spinner", "Walkthrough",
   // Multi-export directories
   { name: "WalkthroughStep", file: "Walkthrough/Walkthrough.d.ts", iface: "WalkthroughStep" },
+  { name: "ActionField", file: "ActionForm/ActionForm.d.ts", iface: "ActionField" },
   { name: "CopyButton", file: "IconButton/IconButton.d.ts", iface: "CopyButtonProps" },
   { name: "CloseButton", file: "IconButton/IconButton.d.ts", iface: "CloseButtonProps" },
   { name: "Sparkline", file: "LineChart/LineChart.d.ts", iface: "SparklineProps" },

@@ -51,6 +51,21 @@ for (const n of names) {
 ok(rendered >= names.length - crashed.length, `react: ${rendered}/${names.length} render on the server with minimal props`);
 if (crashed.length) console.log("   needs required props (expected for data-driven components):\n   - " + crashed.join("\n   - "));
 
+{
+  const fields = [{ name: "to", label: "To", type: "emails", value: ["priya@example.com"] }, { name: "cc", label: "Cc", type: "emails", value: [] }, { name: "day", label: "Day", type: "date", value: "2027-01-06" }, { name: "body", label: "Message", type: "textarea", value: "Hello" }];
+  const af = (p) => renderToString(React.createElement(pixEsm.ActionForm, { kind: "email", title: "Note", fields, ...p })).replace(/<!-- -->/g, "");
+  ok(/aria-labelledby/.test(af()) && />Send</.test(af()) && />Edit</.test(af()) && /Wed, Jan 6, 2027/.test(af()) && !/>Cc</.test(af()) && !/<textarea/.test(af()),
+    "react: ActionForm opens as a preview with Edit and Send, dates in words and empty fields left out");
+  ok(/<textarea/.test(af({ layout: "form" })) && !/>Edit</.test(af({ layout: "form" })) && /disabled=""/.test(af({ status: "working" })) && />Sending</.test(af({ status: "working" })) && />Try again</.test(af({ status: "failed", message: "Mailbox full" })) && /Mailbox full/.test(af({ status: "failed", message: "Mailbox full" })),
+    "react: ActionForm shows fields for a question, locks while working and says why it failed");
+  ok(["done", "stale", "dismissed"].every((status) => !/>Send</.test(af({ status, onSubmit() {} }))), "react: ActionForm cannot be sent again once it is done, out of date or dismissed");
+  ok(/Loading/.test(af({ loading: true })) && !/>Send</.test(af({ loading: true })), "react: ActionForm loads as a skeleton");
+  const busy = [{ title: "Review", start: "13:30", end: "14:30" }];
+  ok(pixEsm.scheduleConflicts(busy, "14:00", "15:00").length === 1 && pixEsm.scheduleConflicts(busy, "14:30", "15:00").length === 0
+    && /Overlaps Review/.test(renderToString(React.createElement(pixEsm.DaySchedule, { events: busy, proposed: { title: "Mine", start: "14:00", end: "15:00" } })).replace(/<!-- -->/g, "")),
+    "react: DaySchedule names a clash, and events that only touch are not one");
+}
+
 const chat = (extra) => renderToString(React.createElement(pixEsm.Conversation, { messages: [{ id: "1", role: "assistant", content: "One" }, { id: "2", role: "user", content: "Why?", ...extra }] }));
 ok(!/pix-cv-|toolbar/.test(chat({})) && /In reply to<!-- --> Agent|In reply to Agent/.test(chat({ replyTo: { id: "1", author: "Agent", text: "One" } })), "react: Conversation shows no hover bar unless asked, and a sent reply shows what it answers");
 const on = pixEsm.toggleReaction([{ emoji: "a", by: ["Priya"] }], "a", "Sam");

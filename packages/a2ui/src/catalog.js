@@ -160,6 +160,22 @@ const components = {
     rejectAction: action("Dispatched when the reviewer confirms a rejection. The renderer adds \"reason\" (a string, or null) to the event context."),
     editAction: action("Enables Edit. Dispatched when the reviewer approves with edits. The renderer adds \"edits\" (an object of key to new value) to the event context."),
   }),
+  ActionForm: component("ActionForm", "Something the agent wrote or needs, as a form the person reads, changes and sends inside the conversation: an email, a calendar event, a question, a list to confirm, values to correct. It opens as a preview with Edit, keeps the person's changes apart from the agent's draft, and shows working, done and failed. Prefer it to a Card of inputs when the person acts on a draft.", {
+    title: str("What this is, for example \"Note to Priya\"."),
+    kind: literal(["email", "event", "question", "checklist", "correction", "feedback", "custom"], "Sets the icon and the words of the buttons and outcomes.", "custom"),
+    agent: str("The agent that proposes it, shown in monospace."),
+    description: str("One line on why, or what the agent could not settle."),
+    layout: literal(["review", "form"], "review shows the draft with Edit. form opens with the fields, for a question with no draft.", "review"),
+    fields: { type: "array", minItems: 1, description: "The fields, in reading order.", items: { $ref: "#/$defs/ActionField" } },
+    busy: value("For kind event: what is already on, as an array of { date, title, start, end } objects (2027-01-06, 14:00). Draws the day beside fields named date, start and end, and warns about a clash."),
+    status: { $ref: "#/$defs/DynamicActionStatus" },
+    message: str("What happened, beside the status: \"To priya@example.com at 9:42 AM\", or why it failed."),
+    expiresAt: str("ISO 8601 time after which an unanswered form is out of date."),
+    submitLabel: str("The main button. Say what it does, for example \"Send to 14 people\"."),
+    submitAction: action("Dispatched when the person presses the main button and every field is valid. The renderer adds \"values\" (every field by name) and \"edits\" (only the changed fields, by name, with the new value) to the event context, and sets a bound status to working."),
+    dismissAction: action("Adds Dismiss. The renderer sets a bound status to dismissed."),
+    undoAction: action("Adds Undo while the status is done. The renderer sets a bound status to working and adds \"values\" to the event context."),
+  }, ["title", "fields", "submitAction"]),
   Conversation: component("Conversation", "A chat thread that keeps the newest turn in view.", {
     messages: value("The turns, oldest first: an array of { id, role, content, author, time, streaming } objects, where role is user, assistant or system and content is a string (Markdown for assistant turns)."),
     children: children("Optional components shown after the last turn, for example a ToolCall or a pending ApprovalCard."),
@@ -289,14 +305,15 @@ const instructions = `PIX (Primitives for Intelligent eXperiences) is a design s
 7. Put validation in @checks with a message, for example {"condition": {"@call": "required", "args": {"value": {"@path": "/form/email"}}}, "message": "Enter an email address"}. The message shows on the field; do not add separate Text components for errors. Repeat the checks on the submit Button so it stays disabled until the form is valid.
 8. Use Tabs and Modal to keep secondary detail out of the way, List for a scrolling set of items and Image only with a description.
 9. To combine text with data, use formatString, for example {"@call": "formatString", "args": {"value": "Order \${/order/id}"}}.
-10. Write in sentence case, without exclamation marks or emoji.`;
+10. When you have written something for the person to send, schedule, answer or correct, use an ActionForm and bind its status to the data model. After its submitAction event, act on the values in the context, not on your draft, then set status to done or failed with a message. Use an ApprovalCard when the person only has to say yes or no to a change in a record.
+11. Write in sentence case, without exclamation marks or emoji.`;
 
 export const pixCatalog = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
   $id: PIX_CATALOG_ID,
   protocolVersion: A2UI_VERSION,
   title: "PIX catalog",
-  description: "PIX components for agent interfaces: answers, tool calls, approvals, conversations, metrics, tables, forms with validation, images, tabs, dialogs and layout.",
+  description: "PIX components for agent interfaces: answers, tool calls, approvals, action forms, conversations, metrics, tables, forms with validation, images, tabs, dialogs and layout.",
   catalogId: PIX_CATALOG_ID,
   instructions,
   components,
@@ -317,6 +334,33 @@ export const pixCatalog = {
         value: { type: "string", description: "What is written to the data model when the option is selected." },
       },
       required: ["label", "value"],
+      additionalProperties: false,
+    },
+    ActionField: {
+      type: "object",
+      description: "One ActionForm field.",
+      properties: {
+        name: { type: "string", description: "Key in the values and edits of the action context." },
+        label: str("The field label."),
+        type: { type: "string", enum: ["text", "email", "emails", "textarea", "number", "date", "time", "datetime", "select", "choice", "choices", "switch", "rating"], description: "emails and choices hold an array of strings, choice shows every option, select a dropdown.", default: "text" },
+        value: value("What the agent proposes, literal or bound. While the person has not changed the field, it follows updateDataModel. Never written by the renderer."),
+        required: { type: "boolean", default: false },
+        readOnly: { type: "boolean", description: "Shown but never editable, such as the sending account.", default: false },
+        hint: str("Help under the field."),
+        placeholder: str("Example input shown while the field is empty."),
+        half: { type: "boolean", description: "Share the row with the next half field.", default: false },
+        options: { type: "array", description: "For select, choice and choices: { value, label, description }.", items: { $ref: "#/$defs/ActionOption" } },
+        min: { type: ["number", "string"], description: "Lowest number, or earliest date or time." },
+        max: { type: ["number", "string"], description: "Highest number, latest date or time, or how many stars." },
+      },
+      required: ["name", "label"],
+      additionalProperties: false,
+    },
+    ActionOption: {
+      type: "object",
+      description: "One option of an ActionForm field.",
+      properties: { value: { type: "string" }, label: str("What the person sees."), description: str("One line under the label.") },
+      required: ["value", "label"],
       additionalProperties: false,
     },
     TabItem: {
@@ -345,6 +389,7 @@ export const pixCatalog = {
     },
     DynamicResponseStatus: dynamicEnum(["generating", "streaming", "done", "error"], "generating shows a skeleton before the first token, streaming shows text as it arrives, done the answer, error the failure."),
     DynamicToolStatus: dynamicEnum(["queued", "running", "done", "failed", "approval"], "approval means the call is held until a person approves it."),
+    DynamicActionStatus: dynamicEnum(["drafting", "ready", "working", "done", "failed", "dismissed", "stale"], "Bind it to the data model. The renderer writes working or dismissed on a press; answer with updateDataModel to done or failed, or to stale once a newer form replaces this one."),
     DynamicApprovalStatus: dynamicEnum(["pending", "approved", "rejected", "expired"], "pending shows the actions; the others show the outcome. Bind it to the data model so the card can record the decision."),
   },
 };
