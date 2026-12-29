@@ -4,6 +4,8 @@ import { pixSans, pixMono, srOnly } from "../../internal/basics.jsx";
 
 const mins = (t) => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
 const clock = (min, locale) => new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(new Date(min * 60000));
+// "1:30–2:30 PM": AM or PM once when both ends share it, so the time fits a narrow block.
+const range = (a, b, locale) => { const x = clock(a, locale), y = clock(b, locale), end = (/\s\D+$/.exec(y) || [""])[0]; return `${end && x.endsWith(end) ? x.slice(0, -end.length) : x}–${y}`; };
 const HOUR = 36, MIN_BLOCK = 20;
 
 /** The events that overlap a time, for a warning beside the form. Touching ends do not count. */
@@ -68,11 +70,11 @@ export function DaySchedule({ events = [], proposed, startHour, endHour, date, l
               : x.mine ? { background: "var(--accent-bg, #ecfdf5)", border: "1px solid var(--accent-solid, #047857)", color: "var(--fg1, #18181b)" }
               : { background: "var(--bg-muted, #f4f4f5)", border: "1px solid transparent", color: "var(--fg2, #52525b)" };
             return (
-              <li key={x.key} style={{ position: "absolute", top: a + 1, height: height - 2, left: `calc(${(x.lane / x.of) * 100}% + 2px)`, width: `calc(${100 / x.of}% - 4px)`, boxSizing: "border-box", padding: "2px 8px", overflow: "hidden", borderRadius: "var(--radius-md, 4px)", ...look }}>
+              <li key={x.key} style={{ position: "absolute", top: a + 1, height: height - 2, left: `calc(${(x.lane / x.of) * 100}% + 2px)`, width: `calc(${100 / x.of}% - 4px)`, boxSizing: "border-box", padding: "2px 6px", overflow: "hidden", borderRadius: "var(--radius-md, 4px)", ...look }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0 8px", font: `${x.mine ? 600 : 500} 12px/16px ${pixSans}` }}>
                   {x.mine && <span style={srOnly}>Proposed: </span>}
                   <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{x.title}</span>
-                  <span style={{ font: `400 11px/16px ${pixMono}`, whiteSpace: "nowrap" }}>{clock(x.s, locale)}–{clock(x.e, locale)}</span>
+                  <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", font: `400 11px/16px ${pixSans}`, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{range(x.s, x.e, locale)}</span>
                   {bad && <span style={srOnly}>. Overlaps {clash.map((c) => c.title).join(", ")}</span>}
                 </div>
               </li>

@@ -202,7 +202,8 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
     const ro = new ResizeObserver(() => {
       const now = node.lastElementChild ? node.lastElementChild.offsetHeight : 0;
       if (pinned.current && !typing()) toBottom(false);
-      else if (now > last && !pinned.current) setUnseen(true);
+      // A form the reader opened for editing grows too, and that is not a new message.
+      else if (now > last && !pinned.current && !(typing() && node.lastElementChild.contains(document.activeElement))) setUnseen(true);
       last = now;
     });
     ro.observe(node);

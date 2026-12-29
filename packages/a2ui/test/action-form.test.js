@@ -62,5 +62,5 @@ test("an event draws the day and names a clash", () => {
     fields: [{ name: "date", label: "Day", type: "date", value: "2027-01-06" }, { name: "start", label: "Starts", type: "time", value: "14:00" }, { name: "end", label: "Ends", type: "time", value: "15:00" }] }) }));
   assert.match(html, /Overlaps Design review/);
   assert.match(html, /Wed, Jan 6/);
-  assert.match(html, /2:00.PM/);
+  assert.match(html, /2:00–3:00.PM/);
 });

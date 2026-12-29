@@ -158,7 +158,7 @@ function ActionFormBase({ kind = "custom", title, agent, description, icon, fiel
     wantFocus.current = null;
     const inputs = want === "edit" ? [root] : focusables(root);
     const el = inputs.find((x) => x.matches('input, textarea, select, [role="combobox"]')) || inputs[0];
-    if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest" }); }
+    if (el) { el.focus({ preventScroll: true }); (want === "edit" ? el : root).scrollIntoView({ block: "nearest" }); }
   });
 
   const setValue = (f, v) => {
@@ -301,7 +301,7 @@ function ActionFormBase({ kind = "custom", title, agent, description, icon, fiel
           <div id={`${uid}-t`} style={{ font: `600 14px/1.5 ${pixSans}`, overflowWrap: "anywhere" }}>{name}</div>
           {agent && <div style={{ font: `400 12px/1.5 ${pixSans}`, color: "var(--fg3, #6f6f7a)" }}>From <span style={{ fontFamily: pixMono }}>{agent}</span></div>}
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 2, minHeight: 24 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 2, marginTop: -4 }}>
           {status === "drafting" && <Spinner size="sm" label={labels.drafting} />}
           {status !== "drafting" && copyButton()}
           {onDismiss && <IconButton label={labels.dismiss} iconPath={CROSS} size="sm" disabled={status === "working"} onClick={dismiss} />}
@@ -315,7 +315,7 @@ function ActionFormBase({ kind = "custom", title, agent, description, icon, fiel
             {fields.map((f) => {
               const e = edits[f.name], newer = !form && e && !same(f, e.from, f.value) && !same(f, e.value, f.value);
               return (
-                <div key={f.name} data-pix-field={f.name} style={{ flex: f.half ? "1 1 calc(50% - 6px)" : "1 1 100%", minWidth: f.half ? "min(100%, 130px)" : 0 }}
+                <div key={f.name} data-pix-field={f.name} style={{ flex: f.half ? "1 1 calc(50% - 6px)" : "1 1 100%", minWidth: f.half ? "min(100%, 120px)" : 0, scrollMargin: "96px 0 16px" }}
                   onBlur={(ev) => { if (!ev.currentTarget.contains(ev.relatedTarget) && e) setTouched((t) => ({ ...t, [f.name]: true })); }}>
                   <FieldEditor field={f} id={`${uid}-${f.name}`} value={e ? e.value : f.value} onChange={(v) => setValue(f, v)} disabled={locked} error={half[f.name] ? labels.unfinished(half[f.name]) : touched[f.name] ? errors[f.name] : undefined} />
                   {changed[f.name] && !locked && (
@@ -361,6 +361,6 @@ function ActionFormBase({ kind = "custom", title, agent, description, icon, fiel
  * shows what became of the press: working, done, failed, dismissed or out of date.
  */
 export function ActionForm(props) {
-  if (props.loading) return <Skeleton.Panel lines={6} style={{ maxWidth: 560, ...props.style }} />;
+  if (props.loading) return <Skeleton.Panel lines={6} style={{ width: "100%", maxWidth: 560, ...props.style }} />;
   return <ActionFormBase {...props} />;
 }
