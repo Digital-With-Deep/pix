@@ -7,7 +7,7 @@ export default function Example() {
   return (
     <div style={{ display: "grid", gap: 16, width: "100%", maxWidth: 560 }}>
       <div><Button variant="outline" size="sm" onClick={() => setOpen(true)}>Start from the welcome</Button></div>
-      <div id="wt-tabs"><Tabs tabs={[{ id: "sources", label: "Sources" }, { id: "answers", label: "Answers" }]} value={tab} onChange={setTab} /></div>
+      <div id="wt-tabs"><Tabs tabs={[{ value: "sources", label: "Sources" }, { value: "answers", label: "Answers" }]} value={tab} onChange={setTab} /></div>
       {tab === "sources" ? <p id="wt-sources" style={{ margin: 0 }}>3 documents, last read today.</p> : <p id="wt-answers" style={{ margin: 0 }}>12 answers this week, 11 with a source.</p>}
       <Walkthrough open={open} onOpenChange={setOpen}
         onStepChange={(step) => setTab(step === 2 ? "answers" : "sources")}
