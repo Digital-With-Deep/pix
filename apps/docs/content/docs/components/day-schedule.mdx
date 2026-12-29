@@ -1,0 +1,46 @@
+---
+title: DaySchedule
+description: The hours around a proposed time, so a person can see whether it fits.
+---
+
+DaySchedule draws the part of a day around a new block, with what is already on. A block that overlaps something turns amber and says what it overlaps.
+
+<Preview title="A CLASH AND A FIT" name="day-schedule-overview" />
+
+## When to use
+
+- When an agent proposes a time and the person has to decide whether it fits, usually in the `preview` of an [`ActionForm`](/docs/components/action-form).
+- Use [`Calendar`](/docs/components/calendar) for a whole month or week.
+
+## In a form
+
+`preview` gets the current values, so the block moves as the person changes the time. `scheduleConflicts` returns the events that overlap, for `notice`. Events that only touch are not a clash.
+
+```tsx
+<ActionForm
+  kind="event"
+  title="Block time for the budget review"
+  fields={fields}
+  preview={(v) => <DaySchedule date={v.date} events={events} proposed={{ title: v.name, start: v.start, end: v.end }} />}
+  notice={(v) => {
+    const clash = scheduleConflicts(events, v.start, v.end);
+    return clash.length ? `Overlaps ${clash[0].title}.` : null;
+  }}
+  onSubmit={addToCalendar}
+/>
+```
+
+Times are "HH:MM" on a 24-hour clock, in whatever time zone your app has settled on. Pass only the events of that day. Without `startHour` and `endHour` it shows an hour either side of the block.
+
+## Loading
+
+<Preview title="LOADING" name="day-schedule-loading" />
+
+## Accessibility
+
+- The events are a list, in time order, each with its title and hours.
+- The new block is read as proposed, and names what it overlaps, so the clash does not rest on color.
+
+## Props
+
+<PropsTable component="DaySchedule" />

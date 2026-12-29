@@ -43,7 +43,7 @@
   },
   "peerDependencies": {
     "react": ">=18",
-    "@pix-ui/react": ">=0.2.0"
+    "@pix-ui/react": ">=0.12.0"
   },
   "devDependencies": {
     "@pix-ui/react": "workspace:^",

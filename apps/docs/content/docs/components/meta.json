@@ -1,6 +1,7 @@
 {
   "title": "Components",
   "pages": [
+    "action-form",
     "action-history",
     "activity-feed",
     "activity-gauge",
@@ -30,6 +31,7 @@
     "data-table",
     "date-field",
     "date-picker",
+    "day-schedule",
     "dialog",
     "disclosure",
     "divider",
