@@ -45,7 +45,7 @@ export const GROUPS = [
       "file-upload", "form-actions", "getting-started", "global-search", "gradient-picker", "header-nav", "image-picker",
       "inline-cta", "license-banner", "line-chart", "metric-card", "next-steps", "page", "pagination", "pie-chart", "plan-card",
       "radar-chart", "rate-bars", "saved-search", "search-field", "secondary-nav", "section-header", "sidebar", "spinner",
-      "stepper", "tabs", "toast", "tree", "usage-meter", "workspace-switcher",
+      "stepper", "tabs", "toast", "tree", "usage-meter", "walkthrough", "workspace-switcher",
     ],
   },
   {

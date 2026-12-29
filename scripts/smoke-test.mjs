@@ -72,6 +72,16 @@ const on = pixEsm.toggleReaction([{ emoji: "a", by: ["Priya"] }], "a", "Sam");
 ok(on[0].mine && on[0].by.join() === "Priya,Sam" && pixEsm.toggleReaction(on, "a", "Sam")[0].by.join() === "Priya" && pixEsm.toggleReaction(pixEsm.toggleReaction([], "b"), "b").length === 0,
   "react: toggleReaction adds the reader's reaction, takes it back, and drops an empty one");
 
+const { placeCard } = await import("../packages/react/src/internal/walkthrough.js");
+const view = { width: 1200, height: 800 }, wtCard = { width: 320, height: 180 };
+const box = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });
+const put = (target, more) => placeCard({ target, card: wtCard, view, ...more });
+ok(put(box(400, 100, 200, 40)).side === "bottom" && put(box(400, 700, 200, 40)).side === "top" && put(box(0, 0, 240, 800)).side === "right" && put(box(960, 0, 240, 800)).side === "left"
+  && put(box(400, 300, 200, 40), { placement: "right" }).side === "right" && put(null).side === null && put(box(0, 0, 1200, 800)).side === null, "react: Walkthrough puts its card on a side with room, and centers it with no target");
+const phone = placeCard({ target: box(300, 20, 60, 40), card: { width: 351, height: 190 }, view: { width: 375, height: 667 } });
+ok(phone.side === "bottom" && phone.left === 12 && phone.caret === 318, "react: Walkthrough keeps its card inside a phone screen and its arrow on the target");
+ok(renderToString(React.createElement(pixEsm.Walkthrough, { defaultOpen: true, steps: [{ title: "One" }] })) === "", "react: Walkthrough renders nothing on the server");
+
 const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
 const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));
 ok(/<nav[^>]*aria-label="Breadcrumb"/.test(crumbs) && /<ol/.test(crumbs) && (crumbs.match(/aria-current="page"/g) || []).length === 1 && />Run</.test(crumbs),

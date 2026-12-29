@@ -107,4 +107,5 @@ export * from "./components/Tree/Tree";
 export * from "./components/UsageMeter/UsageMeter";
 export * from "./components/VerificationCodeInput/VerificationCodeInput";
 export * from "./components/VideoPlayer/VideoPlayer";
+export * from "./components/Walkthrough/Walkthrough";
 export * from "./components/WorkspaceSwitcher/WorkspaceSwitcher";
