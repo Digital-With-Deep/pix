@@ -7,10 +7,10 @@ export default function Example() {
   const search = React.useRef<HTMLDivElement>(null);
   const approvals = React.useRef<HTMLDivElement>(null);
   return (
-    <div style={{ display: "grid", gap: 16, width: "100%", maxWidth: 640 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, width: "100%", maxWidth: 640 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <Button variant="outline" size="sm" onClick={() => setOpen(true)}>Show me around</Button>
-        <div ref={search} style={{ flex: "1 1 200px" }}><SearchField placeholder="Search runs" /></div>
+        <div ref={search} style={{ flex: "1 1 200px", minWidth: 0 }}><SearchField placeholder="Search runs" width="100%" /></div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
         <div ref={agents}><Card title="Invoice agent" description="Ran 12 minutes ago">Matched 38 of 40 invoices.</Card></div>

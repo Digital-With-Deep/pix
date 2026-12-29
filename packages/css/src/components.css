@@ -228,7 +228,7 @@
 .pix-walkthrough__title { margin: 0; font: 600 16px/1.35 var(--font-sans); letter-spacing: normal; color: var(--fg1); }
 .pix-walkthrough__body { margin-top: 4px; font: 400 14px/1.5 var(--font-sans); color: var(--fg2); }
 .pix-walkthrough__actions { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 14px 16px 16px; }
-.pix-walkthrough__skip { margin-left: -10px; }
+.pix-walkthrough__skip { margin-left: -13px; }
 .pix-walkthrough__skip + * { margin-left: auto; }
 .pix-walkthrough__actions > :only-child, .pix-walkthrough__actions > :first-child:not(.pix-walkthrough__skip) { margin-left: auto; }
 @media (hover: none) { .pix-walkthrough__actions .pix-btn { min-height: 40px; } }

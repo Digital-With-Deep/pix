@@ -196,7 +196,7 @@ export function Walkthrough({ steps = [], open: openProp, defaultOpen = false, o
           )}
         </div>
         <div style={{ position: "relative", display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, padding: "14px 16px 16px" }}>
-          {(!last || loading) && <Button size="sm" variant="ghost" className="pix-wt-btn pix-o-focus" onClick={skip} style={{ marginLeft: -10 }}>{skipLabel}</Button>}
+          {(!last || loading) && <Button size="sm" variant="ghost" className="pix-wt-btn pix-o-focus" onClick={skip} style={{ marginLeft: -13 }}>{skipLabel}</Button>}
           <span style={{ flex: 1 }} />
           {!first && !loading && <Button size="sm" variant="outline" className="pix-wt-btn pix-o-focus" onClick={() => go(shown[nth - 1])}>{backLabel}</Button>}
           {!loading && <Button size="sm" className="pix-wt-btn pix-o-focus" data-pix-wt-next="" onClick={next}>{current.nextLabel || (last ? doneLabel : nextLabel)}</Button>}

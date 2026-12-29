@@ -5,7 +5,7 @@ export default function Example() {
   const [open, setOpen] = React.useState(false);
   const [tab, setTab] = React.useState("sources");
   return (
-    <div style={{ display: "grid", gap: 16, width: "100%", maxWidth: 560 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16, width: "100%", maxWidth: 560 }}>
       <div><Button variant="outline" size="sm" onClick={() => setOpen(true)}>Start from the welcome</Button></div>
       <div id="wt-tabs"><Tabs tabs={[{ value: "sources", label: "Sources" }, { value: "answers", label: "Answers" }]} value={tab} onChange={setTab} /></div>
       {tab === "sources" ? <p id="wt-sources" style={{ margin: 0 }}>3 documents, last read today.</p> : <p id="wt-answers" style={{ margin: 0 }}>12 answers this week, 11 with a source.</p>}
