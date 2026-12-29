@@ -1482,11 +1482,12 @@ function ChannelPage({ go, headingRef, route, chats, setChats, setTasks }: PageP
         </div>
       ) : null}
       {tab === 'messages' ? (
-        <section aria-label={`Messages in #${c.name}`} style={{ maxWidth: 760, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface, overflow: 'hidden' }}>
+        // The thread has its own side padding, so pull it out to line up with the page.
+        <section aria-label={`Messages in #${c.name}`} style={{ maxWidth: 788, margin: '0 -14px' }}>
           {/* Point at a message, or at one line of a list, to reply to it, react, or make it a task. */}
           <Conversation
             label={`#${c.name}`}
-            height="clamp(360px, calc(100dvh - 320px), 640px)"
+            maxHeight="clamp(400px, calc(100dvh - 300px), 760px)"
             messages={messages.map(asTurn)}
             replyTo={replyTo}
             onReplyToChange={setReplyTo}
