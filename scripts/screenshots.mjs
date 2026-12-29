@@ -72,7 +72,7 @@ const OPEN_SHOTS = { dialog: "click", popover: "click", tooltip: "focus" };
 export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", "relay", "lumen", "starter", "orbit", "sentinel", "forge", "atlas"];
 // Marketing sections of the home page, captured as one element each.
 // With `open`, the trigger it names is clicked first and the viewport is captured, so a popover
-// that reaches past its card shows in full. `width` sets a narrower window. `motion` checks that the
+// that reaches past its card shows in full. `then` is pressed after it. `width` sets a narrower window. `motion` checks that the
 // illustrations play on hover and stay still under reduced motion, then freezes them all at that millisecond.
 export const SECTIONS = [
   { slug: "home-hero", path: "/", selector: "main > section:first-of-type" },
@@ -104,6 +104,11 @@ export const SECTIONS = [
   // Pages inside the Starter, by their address.
   { slug: "starter-channel", path: "/blocks/preview/starter/#/home/p/finance/invoice-exceptions", selector: ".pxs", open: "#pxs-content button:has-text('Messages')" },
   { slug: "starter-channel-phone", path: "/blocks/preview/starter/#/home/p/finance/invoice-exceptions", selector: ".pxs", open: "#pxs-content button:has-text('Messages')", width: 390 },
+  { slug: "starter-draft", path: "/blocks/preview/starter/#/home/p/support/escalations", selector: ".pxs" },
+  { slug: "starter-draft-phone", path: "/blocks/preview/starter/#/home/p/support/escalations", selector: ".pxs", width: 390 },
+  { slug: "starter-draft-editing", path: "/blocks/preview/starter/#/inbox/approvals", selector: ".pxs", open: "#pxs-content li button:has-text('macro')", then: "[data-pix-edit]" },
+  { slug: "starter-tour", path: "/blocks/preview/starter/", selector: ".pxs", open: "button:has-text('Show me around')", then: "[data-pix-wt-next]" },
+  { slug: "starter-tour-phone", path: "/blocks/preview/starter/", selector: ".pxs", open: "button:has-text('Show me around')", then: "[data-pix-wt-next]", width: 390 },
   { slug: "starter-activity", path: "/blocks/preview/starter/#/home/activity", selector: ".pxs" },
   { slug: "starter-verify-email", path: "/blocks/preview/starter/#/verify-email", selector: ".pxs" },
 ];
@@ -347,6 +352,7 @@ async function captureSection(page, origin, section, theme, outDir) {
     await settle(page, 300);
     await trigger.click();
     await settle(page, 500);
+    if (section.then) { await page.click(section.then); await settle(page, 500); }
     await page.screenshot({ path: join(outDir, file), animations: "disabled" });
     return file;
   }
