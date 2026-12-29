@@ -1,5 +1,15 @@
 # @pix-ui/docs
 
+## 0.0.47
+
+### Patch Changes
+
+- 98ae8b8: Docs for `ActionForm`, with samples for sending an email, blocking a calendar, answering a question, confirming a list, correcting a scan and rating a run, in Conversation and over A2UI.
+- Updated dependencies [98ae8b8]
+- Updated dependencies [98ae8b8]
+  - @pix-ui/a2ui@0.2.0
+  - @pix-ui/react@0.12.0
+
 ## 0.0.46
 
 ### Patch Changes

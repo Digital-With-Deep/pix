@@ -1,5 +1,16 @@
 # @pix-ui/a2ui
 
+## 0.2.0
+
+### Minor Changes
+
+- 98ae8b8: The PIX catalog has `ActionForm`, so an agent that speaks A2UI can send an email draft, a calendar event or a question as one component. A press sets the bound status to working and sends every value and the person's edits back in the action. Needs `@pix-ui/react` 0.12 or later.
+
+### Patch Changes
+
+- Updated dependencies [98ae8b8]
+  - @pix-ui/react@0.12.0
+
 ## 0.1.0
 
 ### Minor Changes
