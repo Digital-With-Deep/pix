@@ -19,7 +19,7 @@
 // example without the tab bar). The script screenshots each pane, named
 //   <component>--<variant>--<theme>.png   e.g. approval-card--pending--light.png
 // where <variant> is the example name without the component prefix.
-// Dialog, Popover, Tooltip and Walkthrough also get an `--open` shot with the overlay shown.
+// Dialog, Popover and Tooltip also get an `--open` shot with the overlay shown.
 // Blocks: a full-page screenshot of the full-screen demo at
 // /blocks/preview/<slug>/, named
 //   block--<slug>--<theme>.png
@@ -65,7 +65,7 @@ export const COMPONENTS = [
 ];
 
 // Overlay components: also capture the first preview with its overlay open.
-const OPEN_SHOTS = { dialog: "click", popover: "click", tooltip: "focus", walkthrough: "click" };
+const OPEN_SHOTS = { dialog: "click", popover: "click", tooltip: "focus" };
 
 export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", "relay", "lumen", "starter", "orbit", "sentinel", "forge", "atlas"];
 // Marketing sections of the home page, captured as one element each.
@@ -85,6 +85,11 @@ export const SECTIONS = [
   { slug: "home-illustrations-motion", path: "/", selector: "#illustrations", motion: 300 },
   { slug: "docs-illustration", path: "/docs/components/illustration/", selector: "article" },
   { slug: "docs-illustration-phone", path: "/docs/components/illustration/", selector: "article", width: 390 },
+  { slug: "walkthrough-open", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-overview']", open: "[data-preview='walkthrough-overview'] [data-preview-pane] button" },
+  { slug: "walkthrough-phone", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-overview']", open: "[data-preview='walkthrough-overview'] [data-preview-pane] button", width: 390 },
+  { slug: "walkthrough-welcome", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-welcome']", open: "[data-preview='walkthrough-welcome'] [data-preview-pane] button" },
+  { slug: "walkthrough-plain", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-plain']", open: "[data-preview='walkthrough-plain'] [data-preview-pane] button" },
+  { slug: "docs-walkthrough-phone", path: "/docs/components/walkthrough/", selector: "article", width: 390 },
   { slug: "docs-introduction", path: "/docs/", selector: "article" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
 ];
