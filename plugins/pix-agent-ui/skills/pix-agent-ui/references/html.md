@@ -35,7 +35,7 @@ These are PIX's own values. Text passes 4.5:1 and field borders 3:1 on `--surfac
 }
 ```
 
-The solid button is neutral, because green already means checked. Claim and failed are the same red, so do not use both on one screen: on an approval, leave the agent's reason uncolored and keep the red for a failure.
+`--bg-subtle` barely shows, so mark a selected row with a border or a bold title as well. The solid button is neutral, because green already means checked. Claim and failed are the same red, so do not use both on one screen: on an approval, leave the agent's reason uncolored and keep the red for a failure.
 
 ## An approval card
 
@@ -70,6 +70,7 @@ The solid button is neutral, because green already means checked. Claim and fail
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .ask button { min-height: 40px; padding: 0 16px; font: 500 14px/1 system-ui, sans-serif; color: var(--fg1); background: transparent; border: 1px solid var(--border-field); border-radius: 6px; cursor: pointer; }
 .ask .solid { color: var(--on-solid); background: var(--solid); border-color: var(--solid); }
+.ask button:disabled { opacity: .5; cursor: not-allowed; }
 .ask button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 ```
 

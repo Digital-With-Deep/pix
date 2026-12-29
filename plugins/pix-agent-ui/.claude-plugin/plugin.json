@@ -1,7 +1,7 @@
 {
   "name": "pix-agent-ui",
   "displayName": "PIX agent UI",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Teaches your coding agent to design screens where people and AI agents work together: approvals, live progress, cited answers, undo and every state.",
   "author": { "name": "Mandeep Sidhu (#digitalwithdeep)" },
   "homepage": "https://pixui.digitalwithdeep.com/docs/guidelines/",
