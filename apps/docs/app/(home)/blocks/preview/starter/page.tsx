@@ -3,6 +3,8 @@ import { ThemedShell } from '@/components/ThemedShell';
 import * as React from 'react';
 import '@pix-ui/css/themes.css';
 import {
+  ActionForm,
+  ActivityFeed,
   AutonomySetting,
   Avatar,
   AvatarGroup,
@@ -10,6 +12,7 @@ import {
   Breadcrumb,
   Button,
   Checkbox,
+  Conversation,
   CopyButton,
   DataTable,
   Dialog,
@@ -38,22 +41,31 @@ import {
   Textarea,
   TextField,
   ToastProvider,
+  toggleReaction,
   Tree,
   UsageMeter,
   useToast,
   VerificationCodeInput,
+  Walkthrough,
   WorkspaceSwitcher,
+  type ActionValues,
+  type ActivityFeedItem,
   type AutonomyLevel,
   type AvatarProps,
   type BadgeProps,
   type BreadcrumbItem,
+  type ConversationMessage,
+  type ConversationReaction,
+  type ConversationReply,
   type ExecutionStep,
   type GlobalSearchItem,
+  type IllustrationName,
   type MenuItem,
   type ModelOption,
   type NavRailItem,
   type SecondaryNavItem,
   type TreeItem,
+  type WalkthroughStep,
   type Workspace,
 } from '@pix-ui/react';
 import {
@@ -99,7 +111,10 @@ import {
 // (#/agents/running, #/agents/p/finance/month-end-close) so links, refresh and
 // the Back button work. Under 768px the sidebar becomes a drawer behind a menu
 // button. Settings > Appearance switches light, dark or the system theme, and
-// the accent and gray colors.
+// the accent and gray colors. In a channel you can reply to a message or to one
+// line of it, react, and turn it into a task. Where an agent needs a person, its
+// draft is a form you can change and send, in the channel or in the inbox. A
+// walkthrough shows new people around after set-up.
 //
 // Around the app are the pages every product needs: sign in (#/sign-in), a code
 // by email, two-step sign-in, sign up, verify, set up a workspace, accept an
@@ -156,7 +171,7 @@ const TEAM: { name: string; role: string; status: 'online' | 'away' | 'busy' | '
 
 // --- data ------------------------------------------------------------------
 type Status = 'running' | 'review' | 'done';
-type Message = { who: string; text: string; at: string; agent?: boolean };
+type Message = { id: string; who: string; text: string; at: string; agent?: boolean; replyTo?: ConversationReply; reactions?: ConversationReaction[]; /** The approval this turn asks for, as a form in the thread. */ asks?: string };
 type Channel = {
   id: string;
   name: string;
@@ -195,8 +210,9 @@ const PROJECTS: Project[] = [
         note: 'Ledger posts each journal entry to the review queue before it reaches the ledger.',
         people: ['Ana Ruiz', 'Kenji Mori', 'Lea Park'], calls: 412,
         messages: [
-          { who: 'Kenji Mori', text: 'Can you hold the Dublin accruals until the late invoices land?', at: '09:14' },
-          { who: 'Ledger', text: 'Holding them. I will book the other three entities first and come back to Dublin at 11:00.', at: '09:14', agent: true },
+          { id: 'c1', who: 'Kenji Mori', text: 'Can you hold the Dublin accruals until the late invoices land?', at: '09:14' },
+          { id: 'c2', who: 'Ledger', text: 'Holding them. I will book the other three entities first and come back to Dublin at 11:00.', at: '09:14', agent: true,
+            replyTo: { id: 'c1', author: 'Kenji Mori', text: 'Can you hold the Dublin accruals until the late invoices land?' }, reactions: [{ emoji: '👍', by: ['Kenji Mori'] }] },
         ],
       },
       {
@@ -212,7 +228,9 @@ const PROJECTS: Project[] = [
         note: 'Releasing payment needs a person. 52 invoices worth $184,220.00 are waiting.',
         people: ['Kenji Mori', 'Sam Okafor'], calls: 268,
         messages: [
-          { who: 'Matcher', text: '52 of 61 exceptions now match a purchase order. Releasing them needs your approval.', at: '09:31', agent: true },
+          { id: 'e1', who: 'Matcher', text: '**52 of 61** exceptions now match a purchase order. Releasing them needs your approval.\n\nThe other 9 need a supplier to answer:\n\n- 5 have a different quantity on the invoice.\n- 3 have no purchase order number.\n- 1 was billed twice.', at: '09:31', agent: true },
+          { id: 'e2', who: 'Sam Okafor', text: 'I know that supplier. I will call them about it.', at: '09:36',
+            replyTo: { id: 'e1', author: 'Matcher', text: '1 was billed twice.', part: 4 }, reactions: [{ emoji: '✅', by: ['Kenji Mori'] }] },
         ],
       },
     ],
@@ -234,8 +252,8 @@ const PROJECTS: Project[] = [
         note: 'All 17 customers were refunded and told. Nothing is waiting.',
         people: ['Lea Park'], calls: 96,
         messages: [
-          { who: 'Concierge', text: 'All 17 duplicate charges are refunded and each customer has a reply.', at: '08:02', agent: true },
-          { who: 'Lea Park', text: 'Thanks. Closing the incident.', at: '08:10' },
+          { id: 'r1', who: 'Concierge', text: 'All 17 duplicate charges are refunded and each customer has a reply.', at: '08:02', agent: true, reactions: [{ emoji: '🎉', by: ['Lea Park'] }] },
+          { id: 'r2', who: 'Lea Park', text: 'Thanks. Closing the incident.', at: '08:10' },
         ],
       },
       {
@@ -251,7 +269,8 @@ const PROJECTS: Project[] = [
         note: 'One draft offered a refund outside policy, so Concierge stopped before sending.',
         people: ['Sam Okafor', 'Ana Ruiz'], calls: 141,
         messages: [
-          { who: 'Concierge', text: 'I stopped before sending. The macro for late deliveries offers a refund above the $50 limit.', at: '10:41', agent: true },
+          { id: 's1', who: 'Concierge', text: 'I stopped before sending. The macro for late deliveries offers a refund above the $50 limit.', at: '10:41', agent: true },
+          { id: 's2', who: 'Concierge', text: 'Late delivery macro', at: '10:41', agent: true, asks: 'm3' },
         ],
       },
     ],
@@ -260,6 +279,22 @@ const PROJECTS: Project[] = [
 
 const CHANNELS = PROJECTS.flatMap((p) => p.channels.map((c) => ({ ...c, project: p })));
 type ChannelWithProject = (typeof CHANNELS)[number];
+type Chats = Record<string, Message[]>;
+
+/** What Concierge wants to send. `MacroForm` shows it in the channel and in the inbox, and keeps your changes apart from this draft. */
+const MACRO_ID = 'm3';
+const MACRO: ActionValues = {
+  to: 'Lea Park and Tom Becker',
+  refund: 75,
+  body: `Hi {first name},
+
+Your order is late, and that is on us. We have refunded part of it to your card, and you will see it in 3 to 5 days.
+
+The parcel is still on its way. You don’t need to do anything.
+
+Northwind support`,
+};
+const CHATS: Chats = Object.fromEntries(CHANNELS.map((c) => [c.id, c.messages]));
 /** Channels the person can see but not open. They lead to the no access page. */
 const LOCKED = [{ id: 'payroll', name: 'payroll', project: 'finance', owner: 'Kenji Mori', reason: 'The payroll agent reads salaries, so only people its owner chose can open it.' }];
 const findLocked = (id?: string) => LOCKED.find((c) => c.id === id);
@@ -278,7 +313,7 @@ type InboxItem = { id: string; kind: InboxKind; from: string; subject: string; b
 const INBOX: InboxItem[] = [
   { id: 'm1', kind: 'approval', from: 'Matcher', agent: true, subject: 'Release 52 matched invoices', body: '52 invoices worth $184,220.00 now match their purchase orders. Approve to release them for the 16:00 payment run, or reject to keep them on hold.', at: '09:31', channel: 'invoice-exceptions', unread: true },
   { id: 'm2', kind: 'mention', from: 'Kenji Mori', subject: 'Dublin accruals', body: '@Ana can you confirm the Dublin accruals wait until the late invoices land? Ledger is holding them for now.', at: '09:16', channel: 'month-end-close', unread: true },
-  { id: 'm3', kind: 'approval', from: 'Concierge', agent: true, subject: 'Late delivery macro is outside policy', body: 'The macro for late deliveries offers a refund above the $50 limit. Approve to send it as written, or reject and Concierge will redraft it within policy.', at: '10:41', channel: 'escalations', unread: true },
+  { id: 'm3', kind: 'approval', from: 'Concierge', agent: true, subject: 'Late delivery macro is outside policy', body: 'The macro for late deliveries offers a refund above the $50 limit. Change it and send it, or dismiss it and Concierge will redraft it within policy.', at: '10:41', channel: 'escalations', unread: true },
   { id: 'm4', kind: 'update', from: 'Concierge', agent: true, subject: 'Duplicate charges refunded', body: 'All 17 duplicate charges from Dec 14 are refunded and every customer has a reply.', at: '08:02', channel: 'refunds', unread: false },
   { id: 'm5', kind: 'mention', from: 'Lea Park', subject: 'Close memo template', body: '@Ana I updated the close memo template with the new FX section. Ledger will pick it up on the next run.', at: 'Yesterday', channel: 'month-end-close', unread: false },
 ];
@@ -294,13 +329,13 @@ const TASKS: Task[] = [
   { id: 't6', title: 'Close the duplicate charge incident', owner: 'Lea Park', due: 'Done', channel: 'refunds', done: true },
 ];
 
-const ACTIVITY: { at: string; who: string; agent?: boolean; text: string; channel: string }[] = [
-  { at: '10:41', who: 'Concierge', agent: true, text: 'stopped before sending a macro that failed the refund policy check', channel: 'escalations' },
+const ACTIVITY: { at: string; who: string; agent?: boolean; text: string; channel: string; tone?: ActivityFeedItem['tone'] }[] = [
+  { at: '10:41', who: 'Concierge', agent: true, text: 'stopped before sending a macro that failed the refund policy check', channel: 'escalations', tone: 'fault' },
   { at: '09:31', who: 'Matcher', agent: true, text: 'matched 52 of 61 invoice exceptions and asked for approval', channel: 'invoice-exceptions' },
   { at: '09:16', who: 'Kenji Mori', text: 'asked to hold the Dublin accruals', channel: 'month-end-close' },
   { at: '09:02', who: 'Ledger', agent: true, text: 'started the November close for 4 EU entities', channel: 'month-end-close' },
   { at: '08:10', who: 'Lea Park', text: 'closed the duplicate charge incident', channel: 'refunds' },
-  { at: '08:02', who: 'Concierge', agent: true, text: 'refunded 17 duplicate charges and replied to each ticket', channel: 'refunds' },
+  { at: '08:02', who: 'Concierge', agent: true, text: 'refunded 17 duplicate charges and replied to each ticket', channel: 'refunds', tone: 'truth' },
 ];
 
 // --- navigation ------------------------------------------------------------
@@ -308,8 +343,8 @@ type AreaKey = 'home' | 'agents' | 'inbox' | 'tasks' | 'settings';
 
 const VIEWS: Record<AreaKey, SecondaryNavItem[]> = {
   home: [
-    { key: 'overview', label: 'Overview', icon: <HouseIcon size={18} /> },
-    { key: 'activity', label: 'Activity', icon: <TraceIcon size={18} /> },
+    { key: 'overview', label: 'Overview', icon: <HouseIcon size={18} animation="intent" /> },
+    { key: 'activity', label: 'Activity', icon: <TraceIcon size={18} animation="intent" /> },
   ],
   agents: [
     { key: 'running', label: 'Running', icon: <RefreshCwIcon size={18} animation="intent" /> },
@@ -317,24 +352,24 @@ const VIEWS: Record<AreaKey, SecondaryNavItem[]> = {
     { key: 'done', label: 'Done', icon: <CircleCheckIcon size={18} animation="intent" /> },
   ],
   inbox: [
-    { key: 'all', label: 'All', icon: <InboxIcon size={18} /> },
-    { key: 'mentions', label: 'Mentions', icon: <AtSignIcon size={18} /> },
-    { key: 'approvals', label: 'Approvals', icon: <ApprovalGateIcon size={18} /> },
+    { key: 'all', label: 'All', icon: <InboxIcon size={18} animation="intent" /> },
+    { key: 'mentions', label: 'Mentions', icon: <AtSignIcon size={18} animation="intent" /> },
+    { key: 'approvals', label: 'Approvals', icon: <ApprovalGateIcon size={18} animation="intent" /> },
   ],
   tasks: [
-    { key: 'mine', label: 'My tasks', icon: <ListTodoIcon size={18} /> },
-    { key: 'team', label: 'Team', icon: <UsersIcon size={18} /> },
-    { key: 'completed', label: 'Completed', icon: <ListChecksIcon size={18} /> },
+    { key: 'mine', label: 'My tasks', icon: <ListTodoIcon size={18} animation="intent" /> },
+    { key: 'team', label: 'Team', icon: <UsersIcon size={18} animation="intent" /> },
+    { key: 'completed', label: 'Completed', icon: <ListChecksIcon size={18} animation="intent" /> },
   ],
   settings: [
-    { key: 'profile', label: 'Profile', icon: <UserIcon size={18} /> },
-    { key: 'security', label: 'Security', icon: <ShieldCheckIcon size={18} /> },
-    { key: 'appearance', label: 'Appearance', icon: <PaletteIcon size={18} /> },
-    { key: 'notifications', label: 'Notifications', icon: <BellIcon size={18} /> },
+    { key: 'profile', label: 'Profile', icon: <UserIcon size={18} animation="intent" /> },
+    { key: 'security', label: 'Security', icon: <ShieldCheckIcon size={18} animation="intent" /> },
+    { key: 'appearance', label: 'Appearance', icon: <PaletteIcon size={18} animation="intent" /> },
+    { key: 'notifications', label: 'Notifications', icon: <BellIcon size={18} animation="intent" /> },
     { heading: true, label: 'Workspace' },
-    { key: 'team', label: 'Team', icon: <UsersIcon size={18} /> },
-    { key: 'ai', label: 'AI and data', icon: <SlidersHorizontalIcon size={18} /> },
-    { key: 'usage', label: 'Usage', icon: <ChartColumnIcon size={18} /> },
+    { key: 'team', label: 'Team', icon: <UsersIcon size={18} animation="intent" /> },
+    { key: 'ai', label: 'AI and data', icon: <SlidersHorizontalIcon size={18} animation="intent" /> },
+    { key: 'usage', label: 'Usage', icon: <ChartColumnIcon size={18} animation="intent" /> },
   ],
 };
 
@@ -403,6 +438,8 @@ function parseRoute(hash: string): Route {
 const routeKey = (r: Route) => formatRoute(r);
 
 // --- small pieces ------------------------------------------------------------
+const pause = (ms = 500) => new Promise<void>((done) => setTimeout(done, ms));
+
 function useMedia(query: string) {
   const [match, setMatch] = React.useState(false);
   React.useEffect(() => {
@@ -427,9 +464,9 @@ function PageHeader({ title, lead, side, headingRef }: { title: React.ReactNode;
   );
 }
 
-function Panel({ title, action, children, pad = true }: { title?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode; pad?: boolean }) {
+function Panel({ id, title, action, children, pad = true }: { id?: string; title?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode; pad?: boolean }) {
   return (
-    <section style={{ border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface, minWidth: 0, overflow: 'hidden' }}>
+    <section id={id} style={{ border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surface, minWidth: 0, overflow: 'hidden' }}>
       {title ? (
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: pad ? '14px 16px 0' : '12px 16px' }}>
           <h2 style={{ margin: 0, font: `600 14px ${sans}`, color: ink }}>{title}</h2>
@@ -438,6 +475,18 @@ function Panel({ title, action, children, pad = true }: { title?: React.ReactNod
       ) : null}
       <div style={pad ? { padding: 16 } : undefined}>{children}</div>
     </section>
+  );
+}
+
+/** A page with nothing on it: a line drawing that moves on hover, what it means and what happens next. */
+function Blank({ scene, title, body, action }: { scene: IllustrationName; title: string; body: string; action?: React.ReactNode }) {
+  return (
+    <div className="pix-illustration-trigger" style={{ display: 'grid', justifyItems: 'center', gap: 6, padding: '32px 16px 40px', textAlign: 'center' }}>
+      <Illustration name={scene} size={170} />
+      <h2 style={{ margin: '8px 0 0', font: `600 16px/1.4 ${sans}`, color: ink }}>{title}</h2>
+      <p style={{ margin: 0, maxWidth: 360, fontSize: 14, lineHeight: 1.55, color: muted }}>{body}</p>
+      {action ? <div style={{ marginTop: 10 }}>{action}</div> : null}
+    </div>
   );
 }
 
@@ -527,7 +576,7 @@ function demoAnswer(q: string, inbox: InboxItem[], tasks: Task[], decided: Recor
   if (/fail|check|stop|block|polic/.test(s)) {
     const c = findChannel('escalations')!;
     return {
-      text: 'One job stopped: in #escalations, Concierge drafted a late-delivery macro that offers a refund above the $50 limit, so it stopped before sending. Approve it as written or reject it and Concierge redrafts within policy.',
+      text: 'One job stopped: in #escalations, Concierge drafted a late-delivery macro that offers a refund above the $50 limit, so it stopped before sending. Change it and send it, or dismiss it and Concierge redrafts it within policy.',
       actions: [{ label: `Open #${c.name}`, route: channelRoute(c, 'home') }, { label: 'Open approvals', route: { area: 'inbox', view: 'approvals' } }],
     };
   }
@@ -609,7 +658,7 @@ function AskBar({ go, inbox, tasks, decided, onAsk }: Pick<PageProps, 'go' | 'in
   };
 
   return (
-    <section aria-label="Ask your workspace" style={{ marginBottom: 16 }}>
+    <section id="pxs-ask-bar" aria-label="Ask your workspace" style={{ marginBottom: 16 }}>
       {turns.length ? (
         <div aria-live="polite" style={{ display: 'grid', gap: 12, marginBottom: 12 }}>
           {turns.map((t, i) => (
@@ -681,8 +730,17 @@ type PageProps = {
   setInbox: React.Dispatch<React.SetStateAction<InboxItem[]>>;
   tasks: Task[];
   setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  /** Messages by channel. They outlive the page, so a reply is still there when you come back. */
+  chats: Chats;
+  setChats: React.Dispatch<React.SetStateAction<Chats>>;
   decided: Record<string, 'approved' | 'rejected'>;
   decide: (id: string, verdict: 'approved' | 'rejected') => void;
+  /** Concierge's draft, with your changes once you have sent it. */
+  macro: ActionValues;
+  /** Sends or dismisses the draft, or takes that back, and has Concierge answer in the channel. */
+  settleMacro: (verdict: 'approved' | 'rejected' | null, values?: ActionValues) => void;
+  /** Opens Home and shows a new person around it. */
+  showAround: () => void;
   theme: Theme;
   setTheme: (t: Theme) => void;
   look: Look;
@@ -707,7 +765,7 @@ type PageProps = {
 
 const channelRoute = (c: ChannelWithProject, area: AreaKey): AppRoute => ({ area, project: c.project.id, channel: c.id });
 
-function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace, me, invite }: PageProps) {
+function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace, me, invite, showAround }: PageProps) {
   const [tipOpen, setTipOpen] = React.useState(true);
   const running = CHANNELS.filter((c) => c.status === 'running');
   const waiting = inbox.filter((m) => m.kind === 'approval' && !decided[m.id]);
@@ -719,12 +777,15 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace, me, in
         side={<AvatarGroup avatars={[ME, ...TEAM.map((t) => t.name)].map(face)} size="sm" max={5} />} />
       <AskBar go={go} inbox={inbox} tasks={tasks} decided={decided} />
       {tipOpen ? (
-        <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: 14, marginBottom: 16, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surfaceAlt }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-start', padding: 14, marginBottom: 16, border: `1px solid ${line}`, borderRadius: 'var(--radius-card)', background: surfaceAlt }}>
           <span style={{ color: muted, marginTop: 2 }}><SparklesIcon size={18} animation="intent" /></span>
-          <div style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>
+          <div style={{ flex: '1 1 240px', minWidth: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>
             <strong style={{ color: ink }}>This is a starter.</strong> Rename the areas, swap the demo data for your own and replace each page with your screens. The navigation, the breadcrumb and the URL already work, and so do <PageLink go={go} to={{ page: 'sign-in' }}>sign in</PageLink>, <PageLink go={go} to={{ page: 'sign-up' }}>sign up</PageLink> and the <PageLink go={go} to={{ page: 'set-up' }}>first run</PageLink>.
           </div>
-          <Button variant="ghost" size="sm" onClick={() => setTipOpen(false)}>Dismiss</Button>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 4, marginLeft: 'auto' }}>
+            <Button variant="outline" size="sm" onClick={showAround}>Show me around</Button>
+            <Button variant="ghost" size="sm" onClick={() => setTipOpen(false)}>Dismiss</Button>
+          </div>
         </div>
       ) : null}
       <div className="pxs-metrics" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 12, marginBottom: 16 }}>
@@ -735,7 +796,7 @@ function HomeOverview({ go, headingRef, inbox, tasks, decided, workspace, me, in
       </div>
       <div className="pxs-split" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)', gap: 16, alignItems: 'start' }}>
         <div style={{ display: 'grid', gap: 16, minWidth: 0 }}>
-          <Panel title="Waiting on you" pad={false} action={<Button variant="ghost" size="sm" onClick={() => go({ area: 'inbox', view: 'approvals' })}>Open inbox</Button>}>
+          <Panel id="pxs-waiting" title="Waiting on you" pad={false} action={<Button variant="ghost" size="sm" onClick={() => go({ area: 'inbox', view: 'approvals' })}>Open inbox</Button>}>
             {waiting.length ? waiting.map((m) => {
               const c = findChannel(m.channel)!;
               return (
@@ -800,27 +861,12 @@ function HomeActivity({ go, headingRef }: PageProps) {
   return (
     <>
       <PageHeader headingRef={headingRef} title="Activity" lead="Everything people and agents did in the workspace today, newest first." />
-      <Panel pad={false}>
-        <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-          {ACTIVITY.map((a, i) => {
-            const c = findChannel(a.channel)!;
-            return (
-              <li key={i} style={{ display: 'flex', gap: 14, padding: '14px 16px', borderTop: i ? `1px solid ${line}` : 'none' }}>
-                <span style={{ font: `500 12px ${mono}`, color: faint, width: 40, flexShrink: 0, paddingTop: 2 }}>{a.at}</span>
-                <span style={{ flexShrink: 0 }}><Avatar {...face(a.who)} size="sm" /></span>
-                <span style={{ flex: 1, minWidth: 0, fontSize: 14, lineHeight: 1.55, color: muted }}>
-                  <Who name={a.who} agent={a.agent} /> {a.text}
-                  <span style={{ display: 'block', marginTop: 2 }}>
-                    <button type="button" onClick={() => go(channelRoute(c, 'home'))} className="pxs-link"
-                      style={{ padding: 0, border: 'none', background: 'none', color: muted, cursor: 'pointer', font: `500 12px ${mono}` }}>
-                      #{c.name}
-                    </button>
-                  </span>
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+      <Panel>
+        <ActivityFeed label="Today" onSelect={(item) => go(channelRoute(findChannel(ACTIVITY[Number(item.id)].channel)!, 'home'))}
+          items={ACTIVITY.map((a, i) => ({
+            id: String(i), actor: a.who, agent: a.agent, avatar: PHOTOS[a.who], action: `${a.text} in`,
+            target: <span style={{ fontFamily: mono, fontSize: 13 }}>#{a.channel}</span>, time: a.at, tone: a.tone,
+          }))} />
       </Panel>
     </>
   );
@@ -862,9 +908,40 @@ function AgentsView({ go, headingRef, route }: PageProps) {
           ))}
         </div>
       ) : (
-        <EmptyState bordered icon="check" title="No jobs here" body="Jobs move here as your agents work." />
+        <Blank scene="agent" title="No jobs here" body="Jobs move here as your agents work." />
       )}
     </>
+  );
+}
+
+/** An agent's draft that a person reads, changes and sends. Sent or dismissed in one place, it is settled in the other too. */
+function MacroForm({ decided, macro, settleMacro, ai }: Pick<PageProps, 'decided' | 'macro' | 'settleMacro' | 'ai'>) {
+  const now = decided[MACRO_ID];
+  // Settled before this page opened: show the outcome. Settled here, the form follows its own Send, Undo and Dismiss.
+  const [before] = React.useState(now);
+  const settled = before && now === before ? before : undefined;
+  return (
+    <ActionForm
+      kind="email"
+      title="Late delivery macro"
+      agent="Concierge"
+      submitLabel="Send to the leads"
+      status={settled ? (settled === 'approved' ? 'done' : 'dismissed') : undefined}
+      message={settled === 'approved' ? `To ${macro.to}` : undefined}
+      fields={[
+        { name: 'to', label: 'To', value: macro.to, readOnly: true },
+        { name: 'refund', label: 'Refund', type: 'number', value: macro.refund, min: 0, max: 200, required: 'Enter an amount, or 0 for no refund.', mono: true, hint: 'In US dollars, for each late order.', format: (v) => `$${v}` },
+        { name: 'body', label: 'Message', type: 'textarea', value: macro.body, required: true, rows: 9 },
+      ]}
+      // The limit is the one in Settings > AI and data.
+      notice={(v) => (Number(v.refund) > ai.limit ? `$${v.refund} is above the $${ai.limit} limit, so only a person can send this.` : null)}
+      onSubmit={async (values) => { await pause(700); settleMacro('approved', values); return `To ${values.to}`; }}
+      onUndo={async () => { await pause(300); settleMacro(null); }}
+      onDismiss={() => settleMacro('rejected')}
+      onRestore={() => settleMacro(null)}
+      dismissReasons={['Refund too high', 'Wrong tone', 'Not needed']}
+      style={{ maxWidth: 'none' }}
+    />
   );
 }
 
@@ -874,7 +951,7 @@ const INBOX_LEADS: Record<string, string> = {
   approvals: 'Steps your agents will not take without a person.',
 };
 
-function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: PageProps) {
+function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide, macro, settleMacro, ai }: PageProps) {
   const view = route.view ?? 'all';
   const items = inbox.filter((m) => view === 'all' || (view === 'mentions' ? m.kind === 'mention' : m.kind === 'approval'));
   const [openId, setOpenId] = React.useState<string | null>(items[0]?.id ?? null);
@@ -914,6 +991,7 @@ function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: 
             </ul>
           </Panel>
           {open ? (
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
             <Panel>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                 <Avatar {...face(open.from)} size="md" />
@@ -928,20 +1006,22 @@ function InboxView({ go, headingRef, route, inbox, setInbox, decided, decide }: 
               <h2 style={{ margin: '0 0 8px', font: `600 18px/1.35 ${sans}`, color: ink }}>{open.subject}</h2>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: muted }}>{open.body}</p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
-                {open.kind === 'approval' && !verdict ? (
+                {open.kind === 'approval' && open.id !== MACRO_ID && !verdict ? (
                   <>
                     <Button variant="primary" size="sm" onClick={() => decide(open.id, 'approved')}>Approve</Button>
                     <Button variant="outline" size="sm" onClick={() => decide(open.id, 'rejected')}>Reject</Button>
                   </>
                 ) : null}
-                {verdict ? <Badge tone={verdict === 'approved' ? 'success' : 'neutral'} dot>{verdict === 'approved' ? 'You approved this' : 'You rejected this'}</Badge> : null}
+                {verdict && open.id !== MACRO_ID ? <Badge tone={verdict === 'approved' ? 'success' : 'neutral'} dot>{verdict === 'approved' ? 'You approved this' : 'You rejected this'}</Badge> : null}
                 <Button variant="ghost" size="sm" onClick={() => go(channelRoute(findChannel(open.channel)!, 'inbox'))}>Open channel</Button>
               </div>
             </Panel>
+            {open.id === MACRO_ID ? <MacroForm decided={decided} macro={macro} settleMacro={settleMacro} ai={ai} /> : null}
+            </div>
           ) : null}
         </div>
       ) : (
-        <EmptyState bordered icon="inbox" title="You are all caught up" body="New messages from your channels show up here." />
+        <Blank scene="inbox" title="You are all caught up" body="New messages from your channels show up here." />
       )}
     </>
   );
@@ -997,7 +1077,7 @@ function TasksView({ headingRef, route, tasks, setTasks }: PageProps) {
           </ul>
         </Panel>
       ) : (
-        <EmptyState bordered icon={view === 'completed' ? 'file' : 'check'} title={view === 'completed' ? 'Nothing finished yet' : 'No open tasks'} body={view === 'mine' ? 'Add one above, or enjoy the quiet.' : 'Tasks show up here as people add them.'} />
+        <Blank scene={view === 'completed' ? 'documents' : 'done'} title={view === 'completed' ? 'Nothing finished yet' : 'No open tasks'} body={view === 'mine' ? 'Add one above, or enjoy the quiet.' : 'Tasks show up here as people add them.'} />
       )}
     </>
   );
@@ -1423,11 +1503,33 @@ function ProjectPage({ go, headingRef, route }: PageProps) {
   );
 }
 
-function ChannelPage({ headingRef, route }: PageProps) {
+/** One message as a Conversation turn: yours on the right, everyone else's on the left. A `form` takes the place of the text. */
+const asTurn = (m: Message, form?: React.JSX.Element): ConversationMessage => ({
+  id: m.id, role: m.who === ME ? 'user' : 'assistant', author: m.who, time: m.at, content: form ?? m.text, hoverActions: !form,
+  avatar: <Avatar {...face(m.who)} size={24} />, replyTo: m.replyTo, reactions: m.reactions,
+});
+
+function ChannelPage({ go, headingRef, route, chats, setChats, setTasks, decided, macro, settleMacro, ai }: PageProps) {
   const c = findChannel(route.channel)!;
-  const [tab, setTab] = React.useState('plan');
-  const [messages, setMessages] = React.useState<Message[]>(c.messages);
+  const messages = chats[c.id];
+  // A channel that is waiting for your answer opens at the question.
+  const [tab, setTab] = React.useState(messages.some((m) => m.asks && !decided[m.asks]) ? 'messages' : 'plan');
   const [draft, setDraft] = React.useState('');
+  const [replyTo, setReplyTo] = React.useState<ConversationReply | null>(null);
+  const { toast } = useToast();
+  const change = (to: (all: Message[]) => Message[]) => setChats((all) => ({ ...all, [c.id]: to(all[c.id]) }));
+  const send = (text: string) => {
+    if (!text) return;
+    // `replyTo` holds the quoted words, so your agent can be told what is being answered.
+    change((all) => [...all, { id: `me${all.length}`, who: ME, text, at: 'now', replyTo: replyTo ?? undefined }]);
+    setDraft('');
+    setReplyTo(null);
+  };
+  const makeTask = (text: string) => {
+    const title = text.length > 90 ? `${text.slice(0, 89).trimEnd()}…` : text;
+    setTasks((all) => [{ id: `m${all.length}`, title, owner: ME, due: 'This week', channel: c.id, done: false }, ...all]);
+    toast({ tone: 'truth', title: 'Added to your tasks', description: title, action: { label: 'Open', onClick: () => go({ area: 'tasks', view: 'mine' }) } });
+  };
   const status = STATUS[c.status];
   return (
     <>
@@ -1447,29 +1549,32 @@ function ChannelPage({ headingRef, route }: PageProps) {
         </div>
       ) : null}
       {tab === 'messages' ? (
-        <div style={{ display: 'grid', gap: 12, maxWidth: 760 }}>
-          {messages.map((m, i) => (
-            <div key={i} style={{ display: 'flex', gap: 10 }}>
-              <Avatar {...face(m.who)} size="sm" />
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 13 }}><Who name={m.who} agent={m.agent} /> <span style={{ font: `500 12px ${mono}`, color: faint }}>{m.at}</span></div>
-                <p style={{ margin: '2px 0 0', fontSize: 14, lineHeight: 1.55, color: muted }}>{m.text}</p>
-              </div>
-            </div>
-          ))}
-          <PromptInput
-            value={draft}
-            onChange={setDraft}
-            onSubmit={(s) => { const text = s.text.trim(); if (text) { setMessages((all) => [...all, { who: ME, text, at: 'now' }]); setDraft(''); } }}
-            placeholder={`Message #${c.name}`}
-            label={`Message #${c.name}`}
-            showPlusMenu={false}
-            showModelSelector={false}
-            allowFiles={false}
-            rows={2}
-            hint="Enter to send · Shift+Enter for a new line"
+        // The thread has its own side padding, so pull it out to line up with the page.
+        <section aria-label={`Messages in #${c.name}`} style={{ maxWidth: 788, margin: '0 -14px' }}>
+          {/* Point at a message, or at one line of a list, to reply to it, react, or make it a task. */}
+          <Conversation
+            label={`#${c.name}`}
+            maxHeight="clamp(400px, calc(100dvh - 300px), 760px)"
+            messages={messages.map((m) => asTurn(m, m.asks ? <MacroForm decided={decided} macro={macro} settleMacro={settleMacro} ai={ai} /> : undefined))}
+            replyTo={replyTo}
+            onReplyToChange={setReplyTo}
+            onReact={({ message }, emoji) => change((all) => all.map((m) => (m.id === message.id ? { ...m, reactions: toggleReaction(m.reactions, emoji, ME) } : m)))}
+            menuItems={(target) => [{ label: 'Make it a task', onSelect: () => makeTask(target.text) }]}
+            footer={
+              <PromptInput
+                value={draft}
+                onChange={setDraft}
+                onSubmit={(s) => send(s.text.trim())}
+                placeholder={`Message #${c.name}`}
+                label={`Message #${c.name}`}
+                showPlusMenu={false}
+                showModelSelector={false}
+                allowFiles={false}
+                rows={2}
+              />
+            }
           />
-        </div>
+        </section>
       ) : null}
       {tab === 'details' ? (
         <Panel>
@@ -1507,7 +1612,6 @@ const DEMO_CODE = '123456';
 const isEmail = (v: string) => /^\S+@\S+\.\S+$/.test(v.trim());
 
 type Outcome = Promise<string | null>;
-const pause = (ms = 500) => new Promise<void>((done) => setTimeout(done, ms));
 /**
  * Everything the account pages ask of your auth provider, in one place.
  * Replace each body with your provider's call. Return null when it worked, or
@@ -1720,7 +1824,7 @@ function AccountPages({ page, go, headingRef, me, setMe, twoStep, enter, createW
   if (page === 'sign-in-code') {
     return (
       <AccountFrame width={360}>
-        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl"><MailIcon size={24} /></FeaturedIcon></div>
+        <div style={{ justifySelf: 'center' }}>{sent === 'code' ? <Illustration name="mail" size={150} /> : <FeaturedIcon variant="outline" size="xl"><MailIcon size={24} /></FeaturedIcon>}</div>
         {sent === 'code' ? (
           <>
             <Title headingRef={headingRef} center lead={<>We sent a six-digit code to <strong style={{ color: ink, overflowWrap: 'anywhere' }}>{email}</strong>. It works for 10 minutes.</>}>Check your email</Title>
@@ -1794,7 +1898,7 @@ function AccountPages({ page, go, headingRef, me, setMe, twoStep, enter, createW
     const to = email || me.email;
     return (
       <AccountFrame width={380}>
-        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl"><MailIcon size={24} /></FeaturedIcon></div>
+        <div style={{ justifySelf: 'center' }}><Illustration name="mail" size={150} /></div>
         <Title headingRef={headingRef} center lead={<>We sent a six-digit code to <strong style={{ color: ink, overflowWrap: 'anywhere' }}>{to}</strong>. Agents can email you once it’s verified.</>}>Verify your email</Title>
         <CodeStep title="Verification code" email={to} error={errors.code ?? ''} setError={() => setErrors({})}
           onCode={(code) => run('check', 'code', () => auth.checkCode(code), () => go({ page: 'set-up' }))} onResend={() => auth.sendCode(to)} />
@@ -1806,7 +1910,7 @@ function AccountPages({ page, go, headingRef, me, setMe, twoStep, enter, createW
   if (page === 'forgot-password') {
     return (
       <AccountFrame width={360}>
-        <div style={{ justifySelf: 'center' }}><FeaturedIcon variant="outline" size="xl">{sent === 'reset' ? <MailIcon size={24} /> : <KeyIcon size={24} />}</FeaturedIcon></div>
+        <div style={{ justifySelf: 'center' }}>{sent === 'reset' ? <Illustration name="mail" size={150} /> : <FeaturedIcon variant="outline" size="xl"><KeyIcon size={24} /></FeaturedIcon>}</div>
         {sent === 'reset' ? (
           <>
             {/* The same answer whether or not the address has an account, so nobody can fish for one. */}
@@ -1895,6 +1999,8 @@ function SetUp({ headingRef, createWorkspace, cancel }: Pick<AccountProps, 'head
 
 const CSS = `
   .pxs { --radius-card: 12px; }
+  /* Paragraphs in a message keep the size of the lists beside them. */
+  .pxs [data-pix-markdown] p { font-size: inherit; line-height: inherit; color: inherit; }
   .pxs-row:hover, .pxs-card:hover { background: var(--surface-alt, #fafaf9) !important; }
   .pxs-chip:hover { color: var(--fg1, #1c1917) !important; border-color: var(--fg3, #6f6f7a) !important; }
   .pxs-ask:has(textarea:focus-visible) { box-shadow: 0 0 0 2px var(--focus-ring, #2563eb); }
@@ -1921,6 +2027,15 @@ const CSS = `
   }
 `;
 
+/** What a new person sees first. Keep it short, and point at what they will use today. */
+const TOUR: WalkthroughStep[] = [
+  { title: 'A quick look around', body: 'Four things to know before your agents start. It takes a minute, and you can skip it.', media: <Illustration name="agent" size={170} />, nextLabel: 'Show me' },
+  { target: '#pxs-waiting', title: 'Agents stop here for you', body: 'When an agent wants to pay, send or go past a limit, it waits on this list until you decide.' },
+  { target: '#pxs-ask-bar', title: 'Ask instead of looking', body: 'Type or say a question about your agents, tasks or team. The answer takes you to the right page.' },
+  { target: '.pxs-nav [role="tree"]', title: 'One channel for each job', body: 'Open one to see the agent’s plan and talk to it. A dot means something is new.', placement: 'right', optional: true },
+  { target: '#pxs-search', title: 'Find anything', body: 'Search every page, channel and task from here.', placement: 'bottom' },
+];
+
 // --- app -----------------------------------------------------------------------
 function StarterApp() {
   const [place, setPlace] = React.useState<Route>(HOME);
@@ -1934,6 +2049,9 @@ function StarterApp() {
   const [searching, setSearching] = React.useState(false);
   const [inbox, setInbox] = React.useState(INBOX);
   const [tasks, setTasks] = React.useState(TASKS);
+  const [chats, setChats] = React.useState(CHATS);
+  const [macro, setMacro] = React.useState(MACRO);
+  const [touring, setTouring] = React.useState(false);
   const [decided, setDecided] = React.useState<Record<string, 'approved' | 'rejected'>>({});
   const [theme, setTheme] = React.useState<Theme>('system');
   const [look, setLook] = React.useState<Look>({});
@@ -1997,6 +2115,7 @@ function StarterApp() {
   // screen reader users.
   React.useEffect(() => {
     if (!arrived) return;
+    if (touring) return; // the walkthrough holds the focus
     document.querySelector('.pxs-account, #pxs-content')?.scrollTo({ top: 0 });
     // Account pages start in their first field. On phones only a code does, so the keyboard doesn't cover a form.
     const field = document.querySelector<HTMLElement>(`.pxs-account input[autocomplete="one-time-code"]${mobile ? '' : ', .pxs-account form input'}`);
@@ -2022,12 +2141,17 @@ function StarterApp() {
     setSignedIn(true);
     go(route);
   };
+  const showAround = () => {
+    go(HOME);
+    setTouring(true);
+  };
   const createWorkspace = ({ name, invited, agent }: { name: string; invited: number; agent: string }) => {
     const id = `ws-${workspaces.length}`;
     setWorkspaces((all) => [...all, { id, name, description: `Free plan · ${invited + 1} ${invited ? 'members' : 'member'}`, initials: name.slice(0, 2).toUpperCase() }]);
     setWorkspaceId(id);
     setSignedIn(true);
-    go(HOME);
+    // A new workspace starts with a look around. Save on their account that they have seen it, so it comes up once.
+    showAround();
     toast({ tone: 'truth', title: `${name} is ready`, description: `First agent: ${agent.toLowerCase()}. The demo data is the same in every workspace.` });
   };
   const signOut = () => {
@@ -2044,6 +2168,7 @@ function StarterApp() {
     { label: 'Profile', onSelect: () => go({ area: 'settings', view: 'profile' }) },
     { label: 'Security', onSelect: () => go({ area: 'settings', view: 'security' }) },
     { label: 'Invite people', onSelect: invite },
+    { label: 'Show me around', onSelect: showAround },
     { separator: true },
     { label: 'Sign out', onSelect: signOut },
   ];
@@ -2059,6 +2184,16 @@ function StarterApp() {
     });
   };
 
+  const settleMacro: PageProps['settleMacro'] = (verdict, values) => {
+    if (values) setMacro(values);
+    setDecided(({ [MACRO_ID]: _before, ...rest }) => (verdict ? { ...rest, [MACRO_ID]: verdict } : rest));
+    const answer = verdict === 'approved' ? `Sent to the leads with a refund of $${values?.refund}. I’ll use it for late deliveries from now on.` : `I’ll redraft it with a refund of $${ai.limit} or less and ask you again.`;
+    setChats((all) => {
+      const thread = all.escalations.filter((m) => m.id !== 'settled');
+      return { ...all, escalations: verdict ? [...thread, { id: 'settled', who: 'Concierge', agent: true, at: 'now', text: answer }] : thread };
+    });
+  };
+
   const reviewCount = CHANNELS.filter((c) => c.status === 'review').length;
   const unread = inbox.some((m) => m.unread);
   const openTasks = tasks.filter((t) => t.owner === ME && !t.done).length;
@@ -2067,7 +2202,7 @@ function StarterApp() {
     { key: 'home', label: 'Home', icon: <HouseIcon size={20} animation="intent" /> },
     { key: 'agents', label: 'Agents', icon: <AgentIcon size={20} animation="intent" />, badge: reviewCount || undefined },
     { key: 'inbox', label: 'Inbox', icon: <InboxIcon size={20} animation="intent" />, badge: unread || undefined },
-    { key: 'tasks', label: 'Tasks', icon: <ListTodoIcon size={20} /> },
+    { key: 'tasks', label: 'Tasks', icon: <ListTodoIcon size={20} animation="intent" /> },
   ];
   const footerAreas: NavRailItem[] = [{ key: 'settings', label: 'Settings', icon: <SettingsIcon size={20} animation="intent" /> }];
 
@@ -2143,7 +2278,7 @@ function StarterApp() {
     })),
   ];
 
-  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, decided, decide, theme, setTheme, look, setLook, route, workspace, me, setMe, twoStep, setTwoStep, members, setMembers, inviting, setInviting, invite, ai, setAi, search: () => setSearching(true) };
+  const props: PageProps = { go, headingRef, inbox, setInbox, tasks, setTasks, chats, setChats, decided, decide, macro, settleMacro, showAround, theme, setTheme, look, setLook, route, workspace, me, setMe, twoStep, setTwoStep, members, setMembers, inviting, setInviting, invite, ai, setAi, search: () => setSearching(true) };
   let page: React.ReactNode;
   if (route.missing) page = <NotFoundPage {...props} />;
   else if (locked) page = <NoAccessPage key={locked.id} {...props} />;
@@ -2215,8 +2350,10 @@ function StarterApp() {
           <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>
             {showCrumbs ? <Breadcrumb size="sm" items={crumbs} maxItems={mobile ? 2 : undefined} /> : null}
           </div>
-          <GlobalSearch items={searchItems} variant={mobile ? 'icon' : 'field'} width={260} placeholder="Search pages, projects, channels"
-            label="Search the workspace" recent={['c:month-end-close', 'c:invoice-exceptions', 'v:inbox:approvals']} recentLabel="Recent" open={searching} onOpenChange={setSearching} />
+          <div id="pxs-search">
+            <GlobalSearch items={searchItems} variant={mobile ? 'icon' : 'field'} width={260} placeholder="Search pages, projects, channels"
+              label="Search the workspace" recent={['c:month-end-close', 'c:invoice-exceptions', 'v:inbox:approvals']} recentLabel="Recent" open={searching} onOpenChange={setSearching} />
+          </div>
           <Menu width={210} items={account} trigger={
             <button type="button" className="pxs-menu-btn" aria-label={`Account: ${me.name}`} style={{ display: 'grid', padding: 0, border: 0, borderRadius: 999, background: 'none', cursor: 'pointer' }}>
               <Avatar name={me.name} src={PHOTOS[me.name]} size="sm" status="online" title={me.name} />
@@ -2231,6 +2368,11 @@ function StarterApp() {
         </main>
       </div>
 
+      <Walkthrough steps={TOUR} open={touring} width={330} onOpenChange={(open) => {
+        setTouring(open);
+        // After set-up there is no button to go back to, so the page's heading takes the focus.
+        if (!open) requestAnimationFrame(() => { if (document.activeElement === document.body) headingRef.current?.focus({ preventScroll: true }); });
+      }} />
       <style>{CSS}</style>
     </div>
   );
