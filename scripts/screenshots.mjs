@@ -35,6 +35,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // [docs page slug, optional list of example names to keep]
 export const COMPONENTS = [
   ["approval-card"],
+  ["action-form"],
+  ["day-schedule"],
   ["tool-call"],
   ["conversation"],
   ["markdown"],
@@ -49,6 +51,7 @@ export const COMPONENTS = [
   ["dialog"],
   ["popover"],
   ["tooltip"],
+  ["walkthrough", ["walkthrough-overview"]],
   ["toast"],
   ["text-field"],
   ["textarea"],
@@ -84,8 +87,20 @@ export const SECTIONS = [
   { slug: "home-illustrations-motion", path: "/", selector: "#illustrations", motion: 300 },
   { slug: "docs-illustration", path: "/docs/components/illustration/", selector: "article" },
   { slug: "docs-illustration-phone", path: "/docs/components/illustration/", selector: "article", width: 390 },
+  { slug: "walkthrough-open", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-overview']", open: "[data-preview='walkthrough-overview'] [data-preview-pane] button" },
+  { slug: "walkthrough-phone", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-overview']", open: "[data-preview='walkthrough-overview'] [data-preview-pane] button", width: 390 },
+  { slug: "walkthrough-welcome", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-welcome']", open: "[data-preview='walkthrough-welcome'] [data-preview-pane] button" },
+  { slug: "walkthrough-plain", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-plain']", open: "[data-preview='walkthrough-plain'] [data-preview-pane] button" },
+  { slug: "docs-walkthrough-phone", path: "/docs/components/walkthrough/", selector: "article", width: 390 },
   { slug: "docs-introduction", path: "/docs/", selector: "article" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
+  { slug: "action-form-editing", path: "/docs/components/action-form/", selector: "[data-preview='action-form-overview']", open: "[data-preview='action-form-overview'] button[data-pix-edit]" },
+  { slug: "action-form-phone", path: "/docs/components/action-form/", selector: "article", width: 390 },
+  { slug: "conversation-email-editing", path: "/docs/components/conversation/", selector: "[data-preview='conversation-email']", open: "[data-preview='conversation-email'] button[data-pix-edit]" },
+  { slug: "conversation-email-editing-phone", path: "/docs/components/conversation/", selector: "[data-preview='conversation-email']", open: "[data-preview='conversation-email'] button[data-pix-edit]", width: 390 },
+  { slug: "conversation-calendar-phone", path: "/docs/components/conversation/", selector: "[data-preview='conversation-calendar']", width: 390 },
+  { slug: "conversation-feedback-phone", path: "/docs/components/conversation/", selector: "[data-preview='conversation-feedback']", width: 390 },
+  { slug: "a2ui-action-forms", path: "/docs/a2ui/", selector: "[data-preview='a2ui-action-forms']" },
 ];
 export const THEMES = ["light", "dark"];
 const WIDTH = 1600;

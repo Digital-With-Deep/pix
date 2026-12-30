@@ -1,4 +1,5 @@
 // PIX — Primitives for Intelligent eXperiences · React components
+export * from "./components/ActionForm/ActionForm.jsx";
 export * from "./components/ActionHistory/ActionHistory.jsx";
 export * from "./components/ActivityFeed/ActivityFeed.jsx";
 export * from "./components/ActivityGauge/ActivityGauge.jsx";
@@ -28,6 +29,7 @@ export * from "./components/CoverageMatrix/CoverageMatrix.jsx";
 export * from "./components/DataTable/DataTable.jsx";
 export * from "./components/DateField/DateField.jsx";
 export * from "./components/DatePicker/DatePicker.jsx";
+export * from "./components/DaySchedule/DaySchedule.jsx";
 export * from "./components/Dialog/Dialog.jsx";
 export * from "./components/Disclosure/Disclosure.jsx";
 export * from "./components/Divider/Divider.jsx";
@@ -105,4 +107,5 @@ export * from "./components/Tree/Tree.jsx";
 export * from "./components/UsageMeter/UsageMeter.jsx";
 export * from "./components/VerificationCodeInput/VerificationCodeInput.jsx";
 export * from "./components/VideoPlayer/VideoPlayer.jsx";
+export * from "./components/Walkthrough/Walkthrough.jsx";
 export * from "./components/WorkspaceSwitcher/WorkspaceSwitcher.jsx";

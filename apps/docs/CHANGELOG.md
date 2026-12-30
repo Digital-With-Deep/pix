@@ -1,5 +1,24 @@
 # @pix-ui/docs
 
+## 0.0.48
+
+### Patch Changes
+
+- e307b0d: Add the Walkthrough page with a tour, a welcome that crosses tabs, a single new feature and a loading card.
+- Updated dependencies [e307b0d]
+  - @pix-ui/react@0.13.0
+  - @pix-ui/css@0.9.0
+
+## 0.0.47
+
+### Patch Changes
+
+- 98ae8b8: Docs for `ActionForm`, with samples for sending an email, blocking a calendar, answering a question, confirming a list, correcting a scan and rating a run, in Conversation and over A2UI.
+- Updated dependencies [98ae8b8]
+- Updated dependencies [98ae8b8]
+  - @pix-ui/a2ui@0.2.0
+  - @pix-ui/react@0.12.0
+
 ## 0.0.46
 
 ### Patch Changes

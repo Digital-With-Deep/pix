@@ -2,8 +2,8 @@
 // An implementation receives a render context (see A2UIRenderContext in index.d.ts) and returns a React node.
 import * as React from "react";
 import {
-  AIResponse, Alert, ApprovalCard, Badge, Button, Callout, Checkbox, Conversation, DataTable, DateField, Dialog, Grid, Markdown, MetricCard,
-  MultiSelect, RadioGroup, Select, Slider, Stack, Tabs, TextField, Textarea, ToolCall,
+  ActionForm, AIResponse, Alert, ApprovalCard, Badge, Button, Callout, Checkbox, Conversation, DataTable, DateField, DaySchedule, Dialog, Grid, Markdown, MetricCard,
+  MultiSelect, RadioGroup, Select, Slider, Stack, Tabs, TextField, Textarea, ToolCall, scheduleConflicts,
 } from "@pix-ui/react";
 import { PIX_CATALOG_ID } from "./catalog.js";
 import { pixFunctions, toBool, toText } from "./expressions.js";
@@ -37,6 +37,9 @@ export function safeImageSrc(url) {
   if (/^data:image\/(png|jpe?g|gif|webp|avif);base64,[a-z0-9+/=\s]+$/i.test(s)) return s;
   return safeHref(s) && !/^mailto:/i.test(s) ? s : undefined;
 }
+
+const ACTION_FIELDS = ["text", "email", "emails", "textarea", "number", "date", "time", "datetime", "select", "choice", "choices", "switch", "rating"];
+const ACTION_STATUSES = ["drafting", "ready", "working", "done", "failed", "dismissed", "stale"];
 
 const isEmptyInput = (v) => v === null || v === undefined || v === "" || v === false || (Array.isArray(v) && v.length === 0);
 const sameJson = (v) => JSON.stringify(v === undefined ? null : v);
@@ -216,6 +219,38 @@ export const pixComponents = {
       onApprove: () => { decide("approved"); c.dispatch("approveAction"); },
       onReject: (reason) => { decide("rejected", { reason }); c.dispatch("rejectAction", { reason: reason ?? null }); },
       onEdit: c.has("editAction") ? (edits) => { decide("approved"); c.dispatch("editAction", { edits: edits || {} }); } : undefined,
+    });
+  },
+  ActionForm: (c) => {
+    const fields = arr(c.get("fields")).filter((f) => f && typeof f === "object" && typeof f.name === "string").map((f) => ({
+      name: f.name, label: toText(c.resolve(f.label) ?? f.name), type: oneOf(f.type, ACTION_FIELDS, "text"), value: opt(c.resolve(f.value)),
+      required: f.required === true, readOnly: f.readOnly === true, half: f.half === true, min: opt(f.min), max: opt(f.max),
+      hint: optText(c.resolve(f.hint)), placeholder: optText(c.resolve(f.placeholder)),
+      options: arr(f.options).filter((o) => o && typeof o === "object").map((o) => ({ value: toText(o.value), label: toText(c.resolve(o.label) ?? o.value), description: optText(c.resolve(o.description)) })),
+    }));
+    const kind = oneOf(c.get("kind"), ["email", "event", "question", "checklist", "correction", "feedback", "custom"], "custom");
+    const bound = c.bound("status") !== undefined;
+    const press = (status, name, extra) => { c.setBound("status", status); c.dispatch(name, extra); };
+    const busy = kind === "event" ? arr(c.get("busy")).filter((e) => e && typeof e === "object").map((e) => ({ date: toText(e.date), title: toText(e.title), start: toText(e.start), end: toText(e.end) })) : [];
+    const on = (v) => busy.filter((e) => e.date === v.date);
+    return h(ActionForm, {
+      kind,
+      fields,
+      title: optText(c.get("title")),
+      agent: optText(c.get("agent")),
+      description: optText(c.get("description")),
+      layout: oneOf(c.get("layout"), ["review", "form"], "review"),
+      status: bound ? oneOf(c.get("status"), ACTION_STATUSES, "ready") : undefined,
+      message: bound ? optText(c.get("message")) : undefined,
+      expiresAt: optText(c.get("expiresAt")),
+      submitLabel: optText(c.get("submitLabel")),
+      // Without a bound status nobody can say how it went, so the form only claims what is true.
+      labels: bound ? undefined : { done: "Handed to the agent" },
+      preview: busy.length ? (v) => h(DaySchedule, { date: v.date, events: on(v), proposed: { title: toText(v.title || v.name || c.get("title")), start: v.start, end: v.end } }) : undefined,
+      notice: busy.length ? (v) => { const clash = scheduleConflicts(on(v), v.start, v.end); return clash.length ? `Overlaps ${clash.map((e) => e.title).join(" and ")}.` : null; } : undefined,
+      onSubmit: (values, { edits }) => press("working", "submitAction", { values, edits: Object.fromEntries(Object.entries(edits).map(([k, e]) => [k, e.to])) }),
+      onDismiss: c.has("dismissAction") ? () => press("dismissed", "dismissAction") : undefined,
+      onUndo: c.has("undoAction") ? (values) => press("working", "undoAction", { values }) : undefined,
     });
   },
   Conversation: (c) => {
