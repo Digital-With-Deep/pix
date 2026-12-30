@@ -25,7 +25,7 @@ export interface Records {
   returned?: boolean;
   refundedOn?: string;
   /** Refunds this customer had in the last 60 days. */
-  recentRefunds: number;
+  earlierRefunds: number;
 }
 
 export const REQUESTS: RefundRequest[] = [
@@ -44,16 +44,16 @@ export const REQUESTS: RefundRequest[] = [
 ];
 
 export const RECORDS: Record<string, Records> = {
-  "88201": { payments: ["pay_5501"], courier: "delivered", deliveredDaysAgo: 2, damagePhoto: true, recentRefunds: 0 },
-  "88204": { payments: ["pay_5507", "pay_5508"], courier: "delivered", deliveredDaysAgo: 4, recentRefunds: 0 },
-  "88207": { payments: ["pay_5512"], courier: "late", deliveredDaysAgo: 1, recentRefunds: 0 },
-  "88210": { payments: ["pay_5519"], courier: "delivered", deliveredDaysAgo: 9, doorPhoto: "Dec 21, 2:14 PM", recentRefunds: 0 },
-  "88213": { payments: ["pay_5521", "pay_5522"], courier: "delivered", deliveredDaysAgo: 3, recentRefunds: 0 },
-  "88215": { payments: ["pay_5524"], courier: "delivered", deliveredDaysAgo: 12, returned: true, recentRefunds: 1 },
-  "88216": { payments: ["pay_5430"], courier: "delivered", deliveredDaysAgo: 47, recentRefunds: 0 },
-  "88219": { payments: ["pay_5531"], courier: "late", deliveredDaysAgo: 2, recentRefunds: 0 },
-  "88222": { payments: ["pay_5533"], courier: "delivered", deliveredDaysAgo: 5, recentRefunds: 3 },
-  "88225": { payments: ["pay_5490"], courier: "delivered", deliveredDaysAgo: 20, returned: true, refundedOn: "Dec 22", recentRefunds: 1 },
-  "88228": { payments: ["pay_5476"], courier: "lost", recentRefunds: 0 },
-  "88230": { payments: ["pay_5540"], courier: "delivered", deliveredDaysAgo: 3, damagePhoto: true, recentRefunds: 0 },
+  "88201": { payments: ["pay_5501"], courier: "delivered", deliveredDaysAgo: 2, damagePhoto: true, earlierRefunds: 0 },
+  "88204": { payments: ["pay_5507", "pay_5508"], courier: "delivered", deliveredDaysAgo: 4, earlierRefunds: 0 },
+  "88207": { payments: ["pay_5512"], courier: "late", deliveredDaysAgo: 1, earlierRefunds: 0 },
+  "88210": { payments: ["pay_5519"], courier: "delivered", deliveredDaysAgo: 9, doorPhoto: "Dec 21, 2:14 PM", earlierRefunds: 0 },
+  "88213": { payments: ["pay_5521", "pay_5522"], courier: "delivered", deliveredDaysAgo: 3, earlierRefunds: 0 },
+  "88215": { payments: ["pay_5524"], courier: "delivered", deliveredDaysAgo: 12, returned: true, earlierRefunds: 1 },
+  "88216": { payments: ["pay_5430"], courier: "delivered", deliveredDaysAgo: 47, earlierRefunds: 0 },
+  "88219": { payments: ["pay_5531"], courier: "late", deliveredDaysAgo: 2, earlierRefunds: 0 },
+  "88222": { payments: ["pay_5533"], courier: "delivered", deliveredDaysAgo: 5, earlierRefunds: 3 },
+  "88225": { payments: ["pay_5490"], courier: "delivered", deliveredDaysAgo: 20, returned: true, refundedOn: "Dec 22", earlierRefunds: 1 },
+  "88228": { payments: ["pay_5476"], courier: "lost", earlierRefunds: 0 },
+  "88230": { payments: ["pay_5540"], courier: "delivered", deliveredDaysAgo: 3, damagePhoto: true, earlierRefunds: 0 },
 };

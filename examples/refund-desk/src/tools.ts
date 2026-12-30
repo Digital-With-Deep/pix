@@ -4,7 +4,7 @@ import { RECORDS, type Records } from "./data.ts";
 export interface Tools {
   readOrder(order: string): Promise<Pick<Records, "payments" | "refundedOn" | "returned" | "damagePhoto">>;
   readCourier(order: string): Promise<Pick<Records, "courier" | "deliveredDaysAgo" | "doorPhoto">>;
-  readRefundHistory(order: string): Promise<Pick<Records, "recentRefunds">>;
+  readRefundHistory(order: string): Promise<Pick<Records, "earlierRefunds">>;
   /** Resolves to "no answer" when the payment provider did not reply, which is not the same as a failure. */
   refund(order: string, amount: number): Promise<"sent" | "no answer">;
   /** Whether a refund for this order exists at the payment provider. */

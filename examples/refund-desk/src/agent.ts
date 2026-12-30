@@ -37,9 +37,9 @@ export function judge(r: RefundRequest, rec: Records, limit: number): Verdict {
       ask: { label: "Ask the courier to check", done: "The courier has 2 working days to answer.",
         message: `Hi ${name}, the courier marked your parcel as delivered. We have asked them to check where they left it, and will write again within 2 working days.` } };
 
-  if (rec.recentRefunds >= MANY_REFUNDS)
-    return { kind: "doubt", title: `This would be refund number ${rec.recentRefunds + 1} for ${name} in 60 days`,
-      records: `${rec.recentRefunds} refunds in 60 days.${r.problem === "broken" && !rec.damagePhoto ? " No photo of the damage yet." : ""}`,
+  if (rec.earlierRefunds >= MANY_REFUNDS)
+    return { kind: "doubt", title: `This would be refund number ${rec.earlierRefunds + 1} for ${name} in 60 days`,
+      records: `${rec.earlierRefunds} refunds in 60 days.${r.problem === "broken" && !rec.damagePhoto ? " No photo of the damage yet." : ""}`,
       ask: { label: `Ask ${name} for a photo`, done: `Waiting for a photo from ${name}.`,
         message: `Hi ${name}, sorry about that. Could you send us a photo of the damage? We can sort out the refund as soon as we have it.` } };
 
@@ -77,7 +77,7 @@ export async function* work(r: RefundRequest, tools: Tools, limit: () => number)
 
   yield { label: "Count earlier refunds" };
   const history = await tools.readRefundHistory(r.order);
-  yield { label: "Count earlier refunds", detail: `${history.recentRefunds} in 60 days` };
+  yield { label: "Count earlier refunds", detail: `${history.earlierRefunds} in 60 days` };
 
   return judge(r, { ...order, ...courier, ...history }, limit());
 }
