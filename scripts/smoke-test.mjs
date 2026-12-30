@@ -92,6 +92,9 @@ ok(grouped.needs[0].id === "b" && grouped.suggested[0].id === "c" && grouped.don
 ok(checked.change.task.status === "done" && checked.change.task.doneAt && taken.tasks[1] === work[1] && changeTasks(dropped.tasks, "undo", work[0], dropped.change).tasks[0] === work[0] && work[1].status === "review" && changeTasks(work, "done", { id: "gone" }) === null, "react: TaskList changes can be taken back, and never touch the list they were given");
 ok(safeHref("https://example.com") && safeHref("/tasks/4") && !safeHref("javascript:alert(1)") && !safeHref(" JavaScript:alert(1)") && !safeHref("data:text/html,x"), "react: TaskList links only to web, mail and in-app addresses");
 
+const rights = (props) => renderToString(React.createElement(pixEsm.TaskList, { defaultTasks: [{ id: "a", title: "A", status: "review" }, { id: "b", title: "B" }], canAdd: false, ...props }));
+ok(/Mark done/.test(rights({})) && /role="checkbox"/.test(rights({})) && !/<button/.test(rights({ allow: () => false })) && !/<button/.test(rights({ readOnly: true, allow: () => true })), "react: TaskList draws no control that allow or readOnly rules out");
+
 const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
 const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));
 ok(/<nav[^>]*aria-label="Breadcrumb"/.test(crumbs) && /<ol/.test(crumbs) && (crumbs.match(/aria-current="page"/g) || []).length === 1 && />Run</.test(crumbs),

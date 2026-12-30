@@ -57,6 +57,14 @@ export interface TaskChange {
   undone?: "done" | "delete" | "dismiss";
 }
 
+/** What a person can do with a task: their own changes, and the commands to an agent. */
+export type TaskAction = "edit" | "done" | "reopen" | "star" | "delete" | "accept" | "dismiss" | "action" | "sendBack" | "retry" | "stop";
+
+export interface TaskListHandle {
+  /** Opens a task, brings it into view and puts the focus on it, from an alert for example. Completed opens too when the task is in it. Returns false when the task is not in the list. */
+  open: (id: string) => boolean;
+}
+
 export interface TaskListProps {
   /** Render the skeleton for this component in its footprint (see Skeleton). */
   loading?: boolean;
@@ -90,11 +98,18 @@ export interface TaskListProps {
   onStop?: (task: TaskItem) => void | Promise<unknown>;
   /** More to show when a row is opened, such as `ExecutionSteps` or an `ActionForm`. */
   renderDetails?: (task: TaskItem) => React.ReactNode;
+  /**
+   * Whether this person may do `action` with `task`. Return `false` and the control for it is not drawn, so nobody presses a Delete that will be refused.
+   * It only decides what shows: check the person's rights on your server too. @default everything is allowed
+   */
+  allow?: (task: TaskItem, action: TaskAction) => boolean;
+  /** Id of a task to open, for a link to one task. It opens, comes into view and takes the focus once each time the id changes, or as soon as that task is loaded. To open one from a button, use `open` on the ref. */
+  openId?: string | null;
   /** Show "Add a task". @default true */
   canAdd?: boolean;
   /** Who does a new task unless the person picks someone else. @default the signed-in person */
   defaultAssignee?: string;
-  /** Show the list without add, edit, star or checks. @default false */
+  /** Show the list without add, edit, delete, star or checks, whatever `allow` says. @default false */
   readOnly?: boolean;
   /** Show the star on each row. @default true */
   stars?: boolean;
@@ -117,4 +132,4 @@ export interface TaskListProps {
  * A task list that people and agents share. What waits on a person comes first, an agent's work
  * says who is doing it, and an agent's "done" stays open until a person checks it.
  */
-export declare function TaskList(props: TaskListProps): React.JSX.Element;
+export declare const TaskList: React.ForwardRefExoticComponent<TaskListProps & React.RefAttributes<TaskListHandle>>;

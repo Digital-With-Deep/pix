@@ -62,6 +62,31 @@ Pressing a title opens the row with the full notes, Edit and Delete. `renderDeta
 
 <Preview title="OPEN A TASK" name="task-list-work" />
 
+## Open one task from an alert or a link
+
+From an alert, call `open` on the ref. From a link to one task, pass its id as `openId`. Either way the row opens, comes into view, takes the keyboard focus and is marked for a moment. A task in Completed opens that too.
+
+```tsx
+const list = React.useRef<TaskListHandle>(null);
+
+<Button onClick={() => list.current?.open(alert.taskId)}>Show it</Button>
+<TaskList ref={list} tasks={tasks} openId={params.task} />
+```
+
+`openId` works once each time the id changes, and waits for a task that loads later. `open` works every time and returns `false` when the task is not in the list, so you can switch to the list that has it.
+
+## Who may do what
+
+`allow` is asked for each control on a task. Return `false` and it is not drawn, so nobody presses a Delete that will be refused. The actions are `edit`, `done`, `reopen`, `star`, `delete`, `accept` and `dismiss`, and for an agent `action`, `sendBack`, `retry` and `stop`.
+
+```tsx
+<TaskList allow={(task, action) => action !== "delete" || user.isAdmin || task.addedBy === user.id} />
+```
+
+<Preview title="FROM AN ALERT, WITH ONE TASK SHE CAN'T CHANGE" name="task-list-access" />
+
+This only decides what shows. Check every change on your server, and send only the tasks the person may see. Leave `allow` out and everything shows; use `readOnly` for people who may only look, and `canAdd={false}` to hide "Add a task".
+
 ## Several lists
 
 Put a [SecondaryNav](/docs/components/secondary-nav) beside it for all tasks, starred ones and the lists people make. Pass the tasks of the current view, and `bare` to leave out the second frame.
@@ -120,6 +145,10 @@ Add `pix-task__due--late` when the date has passed, `pix-tasks--bare` inside a c
 ### A task
 
 <PropsTable component="TaskItem" />
+
+### The ref
+
+<PropsTable component="TaskListHandle" />
 
 ### A person or an agent
 

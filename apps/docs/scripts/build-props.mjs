@@ -37,6 +37,7 @@ export const COMPONENTS = [
   // Multi-export directories
   { name: "WalkthroughStep", file: "Walkthrough/Walkthrough.d.ts", iface: "WalkthroughStep" },
   { name: "TaskItem", file: "TaskList/TaskList.d.ts", iface: "TaskItem" },
+  { name: "TaskListHandle", file: "TaskList/TaskList.d.ts", iface: "TaskListHandle" },
   { name: "TaskPerson", file: "TaskList/TaskList.d.ts", iface: "TaskPerson" },
   { name: "TaskChange", file: "TaskList/TaskList.d.ts", iface: "TaskChange" },
   { name: "ActionField", file: "ActionForm/ActionForm.d.ts", iface: "ActionField" },

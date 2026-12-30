@@ -10,7 +10,7 @@ import { Textarea } from "../Textarea/Textarea.jsx";
 import { TextField } from "../TextField/TextField.jsx";
 import { ensureBasicsStyle, ensureStyle, focusOutline, pixSans, refocus, srOnly, useControllable, usePixId } from "../../internal/basics.jsx";
 import { SECTIONS, changeTasks, dayText, dueInfo, groupTasks, safeHref, statusOf } from "../../internal/tasks.js";
-const { useEffect, useLayoutEffect, useRef, useState } = React;
+const { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } = React;
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const CSS = `.pix-tl-mark{position:relative}.pix-tl-mark::after{content:"";position:absolute;inset:-7px}
@@ -21,8 +21,9 @@ const CSS = `.pix-tl-mark{position:relative}.pix-tl-mark::after{content:"";posit
 .pix-tl-star{opacity:0;transition:opacity 150ms}.pix-tl-row:hover .pix-tl-star,.pix-tl-row:focus-within .pix-tl-star,.pix-tl-star[aria-pressed="true"]{opacity:1}
 .pix-tl-spin{animation:pix-tl-spin 900ms linear infinite;transform-origin:50% 50%}@keyframes pix-tl-spin{to{transform:rotate(360deg)}}
 .pix-tl-pop{animation:pix-tl-pop 240ms var(--ease,cubic-bezier(.4,0,.2,1))}@keyframes pix-tl-pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:none}}
+.pix-tl-found{border-radius:var(--radius-md,4px);animation:pix-tl-found 1600ms var(--ease,cubic-bezier(.4,0,.2,1)) both}@keyframes pix-tl-found{0%,60%{background:var(--accent-bg,#ecfdf5);box-shadow:0 0 0 8px var(--accent-bg,#ecfdf5)}}
 @media (hover:none){.pix-tl-star{opacity:1}.pix-tl-mark::after{inset:-11px}.pix-tl-buttons button{min-height:40px}}
-@media (prefers-reduced-motion:reduce){.pix-tl-spin,.pix-tl-pop{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.pix-tl-spin,.pix-tl-pop{animation:none}.pix-tl-found{animation:none;background:var(--accent-bg,#ecfdf5);box-shadow:0 0 0 8px var(--accent-bg,#ecfdf5)}}`;
 
 const LABELS = {
   add: "Add a task", addSubmit: "Add task", save: "Save", cancel: "Cancel", edit: "Edit", delete: "Delete", undo: "Undo", close: "Close",
@@ -41,6 +42,8 @@ const LABELS = {
 const BOT = "M12 8V4m-6 4h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2zM9 13v2M15 13v2";
 const STAR = "M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z";
 const HOLD = 650; // a checked task stays in place this long, so the check is seen
+const COMMANDS = new Set(["action", "sendBack", "retry", "stop"]);
+const FOUND = 1600; // a task opened from outside is marked this long
 
 const font = (size, weight = 400, line = 1.5) => `${weight} ${size}px/${line} ${pixSans}`;
 const bareButton = { margin: 0, padding: 0, border: 0, background: "none", textAlign: "left", cursor: "pointer", borderRadius: "var(--radius-sm, 2px)" };
@@ -149,9 +152,9 @@ function TaskForm({ task, people, labels, submitLabel, onSubmit, onCancel, defau
 }
 
 function TaskRow({ task, first, ctx, justDone }) {
-  const { labels, now, locale, who, readOnly, stars, renderDetails, change } = ctx;
+  const { labels, now, locale, who, may, stars, renderDetails, change } = ctx;
   const status = statusOf(task), id = usePixId("pix-tk-");
-  const [open, setOpen] = useState(false);
+  const open = !!ctx.opened[task.id], setOpen = (on) => ctx.setOpened(task.id, on);
   const [editing, setEditingState] = useState(false);
   // An open form keeps its row where it is, so an agent that moves on does not close it under the person's hands.
   const setEditing = (on) => { setEditingState(on); ctx.hold(task.id, on); };
@@ -180,12 +183,13 @@ function TaskRow({ task, first, ctx, justDone }) {
   const link = task.source && safeHref(task.source.href);
 
   const buttons = [];
-  if (!readOnly && status === "suggested") buttons.push(["accept", "outline", () => change("accept", task)], ["dismiss", "ghost", () => change("dismiss", task)]);
-  if (status === "waiting" && task.action && ctx.onAction) buttons.push(["action", "outline", () => run("action", () => ctx.onAction(task))]);
-  if (!readOnly && status === "review") buttons.push(["confirm", "outline", () => change("done", task)]);
-  if (status === "review" && ctx.onSendBack) buttons.push(["sendBack", "ghost", () => { setReturning(true); wantFocus.current = "textarea"; }]);
-  if (status === "stopped" && ctx.onRetry) buttons.push(["retry", "outline", () => run("retry", () => ctx.onRetry(task))]);
-  if (status === "working" && ctx.onStop) buttons.push(["stop", "ghost", () => run("stop", () => ctx.onStop(task))]);
+  if (status === "suggested" && may(task, "accept")) buttons.push(["accept", "outline", () => change("accept", task)]);
+  if (status === "suggested" && may(task, "dismiss")) buttons.push(["dismiss", "ghost", () => change("dismiss", task)]);
+  if (status === "waiting" && task.action && ctx.onAction && may(task, "action")) buttons.push(["action", "outline", () => run("action", () => ctx.onAction(task))]);
+  if (status === "review" && may(task, "done")) buttons.push(["confirm", "outline", () => change("done", task)]);
+  if (status === "review" && ctx.onSendBack && may(task, "sendBack")) buttons.push(["sendBack", "ghost", () => { setReturning(true); wantFocus.current = "textarea"; }]);
+  if (status === "stopped" && ctx.onRetry && may(task, "retry")) buttons.push(["retry", "outline", () => run("retry", () => ctx.onRetry(task))]);
+  if (status === "working" && ctx.onStop && may(task, "stop")) buttons.push(["stop", "ghost", () => run("stop", () => ctx.onStop(task))]);
 
   const meta = [];
   if (due) meta.push(<span key="due" title={due.full} style={{ padding: "2px 8px", borderRadius: "var(--radius-md, 4px)", font: font(12, 500, 1.4), background: due.late ? "var(--red-50, #fef2f2)" : "var(--bg-muted, #f4f4f5)", color: due.late ? "var(--red-700, #b91c1c)" : due.today ? "var(--fg1, #18181b)" : "var(--fg2, #52525b)" }}>{due.text}</span>);
@@ -204,11 +208,12 @@ function TaskRow({ task, first, ctx, justDone }) {
       </li>
     );
   }
-  const canOpen = !!(task.notes || details || !readOnly);
+  const canEdit = !done && may(task, "edit"), canDelete = may(task, "delete");
+  const canOpen = !!(task.notes || details || canEdit || canDelete);
   const titleStyle = { font: font(14, done ? 400 : 500, 1.45), color: done ? "var(--fg3, #6f6f7a)" : "var(--fg1, #18181b)", textDecoration: done ? "line-through" : "none", overflowWrap: "anywhere" };
   return (
-    <li ref={row} className="pix-tl-row" data-pix-task={task.id} data-status={status} style={wrap}>
-      <Mark status={status} justDone={justDone} labelledBy={id + "-t"} title={labels.markDone(task.title)} onToggle={readOnly || status === "suggested" ? undefined : () => change(done ? "reopen" : "done", task)} />
+    <li ref={row} className={"pix-tl-row" + (ctx.found === task.id ? " pix-tl-found" : "")} data-pix-task={task.id} data-status={status} style={wrap}>
+      <Mark status={status} justDone={justDone} labelledBy={id + "-t"} title={labels.markDone(task.title)} onToggle={status === "suggested" || !may(task, done ? "reopen" : "done") ? undefined : () => change(done ? "reopen" : "done", task)} />
       <div style={{ flex: 1, minWidth: 0 }}>
         {canOpen
           ? <button type="button" id={id + "-t"} className="pix-tl-title pix-o-focus" aria-expanded={open} aria-controls={open ? id + "-d" : undefined} onClick={() => setOpen(!open)} style={{ ...bareButton, display: "block", width: "100%", transition: "color 150ms", ...titleStyle }}>{task.title}</button>
@@ -246,16 +251,16 @@ function TaskRow({ task, first, ctx, justDone }) {
         {open && canOpen && (
           <div id={id + "-d"}>
             {details != null && details !== false && <div style={{ marginTop: 12 }}>{details}</div>}
-            {!readOnly && (
+            {(canEdit || canDelete) && (
               <div style={{ display: "flex", gap: 16, marginTop: 10 }}>
-                {!done && <Quiet onClick={() => setEditing(true)}>{labels.edit}</Quiet>}
-                <Quiet onClick={() => change("delete", task)}>{labels.delete}</Quiet>
+                {canEdit && <Quiet onClick={() => setEditing(true)}>{labels.edit}</Quiet>}
+                {canDelete && <Quiet onClick={() => change("delete", task)}>{labels.delete}</Quiet>}
               </div>
             )}
           </div>
         )}
       </div>
-      {stars && !done && status !== "suggested" && (readOnly
+      {stars && !done && status !== "suggested" && (!may(task, "star")
         ? task.starred && <span role="img" aria-label="Starred" style={{ display: "inline-flex", padding: 4, color: "var(--fg1, #18181b)" }}><StarGlyph on /></span>
         : <IconButton className="pix-tl-star" size="xs" tooltip={false} label={task.starred ? labels.unstar(task.title) : labels.star(task.title)} pressed={!!task.starred} onClick={() => change("star", task)}
           style={{ marginTop: -1, background: "transparent", color: task.starred ? "var(--fg1, #18181b)" : "var(--fg-muted, #8b8b95)" }}><StarGlyph on={task.starred} /></IconButton>)}
@@ -264,8 +269,8 @@ function TaskRow({ task, first, ctx, justDone }) {
 }
 const StarGlyph = ({ on }) => <svg viewBox="0 0 24 24" width="16" height="16" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={STAR} /></svg>;
 
-function TaskListBase({ tasks: tasksProp, defaultTasks = [], onChange, people = [], title = "Tasks", description, headerAction, headingLevel = 3, order = "manual", now: nowProp, locale = "en-US",
-  onAction, onSendBack, onRetry, onStop, renderDetails, canAdd = true, defaultAssignee, readOnly = false, stars = true, defaultCompletedOpen = false, empty, bare = false, labels: labelsProp, style }) {
+function TaskListBase({ handle, tasks: tasksProp, defaultTasks = [], onChange, people = [], title = "Tasks", description, headerAction, headingLevel = 3, order = "manual", now: nowProp, locale = "en-US",
+  onAction, onSendBack, onRetry, onStop, renderDetails, canAdd = true, allow, openId, defaultAssignee, readOnly = false, stars = true, defaultCompletedOpen = false, empty, bare = false, labels: labelsProp, style }) {
   useEffect(() => { ensureBasicsStyle(); ensureStyle("pix-tasklist-css", CSS); }, []);
   const labels = { ...LABELS, ...labelsProp };
   const uid = usePixId("pix-tl-");
@@ -276,7 +281,9 @@ function TaskListBase({ tasks: tasksProp, defaultTasks = [], onChange, people = 
   const [showDone, setShowDone] = useState(defaultCompletedOpen);
   const [last, setLast] = useState(null); // the change that Undo takes back
   const [said, setSaid] = useState("");
-  const root = useRef(null), focusNext = useRef(null), timers = useRef(new Set()), latest = useRef(tasks);
+  const [opened, setOpenedState] = useState({});
+  const [found, setFound] = useState(null); // `{ id }` of the task that was opened from outside
+  const root = useRef(null), focusNext = useRef(null), goTo = useRef(null), followed = useRef(null), timers = useRef(new Set()), latest = useRef(tasks);
   latest.current = tasks;
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
@@ -295,6 +302,15 @@ function TaskListBase({ tasks: tasksProp, defaultTasks = [], onChange, people = 
   const had = root.current && root.current.contains(document.activeElement) && document.activeElement.closest("[data-pix-task]");
   const hadTask = had ? had.getAttribute("data-pix-task") : null;
   useIsoLayoutEffect(() => {
+    const there = goTo.current !== null && rowOf(goTo.current);
+    if (there) {
+      goTo.current = focusNext.current = null;
+      const to = there.querySelector(".pix-tl-title") || there.querySelector("input");
+      if (!to) there.tabIndex = -1; // a task with nothing to open still takes the focus, so it is read out
+      refocus(to || there);
+      if (there.scrollIntoView) there.scrollIntoView({ block: "center", behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      return;
+    }
     const want = focusNext.current || (hadTask !== null && document.activeElement === document.body && rowOf(hadTask) ? { task: hadTask } : null);
     if (!want) return;
     focusNext.current = null;
@@ -330,8 +346,34 @@ function TaskListBase({ tasks: tasksProp, defaultTasks = [], onChange, people = 
     if (type === "undo") setHeld((h) => { const { [id]: gone, ...rest } = h; return rest; });
   };
 
+  const setOpened = (id, on) => setOpenedState((o) => { const { [id]: was, ...rest } = o; return on ? { ...rest, [id]: true } : rest; });
+  /** Opens a task, brings it into view and puts the focus on it. False when it is not in the list. */
+  const openTask = (id) => {
+    const task = latest.current.find((t) => String(t.id) === String(id));
+    if (!task) return false;
+    goTo.current = task.id;
+    setOpened(task.id, true);
+    if (statusOf(task) === "done") setShowDone(true);
+    setFound({ id: task.id });
+    return true;
+  };
+  useEffect(() => {
+    if (!found) return undefined;
+    const t = setTimeout(() => setFound(null), FOUND);
+    return () => clearTimeout(t);
+  }, [found]);
+  useImperativeHandle(handle, () => ({ open: openTask }));
+  // `openId` opens a task once each time it changes, as soon as that task is in the list.
+  const arrived = openId != null && tasks.some((t) => String(t.id) === String(openId));
+  useEffect(() => {
+    if (openId == null) followed.current = null;
+    else if (arrived && followed.current !== openId) { followed.current = openId; openTask(openId); }
+  }, [openId, arrived]);
+
+  // The person's own changes also stop at `readOnly`; commands to an agent do not.
+  const may = (task, action) => !(readOnly && !COMMANDS.has(action)) && (!allow || allow(task, action) !== false);
   const hold = (id, on) => setHeld((h) => { const { [id]: was, ...rest } = h; return on ? { ...rest, [id]: SECTIONS.find((s) => groups[s].some((t) => t.id === id)) } : rest; });
-  const ctx = { hold, labels, now, locale, who, people, readOnly, stars, renderDetails, change, onAction, onSendBack, onRetry, onStop };
+  const ctx = { hold, opened, setOpened, found: found && found.id, may, labels, now, locale, who, people, stars, renderDetails, change, onAction, onSendBack, onRetry, onStop };
   const showAdd = canAdd && !readOnly;
   const live = groups.needs.length + groups.open.length + groups.suggested.length;
   const headed = groups.needs.length > 0 || groups.suggested.length > 0;
@@ -380,7 +422,7 @@ function TaskListBase({ tasks: tasksProp, defaultTasks = [], onChange, people = 
       {last && (
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: `8px ${pad}px`, borderTop: "1px solid var(--divider, #f4f4f5)", background: bare ? undefined : "var(--bg-subtle, #fafafa)", font: font(13), color: "var(--fg2, #52525b)" }}>
           <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{last.text}</span>
-          <Quiet data-pix-task-undo="" onClick={() => change("undo", last.task, last)}>{labels.undo}</Quiet>
+          {(last.type !== "done" || may(last.task, "reopen")) && <Quiet data-pix-task-undo="" onClick={() => change("undo", last.task, last)}>{labels.undo}</Quiet>}
           <IconButton size="xs" tooltip={false} label={labels.close} iconPath="M6 6l12 12M18 6L6 18" onClick={() => { setLast(null); focusNext.current = { task: null }; }} />
         </div>
       )}
@@ -405,8 +447,8 @@ function TaskListBase({ tasks: tasksProp, defaultTasks = [], onChange, people = 
  * A task list that people and agents share. What waits on a person comes first, an agent's work says who is doing it, and an agent's
  * "done" stays open until a person checks it. With `loading`, renders a skeleton in its footprint.
  */
-export function TaskList(props) {
+export const TaskList = React.forwardRef(function TaskList(props, ref) {
   if (props.loading) return <Skeleton.List rows={props.loadingRows || (props.tasks || props.defaultTasks || []).filter((t) => t.status !== "done").length || 4} glyph style={props.style} />;
   const { loading, loadingRows, ...rest } = props;
-  return <TaskListBase {...rest} />;
-}
+  return <TaskListBase {...rest} handle={ref} />;
+});

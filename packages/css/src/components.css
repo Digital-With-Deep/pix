@@ -311,8 +311,10 @@
 .pix-tasks__fields { display: flex; flex-wrap: wrap; gap: 12px; }
 .pix-tasks__fields > * { flex: 1 1 160px; min-width: 0; }
 .pix-tasks :is(.pix-tasks__add, .pix-tasks__link, .pix-task__title, .pix-task__mark, .pix-task__star, summary):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.pix-task--found { border-radius: var(--radius-md); animation: pix-task-found 1.6s var(--ease) both; }
 @media (hover: none) { .pix-task__star { opacity: 1; } .pix-task__mark::after { inset: -12px; } .pix-task__actions .pix-btn, .pix-tasks__form .pix-btn { min-height: 40px; } }
-@media (prefers-reduced-motion: reduce) { .pix-task[data-status="working"] .pix-task__mark { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pix-task[data-status="working"] .pix-task__mark { animation: none; } .pix-task--found { animation: none; background: var(--accent-bg); box-shadow: 0 0 0 8px var(--accent-bg); } }
+@keyframes pix-task-found { 0%, 60% { background: var(--accent-bg); box-shadow: 0 0 0 8px var(--accent-bg); } }
 @keyframes pix-task-spin { to { transform: rotate(360deg); } }
 
 /* ---------- Avatar ---------- */

@@ -94,6 +94,7 @@ export const SECTIONS = [
   { slug: "walkthrough-plain", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-plain']", open: "[data-preview='walkthrough-plain'] [data-preview-pane] button" },
   { slug: "docs-walkthrough-phone", path: "/docs/components/walkthrough/", selector: "article", width: 390 },
   { slug: "task-list-adding", path: "/docs/components/task-list/", selector: "[data-preview='task-list-overview']", open: "[data-preview='task-list-overview'] .pix-tl-add" },
+  { slug: "task-list-opened", path: "/docs/components/task-list/", selector: "[data-preview='task-list-access']", open: "[data-preview='task-list-access'] [data-preview-pane] button" },
   { slug: "docs-task-list-phone", path: "/docs/components/task-list/", selector: "article", width: 390 },
   { slug: "docs-introduction", path: "/docs/", selector: "article" },
   { slug: "docs-model-selector-open", path: "/docs/components/model-selector/", selector: "[data-preview='model-selector-long']", open: "[data-preview='model-selector-long'] button[aria-haspopup='listbox']" },
