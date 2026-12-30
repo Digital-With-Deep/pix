@@ -1,0 +1,4 @@
+{
+  "criteria": { "reading": 1.0 },
+  "custom_metrics": { "reading": { "code_config": { "name": "expense_agent.scoring.reading" } } }
+}

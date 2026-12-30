@@ -145,6 +145,7 @@ Minimal per-framework starters, each installing PIX from npm:
 | Starter | Framework | Package |
 | --- | --- | --- |
 | [`examples/refund-desk`](examples/refund-desk) | An agent app on Google's Agent Development Kit (ADK) and Gemini, with a person in charge of the doubtful cases. Runs with no key | `@pix-ui/react` |
+| [`examples/expense-agent`](examples/expense-agent) | An agent app on ADK and Gemini that approves, denies or escalates expenses by policies you change on a page. Runs with no key | `@pix-ui/react` |
 | [`examples/nextjs`](examples/nextjs) | Next.js (App Router) | `@pix-ui/react` |
 | [`examples/vite-react`](examples/vite-react) | Vite + React | `@pix-ui/react` |
 | [`examples/angular`](examples/angular) | Angular (standalone components) | `@pix-ui/css` |
