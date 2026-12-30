@@ -278,14 +278,14 @@
 .pix-avatar-picker__chosen { display: flex; align-items: flex-start; gap: 16px; min-height: 64px; padding-top: 14px; border-top: 1px solid var(--border); }
 .pix-avatar-picker__about { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .pix-avatar-picker__title { display: flex; align-items: center; gap: 10px; min-height: 28px; font: 500 14px/1.45 var(--font-sans); }
-.pix-avatar-picker__title > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pix-avatar-picker__title > span:not(.pix-avatar) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pix-avatar-crop { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
 .pix-avatar-crop__stage { position: relative; flex: 0 0 clamp(140px, 45%, 200px); aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg); cursor: grab; touch-action: none; user-select: none; }
 .pix-avatar-crop__stage:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .pix-avatar-crop__stage img { position: absolute; max-width: none; }
 .pix-avatar-crop__stage::after { content: ""; position: absolute; inset: 0; border-radius: 999px; box-shadow: 0 0 0 200px var(--pix-overlay, rgba(12, 10, 9, .55)), inset 0 0 0 1px rgba(255, 255, 255, .5); pointer-events: none; }
 .pix-avatar-crop__controls { flex: 1 1 120px; min-width: 0; display: grid; justify-items: start; gap: 16px; font: 500 13px/1.45 var(--font-sans); }
-.pix-avatar-crop__controls label { display: grid; gap: 6px; width: 100%; }
+.pix-avatar-crop__controls > label { display: grid; gap: 6px; width: 100%; }
 .pix-avatar-crop__controls input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent-solid); }
 .pix-avatar-picker--square .pix-avatar-option span { border-radius: 22%; }
 .pix-avatar-picker--square .pix-avatar-crop__stage::after { border-radius: 22%; }

@@ -89,6 +89,8 @@ ok(on[0].mine && on[0].by.join() === "Priya,Sam" && pixEsm.toggleReaction(on, "a
   const picker = (p) => renderToString(React.createElement(pixEsm.AvatarPicker, p)).replace(/<!-- -->/g, "");
   ok((picker({ value: "fox" }).match(/type="radio"/g) || []).length === 16 && /value="fox"[^>]*checked|checked=""[^>]*value="fox"/.test(picker({ value: "fox" })) && /aria-label="Skin tone"/.test(picker({ value: "bob" })) && !/aria-label="Color"/.test(picker({ value: "fox" })) && /Brand color #0F766E/.test(picker({ value: "orbit", colors: ["#0f766e"] })) && />Remove</.test(picker({ value: "fox" })) && !/>Remove</.test(picker({})) && !/Your picture/.test(picker({ upload: false })),
     "react: AvatarPicker opens on the group of its value and offers only the colors that value can take");
+  const sheet = readFileSync("packages/css/dist/components.css", "utf8");
+  ok(!/\.pix-avatar-picker__title > span \{/.test(sheet) && !/\.pix-avatar-crop__controls label \{/.test(sheet), "css: the avatar picker's layout rules leave the small avatar and the color swatches at their own size");
   const { placePicture, scaleAt, zoomAt, zoomLimits } = await import("../packages/react/src/internal/avatar-crop.js");
   const wide = zoomLimits(400, 100, false), round = zoomLimits(100, 100, true), all = placePicture({ w: 400, h: 100, scale: wide.min, x: 0, y: 0 }), edge = placePicture({ w: 400, h: 100, scale: wide.cover, x: -50, y: 500 });
   ok(all.left === 0 && all.width === 1 && all.top === 0.375 && edge.left === 0 && edge.top === 0 && edge.height === 1 && Math.abs(round.min * Math.hypot(100, 100) - 1) < 1e-9 && Math.abs(scaleAt(zoomAt(wide.cover, wide), wide) - wide.cover) < 1e-9 && scaleAt(100, wide) === wide.max,
