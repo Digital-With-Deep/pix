@@ -22,7 +22,7 @@ export function Review({ expense: e, onAnswer }: { expense: Expense; onAnswer: (
             <h4>Why it came to you</h4>
             <p className="strong">{e.came_back ?? (policies.length ? policies.join(", ") : "No policy covers it")}</p>
             {policies.length > 0 && <p>{e.decision?.why}</p>}
-            {!policies.length && !e.came_back && <p>If more like this will come, a policy can answer them for you.</p>}
+            {!policies.length && !e.came_back && <p>If you expect more like this, a policy can answer them for you.</p>}
           </div>
           <div>
             <h4>{name} says</h4>
