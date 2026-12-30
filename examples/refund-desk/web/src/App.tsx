@@ -94,10 +94,12 @@ export function App({ backend }: { backend: Backend }) {
         })}
       />
       <Card headingLevel={2} title="How far it may go alone">
-        <Slider label="Refunds up to" min={0} max={200} step={10} value={limit} onChange={setLimit} formatValue={(v) => `$${v}`} />
-        {checked.length > 0 && <p aria-live="polite"><b>{`At $${limit}, it settles ${alone} of the ${checked.length} it has checked alone.`}</b></p>}
-        <p>{waiting.length > 0 ? "A change counts for requests it hasn't checked yet. " : ""}Doubtful ones come to you at any limit.</p>
-        <Disclosure variant="plain" title="The rules it follows"><ul className="rules">{rules(hold_seconds).map((rule) => <li key={rule}>{rule}</li>)}</ul></Disclosure>
+        <div className="limit">
+          <Slider label="Refunds up to" min={0} max={200} step={10} value={limit} onChange={setLimit} formatValue={(v) => `$${v}`} />
+          {checked.length > 0 && <p aria-live="polite"><b>{`At $${limit}, it settles ${alone} of the ${checked.length} checked so far without you.`}</b></p>}
+          <p>{waiting.length > 0 ? "A change counts for requests it hasn't checked yet. " : ""}Doubtful ones come to you at any limit.</p>
+          <Disclosure variant="plain" title="The rules it follows"><ul className="rules">{rules(hold_seconds).map((rule) => <li key={rule}>{rule}</li>)}</ul></Disclosure>
+        </div>
       </Card>
       <p className="quiet">Sample data, and no real money moves. {READER[model] ?? <>The messages are read by <code>{model}</code>.</>}</p>
     </div>
@@ -115,7 +117,7 @@ export function App({ backend }: { backend: Backend }) {
         padding={20}
         actions={
           finished && !leaving.length ? <Button variant="outline" onClick={() => void startOver()}>Start over</Button>
-          : running ? <Button variant="outline" onClick={() => void pause()}>Pause checking</Button>
+          : running && (waiting.length || checking) ? <Button variant="outline" onClick={() => void pause()}>Pause checking</Button>
           : waiting.length ? <Button variant={needs.length ? "outline" : "filled"} onClick={() => void start()}>{started ? "Resume checking" : "Start the agent"}</Button>
           : undefined
         }

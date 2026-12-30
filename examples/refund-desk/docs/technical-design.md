@@ -54,6 +54,21 @@ flowchart LR
   desk --> queues["queues.py<br/>in the app or Cloud Tasks"]
 ```
 
+## The screen
+
+One question at a time: what does the customer say, what do the records say, and what is the safe thing to do. What the agent settled sits below, and each row can still be stopped.
+
+![The desk with three requests that need a person, in light](images/needs-you.png)
+
+<table>
+<tr><td width="70%"><img src="images/needs-you-dark.png" alt="The same screen in dark"></td><td><img src="images/phone.png" alt="The same screen on a phone, where the first request fills the screen"></td></tr>
+<tr><td>In dark</td><td>On a phone</td></tr>
+</table>
+
+After three answers, everything waits its 30 seconds and then goes out:
+
+![The desk after a person answered all three, with a button to stop each one](images/answered.png)
+
 ## Sequence diagrams
 
 ### A clear request

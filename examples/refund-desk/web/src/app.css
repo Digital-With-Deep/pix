@@ -3,6 +3,7 @@
 .desk:focus, .desk h2:focus { outline: none; }
 .desk h2 { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: 0; }
 .desk p, .desk dd, .rules { margin: 0; font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--fg2); }
+.limit { display: grid; gap: var(--space-3); }
 .desk code { font-family: var(--font-mono); font-size: var(--text-ui); color: var(--fg2); }
 .desk .quiet { font-size: var(--text-ui); color: var(--fg3); }
 .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
