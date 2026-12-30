@@ -2,7 +2,9 @@
 "@pix-ui/react": minor
 ---
 
-`ThinkingTrace` has a new look, with the same props:
+`ThinkingTrace` has a `browser` step for web pages an agent opens. Pass the page's `url`: the site's name shows under the label and links to the page.
+
+It also has a new look, and every existing prop still works:
 
 - Each kind of step has one icon from the PIX set: a bulb for a thought, a wrench for a tool, an open book for a read and a pencil for a write. The icon is the same while streaming and once done.
 - The line between steps has even gaps and runs on to the working footer. The footer uses the ring from `ExecutionSteps`, and nothing else keeps moving.

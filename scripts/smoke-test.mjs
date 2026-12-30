@@ -134,6 +134,8 @@ ok(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*<h1/.test(pageCrumbs), "react: Page r
   const live = tt({ status: "streaming" }), end = tt({ status: "done" });
   const marks = (html) => [...html.slice(html.indexOf("<ol"), html.indexOf("</ol>")).matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]);
   ok(marks(live).length === 6 && new Set(marks(live)).size === 6 && marks(live).join() === marks(end).join(), "react: ThinkingTrace gives each kind of step its own icon, the same while streaming and once done");
+  const web = renderToString(React.createElement(pixEsm.ThinkingTrace, { status: "done", steps: [{ kind: "browser", url: "https://www.example.com/desks?q=1", label: "Searched for desks" }, { kind: "browser", url: "javascript:alert(1)", label: "Not a page" }] }));
+  ok((web.match(/<a /g) || []).length === 1 && /<a [^>]*href="https:\/\/www\.example\.com\/desks\?q=1"[^>]*rel="noreferrer"[^>]*>example\.com</.test(web), "react: ThinkingTrace links a browser step to its page, and only web addresses become links");
   const words = end.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   ok(/Read from SharePoint/.test(words) && /Filed to ServiceNow/.test(words) && (live.match(/aria-current="step"/g) || []).length === 1 && !/aria-current/.test(end),
     "react: ThinkingTrace says what was read and written, and marks the current step only while streaming");

@@ -14,6 +14,7 @@ const ttKinds = {
   tool: { icon: "wrench", ink: "var(--fg2, #52525b)" },
   read: { icon: "book-open", ink: "var(--blue-700, #1d4ed8)", verb: "Read", link: "from" },
   write: { icon: "pencil-line", ink: "var(--amber-700, #b45309)", verb: "Wrote back", link: "to" },
+  browser: { icon: "globe", ink: "var(--violet-700, #6d28d9)", verb: "Visited" },
 };
 
 /** The kind of system, by name. Anything else is a system of record. */
@@ -37,6 +38,15 @@ function TtSystemMark({ system, logo }) {
   return <TraceIcon name={match ? match[1] : "database"} size={14} />;
 }
 
+/** The site of a web address, and the address itself when it is safe to link. Anything else is shown as written. */
+function ttSite(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol === "https:" || u.protocol === "http:") return { name: u.host.replace(/^www\./, ""), href: u.href };
+  } catch { /* not a full address */ }
+  return { name: String(url) };
+}
+
 const TT_STYLE_ID = "__pix_thinking_trace";
 const TT_CSS = "@keyframes ttIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}"
   + "@keyframes ttRail{from{transform:scaleY(0)}to{transform:scaleY(1)}}"
@@ -46,6 +56,9 @@ const TT_CSS = "@keyframes ttIn{from{opacity:0;transform:translateY(4px)}to{opac
   + ".pix-tt-spin{animation:ttSpin .9s linear infinite;transform-origin:50% 50%}"
   + ".pix-tt-btn:hover{color:var(--fg1, #18181b)!important}"
   + ".pix-tt-btn:focus-visible{outline:2px solid var(--focus-ring, #047857);outline-offset:2px}"
+  + ".pix-tt-link{text-decoration:underline;text-decoration-color:var(--border-strong, #d4d4d8);text-underline-offset:3px}"
+  + ".pix-tt-link:hover{text-decoration-color:currentColor}"
+  + ".pix-tt-link:focus-visible{outline:2px solid var(--focus-ring, #047857);outline-offset:2px}"
   + "@media (prefers-reduced-motion:reduce){.pix-tt-in,.pix-tt-rail,.pix-tt-spin{animation:none}.pix-tt-chev{transition:none!important}}";
 function ttEnsureStyles() {
   if (typeof document === "undefined" || document.getElementById(TT_STYLE_ID)) return;
@@ -66,6 +79,8 @@ function TtStep({ step: s, active, rail }) {
   // A name such as get_invoice is an identifier; a sentence reads better in the text face.
   const identifier = !thought && typeof s.label === "string" && !/\s/.test(s.label.trim());
   const detail = !thought && s.detail;
+  const site = kind === ttKinds.browser && s.url ? ttSite(s.url) : null;
+  const target = s.system || (site && site.name);
   return (
     <li className="pix-tt-in" aria-current={active ? "step" : undefined}
       style={{ position: "relative", display: "flex", gap: 10, paddingBottom: rail ? 14 : 0 }}>
@@ -80,10 +95,12 @@ function TtStep({ step: s, active, rail }) {
         {(kind.verb || detail) && (
           <span style={{ display: "block", marginTop: 2, overflowWrap: "anywhere", font: `400 12px/18px ${ttFont}`, color: "var(--fg3, #6f6f7a)" }}>
             {kind.verb && <span style={{ fontWeight: 500, color: kind.ink }}>{s.verb || kind.verb}</span>}
-            {kind.verb && s.system && <>
-              {" " + kind.link + " "}
-              <span style={{ display: "inline-block", verticalAlign: "-3px", marginRight: 4 }}><TtSystemMark system={s.system} logo={s.logo} /></span>
-              <span style={{ color: "var(--fg2, #52525b)" }}>{s.system}</span>
+            {kind.verb && target && <>
+              {kind.link ? " " + kind.link + " " : " "}
+              {(kind.link || s.logo) && <span style={{ display: "inline-block", verticalAlign: "-3px", marginRight: 4 }}><TtSystemMark system={target} logo={s.logo} /></span>}
+              {site && site.href
+                ? <a className="pix-tt-link" href={site.href} target="_blank" rel="noreferrer" style={{ color: "var(--fg2, #52525b)" }}>{target}</a>
+                : <span style={{ color: "var(--fg2, #52525b)" }}>{target}</span>}
             </>}
             {kind.verb && detail && " "}
             {detail && <span style={{ marginLeft: kind.verb ? 6 : 0, fontFamily: ttMonoFont }}>{detail}</span>}
