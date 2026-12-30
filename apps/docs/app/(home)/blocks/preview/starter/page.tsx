@@ -1999,6 +1999,8 @@ function SetUp({ headingRef, createWorkspace, cancel }: Pick<AccountProps, 'head
 
 const CSS = `
   .pxs { --radius-card: 12px; }
+  /* Paragraphs in a message keep the size of the lists beside them. */
+  .pxs [data-pix-markdown] p { font-size: inherit; line-height: inherit; color: inherit; }
   .pxs-row:hover, .pxs-card:hover { background: var(--surface-alt, #fafaf9) !important; }
   .pxs-chip:hover { color: var(--fg1, #1c1917) !important; border-color: var(--fg3, #6f6f7a) !important; }
   .pxs-ask:has(textarea:focus-visible) { box-shadow: 0 0 0 2px var(--focus-ring, #2563eb); }
