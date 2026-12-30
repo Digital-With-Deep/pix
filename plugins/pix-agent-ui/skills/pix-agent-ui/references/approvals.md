@@ -35,6 +35,16 @@ Avoid: a dialog titled "Are you sure?", the text "The agent wants to use a tool.
 
 Before you build a long queue of small items, ask why they wait at all. Let the agent act under a limit, and show the count and the closest calls instead.
 
+## A shortlist
+
+When an agent picks from many (applicants, vendors, leads), the person needs a reason for each pick as well as a reason to doubt it.
+
+- Each one shows why it was picked, what speaks against it and where both come from, against the same criteria in the same order.
+- Nobody is selected for them when the choice is about people. Choosing and going to the next is one press.
+- Say what the agent did not look at, and what it was told to ignore.
+- Keep everyone it left out within reach: search, the reason for each, and a few at random to check.
+- Questions about the rules ("should a gap count?") sit beside the list, never in front of it.
+
 ## A batch
 
 - Group by risk, not by team or date: "9 look like kill switches", "17 are still in the code", "188 are not used anywhere".
@@ -58,7 +68,10 @@ Prices, stock and balances move while a request waits. Check again when the requ
 Let people choose how far an agent may go, one kind of task at a time, in words: off, ask first, or on its own. Put all the kinds on one page, each set in one press.
 
 - Show what a choice means in last week's numbers: "12 replies would have gone out without you reading them".
-- Show the record that supports it: "You approved 38 of its 42 replies unchanged".
+- Update those numbers as the choices change, in view of the control: what goes out alone, what waits, the minutes it costs and the mistakes that would have slipped through.
+- Offer a middle setting where the record has one: "On its own, but ask when it is less than 90% sure".
+- Show the record that supports it: "You approved 38 of its 42 replies unchanged". Say how many were opened, not only how many were changed.
+- Let people try choices, then save or discard them together.
 - Add limits that work without watching: a wait before a message leaves, a daily cap, people it always asks about, and one pause for everything.
 - The default for anything new is to ask. Giving more freedom takes a second look, and giving less does not.
 

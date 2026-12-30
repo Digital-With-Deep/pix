@@ -1,0 +1,432 @@
+[
+  {
+    "order": "88201",
+    "customer": "Maya Chen",
+    "says": "The mug came in three pieces.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "broken",
+    "finding": {
+      "kind": "refund",
+      "amount": 24,
+      "why": "The customer sent a photo of the damage.",
+      "messages": {
+        "refund": "Hi Maya, we have refunded $24.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Maya, we can't refund this order. If you think we got that wrong, reply here and a person will look again."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": [
+        "pay_5501"
+      ]
+    },
+    "sent_note": "The customer sent a photo of the damage."
+  },
+  {
+    "order": "88204",
+    "customer": "Luis Ortega",
+    "says": "You took the money twice.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "2 charges"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "charged_twice",
+    "finding": {
+      "kind": "refund",
+      "amount": 18.5,
+      "why": "The payment records show two charges for one order.",
+      "messages": {
+        "refund": "Hi Luis, we have refunded $18.50 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Luis, we can't refund this order. If you think we got that wrong, reply here and a person will look again."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": [
+        "pay_5507",
+        "pay_5508"
+      ]
+    },
+    "sent_note": "The payment records show two charges for one order."
+  },
+  {
+    "order": "88210",
+    "customer": "Tom Becker",
+    "says": "It never arrived.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "never_arrived",
+    "finding": {
+      "kind": "doubt",
+      "amount": 142,
+      "why": "Marked as delivered, with a photo at the door (Dec 21, 2:14 PM).",
+      "messages": {
+        "refund": "Hi Tom, we have refunded $142.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Tom, we can't refund this order. If you think we got that wrong, reply here and a person will look again.",
+        "ask": "Hi Tom, the courier marked your parcel as delivered. We have asked them to check where they left it, and will write again within 2 working days."
+      },
+      "title": "Tom says it never arrived, but the courier says it did",
+      "ask_label": "Ask the courier to check",
+      "ask_done": "The courier has 2 working days to answer.",
+      "evidence": []
+    },
+    "sent_note": ""
+  },
+  {
+    "order": "88207",
+    "customer": "Priya Nair",
+    "says": "It came nine days late.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "late"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "late",
+    "finding": {
+      "kind": "refund",
+      "amount": 9,
+      "why": "The courier confirms that it was late. This refunds the delivery fee.",
+      "messages": {
+        "refund": "Hi Priya, we have refunded $9.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Priya, we can't refund this order. If you think we got that wrong, reply here and a person will look again."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": [
+        "pay_5512"
+      ]
+    },
+    "sent_note": "The courier confirms that it was late. This refunds the delivery fee."
+  },
+  {
+    "order": "88213",
+    "customer": "Ana Duarte",
+    "says": "I see this charge two times.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "2 charges"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "charged_twice",
+    "finding": {
+      "kind": "refund",
+      "amount": 184,
+      "why": "The payment records show two charges for one order.",
+      "messages": {
+        "refund": "Hi Ana, we have refunded $184.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Ana, we can't refund this order. If you think we got that wrong, reply here and a person will look again."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": [
+        "pay_5521",
+        "pay_5522"
+      ]
+    },
+    "sent_note": ""
+  },
+  {
+    "order": "88215",
+    "customer": "Sam Whitley",
+    "says": "Wrong size, I sent it back.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "1 in 60 days"
+      }
+    ],
+    "problem": "changed_mind",
+    "finding": {
+      "kind": "refund",
+      "amount": 39,
+      "why": "Returned within 30 days, and it is back in the warehouse.",
+      "messages": {
+        "refund": "Hi Sam, we have refunded $39.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Sam, we can't refund this order. If you think we got that wrong, reply here and a person will look again."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": [
+        "pay_5524"
+      ]
+    },
+    "sent_note": "Returned within 30 days, and it is back in the warehouse."
+  },
+  {
+    "order": "88228",
+    "customer": "Grace Obi",
+    "says": "Still nothing after three weeks.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "lost"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "never_arrived",
+    "finding": {
+      "kind": "refund",
+      "amount": 33,
+      "why": "The courier lists the parcel as lost.",
+      "messages": {
+        "refund": "Hi Grace, we have refunded $33.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Grace, we can't refund this order. If you think we got that wrong, reply here and a person will look again."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": [
+        "pay_5476"
+      ]
+    },
+    "sent_note": "The courier lists the parcel as lost. The first try got no answer. The desk checked that nothing had gone out, then sent it once."
+  },
+  {
+    "order": "88216",
+    "customer": "Jo Park",
+    "says": "I don't use it. Can I return it?",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "changed_mind",
+    "finding": {
+      "kind": "reply",
+      "amount": 45,
+      "why": "Delivered 47 days ago, and returns close after 30. Offered store credit.",
+      "messages": {
+        "refund": "Hi Jo, we have refunded $45.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Jo, we can't refund this order. If you think we got that wrong, reply here and a person will look again.",
+        "reply": "Hi Jo, returns close after 30 days, so we can't refund this one. We can give you $45.00 in store credit if you send it back."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": []
+    },
+    "sent_note": "Delivered 47 days ago, and returns close after 30. Offered store credit."
+  },
+  {
+    "order": "88222",
+    "customer": "Elise Moreau",
+    "says": "The lamp arrived cracked.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "3 in 60 days"
+      }
+    ],
+    "problem": "broken",
+    "finding": {
+      "kind": "doubt",
+      "amount": 86,
+      "why": "3 refunds in 60 days. No photo of the damage yet.",
+      "messages": {
+        "refund": "Hi Elise, we have refunded $86.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Elise, we can't refund this order. If you think we got that wrong, reply here and a person will look again.",
+        "ask": "Hi Elise, sorry about that. Could you send us a photo of the item? We can sort out the refund as soon as we have it."
+      },
+      "title": "This would be refund number 4 for Elise in 60 days",
+      "ask_label": "Ask Elise for a photo",
+      "ask_done": "Waiting for a photo from Elise.",
+      "evidence": []
+    },
+    "sent_note": ""
+  },
+  {
+    "order": "88219",
+    "customer": "Ravi Mehta",
+    "says": "I paid for next day delivery and waited a week.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "late"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "late",
+    "finding": {
+      "kind": "refund",
+      "amount": 12,
+      "why": "The courier confirms that it was late. This refunds the delivery fee.",
+      "messages": {
+        "refund": "Hi Ravi, we have refunded $12.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Ravi, we can't refund this order. If you think we got that wrong, reply here and a person will look again."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": [
+        "pay_5531"
+      ]
+    },
+    "sent_note": "The courier confirms that it was late. This refunds the delivery fee."
+  },
+  {
+    "order": "88225",
+    "customer": "Ken Sato",
+    "says": "I returned it. Where is my refund?",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "refunded on Dec 22"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "1 in 60 days"
+      }
+    ],
+    "problem": "changed_mind",
+    "finding": {
+      "kind": "reply",
+      "amount": 27,
+      "why": "Already refunded on Dec 22.",
+      "messages": {
+        "refund": "Hi Ken, we have refunded $27.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Ken, we can't refund this order. If you think we got that wrong, reply here and a person will look again.",
+        "reply": "Hi Ken, we refunded $27.00 on Dec 22. Banks can take up to 10 days to show it."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": []
+    },
+    "sent_note": "Already refunded on Dec 22."
+  },
+  {
+    "order": "88230",
+    "customer": "Omar Haddad",
+    "says": "The jug leaks. Photo attached.",
+    "steps": [
+      {
+        "label": "Read the order and its payments",
+        "detail": "1 charge"
+      },
+      {
+        "label": "Ask the courier",
+        "detail": "delivered"
+      },
+      {
+        "label": "Count earlier refunds",
+        "detail": "0 in 60 days"
+      }
+    ],
+    "problem": "broken",
+    "finding": {
+      "kind": "refund",
+      "amount": 55,
+      "why": "The customer sent a photo of the damage.",
+      "messages": {
+        "refund": "Hi Omar, we have refunded $55.00 to your card. Your bank may take a few days to show it.",
+        "decline": "Hi Omar, we can't refund this order. If you think we got that wrong, reply here and a person will look again."
+      },
+      "title": "",
+      "ask_label": "",
+      "ask_done": "",
+      "evidence": [
+        "pay_5540"
+      ]
+    },
+    "sent_note": "The customer sent a photo of the damage."
+  }
+]

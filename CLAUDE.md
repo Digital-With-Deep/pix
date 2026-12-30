@@ -44,6 +44,7 @@ The packages form a strict chain — building out of order produces stale output
 - 4.5:1 text contrast in light **and** dark; controls/focus rings 3:1 (form fields use `--border-field`, focus uses `--focus-ring`; `--border` is for decorative edges only); keyboard-reachable with accessible names; reduced-motion respected.
 - Text sizes, weights, gaps and corners come from the tokens (`scripts/design-test.mjs`). `--fg-muted` is for icons and marks, never words; quiet words use `--fg3`. Cards read `var(--radius-card, var(--radius-md))`.
 - Screens follow the design guidelines in `apps/docs/content/docs/guidelines` (one decision, one primary button, no box inside a box, every state). A `<Compare name="x">` there renders `x.tsx` beside `x-avoid.tsx`; the `-avoid` half never reaches the registry or the MCP data.
+- Agent apps in `examples/` follow `examples/AGENT_APPS.md`: Google ADK and Gemini, deployable to Google Cloud, with a technical design, architecture and sequence diagrams, a runbook, a workflow picture and screenshots.
 - US English everywhere: color, neighbor, labeled, checked (not ticked), Dec 14 (not 14 Dec). `scripts/design-test.mjs` checks the common spellings.
 - Sentence case, no exclamation marks, no emoji in product chrome.
 
