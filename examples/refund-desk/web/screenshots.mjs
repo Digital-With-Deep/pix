@@ -21,7 +21,7 @@ async function shoot({ name, width = 1280, height = 900, scheme = "light", fullP
 
 const start = (page) => page.getByRole("button", { name: "Start the agent" }).click();
 const untilChecked = (page) => page.getByText("Every request is checked").waitFor({ timeout: 60_000 });
-const toNeedsYou = async (page) => { await start(page); await untilChecked(page); };
+const toNeedsYou = async (page) => { await start(page); await untilChecked(page); await page.waitForTimeout(600); };
 
 await Promise.all([
   shoot({ name: "start", steps: (page) => page.getByText("12 refund requests waiting").waitFor() }),
