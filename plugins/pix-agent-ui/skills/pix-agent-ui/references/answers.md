@@ -21,6 +21,9 @@ When a person checks what an agent wrote before it goes out:
 - Tie each fact to its source with a number on the exact phrase. Mark a phrase with no source: "15% off: no source found".
 - A draft with an open flag cannot be approved. Editing the words does not clear the flag unless the fact is gone or has a source.
 - Show the message whole and editable, never behind "Read the letter".
+- Show it as it will appear: an ad with its picture, headline and button, a post in its feed, a text at phone width. Say where it runs and who sees it. If there is no picture yet, show the space it takes and say so.
+- When someone picks one of several versions, set them side by side in the same frame, and say in one line how each differs.
+- An edit after a check makes it unchecked again. Offer cancel as well as save.
 - Approve and go to the next in one press, then send together, with time to stop it.
 
 ## Layout

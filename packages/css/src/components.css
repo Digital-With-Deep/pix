@@ -208,6 +208,34 @@
 .pix-snav__row[aria-current="page"] .pix-snav__count { background: var(--surface); }
 .pix-snav__footer { flex-shrink: 0; padding: 10px; border-top: 1px solid var(--divider); }
 
+/* ---------- Walkthrough (a floating card that points at one part of the screen; see the Walkthrough docs page for the markup and what the script has to do. Put <div class="pix-walkthrough"> last in <body>, holding <div class="pix-walkthrough__shield"></div>, <div class="pix-walkthrough__ring"></div> and <div class="pix-walkthrough__card" role="dialog" aria-modal="true" aria-labelledby="…" aria-describedby="…" tabindex="-1">. The script sets left, top, width and height on the ring, left and top on the card, data-side="top|bottom|left|right" on the card for the side of the target it sits on, and --caret, the distance of the arrow along that edge) ---------- */
+.pix-walkthrough { display: contents; }
+.pix-walkthrough__shield { position: fixed; inset: 0; z-index: 1050; }
+.pix-walkthrough__ring { position: fixed; z-index: 1050; box-sizing: border-box; border: 2px solid var(--focus-ring); border-radius: var(--radius-lg); box-shadow: 0 0 0 200vmax var(--pix-overlay, rgba(12, 10, 9, .55)); pointer-events: none; animation: pix-walkthrough-in 140ms var(--ease); }
+.pix-walkthrough__ring--none { border-width: 0; }
+.pix-walkthrough--plain .pix-walkthrough__shield { display: none; }
+.pix-walkthrough--plain .pix-walkthrough__ring { box-shadow: none; }
+.pix-walkthrough__card { position: fixed; z-index: 1050; display: flex; flex-direction: column; box-sizing: border-box; width: 320px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); font-family: var(--font-sans); color: var(--fg1); text-align: left; outline: none; animation: pix-walkthrough-in 140ms var(--ease); }
+.pix-walkthrough__card::before { content: ""; position: absolute; display: none; width: 10px; height: 10px; box-sizing: border-box; background: inherit; border: 0 solid var(--border); transform: rotate(45deg); }
+.pix-walkthrough__card[data-side]::before { display: block; }
+.pix-walkthrough__card[data-side="bottom"]::before { top: -6px; left: calc(var(--caret) - 6px); border-width: 1px 0 0 1px; }
+.pix-walkthrough__card[data-side="top"]::before { bottom: -6px; left: calc(var(--caret) - 6px); border-width: 0 1px 1px 0; }
+.pix-walkthrough__card[data-side="right"]::before { left: -6px; top: calc(var(--caret) - 6px); border-width: 0 0 1px 1px; }
+.pix-walkthrough__card[data-side="left"]::before { right: -6px; top: calc(var(--caret) - 6px); border-width: 1px 1px 0 0; }
+.pix-walkthrough__text { position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 0; }
+.pix-walkthrough__media { margin-bottom: 12px; }
+.pix-walkthrough__count { margin-bottom: 4px; font: 500 12px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--fg3); }
+.pix-walkthrough__title { margin: 0; font: 600 16px/1.35 var(--font-sans); letter-spacing: normal; color: var(--fg1); }
+.pix-walkthrough__body { margin-top: 4px; font: 400 14px/1.5 var(--font-sans); color: var(--fg2); }
+.pix-walkthrough__actions { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 14px 16px 16px; }
+.pix-walkthrough__skip { margin-left: -13px; }
+.pix-walkthrough__skip + * { margin-left: auto; }
+.pix-walkthrough__actions > :only-child, .pix-walkthrough__actions > :first-child:not(.pix-walkthrough__skip) { margin-left: auto; }
+@media (hover: none) { .pix-walkthrough__actions .pix-btn { min-height: 40px; } }
+@media (prefers-reduced-motion: no-preference) { .pix-walkthrough--moving > * { transition: left var(--dur-base) var(--ease), top var(--dur-base) var(--ease), width var(--dur-base) var(--ease), height var(--dur-base) var(--ease); } }
+@media (prefers-reduced-motion: reduce) { .pix-walkthrough__ring, .pix-walkthrough__card { animation: none; } }
+@keyframes pix-walkthrough-in { from { opacity: 0; } to { opacity: 1; } }
+
 /* ---------- Avatar ---------- */
 .pix-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: var(--bg-muted); color: var(--fg2); font: 600 12px var(--font-sans); overflow: hidden; flex-shrink: 0; }
 .pix-avatar--sm { width: 24px; height: 24px; font-size: 11px; }

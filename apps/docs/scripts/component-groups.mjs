@@ -27,7 +27,7 @@ export const GROUPS = [
     blurb: "Conversations, agent runs, approvals, sources and evaluations. The parts only AI products need.",
     base: "components",
     slugs: [
-      "action-history", "ai-response", "approval-card", "autonomy-setting", "confidence-badge", "conversation", "coverage-matrix",
+      "action-form", "action-history", "ai-response", "approval-card", "autonomy-setting", "confidence-badge", "conversation", "coverage-matrix",
       "execution-steps", "execution-trace", "fingerprint-diff", "inference-chain", "inline-citation", "invariant-panel", "markdown",
       "message-actions", "model-selector", "plan-view", "prompt-input", "provider-config", "source-panel", "stage-flow",
       "taxonomy-tree", "thinking-trace", "tool-call",
@@ -41,11 +41,11 @@ export const GROUPS = [
     base: "components",
     slugs: [
       "activity-feed", "activity-gauge", "alert", "audit-log", "bar-chart", "breadcrumb", "calendar", "callout", "carousel",
-      "code-editor", "color-picker", "data-table", "date-field", "date-picker", "dialog", "divider", "drawer", "empty-state",
+      "code-editor", "color-picker", "data-table", "date-field", "date-picker", "day-schedule", "dialog", "divider", "drawer", "empty-state",
       "file-upload", "form-actions", "getting-started", "global-search", "gradient-picker", "header-nav", "image-picker",
       "inline-cta", "license-banner", "line-chart", "metric-card", "next-steps", "page", "pagination", "pie-chart", "plan-card",
       "radar-chart", "rate-bars", "saved-search", "search-field", "secondary-nav", "section-header", "sidebar", "spinner",
-      "stepper", "tabs", "toast", "tree", "usage-meter", "workspace-switcher",
+      "stepper", "tabs", "toast", "tree", "usage-meter", "walkthrough", "workspace-switcher",
     ],
   },
   {

@@ -51,11 +51,36 @@ for (const n of names) {
 ok(rendered >= names.length - crashed.length, `react: ${rendered}/${names.length} render on the server with minimal props`);
 if (crashed.length) console.log("   needs required props (expected for data-driven components):\n   - " + crashed.join("\n   - "));
 
+{
+  const fields = [{ name: "to", label: "To", type: "emails", value: ["priya@example.com"] }, { name: "cc", label: "Cc", type: "emails", value: [] }, { name: "day", label: "Day", type: "date", value: "2027-01-06" }, { name: "body", label: "Message", type: "textarea", value: "Hello" }];
+  const af = (p) => renderToString(React.createElement(pixEsm.ActionForm, { kind: "email", title: "Note", fields, ...p })).replace(/<!-- -->/g, "");
+  ok(/aria-labelledby/.test(af()) && />Send</.test(af()) && />Edit</.test(af()) && /Wed, Jan 6, 2027/.test(af()) && !/>Cc</.test(af()) && !/<textarea/.test(af()),
+    "react: ActionForm opens as a preview with Edit and Send, dates in words and empty fields left out");
+  ok(/<textarea/.test(af({ layout: "form" })) && !/>Edit</.test(af({ layout: "form" })) && /disabled=""/.test(af({ status: "working" })) && />Sending</.test(af({ status: "working" })) && />Try again</.test(af({ status: "failed", message: "Mailbox full" })) && /Mailbox full/.test(af({ status: "failed", message: "Mailbox full" })),
+    "react: ActionForm shows fields for a question, locks while working and says why it failed");
+  ok(["done", "stale", "dismissed"].every((status) => !/>Send</.test(af({ status, onSubmit() {} }))), "react: ActionForm cannot be sent again once it is done, out of date or dismissed");
+  ok(/Loading/.test(af({ loading: true })) && !/>Send</.test(af({ loading: true })), "react: ActionForm loads as a skeleton");
+  const busy = [{ title: "Review", start: "13:30", end: "14:30" }];
+  ok(pixEsm.scheduleConflicts(busy, "14:00", "15:00").length === 1 && pixEsm.scheduleConflicts(busy, "14:30", "15:00").length === 0
+    && /Overlaps Review/.test(renderToString(React.createElement(pixEsm.DaySchedule, { events: busy, proposed: { title: "Mine", start: "14:00", end: "15:00" } })).replace(/<!-- -->/g, "")),
+    "react: DaySchedule names a clash, and events that only touch are not one");
+}
+
 const chat = (extra) => renderToString(React.createElement(pixEsm.Conversation, { messages: [{ id: "1", role: "assistant", content: "One" }, { id: "2", role: "user", content: "Why?", ...extra }] }));
 ok(!/pix-cv-|toolbar/.test(chat({})) && /In reply to<!-- --> Agent|In reply to Agent/.test(chat({ replyTo: { id: "1", author: "Agent", text: "One" } })), "react: Conversation shows no hover bar unless asked, and a sent reply shows what it answers");
 const on = pixEsm.toggleReaction([{ emoji: "a", by: ["Priya"] }], "a", "Sam");
 ok(on[0].mine && on[0].by.join() === "Priya,Sam" && pixEsm.toggleReaction(on, "a", "Sam")[0].by.join() === "Priya" && pixEsm.toggleReaction(pixEsm.toggleReaction([], "b"), "b").length === 0,
   "react: toggleReaction adds the reader's reaction, takes it back, and drops an empty one");
+
+const { placeCard } = await import("../packages/react/src/internal/walkthrough.js");
+const view = { width: 1200, height: 800 }, wtCard = { width: 320, height: 180 };
+const box = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });
+const put = (target, more) => placeCard({ target, card: wtCard, view, ...more });
+ok(put(box(400, 100, 200, 40)).side === "bottom" && put(box(400, 700, 200, 40)).side === "top" && put(box(0, 0, 240, 800)).side === "right" && put(box(960, 0, 240, 800)).side === "left"
+  && put(box(400, 300, 200, 40), { placement: "right" }).side === "right" && put(null).side === null && put(box(0, 0, 1200, 800)).side === null, "react: Walkthrough puts its card on a side with room, and centers it with no target");
+const phone = placeCard({ target: box(300, 20, 60, 40), card: { width: 351, height: 190 }, view: { width: 375, height: 667 } });
+ok(phone.side === "bottom" && phone.left === 12 && phone.caret === 318, "react: Walkthrough keeps its card inside a phone screen and its arrow on the target");
+ok(renderToString(React.createElement(pixEsm.Walkthrough, { defaultOpen: true, steps: [{ title: "One" }] })) === "", "react: Walkthrough renders nothing on the server");
 
 const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
 const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));

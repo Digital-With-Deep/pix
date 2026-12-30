@@ -172,6 +172,11 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
     const reduce = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ top: el.scrollHeight, behavior: smooth && !reduce ? "smooth" : "auto" });
   };
+  // Someone filling in a form inside the thread keeps their place, even at the bottom, until they leave the field.
+  const typing = () => {
+    const el = document.activeElement;
+    return !!el && scroller.current.contains(el) && el.matches('input, textarea, select, [role="combobox"], [contenteditable="true"]');
+  };
   const onScroll = () => {
     const el = scroller.current;
     if (!el) return;
@@ -188,16 +193,17 @@ function ConversationBase({ messages = [], children, empty, height, maxHeight, s
     const newest = messages[messages.length - 1];
     if (newest && newest.role === "user" && newest.replyTo && messages.length > seen.current) pinned.current = true;
     seen.current = messages.length;
-    if (pinned.current) toBottom(false);
-    else setUnseen(true);
+    if (pinned.current && !typing()) toBottom(false);
+    else { pinned.current = false; setAway(true); setUnseen(true); }
     const node = content.current;
     if (!node || typeof ResizeObserver === "undefined") return undefined;
     // Only the newest turn growing counts as new; a reaction added further up does not.
     let last = 0;
     const ro = new ResizeObserver(() => {
       const now = node.lastElementChild ? node.lastElementChild.offsetHeight : 0;
-      if (pinned.current) toBottom(false);
-      else if (now > last) setUnseen(true);
+      if (pinned.current && !typing()) toBottom(false);
+      // A form the reader opened for editing grows too, and that is not a new message.
+      else if (now > last && !pinned.current && !(typing() && node.lastElementChild.contains(document.activeElement))) setUnseen(true);
       last = now;
     });
     ro.observe(node);

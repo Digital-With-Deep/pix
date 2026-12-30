@@ -29,6 +29,12 @@ The agent answers with a live dashboard, the deploy that lines up with the spike
 
 <Preview title="ON-CALL AGENT" name="a2ui-incident-conversation" />
 
+### Sending an email and blocking time
+
+The agent writes an email and an event as `ActionForm` components. The person changes them and presses the button, and the action message carries every value and what they changed. The agent answers with `updateDataModel` to say how it went.
+
+<Preview title="ASSISTANT" name="a2ui-action-forms" />
+
 ## The PIX catalog
 
 A catalog is the list of components and functions an agent may use, written as JSON Schema. The PIX catalog id is:
@@ -69,6 +75,7 @@ The catalog's `instructions` field carries PIX guidance for the model: lay out w
 | `AIResponse` | `AIResponse` | `text`, `status`, `model`, `duration`, `tokens`, `stage`, `error`, `thinking`, `citations`, `stopAction`, `retryAction`, `feedbackAction` |
 | `ToolCall` | `ToolCall` | `name`, `status`, `description`, `input`, `output`, `error`, `duration`, `child`, `retryAction` |
 | `ApprovalCard` | `ApprovalCard` | `title`, `summary`, `agent`, `target`, `reason`, `changes`, `risk`, `reversible`, `evidence`, `expiresAt`, `status`, `decidedBy`, `decidedAt`, `rejectReason`, `requireRejectReason`, `approveLabel`, `approveAction`, `rejectAction`, `editAction` |
+| `ActionForm` | `ActionForm`, with `DaySchedule` for `busy` | `title`, `kind`, `agent`, `description`, `layout`, `fields`, `busy`, `status`, `message`, `expiresAt`, `submitLabel`, `submitAction`, `dismissAction`, `undoAction` |
 | `Conversation` | `Conversation` | `messages`, `children`, `label`, `height` |
 | `TextField` | `TextField`; `Textarea` for `longText` | `label`, `value`, `placeholder`, `variant` (`shortText`, `longText`, `number`, `obscured`), `@checks` |
 | `CheckBox` | `Checkbox` | `label`, `value`, `@checks` |
@@ -118,6 +125,28 @@ Put validation in `@checks`. Each check has a `condition`, a data binding or a f
 | `multipleSelection` | `dropdown`, or `filterable: true` | `MultiSelect` as a dropdown, with a search box when `filterable` |
 
 `Slider` divides the range from `min` to `max` into `steps` equal intervals and snaps to them; without `steps` it is continuous. `DateTimeInput` shows a date picker for `enableDate`, a time picker for `enableTime`, and both when both are set. With neither set, PIX shows a date picker.
+
+## Forms a person acts on
+
+A2UI carries fields, checks and the press. It does not say what a form looks like after the press, how to tell the person's words from the agent's, or what happens to a draft that is replaced. You can build a form from the inputs above and answer with more messages, but every agent then has to draw those states itself.
+
+[`ActionForm`](/docs/components/action-form) is one component for all of it, in the PIX catalog. The agent sends the fields and binds `status`:
+
+```json
+{"id": "root", "component": "ActionForm", "kind": "email", "title": "Note to Priya",
+ "status": {"@path": "/status"}, "message": {"@path": "/message"},
+ "fields": [
+   {"name": "to", "label": "To", "type": "emails", "value": ["priya@example.com"], "required": true},
+   {"name": "body", "label": "Message", "type": "textarea", "value": {"@path": "/draft/body"}}
+ ],
+ "submitAction": {"event": {"name": "email.send"}},
+ "undoAction": {"event": {"name": "email.undo"}}}
+```
+
+- On a press the renderer sets the bound status to `working` and adds `values` and `edits` to the context: every field, and only the ones the person changed. Act on `values`, not on your draft.
+- Answer with `updateDataModel`: `done` or `failed` with a `message`, or `stale` once a newer form replaces this one. A form whose agent never answers stays on `working`, so report a timeout as `failed`.
+- Unlike the inputs above, the fields never write to the data model. Your draft stays there, and a field the person has not changed follows it while you write.
+- Without a bound `status`, the form says "Handed to the agent" after a press, because it cannot know more.
 
 ## Images, tabs, dialogs and lists
 
@@ -182,6 +211,7 @@ Send it to the agent over your transport, for example AG-UI (Agent-User Interact
 
 - `rejectAction`: `reason`, the text the reviewer gave, or `null`.
 - `editAction`: `edits`, an object of change key to new value.
+- `submitAction` on `ActionForm`: `values`, every field by name, and `edits`, the changed ones with their new value. `undoAction` gets `values`.
 - `feedbackAction` on `AIResponse`: `vote`, `"up"`, `"down"` or `null`.
 - `rowAction` on `DataTable`: `row`, the clicked row.
 

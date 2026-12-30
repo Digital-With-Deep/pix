@@ -11,6 +11,7 @@ An approval card shows what an agent wants to do, what will change, how risky it
 
 - Before an agent takes an action that is costly, visible to other people or hard to undo: paying, sending, deleting, changing a record.
 - When the reviewer should be able to adjust the action rather than only accept or refuse it. Pass `onEdit`, and set `editable: false` on any field the reviewer should not change.
+- When the person will send or schedule something the agent wrote, use [`ActionForm`](/docs/components/action-form). It holds whole drafts and shows what happened after the press.
 - Prefer a plain confirm dialog for a person's own action. ApprovalCard is for an action someone else, usually an agent, proposed.
 
 ## States
