@@ -1,0 +1,130 @@
+---
+title: TaskList
+description: A task list that people and agents share. What needs a person comes first, and an agent's "done" waits for a check.
+---
+
+TaskList holds the ordinary things a task list does: add, check off, notes, due dates, stars and a count of what is completed. It also knows that some tasks belong to an agent, so a row can ask a question, report progress, or say that it is done and wait for someone to look.
+
+<Preview title="ONE LIST, PEOPLE AND AGENTS" name="task-list-overview" />
+
+Try it: take the date, or send the invoices back with a reason. Give a new task to an agent and it starts by itself.
+
+## When to use
+
+- For work that stays around until someone finishes it: a project, a person's day, a backlog an agent helps with.
+- Prefer `ExecutionSteps` for the steps inside one run. A step is over in seconds and nobody checks it off.
+- Prefer `PlanView` to approve a plan before it starts, `ApprovalCard` for one decision with money or risk in it, and `GettingStarted` for setup.
+
+## What a task can be
+
+| Status | What it means | What the row offers |
+| --- | --- | --- |
+| `suggested` | An agent proposes it. It is not on the list yet | Add to my list, Dismiss |
+| `todo` | Nobody has started | A check |
+| `working` | An agent or a colleague is on it | Stop, with `onStop` |
+| `waiting` | The agent asks something | Your `action`, with `onAction` |
+| `review` | The agent says it is done, and nobody has looked | Mark done, and Send back with `onSendBack` |
+| `stopped` | The agent could not go on | Try again, with `onRetry` |
+| `done` | A person checked it off | Uncheck |
+
+Put the one line that matters in `statusText`: the question, the result to check, the reason it stopped. Answer *what did it already do?* when something stopped.
+
+**An agent never checks off a task.** Its "done" is a claim, so set `review` and let a person check it. If your product lets some work finish by itself, set `done` in your app for that kind of task.
+
+**Suggestions wait.** A task an agent thought of is `suggested` until a person adds it, so nobody's list grows behind their back. Name where it came from with `source`.
+
+## Who changes what
+
+The person's own changes happen at once and arrive in `onChange` with the new list and what changed: `add`, `edit`, `done`, `reopen`, `star`, `delete`, `accept`, `dismiss` or `undo`. Save the change, and start your agent when a task is given to one.
+
+What concerns the agent goes to `onAction`, `onSendBack`, `onStop` and `onRetry`. TaskList does not change the status itself, because only your app knows whether the agent really stopped. Return a promise and the button is busy until it settles; if it fails, the row says so.
+
+```tsx
+<TaskList
+  tasks={tasks}
+  people={people}
+  onChange={(next, change) => { setTasks(next); save(change); }}
+  onAction={(task) => router.push(`/runs/${task.id}`)}
+  onSendBack={(task, message) => agent.revise(task.id, message)}
+  onStop={(task) => agent.stop(task.id)}
+/>
+```
+
+## A list for one person
+
+Leave out `people` and `tasks`, and TaskList is a plain list that keeps its own state. `order="due"` puts the soonest first.
+
+<Preview title="NO AGENTS" name="task-list-simple" />
+
+## See the work
+
+Pressing a title opens the row with the full notes, Edit and Delete. `renderDetails` adds your own part, such as the steps of a run or an [ActionForm](/docs/components/action-form) that answers a question in place.
+
+<Preview title="OPEN A TASK" name="task-list-work" />
+
+## Several lists
+
+Put a [SecondaryNav](/docs/components/secondary-nav) beside it for all tasks, starred ones and the lists people make. Pass the tasks of the current view, and `bare` to leave out the second frame.
+
+<Preview title="ALL, STARRED AND NAMED LISTS" name="task-list-lists" />
+
+## Every state
+
+<Preview title="FIRST USE, ALL CLEAR, READ ONLY, LOADING" name="task-list-states" />
+
+## Dates
+
+`due` is a date, or a date and time. It reads Today, Tomorrow or the date, and *Was due* in red once it has passed. Times with a zone are shown in the reader's own. On the server and in the first render every date is plain, so the page does not jump.
+
+## Accessibility
+
+- The round mark is a `checkbox` named by the task, with a larger area to press than it shows.
+- A checked task stays in place for a moment, then moves to Completed. Keyboard focus goes to the next task, and Undo is offered until the next change. After a delete, focus goes to Undo.
+- State is always in words: *Booking agent asks*, *Was due Dec 28*. Color only repeats it.
+- In the form, Enter adds the task and leaves the form open for the next one, and Escape closes it.
+- Buttons and marks are at least 40px on touch screens. The star, which shows on hover with a mouse, is always there on touch.
+- With reduced motion the spinner stands still and nothing pops.
+
+## Plain HTML and other frameworks
+
+`@pix-ui/css` has the same list as `pix-tasks` classes. `data-status` on the row picks the mark and its color.
+
+```html
+<section class="pix-tasks" aria-labelledby="tasks-title">
+  <div class="pix-tasks__header"><h3 class="pix-tasks__title" id="tasks-title">Open house</h3></div>
+  <button type="button" class="pix-tasks__add">Add a task</button>
+  <div class="pix-tasks__section pix-tasks__section--needs">
+    <h4 class="pix-tasks__heading">Needs you <span class="pix-tasks__count">1</span></h4>
+    <ul class="pix-tasks__list">
+      <li class="pix-task" data-status="waiting">
+        <button type="button" class="pix-task__mark" role="checkbox" aria-checked="false" aria-labelledby="t1"></button>
+        <div class="pix-task__main">
+          <button type="button" class="pix-task__title" id="t1" aria-expanded="false">Book the hall</button>
+          <div class="pix-task__state"><strong>Booking agent asks:</strong> March 12 is free. Should I take it?</div>
+          <div class="pix-task__meta"><span class="pix-task__due">Fri, Jan 1</span></div>
+          <div class="pix-task__actions"><button type="button" class="pix-btn pix-btn--outline pix-btn--sm">Take March 12</button></div>
+        </div>
+        <button type="button" class="pix-task__star" aria-pressed="false" aria-label="Star &quot;Book the hall&quot;"></button>
+      </li>
+    </ul>
+  </div>
+</section>
+```
+
+Add `pix-task__due--late` when the date has passed, `pix-tasks--bare` inside a card, and put completed tasks in `<details class="pix-tasks__done">`.
+
+## Props
+
+<PropsTable component="TaskList" />
+
+### A task
+
+<PropsTable component="TaskItem" />
+
+### A person or an agent
+
+<PropsTable component="TaskPerson" />
+
+### A change
+
+<PropsTable component="TaskChange" />

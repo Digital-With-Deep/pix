@@ -17,7 +17,7 @@ export const COMPONENTS = [
   // Curated set
   "Button", "Badge", "Callout", "Alert", "Tabs", "Select", "DataTable", "MetricCard", "AIResponse", "PromptInput",
   // Agent interfaces
-  "ApprovalCard", "ActionForm", "ToolCall", "Conversation", "Markdown", "MessageActions",
+  "ApprovalCard", "ActionForm", "ToolCall", "TaskList", "Conversation", "Markdown", "MessageActions",
   // AI, trace and evaluation
   "ThinkingTrace", "ExecutionTrace", "InferenceChain", "FingerprintDiff", "InvariantPanel", "CoverageMatrix", "StageFlow", "TaxonomyTree",
   // Trust loop: plans, sources, confidence, and what agents did
@@ -36,6 +36,9 @@ export const COMPONENTS = [
   "ActivityFeed", "ActivityGauge", "Calendar", "Carousel", "ColorPicker", "DatePicker", "DaySchedule", "Divider", "Drawer", "FileUpload", "GradientPicker", "HeaderNav", "ImagePicker", "InlineCTA", "LineChart", "Pagination", "PieChart", "RadarChart", "SectionHeader", "Spinner", "Walkthrough",
   // Multi-export directories
   { name: "WalkthroughStep", file: "Walkthrough/Walkthrough.d.ts", iface: "WalkthroughStep" },
+  { name: "TaskItem", file: "TaskList/TaskList.d.ts", iface: "TaskItem" },
+  { name: "TaskPerson", file: "TaskList/TaskList.d.ts", iface: "TaskPerson" },
+  { name: "TaskChange", file: "TaskList/TaskList.d.ts", iface: "TaskChange" },
   { name: "ActionField", file: "ActionForm/ActionForm.d.ts", iface: "ActionField" },
   { name: "CopyButton", file: "IconButton/IconButton.d.ts", iface: "CopyButtonProps" },
   { name: "CloseButton", file: "IconButton/IconButton.d.ts", iface: "CloseButtonProps" },

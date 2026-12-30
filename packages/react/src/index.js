@@ -96,6 +96,7 @@ export * from "./components/Stepper/Stepper.jsx";
 export * from "./components/Switch/Switch.jsx";
 export * from "./components/Tabs/Tabs.jsx";
 export * from "./components/TagsInput/TagsInput.jsx";
+export * from "./components/TaskList/TaskList.jsx";
 export * from "./components/TaxonomyTree/TaxonomyTree.jsx";
 export * from "./components/Textarea/Textarea.jsx";
 export * from "./components/TextField/TextField.jsx";

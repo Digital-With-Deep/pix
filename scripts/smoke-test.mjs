@@ -82,6 +82,16 @@ const phone = placeCard({ target: box(300, 20, 60, 40), card: { width: 351, heig
 ok(phone.side === "bottom" && phone.left === 12 && phone.caret === 318, "react: Walkthrough keeps its card inside a phone screen and its arrow on the target");
 ok(renderToString(React.createElement(pixEsm.Walkthrough, { defaultOpen: true, steps: [{ title: "One" }] })) === "", "react: Walkthrough renders nothing on the server");
 
+const { changeTasks, dueInfo, groupTasks, safeHref } = await import("../packages/react/src/internal/tasks.js");
+const noon = "2026-12-30T12:00", dueText = (d) => dueInfo(d, noon).text;
+ok(dueText("2026-12-30") === "Today" && dueText("2026-12-29") === "Was due yesterday" && dueText("2026-12-31T09:30").replace(/\s/g, " ") === "Tomorrow, 9:30 AM" && dueText("2027-01-04") === "Mon, Jan 4" && dueText("2026-12-01") === "Was due Dec 1"
+  && dueInfo("2026-12-30T09:00", noon).late && !dueInfo("2026-12-30", noon).late && dueInfo("2026-12-29", null).text === "Dec 29", "react: TaskList says due dates in words, and is late only once the day or the time has passed");
+const work = [{ id: "a", title: "A" }, { id: "b", title: "B", status: "review" }, { id: "c", title: "C", status: "suggested" }, { id: "d", title: "D", status: "done" }];
+const grouped = groupTasks(work), checked = changeTasks(work, "done", work[1]), taken = changeTasks(checked.tasks, "undo", work[1], checked.change), dropped = changeTasks(work, "delete", work[0]);
+ok(grouped.needs[0].id === "b" && grouped.suggested[0].id === "c" && grouped.done[0].id === "d" && grouped.open[0].id === "a", "react: TaskList puts an agent's unchecked work under what needs a person");
+ok(checked.change.task.status === "done" && checked.change.task.doneAt && taken.tasks[1] === work[1] && changeTasks(dropped.tasks, "undo", work[0], dropped.change).tasks[0] === work[0] && work[1].status === "review" && changeTasks(work, "done", { id: "gone" }) === null, "react: TaskList changes can be taken back, and never touch the list they were given");
+ok(safeHref("https://example.com") && safeHref("/tasks/4") && !safeHref("javascript:alert(1)") && !safeHref(" JavaScript:alert(1)") && !safeHref("data:text/html,x"), "react: TaskList links only to web, mail and in-app addresses");
+
 const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
 const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));
 ok(/<nav[^>]*aria-label="Breadcrumb"/.test(crumbs) && /<ol/.test(crumbs) && (crumbs.match(/aria-current="page"/g) || []).length === 1 && />Run</.test(crumbs),

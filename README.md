@@ -83,7 +83,7 @@ The reasoning behind them, with live examples of what to do and what to avoid, i
 | --- | --- | --- |
 | [`@pix-ui/tokens`](packages/tokens) | Every platform: CSS vars, SCSS, JS/TS, JSON, **iOS** (Swift/SwiftUI), **Android** (XML + Compose), **Flutter**, React Native | `npm i @pix-ui/tokens` |
 | [`@pix-ui/css`](packages/css) | Any web framework or plain HTML — `pix-*` classes | `npm i @pix-ui/css` |
-| [`@pix-ui/react`](packages/react) | React 18+ / Next.js — 118 components | `npm i @pix-ui/react` |
+| [`@pix-ui/react`](packages/react) | React 18+ / Next.js — 119 components | `npm i @pix-ui/react` |
 | [`@pix-ui/icons`](packages/icons) | 2,192 SVG icons for React and plain HTML, tree-shakable, with opt-in animations | `npm i @pix-ui/icons` |
 | [`@pix-ui/react-native`](packages/react-native) | iOS & Android via React Native / Expo | `npm i @pix-ui/react-native` |
 | [`@pix-ui/mcp`](packages/mcp) | AI coding tools (Claude Code, Cursor) — an MCP server for the PIX docs | `npx @pix-ui/mcp` |
@@ -119,7 +119,7 @@ The ones people use most. The [component pages](https://pixui.digitalwithdeep.co
 
 | Group | React | React Native |
 | --- | --- | --- |
-| **AI** | `AIResponse` `Conversation` `MessageActions` `Markdown` `ToolCall` `ApprovalCard` `ThinkingTrace` `PromptInput` `PlanView` `ExecutionSteps` `InlineCitation` `SourcePanel` `ConfidenceBadge` `AutonomySetting` `InferenceChain` `ExecutionTrace` `FingerprintDiff` `InvariantPanel` `CodeEditor` `InlineCode` | `AIResponse` `ThinkingTrace` `PromptInput` `ConfidenceBadge` |
+| **AI** | `AIResponse` `Conversation` `MessageActions` `Markdown` `ToolCall` `ApprovalCard` `TaskList` `ThinkingTrace` `PromptInput` `PlanView` `ExecutionSteps` `InlineCitation` `SourcePanel` `ConfidenceBadge` `AutonomySetting` `InferenceChain` `ExecutionTrace` `FingerprintDiff` `InvariantPanel` `CodeEditor` `InlineCode` | `AIResponse` `ThinkingTrace` `PromptInput` `ConfidenceBadge` |
 | **Data** | `DataTable` `MetricCard` `BarChart` `RateBars` `CoverageMatrix` `StageFlow` `TaxonomyTree` `AuditLog` `ActionHistory` `UsageMeter` | `MetricCard` |
 | **Inputs** | `Button` `TextField` `Textarea` `Checkbox` `Select` `MultiSelect` `ModelSelector` `RadioGroup` `Slider` `DateField` `Switch` `SearchField` `GlobalSearch` `SavedSearch` `FormActions` `ProviderConfig` | `Button` `Switch` `TextField` |
 | **Feedback** | `Alert` `AlertAction` `Callout` `Badge` `Toast` `ToastProvider` `Tooltip` `EmptyState` `Skeleton` `LicenseBanner` | `Callout` `Badge` `Skeleton` |

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ActionForm, AIResponse, Conversation, DaySchedule, MessageActions, PromptInput, scheduleConflicts, toggleReaction, type ConversationMenuItem, type ConversationMessage, type ConversationReply, type MessageFeedbackVote, type PromptAttachment } from "../src/index";
+import { ActionForm, AIResponse, Conversation, DaySchedule, MessageActions, PromptInput, TaskList, scheduleConflicts, toggleReaction, type ConversationMenuItem, type ConversationMessage, type ConversationReply, type MessageFeedbackVote, type PromptAttachment, type TaskChange, type TaskItem } from "../src/index";
 
 export const ChatActionsDemo = () => {
   const [files, setFiles] = React.useState<PromptAttachment[]>([]);
@@ -57,3 +57,9 @@ export const ActionFormDemo = () => (
       secondaryActions={[{ label: "Another time", onSelect: (v) => void v.start }]} labels={{ done: "Booked", unfinished: (t) => t }} copy={(v) => String(v.start)} />
   </div>
 );
+
+export const TasksDemo = () => {
+  const [tasks, setTasks] = React.useState<TaskItem[]>([{ id: "1", title: "Book the hall", status: "waiting", statusText: "March 12?", action: "Take it", assignee: "bot", due: "2027-01-01" }]);
+  return <TaskList tasks={tasks} people={[{ id: "bot", name: "Booking agent", kind: "agent" }]} order="due" now={new Date()} onAction={async (t) => t.id} onSendBack={(t, message) => { message.trim(); }}
+    onChange={(next, change: TaskChange) => { setTasks(next); if (change.type === "undo") change.undone?.length; }} renderDetails={(t) => t.notes} />;
+};

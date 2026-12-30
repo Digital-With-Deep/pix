@@ -30,7 +30,7 @@ export const GROUPS = [
       "action-form", "action-history", "ai-response", "approval-card", "autonomy-setting", "confidence-badge", "conversation", "coverage-matrix",
       "execution-steps", "execution-trace", "fingerprint-diff", "inference-chain", "inline-citation", "invariant-panel", "markdown",
       "message-actions", "model-selector", "plan-view", "prompt-input", "provider-config", "source-panel", "stage-flow",
-      "taxonomy-tree", "thinking-trace", "tool-call",
+      "task-list", "taxonomy-tree", "thinking-trace", "tool-call",
     ],
   },
   {
