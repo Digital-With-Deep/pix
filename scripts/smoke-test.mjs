@@ -72,6 +72,29 @@ const on = pixEsm.toggleReaction([{ emoji: "a", by: ["Priya"] }], "a", "Sam");
 ok(on[0].mine && on[0].by.join() === "Priya,Sam" && pixEsm.toggleReaction(on, "a", "Sam")[0].by.join() === "Priya" && pixEsm.toggleReaction(pixEsm.toggleReaction([], "b"), "b").length === 0,
   "react: toggleReaction adds the reader's reaction, takes it back, and drops an empty one");
 
+{
+  const css = await import("../packages/css/dist/avatars.js");
+  const { AVATARS, AVATAR_COLORS, avatarSrc, avatarSvg, avatarValue, findAvatars, parseAvatar } = pixEsm;
+  ok(AVATARS.length === 80 && new Set(AVATARS.map((a) => a.id)).size === 80 && css.AVATARS.length === 80 && AVATARS.every((a) => a.name && a.tags && AVATAR_COLORS[a.color] && readFileSync(`packages/css/dist/avatars/${a.id}.svg`, "utf8").trim() === avatarSvg(a.id)),
+    "avatars: 80 presets, each with its own id, name, search words and SVG file");
+  ok(AVATARS.every((a) => [avatarSvg(a.id), avatarSvg(`${a.id}:#0f766e:6`), avatarSvg(a.id, { shape: "circle" })].every((s) => !/\$|undefined|NaN|<script|href/.test(s) && (s.match(/<g[ >]/g) || []).length === (s.match(/<\/g>/g) || []).length)),
+    "avatars: every drawing fills in all its colors and closes its groups");
+  ok(avatarValue("orbit", { color: "teal" }) === "orbit:teal" && avatarValue("orbit", { color: "violet" }) === "orbit" && avatarValue("bob", { tone: 4 }) === "bob::4" && parseAvatar("bob:sky:4").tone === 4 && parseAvatar("bob:nope:9").color === "coral" && parseAvatar("fox:constructor").color === "sky" && parseAvatar("https://x.test/a.png") === null && parseAvatar(null) === null,
+    "avatars: a value is short, reads back, and ignores a color or tone it doesn't know");
+  ok(avatarSrc("fox").startsWith("data:image/svg+xml,") && avatarSrc("https://x.test/a.png") === "https://x.test/a.png" && avatarSrc("nope") === undefined && avatarSrc("javascript:alert(1)") === undefined && !avatarSvg('orbit:"><script>').includes("script"),
+    "avatars: avatarSrc draws a preset, keeps an address and drops anything else");
+  const found = (q, o) => findAvatars(q, o).map((a) => a.id);
+  ok(found("fox")[0] === "fox" && found("glasses").length >= 2 && found("SEA").includes("whale") && found("gray gla").join() === "gray-bun" && !found("zebra").length && found("").length === 80 && found("", { groups: ["marks"] }).length === 24,
+    "avatars: search matches names first, then words, in any group");
+  const picker = (p) => renderToString(React.createElement(pixEsm.AvatarPicker, p)).replace(/<!-- -->/g, "");
+  ok((picker({ value: "fox" }).match(/type="radio"/g) || []).length === 16 && /value="fox"[^>]*checked|checked=""[^>]*value="fox"/.test(picker({ value: "fox" })) && /aria-label="Skin tone"/.test(picker({ value: "bob" })) && !/aria-label="Color"/.test(picker({ value: "fox" })) && /Brand color #0F766E/.test(picker({ value: "orbit", colors: ["#0f766e"] })) && />Remove</.test(picker({ value: "fox" })) && !/>Remove</.test(picker({})) && !/Your picture/.test(picker({ upload: false })),
+    "react: AvatarPicker opens on the group of its value and offers only the colors that value can take");
+  const { placePicture, scaleAt, zoomAt, zoomLimits } = await import("../packages/react/src/internal/avatar-crop.js");
+  const wide = zoomLimits(400, 100, false), round = zoomLimits(100, 100, true), all = placePicture({ w: 400, h: 100, scale: wide.min, x: 0, y: 0 }), edge = placePicture({ w: 400, h: 100, scale: wide.cover, x: -50, y: 500 });
+  ok(all.left === 0 && all.width === 1 && all.top === 0.375 && edge.left === 0 && edge.top === 0 && edge.height === 1 && Math.abs(round.min * Math.hypot(100, 100) - 1) < 1e-9 && Math.abs(scaleAt(zoomAt(wide.cover, wide), wide) - wide.cover) < 1e-9 && scaleAt(100, wide) === wide.max,
+    "react: AvatarPicker keeps an own picture whole at the lowest zoom and never past its edges above that");
+}
+
 const { placeCard } = await import("../packages/react/src/internal/walkthrough.js");
 const view = { width: 1200, height: 800 }, wtCard = { width: 320, height: 180 };
 const box = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });

@@ -14,7 +14,7 @@ export const GROUPS = [
     blurb: "Buttons, inputs, avatars and the other small parts every screen is made of.",
     base: "components",
     slugs: [
-      "avatar", "badge", "badge-group", "button", "button-group", "card", "checkbox", "context-menu", "disclosure",
+      "avatar", "avatar-picker", "badge", "badge-group", "button", "button-group", "card", "checkbox", "context-menu", "disclosure",
       "featured-icon", "icon-button", "illustration", "layout", "markdown-editor", "menu", "multi-select", "payment-card",
       "popover", "progress", "qr-code", "radio-group", "rating", "select", "skeleton", "slider", "social-button", "switch",
       "tags-input", "text-field", "textarea", "tooltip", "verification-code-input", "video-player",

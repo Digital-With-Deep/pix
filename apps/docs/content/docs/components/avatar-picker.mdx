@@ -1,0 +1,112 @@
+---
+title: Avatar picker
+description: Choose a picture for a person or a logo for a brand from 80 presets, find one by a word, or use a picture of your own.
+---
+
+Avatar picker gives everyone a good picture in a few seconds. The presets come in four groups: people, animals and things for a person's photo, and marks for a brand, a team or an agent. The last tab takes a picture of their own, which they can move and zoom to fit.
+
+<Preview title="A PERSON'S PICTURE" name="avatar-picker-overview" />
+
+## When to use
+
+- On a profile, a brand, a workspace or an agent, anywhere an `Avatar` shows a picture that someone can change.
+- When people sign up and have no photo ready. A preset is quicker than an upload.
+- Prefer `ImagePicker` for a set of pictures that belongs to your app, such as covers or images a model made.
+
+## In a form
+
+`AvatarField` shows the picture in use and opens the picker in a dialog. Nothing changes until the person saves.
+
+For a brand, start with the marks, cut them square, and pass the brand's own colors. They come first in the color row.
+
+<Preview title="A PHOTO AND A LOGO" name="avatar-picker-field" />
+
+## The presets
+
+All 80 are drawn for PIX and free to use under its license. Each one keeps its subject inside the circle, so it works round or square, and stays readable at 24px.
+
+<Preview title="ALL 80" name="avatar-picker-presets" />
+
+## What to store
+
+The value is one short string: the preset's id, then its color and skin tone when the person changed them. `avatarSrc` turns it into an image. It leaves an `https:` address as it is, so presets and uploaded pictures can share a field, and gives `undefined` for anything it doesn't know, so `Avatar` shows initials.
+
+<Preview title="ONE STRING, MANY COLORS" name="avatar-picker-colors" />
+
+```tsx
+<Avatar name={user.name} src={avatarSrc(user.picture)} />
+```
+
+An own picture arrives as a data URI, with a 512 by 512 file in `picture.blob`. Upload the file and store its address, not the data URI.
+
+```tsx
+<AvatarField
+  value={user.picture}
+  onChange={async (value, picture) => {
+    if (picture?.kind === "own") value = await uploadFile(picture.blob);
+    await saveUser({ picture: value });
+  }}
+/>
+```
+
+The functions also come from `@pix-ui/css/avatars`. Use that import on a server, or where there is no React.
+
+## Loading
+
+<Preview title="LOADING" name="avatar-picker-loading" />
+
+## Anatomy
+
+- `groups` sets which groups are offered and in which order. The first one is open, or the one the current picture is in.
+- `shape` cuts the presets, the crop and the preview the way your app will: `"circle"` for people, `"square"` for brands, teams and agents.
+- `colors` offers brand colors, as 6-digit hex. The picker works out the second colors.
+- Search looks in every group at once, by what a picture shows: "glasses", "sea", "star". Enter takes the first match.
+- Skin tone stays as chosen while the person looks at other people.
+- A logo with a see-through edge starts whole, with a background to choose. A photo starts filling the shape.
+- An uploaded SVG is turned into a PNG, so nothing inside it can run in your app.
+
+## Accessibility
+
+- The tabs, the pictures and the colors each take one Tab stop. Arrow keys move inside them; up and down move a row of pictures.
+- Every picture is a radio button named by what it shows, such as "Round glasses". The number of search results is announced.
+- An own picture can be placed with the arrow keys, by dragging, or by pressing the point that should be in the middle.
+- The dialog opens on the tabs rather than the search box, so a phone doesn't raise its keyboard.
+- Give the `Avatar` the person's or the brand's name, not the preset's. "Fox" says nothing about who it is.
+
+## Plain HTML and other frameworks
+
+`@pix-ui/css` has the 80 SVG files in `dist/avatars/`, the same functions in `@pix-ui/css/avatars`, and the picker as classes. Radio buttons hold the choice, so the grid works without a script.
+
+```html
+<div class="pix-avatar-picker">
+  <div class="pix-avatar-grid" role="radiogroup" aria-label="Animals">
+    <label class="pix-avatar-option" title="Fox">
+      <input type="radio" name="picture" value="fox" aria-label="Fox">
+      <span><img src="/avatars/fox.svg" alt=""></span>
+    </label>
+  </div>
+</div>
+```
+
+```js
+import { AVATARS, avatarSrc, findAvatars } from "@pix-ui/css/avatars";
+
+findAvatars("sea").map((a) => a.id); // ["whale", "octopus", "sailboat", "lighthouse", "waves"]
+img.src = avatarSrc("orbit:#0f766e");
+```
+
+Add `pix-avatar-picker--square` for a brand, a team or an agent.
+
+## Props
+
+<PropsTable component="AvatarPicker" />
+
+### AvatarField
+
+Takes the picker's props too, and adds these.
+
+<PropsTable component="AvatarField" />
+
+### What onChange gets
+
+<PropsTable component="ChosenPicture" />

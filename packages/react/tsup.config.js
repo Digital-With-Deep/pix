@@ -2,7 +2,8 @@ import { defineConfig } from "tsup";
 import { readdirSync } from "node:fs";
 
 const jsx = (o) => { o.jsx = "transform"; o.jsxFactory = "React.createElement"; o.jsxFragment = "React.Fragment"; };
-const common = { loader: { ".jsx": "jsx", ".js": "jsx" }, target: "es2019" };
+// The avatar drawings are data in @pix-ui/css (an ES module), so they are bundled: the CommonJS build can't require them.
+const common = { loader: { ".jsx": "jsx", ".js": "jsx" }, target: "es2019", noExternal: ["@pix-ui/css/avatars"] };
 
 // Map `import * as React from "react"` to the page's global React for the <script> build.
 const reactGlobal = {

@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import {
-  ActivityFeed, ActivityGauge, AIResponse, Alert, ApprovalCard, AvatarGroup, Badge, BadgeGroup, BarChart, Button, ButtonGroup,
+  ActivityFeed, ActivityGauge, AIResponse, Alert, ApprovalCard, AvatarField, AvatarGroup, Badge, BadgeGroup, BarChart, Button, ButtonGroup,
   Callout, Checkbox, CloseButton, CopyButton, DataTable, DatePicker, Divider, ExecutionSteps, FeaturedIcon, FileUpload, IconButton,
   InlineCode, LineChart, MetricCard, NavRail, Pagination, PieChart, Progress, PromptInput, RadioGroup, Rating, SearchField, Select, Slider,
   SocialButton, Stack, Stepper, Switch, Tabs, TagsInput, TextField, ThinkingTrace, UsageMeter, VerificationCodeInput,
@@ -95,6 +95,7 @@ export function ThemeInUse() {
         <Panel title="Fields">
           <div style={col}>
             <TextField label="Run name" defaultValue="Nightly refund check" />
+            <AvatarField label="Agent picture" defaultValue="rocket" shape="square" groups={['marks', 'things', 'animals']} />
             <Select aria-label="Model" searchable={false} value={model} onChange={(v) => setModel(v)} options={[{ value: 'gpt-5.2', label: 'gpt-5.2' }, { value: 'claude-4.6', label: 'claude-4.6-sonnet' }]} />
             <SearchField placeholder="Search runs…" width="100%" />
             <TagsInput label="Allowed tools" mono value={tools} onChange={setTools} />

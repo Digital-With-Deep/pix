@@ -243,6 +243,54 @@
 .pix-avatar--square { border-radius: var(--radius-md); }
 .pix-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
+/* ---------- Avatar picker (choose a picture from the presets in @pix-ui/css/avatars; see the Avatar picker docs page for the markup. Radio inputs carry the choice, so a grid or a row of swatches works with no script; the tabs are .pix-tabs and the search box is .pix-avatar-picker__search around an <input type="search">. Add --square for brands, teams and agents) ---------- */
+.pix-avatar-picker { display: grid; grid-template-columns: minmax(0, 1fr); font-family: var(--font-sans); color: var(--fg1); }
+.pix-avatar-picker__search { display: flex; align-items: center; gap: 8px; height: 36px; box-sizing: border-box; padding: 0 4px 0 10px; background: var(--surface); border: 1px solid var(--border-field); border-radius: var(--radius-md); }
+.pix-avatar-picker__search:hover { border-color: var(--border-field-hover); }
+.pix-avatar-picker__search:focus-within { border-color: var(--focus-ring); box-shadow: 0 0 0 1px var(--focus-ring); }
+.pix-avatar-picker__search svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--fg-muted); }
+.pix-avatar-picker__search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: transparent; font: 400 14px/1.4 var(--font-sans); color: var(--fg1); }
+.pix-avatar-picker__search input::placeholder { color: var(--fg3); opacity: 1; }
+.pix-avatar-picker__search input::-webkit-search-cancel-button { display: none; }
+.pix-avatar-picker__clear { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; cursor: pointer; }
+.pix-avatar-picker__clear svg { width: 14px; height: 14px; color: var(--fg2); }
+.pix-avatar-picker__row { height: 40px; margin-top: 6px; border-bottom: 1px solid var(--border); }
+.pix-avatar-picker__row .pix-tabs { height: 41px; border-bottom: 0; scrollbar-width: none; }
+.pix-avatar-picker__row .pix-tab { flex-shrink: 0; padding: 0 10px; margin-bottom: 0; }
+.pix-avatar-picker__row .pix-tab[aria-selected="true"] { border-bottom-color: var(--fg1); }
+.pix-avatar-picker__row .pix-tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.pix-avatar-picker__count { display: flex; align-items: center; height: 100%; font: 400 13px/1.45 var(--font-sans); color: var(--fg2); }
+.pix-avatar-picker__body { position: relative; height: 248px; box-sizing: border-box; overflow-y: auto; margin: 0 -6px; padding: 14px 6px; }
+.pix-avatar-picker__empty { display: grid; justify-items: start; gap: 10px; }
+.pix-avatar-picker__empty p { margin: 0; font: 400 13px/1.45 var(--font-sans); color: var(--fg2); }
+.pix-avatar-picker__error { margin: 10px 0 0; font: 500 13px/1.45 var(--font-sans); color: var(--claim); }
+.pix-avatar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 10px; }
+.pix-avatar-option, .pix-avatar-swatch { position: relative; display: block; cursor: pointer; }
+.pix-avatar-option input, .pix-avatar-swatch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.pix-avatar-option span { display: block; aspect-ratio: 1; border-radius: 999px; overflow: hidden; transition: transform var(--dur-fast) var(--ease); }
+.pix-avatar-option:hover span { transform: scale(1.06); }
+.pix-avatar-option img { display: block; width: 100%; height: 100%; }
+.pix-avatar-option input:checked + span, .pix-avatar-swatch input:checked + span { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--fg1); }
+.pix-avatar-option input:focus-visible + span, .pix-avatar-swatch input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.pix-avatar-swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.pix-avatar-swatch { width: 24px; height: 24px; }
+.pix-avatar-swatch span { position: absolute; inset: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(24, 24, 27, .18); }
+.pix-avatar-picker__chosen { display: flex; align-items: flex-start; gap: 16px; min-height: 64px; padding-top: 14px; border-top: 1px solid var(--border); }
+.pix-avatar-picker__about { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.pix-avatar-picker__title { display: flex; align-items: center; gap: 10px; min-height: 28px; font: 500 14px/1.45 var(--font-sans); }
+.pix-avatar-picker__title > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pix-avatar-crop { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.pix-avatar-crop__stage { position: relative; flex: 0 0 clamp(140px, 45%, 200px); aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg); cursor: grab; touch-action: none; user-select: none; }
+.pix-avatar-crop__stage:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.pix-avatar-crop__stage img { position: absolute; max-width: none; }
+.pix-avatar-crop__stage::after { content: ""; position: absolute; inset: 0; border-radius: 999px; box-shadow: 0 0 0 200px var(--pix-overlay, rgba(12, 10, 9, .55)), inset 0 0 0 1px rgba(255, 255, 255, .5); pointer-events: none; }
+.pix-avatar-crop__controls { flex: 1 1 120px; min-width: 0; display: grid; justify-items: start; gap: 16px; font: 500 13px/1.45 var(--font-sans); }
+.pix-avatar-crop__controls label { display: grid; gap: 6px; width: 100%; }
+.pix-avatar-crop__controls input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent-solid); }
+.pix-avatar-picker--square .pix-avatar-option span { border-radius: 22%; }
+.pix-avatar-picker--square .pix-avatar-crop__stage::after { border-radius: 22%; }
+@media (prefers-reduced-motion: reduce) { .pix-avatar-option span { transition: none; } .pix-avatar-option:hover span { transform: none; } }
+
 /* ---------- Table ---------- */
 .pix-table { width: 100%; border-collapse: collapse; font: 400 13px var(--font-sans); }
 .pix-table th { text-align: left; padding: 8px 12px; font: 600 11px var(--font-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--fg3); background: var(--bg-subtle); }

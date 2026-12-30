@@ -31,7 +31,7 @@ export const COMPONENTS = [
   // Basics pack
   "Card", "Checkbox", "Dialog", "Popover", "TextField", "Textarea", "Tooltip", "Toast",
   // Core parts
-  "BadgeGroup", "ButtonGroup", "ContextMenu", "FeaturedIcon", "IconButton", "Illustration", "MarkdownEditor", "PaymentCard", "Progress", "QRCode", "Rating", "SocialButton", "TagsInput", "VerificationCodeInput", "VideoPlayer",
+  "AvatarPicker", "BadgeGroup", "ButtonGroup", "ContextMenu", "FeaturedIcon", "IconButton", "Illustration", "MarkdownEditor", "PaymentCard", "Progress", "QRCode", "Rating", "SocialButton", "TagsInput", "VerificationCodeInput", "VideoPlayer",
   // Application UI
   "ActivityFeed", "ActivityGauge", "Calendar", "Carousel", "ColorPicker", "DatePicker", "DaySchedule", "Divider", "Drawer", "FileUpload", "GradientPicker", "HeaderNav", "ImagePicker", "InlineCTA", "LineChart", "Pagination", "PieChart", "RadarChart", "SectionHeader", "Spinner", "Walkthrough",
   // Multi-export directories
@@ -42,6 +42,8 @@ export const COMPONENTS = [
   { name: "Sparkline", file: "LineChart/LineChart.d.ts", iface: "SparklineProps" },
   { name: "Avatar", file: "Avatar/Avatar.d.ts", iface: "AvatarProps" },
   { name: "AvatarGroup", file: "Avatar/Avatar.d.ts", iface: "AvatarGroupProps" },
+  { name: "AvatarField", file: "AvatarPicker/AvatarPicker.d.ts", iface: "AvatarFieldProps" },
+  { name: "ChosenPicture", file: "AvatarPicker/AvatarPicker.d.ts", iface: "ChosenPicture" },
   { name: "CodeEditor", file: "CodeEditor/CodeEditor.d.ts", iface: "CodeEditorProps" },
   { name: "InlineCode", file: "CodeEditor/CodeEditor.d.ts", iface: "InlineCodeProps" },
   { name: "Grid", file: "Layout/Grid.d.ts", iface: "GridProps" },

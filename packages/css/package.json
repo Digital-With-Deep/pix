@@ -29,6 +29,11 @@
     "./components.css": "./dist/components.css",
     "./themes.css": "./dist/themes.css",
     "./themes.auto-dark.css": "./dist/themes.auto-dark.css",
+    "./avatars": {
+      "types": "./dist/avatars.d.ts",
+      "default": "./dist/avatars.js"
+    },
+    "./avatars/*.svg": "./dist/avatars/*.svg",
     "./package.json": "./package.json"
   },
   "files": [

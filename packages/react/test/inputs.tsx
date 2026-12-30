@@ -1,6 +1,6 @@
 // Type-level checks for Slider, DateField and RadioGroup's error (run by `pnpm typecheck`).
 import * as React from "react";
-import { DateField, RadioGroup, Slider, Walkthrough, type WalkthroughStep } from "../src/index";
+import { Avatar, AvatarField, AvatarPicker, DateField, RadioGroup, Slider, avatarSrc, avatarValue, findAvatars, Walkthrough, type WalkthroughStep } from "../src/index";
 
 export const InputsDemo = () => {
   const [budget, setBudget] = React.useState(40);
@@ -26,4 +26,17 @@ export const TourDemo = () => {
     { target: () => document.body, title: "Page", optional: true },
   ];
   return <div ref={ref}><Walkthrough steps={steps} defaultOpen onStepChange={(i) => i.toFixed()} onSkip={(i) => i.toFixed()} onFinish={() => {}} spotlight={false} formatProgress={(n, total) => `${n}/${total}`} /></div>;
+};
+
+export const PictureDemo = () => {
+  const [picture, setPicture] = React.useState<string | null>(avatarValue("orbit", { color: "teal" }));
+  return (
+    <>
+      <Avatar name="Nora Ellis" src={avatarSrc(picture)} />
+      <AvatarPicker value={picture} onChange={(value, chosen) => { setPicture(value); chosen?.blob?.size.toFixed(); }} groups={["marks", "things"]} colors={["#0f766e"]} shape="square" upload={false} />
+      <AvatarField label="Logo" hint={`${findAvatars("sea").length} to choose from`} name="Fern Street" onChange={setPicture} disabled />
+      {/* @ts-expect-error there is no such group */}
+      <AvatarPicker groups={["robots"]} />
+    </>
+  );
 };

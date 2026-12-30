@@ -1,6 +1,7 @@
 // Concatenate tokens + base + components into dist/pix.css, and ship the parts.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { AVATARS, avatarSvg } from "./src/avatars.mjs";
 const require = createRequire(import.meta.url);
 const tokens = readFileSync(require.resolve("@pix-ui/tokens/css"), "utf8");
 const base = readFileSync("src/base.css", "utf8");
@@ -24,4 +25,9 @@ copyFileSync("src/components.css", "dist/components.css");
 // Opt-in color themes (accent and neutral, built from the Tailwind CSS palette): load after pix.css.
 copyFileSync(require.resolve("@pix-ui/tokens/css/themes"), "dist/themes.css");
 copyFileSync(require.resolve("@pix-ui/tokens/css/themes/auto-dark"), "dist/themes.auto-dark.css");
-console.log("@pix-ui/css: dist/pix.css (tokens + base + components) dist/pix.layered.css and dist/themes.css");
+// Avatars: one SVG file per preset, plus the functions that draw them in other colors.
+mkdirSync("dist/avatars", { recursive: true });
+for (const a of AVATARS) writeFileSync(`dist/avatars/${a.id}.svg`, avatarSvg(a.id) + "\n");
+copyFileSync("src/avatars.mjs", "dist/avatars.js");
+copyFileSync("src/avatars.d.ts", "dist/avatars.d.ts");
+console.log("@pix-ui/css: dist/pix.css (tokens + base + components) dist/pix.layered.css and dist/themes.css; " + AVATARS.length + " avatars");

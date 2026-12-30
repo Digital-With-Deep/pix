@@ -9,6 +9,7 @@ export * from "./components/ApprovalCard/ApprovalCard";
 export * from "./components/AuditLog/AuditLog";
 export * from "./components/AutonomySetting/AutonomySetting";
 export * from "./components/Avatar/Avatar";
+export * from "./components/AvatarPicker/AvatarPicker";
 export * from "./components/Badge/Badge";
 export * from "./components/BadgeGroup/BadgeGroup";
 export * from "./components/BarChart/BarChart";
