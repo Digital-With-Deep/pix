@@ -63,7 +63,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund && npm run build:demo
-      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm install --no-save playwright geist@1 && npx playwright install --with-deps chromium
       - run: node screenshots.mjs screenshots
       - uses: actions/upload-artifact@v4
         with: { name: expense-agent-pictures, path: examples/expense-agent/web/screenshots }

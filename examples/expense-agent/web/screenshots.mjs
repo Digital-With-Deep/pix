@@ -1,6 +1,6 @@
 // Take the pictures for the README and the docs, from the version of the page that needs no server.
-//   npm run build:demo && npx playwright install chromium && node screenshots.mjs ../docs/images
-import { mkdirSync } from "node:fs";
+//   npm run build:demo && npm install --no-save playwright geist && npx playwright install chromium && node screenshots.mjs ../docs/images
+import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { preview } from "vite";
 
@@ -8,12 +8,17 @@ const out = process.argv[2] ?? "screenshots";
 mkdirSync(out, { recursive: true });
 const site = await preview({ build: { outDir: "dist-demo" }, preview: { port: 4199 } });
 const browser = await chromium.launch();
+// Whatever fonts this computer has, the pictures use the same one.
+const face = (name, file) => `@font-face { font-family: "${name}"; font-weight: 100 900; src: url(data:font/woff2;base64,${readFileSync(`node_modules/geist/dist/fonts/${file}`, "base64")}); }`;
+const FONTS = `${face("Geist", "geist-sans/Geist-Variable.woff2")} ${face("Geist Mono", "geist-mono/GeistMono-Variable.woff2")} :root, [data-theme] { --font-sans: "Geist"; --font-mono: "Geist Mono"; }`;
 
-async function shoot({ name, width = 1280, height = 900, scheme = "light", fullPage = false, steps }) {
+async function shoot({ name, width = 1280, height = 900, scheme = "light", fullPage = false, target, steps }) {
   const page = await browser.newPage({ viewport: { width, height }, colorScheme: scheme, deviceScaleFactor: 2 });
   await page.goto("http://localhost:4199");
+  await page.addStyleTag({ content: FONTS });
+  await page.evaluate(() => document.fonts.ready);
   await steps(page);
-  await page.screenshot({ path: `${out}/${name}.png`, fullPage });
+  await (target ? page.locator(target) : page).screenshot({ path: `${out}/${name}.png`, ...(!target && { fullPage }) });
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 0) console.error(`${name}: the page is ${wide}px too wide`);
   await page.close();
@@ -57,6 +62,12 @@ await Promise.all([
     await page.getByRole("button", { name: /^Policies/ }).click();
     await press(page, "Add something to approve");
     await page.waitForTimeout(400);
+  } }),
+  shoot({ name: "draft-card", height: 1000, target: ".draft", steps: async (page) => {
+    await toDraft(page);
+    await press(page, "Change Alcohol without a client");
+    await page.getByRole("button", { name: "Remove it" }).click();
+    await page.getByText("2 of the 16").waitFor();
   } }),
   shoot({ name: "submit", height: 900, steps: async (page) => { await press(page, "Submit an expense"); await page.waitForTimeout(400); } }),
 ]);
