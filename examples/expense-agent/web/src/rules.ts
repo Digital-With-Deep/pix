@@ -22,7 +22,7 @@ export const kindOf = (fact: string): Kind => (fact.startsWith(SAYS) ? "yes_no" 
 const SPENT = ["amount", "per_person", "per_night", "last_30_days"];
 
 export const money = (n: number) => `$${n.toLocaleString("en-US", Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
+export const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 function holds(c: Condition, facts: Facts): boolean | null {
   const value = facts[c.fact];

@@ -109,9 +109,6 @@ export function Expenses({ desk, policies, actions, top, onPolicies }: Props) {
   return <Split side={320} gap={24} main={main} aside={aside} />;
 }
 
-const LEAVES = { approve: "Payment goes out", deny: "The no goes out", ask: "The question goes out" };
-const STOP = { approve: "payment", deny: "no", ask: "question" };
-
 function Decided({ expense: e, now, me, onStop, onLookAgain }: { expense: Expense; now: number; me: string; onStop: () => void; onLookAgain: () => void }) {
   const act = e.act ?? "ask";
   const left = Math.max(0, Math.ceil((e.leaves_at ?? 0) - now));
@@ -119,13 +116,13 @@ function Decided({ expense: e, now, me, onStop, onLookAgain }: { expense: Expens
   return (
     <li>
       <div>
-        <b>{e.person}</b> <code>{e.id}</code>
-        <p><span className={act === "approve" ? "yes" : "said"}>{DECIDED[act]}</span> {who}. {e.merchant}. {e.remark}</p>
+        <b>{e.person}</b> <code>{e.id}</code>, {e.merchant}
+        <p><span className={act === "approve" ? "yes" : "said"}>{DECIDED[act]}</span> {who}{e.phase === "held" ? `, goes out in ${left} s` : ""}. {e.remark}</p>
       </div>
       <div className="end">
         <span className="num">{money(e.amount)}</span>
-        {e.phase === "held" && <><span className="quiet">{LEAVES[act]} in {left} s</span><Button variant="outline" size="sm" onClick={onStop}>{`Stop ${firstName(e)}'s ${STOP[act]}`}</Button></>}
-        {e.phase === "done" && act === "deny" && <Button variant="ghost" size="sm" onClick={onLookAgain}>{`Look at ${firstName(e)}'s again`}</Button>}
+        {e.phase === "held" && <Button variant="outline" size="sm" onClick={onStop}>{`Stop ${firstName(e)}'s`}</Button>}
+        {e.phase === "done" && act === "deny" && <Button variant="outline" size="sm" onClick={onLookAgain}>{`Look at ${firstName(e)}'s again`}</Button>}
       </div>
     </li>
   );

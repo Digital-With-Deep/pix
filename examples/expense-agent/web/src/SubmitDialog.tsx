@@ -42,7 +42,7 @@ export function SubmitDialog({ open, onClose, running, backend, onSent }: Props)
       {!sent && (
         <div className="stack tight">
           {failed && <Alert tone="fault" title={failed} />}
-          <TextField label="Where" value={form.merchant} onChange={set("merchant")} error={tried && missing.merchant} maxLength={80} />
+          <TextField label="Where" value={form.merchant} onChange={set("merchant")} error={tried && missing.merchant} maxLength={80} showCount={false} />
           <div className="pair">
             <TextField label="Amount in dollars" type="number" min={0} step="0.01" value={form.amount} onChange={set("amount")} error={tried && missing.amount} />
             <DateField label="Bought on" value={form.bought} max={today()} onChange={set("bought")} />
@@ -51,8 +51,8 @@ export function SubmitDialog({ open, onClose, running, backend, onSent }: Props)
             <TextField label="People" type="number" min={1} value={form.people} onChange={set("people")} error={tried && missing.people} />
             <TextField label="Nights, for a hotel" type="number" min={1} value={form.nights} onChange={set("nights")} />
           </div>
-          <TextField label="What it was for" placeholder="Dinner with a client" value={form.note} onChange={set("note")} error={tried && missing.note} maxLength={500} />
-          <Textarea label="What the receipt says" hint="One line each. Leave it empty when there is no receipt." placeholder={"2 burgers 38.00\nTotal 38.00"} rows={4} value={form.receipt} onChange={set("receipt")} maxLength={4000} />
+          <TextField label="What it was for" placeholder="Dinner with a client" value={form.note} onChange={set("note")} error={tried && missing.note} maxLength={500} showCount={false} />
+          <Textarea label="What the receipt says" hint="One line each. Leave it empty when there is no receipt." placeholder={"2 burgers 38.00\nTotal 38.00"} rows={4} value={form.receipt} onChange={set("receipt")} maxLength={4000} showCount={false} />
         </div>
       )}
     </Dialog>

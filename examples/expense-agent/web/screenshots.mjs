@@ -46,10 +46,16 @@ await Promise.all([
   shoot({ name: "phone-full", width: 390, height: 844, fullPage: true, steps: toPriya }),
   shoot({ name: "policies", height: 1000, steps: toDraft }),
   shoot({ name: "policies-dark", height: 1000, scheme: "dark", steps: toDraft }),
-  shoot({ name: "policies-phone", width: 390, height: 844, fullPage: true, steps: toDraft }),
+  shoot({ name: "policies-phone", width: 390, height: 844, steps: toDraft }),
+  shoot({ name: "policies-phone-full", width: 390, height: 844, fullPage: true, steps: toDraft }),
   shoot({ name: "editor", height: 900, steps: async (page) => {
     await page.getByRole("button", { name: /^Policies/ }).click();
     await press(page, "Change Alcohol without a client");
+    await page.waitForTimeout(400);
+  } }),
+  shoot({ name: "editor-phone", width: 390, height: 844, steps: async (page) => {
+    await page.getByRole("button", { name: /^Policies/ }).click();
+    await press(page, "Add something to approve");
     await page.waitForTimeout(400);
   } }),
   shoot({ name: "submit", height: 900, steps: async (page) => { await press(page, "Submit an expense"); await page.waitForTimeout(400); } }),

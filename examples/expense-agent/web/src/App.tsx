@@ -40,7 +40,7 @@ export function App({ backend }: { backend: Backend }) {
         secondary={tab === "expenses" ? summary : "The agent reads every expense against these. You can change them any time."}
         maxWidth={1120}
         padding={20}
-        actions={tab === "expenses" ? <><Button variant="ghost" onClick={() => setSubmitting(true)}>Submit an expense</Button>{main}</> : undefined}
+        actions={tab === "expenses" ? <><Button variant="outline" onClick={() => setSubmitting(true)}>Submit an expense</Button>{main}</> : undefined}
         below={<Tabs value={tab} onChange={setTab} tabs={[{ value: "expenses", label: "Expenses", ...(needs && { count: needs }) }, { value: "policies", label: "Policies", dot: Boolean(draft) }]} />}
       >
         {lost && <Alert tone="fault" title="The agent isn't answering">What you see may be out of date. This page keeps trying.</Alert>}

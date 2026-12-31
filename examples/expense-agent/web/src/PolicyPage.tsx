@@ -1,9 +1,9 @@
 // The policies in plain words. Changes collect in a draft, which shows what it would decide before anyone puts it in use.
 import { useEffect, useRef, useState } from "react";
-import { Alert, Button, Card, Split } from "@pix-ui/react";
+import { Alert, Button, Card } from "@pix-ui/react";
 import type { Backend, Trial, Version } from "./api.ts";
 import { RuleEditor } from "./RuleEditor.tsx";
-import { changes, money, sentence, type Outcome, type Policies, type Rule } from "./rules.ts";
+import { changes, money, sentence, upper, type Outcome, type Policies, type Rule } from "./rules.ts";
 import { count, WOULD } from "./words.ts";
 
 const SECTIONS: { outcome: Outcome; title: string; about: string; add: string }[] = [
@@ -41,6 +41,8 @@ export function PolicyPage({ backend, versions, mayEdit, read, draft, setDraft, 
     setSaid("");
     setDraft(changes(current.policies, next) ? next : undefined);
     setEditing(undefined);
+    // The dialog gives the focus back to its button first. Then the draft gets it, which brings it into view on a phone.
+    setTimeout(() => status.current?.focus());
   }
   async function publish() {
     try {
@@ -62,8 +64,8 @@ export function PolicyPage({ backend, versions, mayEdit, read, draft, setDraft, 
               const fresh = draft && (!was || changes({ ...current.policies, rules: [was] }, { ...draft, rules: [rule] }));
               return (
                 <li key={rule.id}>
-                  <div><b>{rule.name}</b>{fresh && <span className="new">{was ? "Changed" : "New"}</span>}<p>{sentence(shown, rule)}.</p></div>
-                  {mayEdit && <div className="end"><Button variant="ghost" size="sm" onClick={() => setEditing({ rule, isNew: false })}>{`Change ${rule.name}`}</Button></div>}
+                  <div><b>{rule.name}</b>{fresh && <span className="new">{was ? "Changed" : "New"}</span>}<p>{upper(sentence(shown, rule))}.</p></div>
+                  {mayEdit && <div className="end"><Button variant="outline" size="sm" onClick={() => setEditing({ rule, isNew: false })}>Change<span className="hidden"> {rule.name}</span></Button></div>}
                 </li>
               );
             })}
@@ -76,16 +78,18 @@ export function PolicyPage({ backend, versions, mayEdit, read, draft, setDraft, 
   );
 
   const aside = (
-    <div className="stack" ref={status} tabIndex={-1}>
-      {problem && <Alert tone="fault" title={problem} />}
-      {said && !draft && <Alert tone="truth" title={said}>It counts for every expense that the agent reviews from now on.</Alert>}
-      {draft && (
-        <Card headingLevel={2} title="Your changes aren't in use yet" description={what}
-          footer={<div className="row flush"><Button variant="filled" onClick={() => void publish()}>{`Put version ${current.version + 1} in use`}</Button><Button variant="ghost" onClick={() => setDraft(undefined)}>Drop them</Button></div>}>
-          <div className="stack tight" aria-live="polite">{trial && <WouldChange trial={trial} read={read} />}</div>
-        </Card>
-      )}
-      {!mayEdit && <Alert tone="neutral" title="You can read the policies, but not change them">Ask a policy editor when one needs a change.</Alert>}
+    <div className="stack beside">
+      <div className="stack draft" ref={status} tabIndex={-1}>
+        {problem && <Alert tone="fault" title={problem} />}
+        {said && !draft && <Alert tone="truth" title={said}>It counts for every expense that the agent reviews from now on.</Alert>}
+        {draft && (
+          <Card headingLevel={2} title="Your changes aren't in use yet" description={what}
+            footer={<div className="row flush"><Button variant="filled" onClick={() => void publish()}>{`Put version ${current.version + 1} in use`}</Button><Button variant="ghost" onClick={() => setDraft(undefined)}>Drop them</Button></div>}>
+            <div className="stack tight" aria-live="polite">{trial && <WouldChange trial={trial} read={read} />}</div>
+          </Card>
+        )}
+        {!mayEdit && <Alert tone="neutral" title="You can read the policies, but not change them">Ask a policy editor when one needs a change.</Alert>}
+      </div>
       <Card headingLevel={2} title="Versions">
         <ul className="list first">
           {versions.map((v) => (
@@ -101,7 +105,7 @@ export function PolicyPage({ backend, versions, mayEdit, read, draft, setDraft, 
 
   return (
     <>
-      <Split side={340} gap={32} main={main} aside={aside} />
+      <div className="policies">{main}{aside}</div>
       {editing && <RuleEditor {...editing} policies={shown} onSave={change} onClose={() => setEditing(undefined)} />}
     </>
   );

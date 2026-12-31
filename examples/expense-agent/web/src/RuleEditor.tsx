@@ -1,9 +1,8 @@
 // One policy: a name, what it does, and its conditions. No code, only choices.
 import { useState } from "react";
-import { Button, Dialog, Select, Tabs, TextField } from "@pix-ui/react";
-import { CATEGORIES, kindOf, NAMES, SAYS, sentence, textOf, YES_NO, type Condition, type Outcome, type Policies, type Rule } from "./rules.ts";
+import { Button, Dialog, RadioGroup, Select, TextField } from "@pix-ui/react";
+import { CATEGORIES, kindOf, NAMES, SAYS, sentence, textOf, upper, YES_NO, type Condition, type Outcome, type Policies, type Rule } from "./rules.ts";
 
-const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
 const OWN = "own"; // a statement in the editor's own words
 const ABOUT = [
   ...["category", "amount", "per_person", "per_night", "last_30_days"].map((fact) => ({ value: fact, label: upper(NAMES[fact]), group: "Cost" })),
@@ -77,18 +76,16 @@ export function RuleEditor({ rule, isNew, policies, onSave, onClose }: Props) {
       </>}
     >
       <div className="stack tight">
-        <TextField label="Name" value={name} onChange={setName} maxLength={60} error={tried && problems.name} />
-        <div>
-          <h4 id="then">What it does</h4>
-          <Tabs variant="segmented" value={outcome} onChange={(v) => setOutcome(v as Outcome)} tabs={[{ value: "deny", label: "Deny" }, { value: "ask", label: "Ask a person" }, { value: "approve", label: "Approve" }]} />
-        </div>
+        <TextField label="Name" value={name} onChange={setName} maxLength={60} showCount={false} error={tried && problems.name} />
+        <RadioGroup label="What it does" variant="cards" columns={3} value={outcome} onChange={(v) => setOutcome(v as Outcome)}
+          options={[{ value: "deny", label: "Deny" }, { value: "ask", label: "Ask a person" }, { value: "approve", label: "Approve" }]} />
         <fieldset>
           <legend>When all of these are true</legend>
           {rows.map((r, i) => <RowFields key={i} row={r} n={i + 1} error={tried ? wrong(r) : ""} onChange={(fields) => change(i, fields)} onRemove={rows.length > 1 ? () => setRows((all) => all.filter((_, n) => n !== i)) : undefined} />)}
           {rows.length < 6 && <Button variant="outline" size="sm" onClick={() => setRows((all) => [...all, { fact: "amount", ...START.money }])}>Add a condition</Button>}
         </fieldset>
         {outcome !== "approve" && (
-          <TextField label={outcome === "deny" ? "What the employee reads" : "What to ask the employee"} value={tell} onChange={setTell} maxLength={200} error={tried && problems.tell}
+          <TextField label={outcome === "deny" ? "What the employee reads" : "What to ask the employee"} value={tell} onChange={setTell} maxLength={200} showCount={false} error={tried && problems.tell}
             placeholder={outcome === "deny" ? "We don't pay back gift cards." : "Was a client with you?"} hint={outcome === "ask" ? "You decide whether to send it." : undefined} />
         )}
         {built && now && <p aria-live="polite"><b>{{ deny: "Deny", ask: "Ask a person", approve: "Approve" }[outcome]} when</b> {sentence(built, now)}.</p>}
@@ -103,7 +100,7 @@ function RowFields({ row: r, n, error, onChange, onRemove }: { row: Row; n: numb
   return (
     <div className="condition">
       <Select aria-label={`Condition ${n}: what it looks at`} options={ABOUT} value={r.fact} onChange={(fact) => onChange({ fact, ...START[fact === OWN ? "yes_no" : kindOf(fact)] })} />
-      {r.fact === OWN && <TextField aria-label={`Condition ${n}: what the agent looks for`} placeholder="a client was there" value={r.text} maxLength={160} onChange={(text) => onChange({ text })} error={error} hint="Write it as a statement that is true or not." />}
+      {r.fact === OWN && <TextField aria-label={`Condition ${n}: what the agent looks for`} placeholder="a client was there" value={r.text} maxLength={160} showCount={false} onChange={(text) => onChange({ text })} error={error} hint="Write it as a statement that is true or not." />}
       <div className="pair">
         {kind === "yes_no"
           ? <Select aria-label={`Condition ${n}: the answer`} options={[{ value: "yes", label: yes }, { value: "no", label: no }]} value={r.value} onChange={(value) => onChange({ value })} />
