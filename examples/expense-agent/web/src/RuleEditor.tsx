@@ -77,8 +77,11 @@ export function RuleEditor({ rule, isNew, policies, onSave, onClose }: Props) {
     >
       <div className="stack tight">
         <TextField label="Name" value={name} onChange={setName} maxLength={60} showCount={false} error={tried && problems.name} />
-        <Select label="What it does" value={outcome} onChange={(v) => setOutcome(v as Outcome)}
-          options={[{ value: "deny", label: "Deny" }, { value: "ask", label: "Ask a person" }, { value: "approve", label: "Approve" }]} />
+        <div>
+          <h4>What it does</h4>
+          <Select aria-label="What it does" value={outcome} onChange={(v) => setOutcome(v as Outcome)}
+            options={[{ value: "deny", label: "Deny" }, { value: "ask", label: "Ask a person" }, { value: "approve", label: "Approve" }]} />
+        </div>
         <fieldset>
           <legend>When all of these are true</legend>
           {rows.map((r, i) => <RowFields key={i} row={r} n={i + 1} error={tried ? wrong(r) : ""} onChange={(fields) => change(i, fields)} onRemove={rows.length > 1 ? () => setRows((all) => all.filter((_, n) => n !== i)) : undefined} />)}
