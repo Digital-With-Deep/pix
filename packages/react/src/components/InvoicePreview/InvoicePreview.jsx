@@ -49,7 +49,7 @@ export function InvoicePreview({ title = "Invoice", number, status, from, to, is
           {items.length ? items.map((it, i) => (
             <tr key={it.id || i}>
               <td style={{ ...cell, overflowWrap: "anywhere" }}>{it.description || <span style={{ color: "var(--fg3, #6f6f7a)" }}>No description</span>}<div style={{ font: `400 12px/1.5 ${pixMono}`, color: "var(--fg2, #52525b)" }}>{money(it.unitPrice || 0)} each</div></td>
-              <td style={num}>{it.quantity}</td><td style={num}>{money((it.quantity || 0) * (it.unitPrice || 0))}</td>
+              <td style={num}>{(Number(it.quantity) || 0).toLocaleString(locale)}</td><td style={num}>{money((it.quantity || 0) * (it.unitPrice || 0))}</td>
             </tr>
           )) : <tr><td colSpan={3} style={{ ...cell, color: "var(--fg2, #52525b)" }}>No items yet</td></tr>}
         </tbody>

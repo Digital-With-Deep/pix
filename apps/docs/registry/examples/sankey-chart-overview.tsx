@@ -6,7 +6,7 @@ export default function Example() {
       nodes={[
         { id: "sales", label: "Product sales" }, { id: "wholesale", label: "Wholesale" }, { id: "club", label: "Memberships" },
         { id: "in", label: "Money in" },
-        { id: "people", label: "People" }, { id: "goods", label: "Clay and shipping" }, { id: "rest", label: "Everything else" }, { id: "kept", label: "Kept" },
+        { id: "people", label: "People" }, { id: "goods", label: "Clay and shipping" }, { id: "rest", label: "Everything else" }, { id: "kept", label: "Kept", color: "var(--accent-solid, #047857)" },
       ]}
       links={[
         { source: "sales", target: "in", value: 445 }, { source: "wholesale", target: "in", value: 331 }, { source: "club", target: "in", value: 74 },

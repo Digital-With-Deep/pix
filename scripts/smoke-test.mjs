@@ -101,6 +101,8 @@ ok((table({ selectable: true, defaultSelected: [], rowLabel: (r) => r.who }).mat
 ok(/Studio/.test(table({ groupBy: "team" })) && /<tfoot/.test(table({ footer: (c, rows) => (c.key === "n" ? rows.length : "Total") })), "react: DataTable groups rows and adds a row of totals");
 const flow = layoutSankey({ nodes: [{ id: "a" }, { id: "b" }, { id: "c" }], links: [{ source: "a", target: "c", value: 30 }, { source: "b", target: "c", value: 10 }], width: 600, height: 200 });
 ok(flow.nodes.find((n) => n.id === "c").value === 40 && flow.links.length === 2, "react: SankeyChart gives each part the total of its bands");
+const thin = layoutSankey({ nodes: [{ id: "a" }, ...[1, 2, 3, 4, 5, 6].map((i) => ({ id: `b${i}` }))], links: [1, 2, 3, 4, 5, 6].map((i) => ({ source: "a", target: `b${i}`, value: i === 6 ? 900 : i })), width: 600, height: 340 }).nodes.filter((n) => n.id !== "a").map((n) => n.y + n.h / 2);
+ok(thin.every((y, i) => i === 0 || y - thin[i - 1] >= 30) && thin[0] >= 0 && thin[5] <= 340, "react: SankeyChart leaves room for the name of every thin part");
 
 const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
 const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));
