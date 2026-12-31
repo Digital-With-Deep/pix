@@ -2,10 +2,12 @@
 
 import asyncio
 import copy
+import random
 from typing import Any, Callable, Protocol
 
 Change = Callable[[dict], dict | None]
 SETTINGS = {"running": False, "limit": 100}
+TRIES = 12
 
 
 class Store(Protocol):
@@ -75,21 +77,25 @@ class FirestoreStore:
         return doc.to_dict()
 
     async def update(self, order: str, change: Change) -> dict | None:
-        ref = self._requests.document(order)
+        from google.api_core.exceptions import FailedPrecondition
 
-        @self._firestore.async_transactional
-        async def run(transaction: Any) -> dict | None:
-            doc = await ref.get(transaction=transaction)
+        # Write only if nobody else has since the read, and read again when they have. There is no lock to wait for,
+        # so the second of two people who answer at once learns right away that it's too late.
+        ref = self._requests.document(order)
+        for attempt in range(TRIES):
+            doc = await ref.get()
             if not doc.exists:
                 raise KeyError(order)
             current = doc.to_dict()
             fields = change(copy.deepcopy(current))
             if fields is None:
                 return None
-            transaction.update(ref, fields)
-            return {**current, **fields}
-
-        return await run(self._db.transaction())
+            try:
+                await ref.update(fields, option=self._db.write_option(last_update_time=doc.update_time))
+                return {**current, **fields}
+            except FailedPrecondition:
+                await asyncio.sleep(random.uniform(0, 0.02 * 2 ** min(attempt, 5)))
+        raise RuntimeError(f"Too many changes at once to {order}")
 
     async def add_step(self, order: str, step: dict) -> None:
         await self._requests.document(order).update({"steps": self._firestore.ArrayUnion([step])})
