@@ -79,7 +79,7 @@ Publishing makes a new version. A version never changes, and going back to an ol
 | Gemini 3.8 Flash | Reads the receipt and the note | Quick, and one call for each expense. `EXPENSE_AGENT_MODEL` changes it |
 | Cloud Run, two services | `expense-agent` serves people, `expense-agent-worker` serves Cloud Tasks | IAP turns away service calls to the page, so the worker stands apart. Each gets only the rights it needs |
 | Cloud Tasks, two queues | `review` hands out one expense at a time. `send` calls back after 30 seconds | The wait survives a restart, and Cloud Run can sleep in between |
-| Firestore | Expenses, every version of the policies, and ADK sessions | Its transactions let one answer win, and one editor. ADK's tool confirmation doesn't work with its SQL and Agent Engine session stores |
+| Firestore | Expenses, every version of the policies, and ADK sessions | It writes only when nothing has changed since the read, which lets one answer win, and one editor. ADK's tool confirmation doesn't work with its SQL and Agent Engine session stores |
 | Identity-Aware Proxy (IAP) | Sign-in, and the name on each answer and version | No sign-in code of our own |
 
 On your computer the same code runs in one process, with the store and the queues in memory.
@@ -102,7 +102,20 @@ flowchart LR
 
 **Expenses** shows one expense that needs a person at a time: why it came, the receipt with the line that matters marked, and three answers. The others wait below, and so does everything that the agent decided, each with the policy behind it.
 
+![The expenses screen in light, with Priya's dinner open and the line with the beers marked on the receipt](images/needs-you.png)
+
+<table>
+<tr><td width="70%"><img src="images/needs-you-dark.png" alt="The same screen in dark"></td><td><img src="images/phone.png" alt="The same screen on a phone, where the first expense fills the screen"></td></tr>
+<tr><td>In dark</td><td>On a phone</td></tr>
+</table>
+
 **Policies** shows every policy as a sentence, under what it does. A draft sits beside them with what it would change.
+
+![The policies screen with a draft: meals up to $70 a person would send one approved dinner to a person](images/policies.png)
+
+A policy is made of choices, not code. Conditions in your own words are for what the fixed facts don't cover:
+
+![The form for a policy, with two conditions in plain words: the receipt shows alcohol, and nothing shows that a client was there](images/editor.png)
 
 ## Sequence diagrams
 
@@ -222,7 +235,7 @@ stateDiagram-v2
   done --> [*]
 ```
 
-Every arrow is one Firestore transaction in `desk.py`. It checks the state it starts from, so a late or repeated call changes nothing.
+Every arrow is one checked write in `desk.py`: it goes through only from the state it starts from, and only when nobody else has written since. A late or repeated call changes nothing.
 
 ## Data
 

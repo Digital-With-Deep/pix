@@ -2,7 +2,7 @@
 
 An agent that reviews expenses by your company's policies. It approves, denies or asks a person, and you change the policies on a page, in plain words. It runs on Google's Agent Development Kit (ADK) and Gemini. Try all of it on your computer with no key, then put it on Google Cloud with one script.
 
-![An expense comes in, Gemini reads it, your policies decide, and what they don't cover comes to you](docs/images/workflow.svg)
+![The expense agent with six expenses that need a person. The first is open, with the policy that stopped it beside the receipt, where the line with the beers is marked](docs/images/needs-you.png)
 
 ## Run it
 
@@ -28,6 +28,8 @@ Open http://localhost:8080 and press **Start the agent**.
 
 ## How it works
 
+![An expense comes in, Gemini reads it, your policies decide, and what they don't cover comes to you](docs/images/workflow.svg)
+
 **The model reads, your policies decide, a person settles the rest.**
 
 1. Gemini reads the receipt and the note. It says what was bought, and answers each plain-words statement that your policies use. A yes counts only with a quote that is really there.
@@ -37,6 +39,10 @@ Open http://localhost:8080 and press **Start the agent**.
 A policy is data, not code: a name, an outcome and conditions. The starting ones are in [`expense_agent/policies.json`](expense_agent/policies.json).
 
 With no key, a stand-in that looks for keywords plays the model. It speaks to ADK the way Gemini does, so everything behind it is the real thing.
+
+Changing a policy shows what it would do before anyone puts it in use:
+
+![The policies in plain sentences, with a draft beside them: one of 16 expenses would come out differently](docs/images/policies.png)
 
 ## Use Gemini
 

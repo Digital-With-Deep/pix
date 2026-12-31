@@ -116,7 +116,7 @@ function Decided({ expense: e, now, me, onStop, onLookAgain }: { expense: Expens
   return (
     <li>
       <div>
-        <b>{e.person}</b> <code>{e.id}</code>, {e.merchant}
+        <b>{e.person}</b> <code>{e.id}</code> {e.merchant}
         <p><span className={act === "approve" ? "yes" : "said"}>{DECIDED[act]}</span> {who}{e.phase === "held" ? `, goes out in ${left} s` : ""}. {e.remark}</p>
       </div>
       <div className="end">

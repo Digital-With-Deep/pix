@@ -36,7 +36,7 @@ That split keeps the risk small. The worst a wrong or tricked reading can do is 
 | Gemini 3.8 Flash | Reads the message | Quick, and more than able for one reading. `REFUND_DESK_MODEL` changes it |
 | Cloud Run, two services | `refund-desk` serves people, `refund-desk-worker` serves Cloud Tasks | IAP turns away service calls to the page, so the worker stands apart. Each gets only the rights it needs |
 | Cloud Tasks, two queues | `check` hands out one request at a time. `send` calls back after 30 seconds | The wait survives a restart, and Cloud Run can sleep in between |
-| Firestore | Requests, settings and ADK sessions | Its transactions let one answer win. ADK's tool confirmation doesn't work with its SQL and Agent Engine session stores |
+| Firestore | Requests, settings and ADK sessions | It writes only when nothing has changed since the read, which lets one answer win. ADK's tool confirmation doesn't work with its SQL and Agent Engine session stores |
 | Identity-Aware Proxy (IAP) | Sign-in, and the name on each answer | No sign-in code of our own |
 
 On your computer the same code runs in one process, with the store and the queues in memory.
@@ -167,7 +167,7 @@ stateDiagram-v2
   done --> [*]
 ```
 
-Every arrow is one Firestore transaction in `desk.py`. It checks the state it starts from, so a late or repeated call changes nothing.
+Every arrow is one checked write in `desk.py`: it goes through only from the state it starts from, and only when nobody else has written since. A late or repeated call changes nothing.
 
 ## Data
 

@@ -1,6 +1,6 @@
 // One policy: a name, what it does, and its conditions. No code, only choices.
 import { useState } from "react";
-import { Button, Dialog, RadioGroup, Select, TextField } from "@pix-ui/react";
+import { Button, Dialog, Select, TextField } from "@pix-ui/react";
 import { CATEGORIES, kindOf, NAMES, SAYS, sentence, textOf, upper, YES_NO, type Condition, type Outcome, type Policies, type Rule } from "./rules.ts";
 
 const OWN = "own"; // a statement in the editor's own words
@@ -77,7 +77,7 @@ export function RuleEditor({ rule, isNew, policies, onSave, onClose }: Props) {
     >
       <div className="stack tight">
         <TextField label="Name" value={name} onChange={setName} maxLength={60} showCount={false} error={tried && problems.name} />
-        <RadioGroup label="What it does" variant="cards" columns={3} value={outcome} onChange={(v) => setOutcome(v as Outcome)}
+        <Select label="What it does" value={outcome} onChange={(v) => setOutcome(v as Outcome)}
           options={[{ value: "deny", label: "Deny" }, { value: "ask", label: "Ask a person" }, { value: "approve", label: "Approve" }]} />
         <fieldset>
           <legend>When all of these are true</legend>
