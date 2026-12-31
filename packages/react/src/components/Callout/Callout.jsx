@@ -22,11 +22,13 @@ export function Callout({ tone = "info", icon, title, children, body, action, co
   return (
     <div role={tone === "claim" || tone === "warn" ? "alert" : "note"} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: compact ? "8px 12px" : "12px 14px", borderRadius: "var(--radius-md, 4px)", background: t.bg, border: `1px solid ${t.border}`, color: t.fg, fontFamily: coSans, ...style }}>
       {glyph && <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }}>{glyph}</svg>}
-      <div style={{ flex: 1, minWidth: 0, font: `400 ${compact ? 12 : 13}px/1.55 ${coSans}` }}>
+      <div style={{ flex: 1, minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 10px" }}>
+      <div style={{ flex: action ? "1 1 220px" : 1, minWidth: 0, font: `400 ${compact ? 12 : 13}px/1.55 ${coSans}` }}>
         {title && <div style={{ fontWeight: 600, marginBottom: children || body ? 2 : 0 }}>{title}</div>}
         <div style={{ opacity: title ? 0.92 : 1 }}>{children || body}</div>
       </div>
-      {action && <div style={{ flexShrink: 0, alignSelf: "center" }}>{action}</div>}
+      {action && <div style={{ flexShrink: 0 }}>{action}</div>}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,37 @@
+---
+title: Bulk action bar
+description: What to do with the rows a person selected.
+---
+
+<Since version="0.14.0" />
+
+Bulk action bar appears once a row is selected, says how many there are and what they add up to, and offers the actions that apply to all of them.
+
+<Preview title="APPROVE EXPENSES" name="bulk-action-bar-overview" />
+
+## When to use
+
+- Use it with a `DataTable` that has `selectable` rows.
+- Offer four actions at most, with the main one last.
+- Ask first, with a `Dialog`, before an action that can't be undone.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="bulk-action-bar-loading" />
+
+## Accessibility
+
+- The number selected is announced as it changes.
+- The bar comes after the list in the page, so Tab reaches it next.
+
+## Props
+
+### BulkActionBar
+
+<PropsTable component="BulkActionBar" />
+
+### BulkAction
+
+<PropsTable component="BulkAction" />

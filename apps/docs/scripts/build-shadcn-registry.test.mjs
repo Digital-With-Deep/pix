@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildRegistry, exampleDependencies, withClientDirective, ITEM_SCHEMA, REGISTRY_SCHEMA } from "./build-shadcn-registry.mjs";
-import { mdxToText, parseFrontmatter, findPreviews, readPreviewPages, readTsxExamples } from "./docs-content.mjs";
+import { mdxToText, parseFrontmatter, findPreviews, findWaiting, newerThan, readPreviewPages, readTsxExamples } from "./docs-content.mjs";
 
 const page = {
   slug: "button",
@@ -77,4 +77,16 @@ test("an example's PIX imports become its dependencies", () => {
   assert.deepEqual(exampleDependencies('import { Button } from "@pix-ui/react";\n'), ["@pix-ui/react"]);
   const a2ui = 'import { Conversation } from "@pix-ui/react";\nimport { A2UISurface } from "@pix-ui/a2ui";\n';
   assert.deepEqual(exampleDependencies(a2ui), ["@pix-ui/react", "@pix-ui/a2ui"]);
+});
+
+test("examples of parts that are not on npm yet wait for their release", () => {
+  assert.equal(newerThan("0.14.0", "0.13.2"), true);
+  assert.equal(newerThan("0.14.0", "0.14.0"), false);
+  assert.equal(newerThan("0.9.0", "0.14.0"), false);
+  const page = '<Since version="0.14.0" />\n\n<Preview name="a-overview" />\n\n## Loading\n\n<Preview name="a-loading" />\n';
+  assert.deepEqual(findWaiting(page, "0.13.0"), ["a-overview", "a-loading"]);
+  assert.deepEqual(findWaiting(page, "0.14.0"), []);
+  const section = '<Preview name="b-one" />\n\n## New\n\n<Since version="0.14.0" />\n\n<Preview name="b-two" />\n\n## Old\n\n<Preview name="b-three" />\n';
+  assert.deepEqual(findWaiting(section, "0.13.0"), ["b-two"]);
+  assert.match(mdxToText(page), /Needs `@pix-ui\/react` 0\.14\.0 or newer\./);
 });

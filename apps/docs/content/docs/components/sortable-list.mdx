@@ -1,0 +1,31 @@
+---
+title: Sortable list
+description: A list people put in their own order, by dragging or with the keyboard.
+---
+
+<Since version="0.14.0" />
+
+Sortable list is for order that means something: rules tried from the top, pinned pages, steps in a plan.
+
+<Preview title="RULES IN ORDER" name="sortable-list-overview" />
+
+## When to use
+
+- Use it when people decide the order, and the order changes what happens.
+- Turn on `numbered` when the place itself matters.
+- For rows in a set order, such as newest first, use a `DataTable`.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="sortable-list-loading" />
+
+## Accessibility
+
+- Tab to a handle, press Space to pick the item up, move it with the arrow keys, and press Space to drop it. Escape puts it back.
+- Each move is announced with the item's name and its new place.
+
+## Props
+
+<PropsTable component="SortableList" />

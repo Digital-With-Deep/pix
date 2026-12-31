@@ -34,7 +34,18 @@ export const COMPONENTS = [
   "BadgeGroup", "ButtonGroup", "ContextMenu", "FeaturedIcon", "IconButton", "Illustration", "MarkdownEditor", "PaymentCard", "Progress", "QRCode", "Rating", "SocialButton", "TagsInput", "VerificationCodeInput", "VideoPlayer",
   // Application UI
   "ActivityFeed", "ActivityGauge", "Calendar", "Carousel", "ColorPicker", "DatePicker", "DaySchedule", "Divider", "Drawer", "FileUpload", "GradientPicker", "HeaderNav", "ImagePicker", "InlineCTA", "LineChart", "Pagination", "PieChart", "RadarChart", "SectionHeader", "Spinner", "Walkthrough",
+  // Money and records
+  "Amount", "AmountField", "MaskedValue", "DescriptionList", "FilterBar", "BulkActionBar", "AllocationBar", "SankeyChart", "TimeBrush", "StatementTable", "SortableList", "InvoicePreview", "MilestoneTrack",
   // Multi-export directories
+  { name: "DescriptionListItem", file: "DescriptionList/DescriptionList.d.ts", iface: "DescriptionListItem" },
+  { name: "FilterBarFilter", file: "FilterBar/FilterBar.d.ts", iface: "FilterBarFilter" },
+  { name: "BulkAction", file: "BulkActionBar/BulkActionBar.d.ts", iface: "BulkAction" },
+  { name: "SankeyNode", file: "SankeyChart/SankeyChart.d.ts", iface: "SankeyNode" },
+  { name: "SankeyLink", file: "SankeyChart/SankeyChart.d.ts", iface: "SankeyLink" },
+  { name: "StatementRow", file: "StatementTable/StatementTable.d.ts", iface: "StatementRow" },
+  { name: "InvoiceItem", file: "InvoicePreview/InvoicePreview.d.ts", iface: "InvoiceItem" },
+  { name: "InvoiceParty", file: "InvoicePreview/InvoicePreview.d.ts", iface: "InvoiceParty" },
+  { name: "Milestone", file: "MilestoneTrack/MilestoneTrack.d.ts", iface: "Milestone" },
   { name: "WalkthroughStep", file: "Walkthrough/Walkthrough.d.ts", iface: "WalkthroughStep" },
   { name: "ActionField", file: "ActionForm/ActionForm.d.ts", iface: "ActionField" },
   { name: "CopyButton", file: "IconButton/IconButton.d.ts", iface: "CopyButtonProps" },

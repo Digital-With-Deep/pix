@@ -1,0 +1,38 @@
+---
+title: Filter bar
+description: Search and filters over a list, where every filter says what it is set to.
+---
+
+<Since version="0.14.0" />
+
+Filter bar puts a search box and a row of filters above a list. A set filter shows its choice on the button and clears on its own. `filterRows` applies the same values to your rows.
+
+<Preview title="PAYMENTS" name="filter-bar-overview" />
+
+## When to use
+
+- Use it above a list with more than about twenty rows.
+- Keep to the three or four filters people reach for. Search covers the rest.
+- To save a set of filters with a name, add a `SavedSearch`.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="filter-bar-loading" />
+
+## Accessibility
+
+- Each filter button says its value: "Category: Shipping, Wholesale".
+- The summary is announced when the number of results changes.
+- Ranges use date and number fields with their own labels.
+
+## Props
+
+### FilterBar
+
+<PropsTable component="FilterBar" />
+
+### FilterBarFilter
+
+<PropsTable component="FilterBarFilter" />

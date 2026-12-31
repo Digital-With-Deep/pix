@@ -8,7 +8,7 @@
 <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-10b981"></a>
 </p>
 
-<p align="center"><a href="https://pixui.digitalwithdeep.com/docs/">Docs</a> · <a href="https://pixui.digitalwithdeep.com/docs/guidelines/">Guidelines</a> · <a href="https://pixui.digitalwithdeep.com/blocks/">Blocks</a> · <a href="https://pixui.digitalwithdeep.com/themes/">Themes</a></p>
+<p align="center"><a href="https://pixui.digitalwithdeep.com/docs/">Docs</a> · <a href="https://pixui.digitalwithdeep.com/docs/guidelines/">Guidelines</a> · <a href="https://pixui.digitalwithdeep.com/blocks/">Blocks</a> · <a href="https://pixui.digitalwithdeep.com/demo/bank/">Demo</a> · <a href="https://pixui.digitalwithdeep.com/themes/">Themes</a></p>
 
 <img src="assets/marketing/would-you-approve.png" alt="Two approval requests. On the left, a dialog says: Are you sure? The agent wants to use a tool. Yes, No. On the right, a PIX approval card names the refund, the order, the reason, the amount before and after, and says that it cannot be undone.">
 

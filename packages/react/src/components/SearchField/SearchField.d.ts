@@ -18,7 +18,7 @@ export interface SearchFieldProps {
   /** Fired on Enter. */
   onSubmit?: (value: string) => void;
   placeholder?: string;
-  /** Saved searches listed in the dropdown — strings or `SavedSearchItem` objects. */
+  /** Saved searches listed in the dropdown — strings or `SavedSearchItem` objects. Without this and `onSaveSearch`, the field has no dropdown. */
   savedSearches?: (string | SavedSearchItem)[];
   /** Name of the currently applied saved search; renders as an emerald chip. */
   activeSaved?: string;

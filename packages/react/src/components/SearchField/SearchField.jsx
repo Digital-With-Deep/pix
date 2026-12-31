@@ -15,7 +15,7 @@ function SIcon({ path, size = 14, color = "currentColor" }) {
 
 function SearchFieldBase({
   value, defaultValue = "", onChange, onSubmit, placeholder = "Search…",
-  savedSearches = [], activeSaved, onSelectSaved, onSaveSearch, onDeleteSaved,
+  savedSearches: saved, activeSaved, onSelectSaved, onSaveSearch, onDeleteSaved,
   shortcut = "⌘K", width = 340, style,
 }) {
   const [internal, setInternal] = useSearchState(defaultValue);
@@ -24,6 +24,8 @@ function SearchFieldBase({
   const set = v => { if (value === undefined) setInternal(v); if (onChange) onChange(v); };
   const inputRef = useSearchRef(null);
   const canSave = q.trim().length > 0;
+  // The dropdown is for saved searches, so a plain field has none.
+  const savedSearches = saved || [], menu = Boolean(saved || onSaveSearch);
 
   return (
     <div style={{ position: "relative", width, font: `400 13px ${searchFont}`, ...style }}>
@@ -53,12 +55,12 @@ function SearchFieldBase({
           <kbd style={{ font: `500 11px ui-monospace, monospace`, color: "var(--fg3, #6f6f7a)", background: "var(--zinc-50, #fafafa)",
             border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-sm, 2px)", padding: "2px 5px" }}>{shortcut}</kbd>
         )}
-        <span style={{ color: "var(--fg-muted, #8b8b95)", display: "flex", transform: open ? "rotate(180deg)" : "none", transition: "transform 150ms" }}>
+        {menu && <span style={{ color: "var(--fg-muted, #8b8b95)", display: "flex", transform: open ? "rotate(180deg)" : "none", transition: "transform 150ms" }}>
           <SIcon path={CHEVRON_ICON} size={13} />
-        </span>
+        </span>}
       </div>
 
-      {open && (
+      {open && menu && (
         <div style={{ position: "absolute", left: 0, right: 0, top: "calc(100% + 4px)", background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)",
           borderRadius: "var(--radius-md, 4px)", boxShadow: "var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.08))", zIndex: 40, padding: "4px 0", maxHeight: 300, overflowY: "auto" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 10px 4px" }}>

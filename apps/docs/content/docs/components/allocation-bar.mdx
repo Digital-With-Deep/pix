@@ -1,0 +1,37 @@
+---
+title: Allocation bar
+description: One total split into its parts, every part named and valued.
+---
+
+<Since version="0.14.0" />
+
+Allocation bar shows what a budget, a balance or a bill is made of. Every part has its name, value and share in words under the bar.
+
+<Preview title="WHERE COSTS WENT" name="allocation-bar-overview" />
+
+## When to use
+
+- Use it for parts of one whole, six at most. Group the rest under one name.
+- For amounts that change over time, use a stacked `BarChart`.
+- For one value against a limit, use `Progress` or a `UsageMeter`.
+
+## Against a limit
+
+Set `total` when the whole is more than the parts add up to. What is left shows in gray, under `restLabel`.
+
+<Preview title="CREDIT LIMIT" name="allocation-bar-limit" />
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="allocation-bar-loading" />
+
+## Accessibility
+
+- The list under the bar holds every name, value and share. The bar itself is decorative.
+- With `showList` off, say the numbers in the text nearby.
+
+## Props
+
+<PropsTable component="AllocationBar" />
