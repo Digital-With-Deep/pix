@@ -2,7 +2,7 @@
 import dynamic from 'next/dynamic';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { SharedProps } from 'fumadocs-ui/components/dialog/search';
-import { type ReactNode } from 'react';
+import { type ReactNode, useSyncExternalStore } from 'react';
 
 // The search dialog (and its Orama search engine and markdown parser) loads the
 // first time someone opens search, not on every page view.
@@ -16,6 +16,20 @@ function SearchDialog(props: SharedProps) {
   return <LazySearchDialog {...props} />;
 }
 
+const never = () => () => {};
+function CommandKey() {
+  const known = useSyncExternalStore(never, () => true, () => false);
+  return <>{known && /Windows|Linux/i.test(navigator.userAgent) ? 'Ctrl' : '⌘'}</>;
+}
+
+// Cmd K or Ctrl K opens the docs search, except where the page is an app of its
+// own with its own search: the demo bank and the block previews.
+const OWN_SEARCH = /^\/(demo|blocks\/preview)\//;
+const HOT_KEYS = [
+  { key: (e: KeyboardEvent) => (e.metaKey || e.ctrlKey) && !OWN_SEARCH.test(window.location.pathname), display: <CommandKey /> },
+  { key: 'k', display: 'K' },
+];
+
 export function Provider({ children }: { children: ReactNode }) {
-  return <RootProvider search={{ SearchDialog }}>{children}</RootProvider>;
+  return <RootProvider search={{ SearchDialog, hotKey: HOT_KEYS }}>{children}</RootProvider>;
 }

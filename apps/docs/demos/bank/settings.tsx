@@ -159,7 +159,7 @@ export function Controls() {
     </Screen>
   );
 }
-const PARTNERS = ['Partner bank 1', 'Partner bank 2', 'Partner bank 3', 'Partner bank 4', 'Partner bank 5', 'Partner bank 6'];
+const PARTNERS = ['Bank 1', 'Bank 2', 'Bank 3', 'Bank 4', 'Bank 5', 'Bank 6'];
 export function Coverage() {
   const { balance, total } = useBank(), money = useMoney(), deposits = total - balance('treasury'), per = Math.min(250000, deposits / 5), rows = PARTNERS.map((name, i) => ({ id: name, name, amount: Math.max(0, Math.min(per, deposits - per * i)) })).filter((r) => r.amount > 0.5);
   return (

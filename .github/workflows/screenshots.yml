@@ -34,7 +34,7 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
       - name: Capture screenshots
-        run: node scripts/screenshots.mjs --out screenshots --only sankey-chart,data-table,starter-channel && (node scripts/demo-pages.mjs --shots screenshots/demo-bank || true) # REVIEW ONLY
+        run: node scripts/screenshots.mjs --out screenshots
 
       - uses: actions/upload-artifact@v4
         if: always()

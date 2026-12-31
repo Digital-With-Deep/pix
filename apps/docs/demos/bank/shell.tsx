@@ -20,7 +20,7 @@ const CSS = `.lw{min-height:100dvh;background:var(--bg-subtle,#fafafa);color:var
 .lw-main{flex:1;min-width:0}.lw-btn{transition:background 150ms}.lw-btn:hover{text-decoration:none;filter:brightness(.97)}
 .lw-row:hover{background:var(--bg-muted,#f4f4f5)}.lw-only-wide{display:inline-flex}.lw-only-narrow{display:none}.lw-line{display:grid;grid-template-columns:minmax(0,1fr) 76px 130px 30px;gap:8px;align-items:start}
 @media (max-width:920px){.lw-side{display:none}.lw-menu{display:inline-flex}}
-@media (max-width:640px){.lw-only-wide{display:none!important}.lw-only-narrow{display:inline}.lw td .lw-mark,.lw-top kbd{display:none!important}.lw-line{grid-template-columns:76px minmax(0,1fr) 30px}.lw-line>:first-child{grid-column:1/-1}.lw-main header>div,.lw-main main{padding-left:16px!important;padding-right:16px!important}}
+@media (max-width:640px){.lw-only-wide{display:none!important}.lw-only-narrow{display:inline}.lw-top .pix-gs-trigger{width:36px!important;padding:0!important;justify-content:center}.lw-top .pix-gs-trigger>span{position:absolute;width:1px;overflow:hidden!important;clip-path:inset(50%)}.lw td .lw-mark,.lw-top kbd{display:none!important}.lw-line{grid-template-columns:76px minmax(0,1fr) 30px}.lw-line>:first-child{grid-column:1/-1}.lw-main header>div,.lw-main main{padding-left:16px!important;padding-right:16px!important}}
 @media print{.lw-bar,.lw-side,.lw-top{display:none!important}}`;
 
 function useDark(): [boolean, () => void] {
@@ -42,8 +42,8 @@ function DemoBar({ onMenu }: { onMenu: () => void }) {
   return (
     <div className="lw-bar" style={{ display: 'flex', alignItems: 'center', gap: 10, height: 41, boxSizing: 'border-box', padding: '0 14px', background: 'var(--surface, #fff)', borderBottom: '1px solid var(--border, #e4e4e7)' }}>
       <span className="lw-menu"><IconButton label="Open the menu" size="sm" onClick={onMenu}><MenuIcon size={17} /></IconButton></span>
-      <p style={{ ...text(12, 400, muted), flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><b style={{ fontWeight: 600, color: ink }}>Demo.</b> <span className="lw-only-narrow">A made-up bank</span><span className="lw-only-wide">{BANK} is a made-up bank with sample data.</span> <Link href="/" style={{ color: ink, textDecoration: 'underline' }}>Built with PIX</Link></p>
-      <Menu trigger={<Button variant="ghost" size="sm" aria-label="Who you are in the demo">{`View as ${state.role.toLowerCase()}`}</Button>} items={[{ heading: 'See the demo as' }, ...(['Admin', 'Bookkeeper', 'Employee'] as Role[]).map((r) => ({ label: r === state.role ? `${r} (now)` : r, onSelect: () => update(() => ({ role: r })) })), { separator: true }, { label: 'Start over', onSelect: reset }]} />
+      <p style={{ ...text(12, 400, muted), flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><b style={{ fontWeight: 600, color: ink }}>Demo.</b> <span className="lw-only-narrow">Not a real bank.</span><span className="lw-only-wide">{BANK} is a made-up bank with sample data.</span> <Link href="/" className="lw-only-wide" style={{ color: ink, textDecoration: 'underline' }}>Built with PIX</Link></p>
+      <Menu trigger={<Button variant="ghost" size="sm" aria-label="Who you are in the demo"><span className="lw-only-wide">{`View as ${state.role.toLowerCase()}`}</span><span className="lw-only-narrow">{state.role}</span></Button>} items={[{ heading: 'See the demo as' }, ...(['Admin', 'Bookkeeper', 'Employee'] as Role[]).map((r) => ({ label: r === state.role ? `${r} (now)` : r, onSelect: () => update(() => ({ role: r })) })), { separator: true }, { label: 'Start over', onSelect: reset }]} />
       <IconButton label={dark ? 'Use the light theme' : 'Use the dark theme'} size="sm" onClick={flip}>{dark ? <SunIcon size={16} /> : <MoonIcon size={16} />}</IconButton>
     </div>
   );

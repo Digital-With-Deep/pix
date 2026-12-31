@@ -155,6 +155,7 @@ const FLOWS = {
     await page.waitForTimeout(400);
     await page.keyboard.press("Enter");
     await see("What the company has, what it owes");
+    if (await page.getByRole("dialog").filter({ visible: true }).count()) throw new Error("a search is still open over the page");
   },
 };
 
