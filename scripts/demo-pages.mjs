@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Opens every page of the demo bank (/demo/bank) in Chromium, wide and at phone width, and fails when a page
+// Opens every page of the demo bank (/demo/bank) in Chromium, wide in light and dark and at phone width, and fails when a page
 //   - logs an error, has no heading, or is wider than the window, or
 //   - has a control with no accessible name.
 // Then it uses the demo the way a visitor would: sends money, pays a bill, freezes a card and so on.
 //
 //   pnpm build && pnpm --filter docs build      # produces apps/docs/out
 //   pnpm exec playwright install chromium       # once per machine
-//   node scripts/demo-pages.mjs [--site apps/docs/out]
-import { existsSync, readdirSync } from "node:fs";
+//   node scripts/demo-pages.mjs [--site apps/docs/out] [--shots <dir>]   # --shots keeps a picture of every page
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serveStatic } from "./screenshots.mjs";
@@ -48,10 +48,11 @@ const FLOWS = {
     await page.locator("tbody tr", { hasText: "Volt and Company" }).waitFor();
     await see("Paid");
   },
-  "approve two expenses at once": async ({ go, page, see }) => {
+  "approve two expenses at once": async ({ go, page, see, shoot }) => {
     await go("spend/reimbursements");
     await page.locator("thead input[type=checkbox]").check();
     await see("2 expenses selected");
+    await shoot("two selected");
     await page.getByRole("button", { name: "Approve", exact: true }).click();
     await see("Nothing to review");
   },
@@ -72,7 +73,7 @@ const FLOWS = {
     await page.getByRole("link", { name: "See your cards" }).click();
     await see("Kiln parts");
   },
-  "send an invoice": async ({ go, page, see }) => {
+  "send an invoice": async ({ go, page, see, shoot }) => {
     await go("move/request");
     await page.getByRole("button", { name: /^Customer/ }).or(page.getByRole("combobox", { name: /^Customer/ })).first().click();
     await page.getByRole("option", { name: /Tidepool Market/ }).click();
@@ -80,6 +81,7 @@ const FLOWS = {
     await page.getByRole("option", { name: /Bedside carafe/ }).click();
     await page.getByLabel("Quantity of item 1").fill("10");
     await see("$320.00");
+    await shoot("invoice form");
     await page.getByRole("button", { name: "Send invoice" }).click();
     await see("Invoice sent");
     await go("invoices");
@@ -93,10 +95,11 @@ const FLOWS = {
     await page.getByRole("checkbox", { name: "Rent" }).check();
     await see("0 of 479");
   },
-  "open a payment and change its category": async ({ go, page, see }) => {
+  "open a payment and change its category": async ({ go, page, see, shoot }) => {
     await go("transactions");
     await page.locator("tbody tr", { hasText: "Tern Air" }).first().click();
     await see("Where it is");
+    await shoot("payment details");
     await page.getByRole("dialog").getByRole("button", { name: /Category/ }).or(page.getByRole("dialog").getByRole("combobox", { name: /Category/ })).first().click();
     await page.getByRole("option", { name: "Travel" }).click();
     await see("Category changed");
@@ -115,6 +118,21 @@ const FLOWS = {
     await page.keyboard.press("Space"); await page.keyboard.press("ArrowUp"); await page.keyboard.press("Space");
     await see("Order saved");
     if (!/Freight/.test(await page.locator(".lw-main li").first().innerText())) throw new Error("Freight is not first");
+  },
+  "open an invoice, a card and the phone menu": async ({ go, page, see, shoot }) => {
+    await go("invoices");
+    await page.locator("tbody tr", { hasText: "LK-1051" }).click();
+    await see("Lobby mug, cobalt glaze");
+    await shoot("invoice details");
+    await go("cards");
+    await page.locator("tbody tr", { hasText: "5520" }).click();
+    await see("Latest payments");
+    await shoot("card details");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await go("cards");
+    await page.getByRole("button", { name: "Open the menu" }).click();
+    await page.getByRole("link", { name: "Bills", exact: true }).click();
+    await see("Past due");
   },
   "look as an employee": async ({ go, page, see }) => {
     await go("");
@@ -141,8 +159,11 @@ const FLOWS = {
 };
 
 async function main() {
-  const at = process.argv.indexOf("--site"), site = resolve(root, at > 0 ? process.argv[at + 1] : "apps/docs/out"), dir = join(site, "demo/bank");
+  const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
+  const site = resolve(root, arg("--site") ?? "apps/docs/out"), shots = arg("--shots"), dir = join(site, "demo/bank");
   if (!existsSync(join(dir, "index.html"))) throw new Error(`no demo at ${dir}. Run \`pnpm build && pnpm --filter docs build\` first.`);
+  if (shots) mkdirSync(shots, { recursive: true });
+  const shoot = (page, name) => (shots ? page.screenshot({ path: join(shots, `${name.replace(/[^a-z0-9]+/gi, "-")}.jpg`), type: "jpeg", quality: 70, fullPage: true, animations: "disabled" }) : null);
   // One past pay run stands for all of them.
   const pages = pagesIn(dir).filter((p) => !/^payroll\/runs\/2026-/.test(p) || p.endsWith("2026-12-28")).sort();
   const { chromium } = await import("playwright");
@@ -153,14 +174,16 @@ async function main() {
     page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) problems.push(`${name}: ${m.text().split("\n")[0].slice(0, 220)}`); });
   };
   try {
-    const work = [1360, 390].flatMap((width) => pages.map((p) => ({ width, p })));
+    const work = [[1360, "light"], [1360, "dark"], [390, "light"]].flatMap(([width, theme]) => pages.map((p) => ({ width, theme, p })));
     await Promise.all([0, 1, 2, 3].map(async () => {
       for (let job = work.shift(); job; job = work.shift()) {
-        const name = `${job.p || "home"} at ${job.width}px`, page = await browser.newPage({ viewport: { width: job.width, height: 900 }, reducedMotion: "reduce" });
+        const name = `${job.p || "home"} ${job.width < 600 ? "phone" : job.theme}`, page = await browser.newPage({ viewport: { width: job.width, height: 900 }, reducedMotion: "reduce" });
         listen(page, name);
+        await page.addInitScript((t) => localStorage.setItem("theme", t), job.theme);
         try {
           await page.goto(url(job.p), { waitUntil: "load", timeout: 30_000 });
           await page.waitForTimeout(500);
+          await shoot(page, name);
           if (!(await page.locator("h1").count())) problems.push(`${name}: no heading`);
           const wide = await page.evaluate(() => {
             const w = document.documentElement.clientWidth, over = document.documentElement.scrollWidth - w;
@@ -180,12 +203,13 @@ async function main() {
       listen(page, `flow "${name}"`);
       const go = async (p) => { await page.goto(url(p), { waitUntil: "load" }); await page.waitForTimeout(400); };
       const see = (text) => page.getByText(text).filter({ visible: true }).first().waitFor();
-      try { await run({ page, go, see }); console.log(`✓ ${name}`); } catch (err) { problems.push(`flow "${name}": ${err.message.split("\n").slice(0, 4).join(" ").slice(0, 400)}`); }
+      try { await run({ page, go, see, shoot: (what) => shoot(page, `flow ${what}`) }); console.log(`✓ ${name}`); } catch (err) { problems.push(`flow "${name}": ${err.message.split("\n").slice(0, 4).join(" ").slice(0, 400)}`); }
+      await shoot(page, `flow ${name}`);
       await context.close();
     }
   } finally { await browser.close(); server.close(); }
   if (problems.length) { console.error(`✗ demo bank: ${problems.length} problem(s):\n   - ${[...new Set(problems)].join("\n   - ")}`); process.exit(1); }
-  console.log(`✓ demo bank: ${pages.length} pages at two widths, and ${Object.keys(FLOWS).length} things a visitor does`);
+  console.log(`✓ demo bank: ${pages.length} pages, wide and on a phone, light and dark, and ${Object.keys(FLOWS).length} things a visitor does`);
 }
 
 main().catch((err) => { console.error(`demo bank: ${err.message}`); process.exit(1); });

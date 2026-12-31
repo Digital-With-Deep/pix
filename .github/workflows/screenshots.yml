@@ -75,7 +75,3 @@ jobs:
       # Runs last so a failure here never holds back the screenshots above.
       - name: Check accessible names and alt text
         run: node scripts/a11y-pages.mjs
-
-      - name: Use the demo bank
-        if: ${{ !cancelled() }}
-        run: node scripts/demo-pages.mjs

@@ -1,0 +1,37 @@
+name: Demo bank
+
+# Opens every page of the demo bank in Chromium, wide and at phone width, in light and dark, then sends
+# money, pays bills and more the way a visitor would (scripts/demo-pages.mjs). Fails on any problem.
+# The pictures it takes are kept as an artifact.
+
+on:
+  pull_request:
+    paths: ["apps/docs/**", "packages/**", "scripts/demo-pages.mjs", ".github/workflows/demo.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter docs build
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/demo-pages.mjs --shots demo-pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-pictures
+          path: demo-pictures
+          if-no-files-found: warn
