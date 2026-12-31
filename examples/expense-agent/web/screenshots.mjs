@@ -12,8 +12,8 @@ const browser = await chromium.launch();
 const face = (name, file) => `@font-face { font-family: "${name}"; font-weight: 100 900; src: url(data:font/woff2;base64,${readFileSync(`node_modules/geist/dist/fonts/${file}`, "base64")}); }`;
 const FONTS = `${face("Geist", "geist-sans/Geist-Variable.woff2")} ${face("Geist Mono", "geist-mono/GeistMono-Variable.woff2")} :root, [data-theme] { --font-sans: "Geist"; --font-mono: "Geist Mono"; }`;
 
-async function shoot({ name, width = 1280, height = 900, scheme = "light", fullPage = false, target, steps }) {
-  const page = await browser.newPage({ viewport: { width, height }, colorScheme: scheme, deviceScaleFactor: 2 });
+async function shoot({ name, width = 1280, height = 900, scheme = "light", fullPage = false, target, scale = 2, steps }) {
+  const page = await browser.newPage({ viewport: { width, height }, colorScheme: scheme, deviceScaleFactor: scale });
   await page.goto("http://localhost:4199");
   await page.addStyleTag({ content: FONTS });
   await page.evaluate(() => document.fonts.ready);
@@ -63,7 +63,7 @@ await Promise.all([
     await press(page, "Add something to approve");
     await page.waitForTimeout(400);
   } }),
-  shoot({ name: "draft-card", height: 1000, target: ".draft", steps: async (page) => {
+  shoot({ name: "draft-card", height: 1000, target: ".draft", scale: 4, steps: async (page) => {
     await toDraft(page);
     await press(page, "Change Alcohol without a client");
     await page.getByRole("button", { name: "Remove it" }).click();
