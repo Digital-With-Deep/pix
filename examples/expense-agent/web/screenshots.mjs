@@ -28,7 +28,7 @@ const reviewed = async (page) => {
 const toPriya = async (page) => { await reviewed(page); await page.waitForTimeout(200); }; // hers is the first
 const toDraft = async (page) => {
   await reviewed(page);
-  await page.getByRole("tab", { name: /Policies/ }).click();
+  await page.getByRole("button", { name: /^Policies/ }).click();
   await press(page, "Change Meals");
   await page.getByLabel("Condition 2: dollars").fill("70");
   await press(page, "Add to the draft");
@@ -48,7 +48,7 @@ await Promise.all([
   shoot({ name: "policies-dark", height: 1000, scheme: "dark", steps: toDraft }),
   shoot({ name: "policies-phone", width: 390, height: 844, fullPage: true, steps: toDraft }),
   shoot({ name: "editor", height: 900, steps: async (page) => {
-    await page.getByRole("tab", { name: /Policies/ }).click();
+    await page.getByRole("button", { name: /^Policies/ }).click();
     await press(page, "Change Alcohol without a client");
     await page.waitForTimeout(400);
   } }),

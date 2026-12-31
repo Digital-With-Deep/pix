@@ -3,6 +3,8 @@ WORKDIR /web
 COPY web/package.json ./
 RUN npm install --no-audit --no-fund
 COPY web/ ./
+# The page's version without a server reads the sample and the starting policies from here.
+COPY expense_agent/*.json /expense_agent/
 RUN npm run build
 
 FROM python:3.13-slim
