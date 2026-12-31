@@ -1,0 +1,43 @@
+---
+title: Description list
+description: Facts about one thing, as names and values.
+---
+
+<Since version="0.14.0" />
+
+Description list sets out the details of a payment, an account or a person. Values can be text, an `Amount`, a `Badge` or a button.
+
+<Preview title="ONE PAYMENT" name="description-list-overview" />
+
+## When to use
+
+- Use it for the facts about one record, in a drawer, a card or a detail page.
+- For many records with the same facts, use a `DataTable`.
+- Leave out facts that never help, and say "Not set" for the ones that could.
+
+## Layouts
+
+`rows` puts the value beside its name. `between` sends it to the far edge, as on a receipt. `stacked` puts it under the name, and `columns` sets several side by side where there is room.
+
+<Preview title="LAYOUTS" name="description-list-layouts" />
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="description-list-loading" />
+
+## Accessibility
+
+- It is a real `<dl>`, so screen readers pair each name with its value.
+- Copy buttons name what they copy.
+
+## Props
+
+### DescriptionList
+
+<PropsTable component="DescriptionList" />
+
+### DescriptionListItem
+
+<PropsTable component="DescriptionListItem" />

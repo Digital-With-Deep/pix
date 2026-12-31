@@ -64,6 +64,21 @@ export const COMPONENTS = [
   ["global-search", ["global-search-overview", "global-search-icon", "global-search-loading"]],
   ["workspace-switcher", ["workspace-switcher-overview", "workspace-switcher-rail", "workspace-switcher-loading"]],
   ["page"],
+  ["amount"],
+  ["amount-field"],
+  ["masked-value"],
+  ["description-list"],
+  ["filter-bar"],
+  ["bulk-action-bar"],
+  ["allocation-bar"],
+  ["sankey-chart"],
+  ["time-brush"],
+  ["statement-table"],
+  ["sortable-list"],
+  ["invoice-preview"],
+  ["milestone-track"],
+  ["data-table", ["data-table-select"]],
+  ["bar-chart", ["bar-chart-stacked"]],
 ];
 
 // Overlay components: also capture the first preview with its overlay open.
@@ -74,6 +89,10 @@ export const BLOCKS = ["helm", "copilot", "approvals", "research", "workspace", 
 // With `open`, the trigger it names is clicked first and the viewport is captured, so a popover
 // that reaches past its card shows in full. `then` is pressed after it. `width` sets a narrower window. `motion` checks that the
 // illustrations play on hover and stay still under reduced motion, then freezes them all at that millisecond.
+// The demo bank, page by page.
+const BANK = ["", "transactions", "insights", "accounts/operating", "cards", "cards/credit", "spend/budgets", "payments/bills", "payments/debits", "invoices", "tasks", "treasury", "payroll", "payroll/runs/2027-01-15", "payroll/reports", "books", "books/transactions", "books/profit-and-loss", "books/balance-sheet", "books/reconcile", "books/rules", "settings/activity", "settings/agents", "settings/plan", "settings/notifications", "move/send", "move/request", "move/card", "settings/approvals", "accounting", "spend", "payments/taxes"];
+const BANK_PHONE = ["", "transactions", "insights", "cards", "payments/bills", "books/profit-and-loss", "books/reconcile", "payroll", "move/request", "settings/notifications", "books/rules", "settings/agents"];
+const bankSlug = (p) => (p || "home").replaceAll("/", "-");
 export const SECTIONS = [
   { slug: "home-hero", path: "/", selector: "main > section:first-of-type" },
   { slug: "home-starter", path: "/", selector: "#starter" },
@@ -110,6 +129,11 @@ export const SECTIONS = [
   { slug: "starter-tour", path: "/blocks/preview/starter/", selector: ".pxs", open: "button:has-text('Show me around')", then: "[data-pix-wt-next]" },
   { slug: "starter-tour-phone", path: "/blocks/preview/starter/", selector: ".pxs", open: "button:has-text('Show me around')", then: "[data-pix-wt-next]", width: 390 },
   { slug: "starter-activity", path: "/blocks/preview/starter/#/home/activity", selector: ".pxs" },
+  ...BANK.map((p) => ({ slug: `bank-${bankSlug(p)}`, path: `/demo/bank/${p ? `${p}/` : ""}`, selector: ".lw", width: 1360 })),
+  ...BANK_PHONE.map((p) => ({ slug: `bank-${bankSlug(p)}-phone`, path: `/demo/bank/${p ? `${p}/` : ""}`, selector: ".lw", width: 390 })),
+  { slug: "bank-payment-open", path: "/demo/bank/transactions/", selector: ".lw", open: "tbody tr:nth-of-type(4)", width: 1360 },
+  { slug: "bank-bulk", path: "/demo/bank/payments/bills/", selector: ".lw", open: "tbody tr:nth-of-type(2) input[type='checkbox']", width: 1360 },
+  { slug: "bank-invoice-open", path: "/demo/bank/invoices/", selector: ".lw", open: "tbody tr:nth-of-type(2)", width: 1360 },
   { slug: "starter-verify-email", path: "/blocks/preview/starter/#/verify-email", selector: ".pxs" },
 ];
 export const THEMES = ["light", "dark"];

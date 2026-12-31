@@ -1,0 +1,43 @@
+---
+title: Milestone track
+description: Dated steps something passes through on its own.
+---
+
+<Since version="0.14.0" />
+
+Milestone track shows where a payment, a pay period or an order is now, what already happened, and when the rest is expected.
+
+<Preview title="A PAYMENT ON ITS WAY" name="milestone-track-overview" />
+
+## When to use
+
+- Use it for steps that happen by themselves, three to five of them.
+- For steps a person fills in, use a `Stepper`.
+- For the steps of an agent's run, use `ExecutionSteps`.
+
+## When something fails
+
+A `failed` step says what went wrong in its `note`. The steps after it stay quiet.
+
+<Preview title="A PAYMENT THAT CAME BACK" name="milestone-track-failed" />
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="milestone-track-loading" />
+
+## Accessibility
+
+- Each step says done, now, later or failed in words, not only by its mark.
+- It turns into a vertical list when there is little room.
+
+## Props
+
+### MilestoneTrack
+
+<PropsTable component="MilestoneTrack" />
+
+### Milestone
+
+<PropsTable component="Milestone" />

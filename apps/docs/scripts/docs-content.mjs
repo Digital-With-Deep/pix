@@ -33,6 +33,26 @@ export function findPreviews(body) {
   return [...body.matchAll(/<(?:Preview|Compare)\b[^>]*\/?>/g)].map((m) => ({ name: attr(m[0], "name"), title: attr(m[0], "title") })).filter((p) => p.name);
 }
 
+const parts = (v) => String(v).split("-")[0].split(".").map(Number);
+/** True when version `a` is newer than version `b`: "0.14.0" than "0.13.2". */
+export function newerThan(a, b) {
+  const x = parts(a), y = parts(b);
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+}
+
+/**
+ * Examples that need a newer @pix-ui/react than the one released. `<Since version="…" />` above the
+ * first heading covers the whole page; under a heading it covers that section.
+ */
+export function findWaiting(body, released) {
+  const out = [], [top, ...sections] = body.split(/^## /m);
+  const waits = (text) => [...text.matchAll(/<Since\b[^>]*\/>/g)].some((m) => newerThan(attr(m[0], "version"), released));
+  if (waits(top)) return findPreviews(body).map((p) => p.name);
+  for (const s of sections) if (waits(s)) out.push(...findPreviews(s).map((p) => p.name));
+  return out;
+}
+
 /** `<PropsTable component="…" />` references in document order. */
 export function findPropsTables(body) {
   return [...body.matchAll(/<PropsTable\b[^>]*\/?>/g)].map((m) => attr(m[0], "component")).filter(Boolean);
@@ -63,6 +83,10 @@ export function mdxToText(body) {
     if (/^\s*<PropsTable\b[^>]*\/>\s*$/.test(line)) {
       const component = attr(line, "component");
       if (component) out.push(`Props for \`${component}\` are listed in its props table.`);
+      continue;
+    }
+    if (/^\s*<Since\b[^>]*\/>\s*$/.test(line)) {
+      out.push(`Needs \`@pix-ui/react\` ${attr(line, "version")} or newer.`);
       continue;
     }
     const preview = /^\s*<Preview\b[^>]*\/>\s*$/.exec(line);

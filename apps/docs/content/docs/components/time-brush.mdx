@@ -1,0 +1,31 @@
+---
+title: Time brush
+description: Pick a period by dragging over a strip of days, weeks or months.
+---
+
+<Since version="0.14.0" />
+
+Time brush shows how much happened in each period and lets people drag over the ones they want. It fits above a report, a chart or a log.
+
+<Preview title="PICK THE MONTHS" name="time-brush-overview" />
+
+## When to use
+
+- Use it when people look for a busy or quiet stretch, and the exact dates come second.
+- Give it 7 to 60 periods. Group days into weeks when there are more.
+- For exact dates, use a `DatePicker`.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="time-brush-loading" />
+
+## Accessibility
+
+- Both ends are sliders: Tab to one, then use the arrow keys, Home and End.
+- Each end says its period and value in words.
+
+## Props
+
+<PropsTable component="TimeBrush" />

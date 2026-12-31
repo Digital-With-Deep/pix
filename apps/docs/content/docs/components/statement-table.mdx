@@ -1,0 +1,38 @@
+---
+title: Statement table
+description: A financial statement: grouped lines, a column for each period, and totals that stand out.
+---
+
+<Since version="0.14.0" />
+
+Statement table sets out a profit and loss, a balance sheet or a budget the way accountants expect: names on the left, periods across, parentheses below zero.
+
+<Preview title="PROFIT AND LOSS" name="statement-table-overview" />
+
+## When to use
+
+- Use it for reports with groups and totals that people read top to bottom.
+- Add the totals up yourself and pass them in, so the report and your books agree.
+- For records people sort and filter, use a `DataTable`.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="statement-table-loading" />
+
+## Accessibility
+
+- Groups are buttons that say whether they are open.
+- It is a real table with row and column headings.
+- The first column stays in view while periods scroll on a phone.
+
+## Props
+
+### StatementTable
+
+<PropsTable component="StatementTable" />
+
+### StatementRow
+
+<PropsTable component="StatementRow" />

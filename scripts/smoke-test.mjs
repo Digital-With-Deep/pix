@@ -72,6 +72,7 @@ const on = pixEsm.toggleReaction([{ emoji: "a", by: ["Priya"] }], "a", "Sam");
 ok(on[0].mine && on[0].by.join() === "Priya,Sam" && pixEsm.toggleReaction(on, "a", "Sam")[0].by.join() === "Priya" && pixEsm.toggleReaction(pixEsm.toggleReaction([], "b"), "b").length === 0,
   "react: toggleReaction adds the reader's reaction, takes it back, and drops an empty one");
 
+const { layoutSankey } = await import("../packages/react/src/internal/sankey.js");
 const { placeCard } = await import("../packages/react/src/internal/walkthrough.js");
 const view = { width: 1200, height: 800 }, wtCard = { width: 320, height: 180 };
 const box = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });
@@ -81,6 +82,25 @@ ok(put(box(400, 100, 200, 40)).side === "bottom" && put(box(400, 700, 200, 40)).
 const phone = placeCard({ target: box(300, 20, 60, 40), card: { width: 351, height: 190 }, view: { width: 375, height: 667 } });
 ok(phone.side === "bottom" && phone.left === 12 && phone.caret === 318, "react: Walkthrough keeps its card inside a phone screen and its arrow on the target");
 ok(renderToString(React.createElement(pixEsm.Walkthrough, { defaultOpen: true, steps: [{ title: "One" }] })) === "", "react: Walkthrough renders nothing on the server");
+
+const h = (name, props) => renderToString(React.createElement(pixEsm[name], props)).replace(/<!-- -->/g, "");
+ok(pixEsm.formatAmount(-48) === "\u2212$48.00" && pixEsm.formatAmount(1204.5, { sign: "always" }) === "+$1,204.50" && pixEsm.formatAmount(-1500, { accounting: true, cents: false }) === "($1,500)" && pixEsm.formatAmount(2400000, { compact: true }) === "$2.4M" && pixEsm.formatAmount(1200, { currency: "JPY" }) === "\u00a51,200",
+  "react: formatAmount writes signs, parentheses, short amounts and currencies without cents");
+ok(!/842/.test(renderToString(React.createElement(pixEsm.AmountPrivacy, { hidden: true }, React.createElement(pixEsm.Amount, { value: 842 })))) && /hidden/i.test(h("Amount", { value: 842, hidden: true })), "react: a private page never writes the amount, and says that it is hidden");
+ok(!h("MaskedValue", { value: "000048214182", label: "account number" }).includes("0000482") && /4182/.test(h("MaskedValue", { value: "000048214182" })) && !/key/.test(h("MaskedValue", { value: "a-key", last: 0, label: "token" })), "react: MaskedValue keeps the secret out of the page until it is revealed");
+const inv = pixEsm.invoiceTotals({ items: [{ quantity: 3, unitPrice: 19.99 }, { quantity: 1, unitPrice: 0.1 }], discount: 10.07, taxRate: 0.08, paid: 4 });
+ok(inv.subtotal === 60.07 && inv.tax === 4 && inv.total === 54 && inv.due === 50, "react: invoiceTotals takes the discount off before tax, to the cent");
+const list = [{ who: "Tern Air", cat: "Travel", amount: -380, date: "2026-12-04" }, { who: "Corner Cafe", cat: "Meals", amount: -28, date: "2026-12-09" }, { who: "Osprey", cat: "Sales", amount: 900, date: "2026-11-30" }];
+const fl = [{ key: "cat", options: ["Travel", "Meals", "Sales"] }, { key: "amount", type: "number", get: (r) => Math.abs(r.amount) }, { key: "date", type: "date" }];
+const found = (value, q) => pixEsm.filterRows(list, fl, value, q, ["who"]).map((r) => r.who).join();
+ok(found({}, "") === "Tern Air,Corner Cafe,Osprey" && found({ cat: ["Travel", "Sales"] }) === "Tern Air,Osprey" && found({ amount: ["100", ""] }) === "Tern Air,Osprey" && found({ date: ["2026-12-01", "2026-12-04"] }) === "Tern Air" && found({}, "cafe corner") === "Corner Cafe",
+  "react: filterRows takes choices, open ranges, dates and words in any order");
+ok(!/<button/.test(h("BulkActionBar", { count: 0, actions: [{ label: "Pay" }] })) && /3 people selected/.test(h("BulkActionBar", { count: 3, noun: "person", nounPlural: "people", actions: [{ label: "Pay" }] })), "react: BulkActionBar is gone with nothing selected and counts what is");
+const table = (props) => h("DataTable", { rows: [{ id: "a", who: "Ada", team: "Studio", n: 2 }, { id: "b", who: "Kofi", team: "Sales", n: 3 }], columns: [{ key: "who", label: "Name" }, { key: "n", label: "Runs" }], ...props });
+ok((table({ selectable: true, defaultSelected: [], rowLabel: (r) => r.who }).match(/type="checkbox"/g) || []).length === 3 && /Ada/.test(table({ selectable: true })) && !/type="checkbox"/.test(table({})), "react: DataTable adds a checkbox to each row and one for all, only when asked");
+ok(/Studio/.test(table({ groupBy: "team" })) && /<tfoot/.test(table({ footer: (c, rows) => (c.key === "n" ? rows.length : "Total") })), "react: DataTable groups rows and adds a row of totals");
+const flow = layoutSankey({ nodes: [{ id: "a" }, { id: "b" }, { id: "c" }], links: [{ source: "a", target: "c", value: 30 }, { source: "b", target: "c", value: 10 }], width: 600, height: 200 });
+ok(flow.nodes.find((n) => n.id === "c").value === 40 && flow.links.length === 2, "react: SankeyChart gives each part the total of its bands");
 
 const crumbItems = ["Workspace", "Evals", "Suite", "Case", "Run"].map((label, i) => (i < 4 ? { label, href: "/" + i } : { label }));
 const crumbs = renderToString(React.createElement(pixEsm.Breadcrumb, { items: crumbItems, maxItems: 4 }));

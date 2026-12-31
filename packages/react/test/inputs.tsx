@@ -1,6 +1,6 @@
 // Type-level checks for Slider, DateField and RadioGroup's error (run by `pnpm typecheck`).
 import * as React from "react";
-import { DateField, RadioGroup, Slider, Walkthrough, type WalkthroughStep } from "../src/index";
+import { Amount, AmountField, BulkActionBar, DataTable, DateField, FilterBar, RadioGroup, Slider, SortableList, Walkthrough, filterRows, invoiceTotals, type FilterBarFilter, type FilterBarValue, type WalkthroughStep } from "../src/index";
 
 export const InputsDemo = () => {
   const [budget, setBudget] = React.useState(40);
@@ -26,4 +26,23 @@ export const TourDemo = () => {
     { target: () => document.body, title: "Page", optional: true },
   ];
   return <div ref={ref}><Walkthrough steps={steps} defaultOpen onStepChange={(i) => i.toFixed()} onSkip={(i) => i.toFixed()} onFinish={() => {}} spotlight={false} formatProgress={(n, total) => `${n}/${total}`} /></div>;
+};
+
+type Payment = { id: string; who: string; amount: number };
+export const MoneyDemo = ({ rows }: { rows: Payment[] }) => {
+  const [value, setValue] = React.useState<FilterBarValue>({});
+  const [picked, setPicked] = React.useState<string[]>([]);
+  const [amount, setAmount] = React.useState<number | null>(null);
+  const [order, setOrder] = React.useState([{ id: "a", label: "A", weight: 1 }]);
+  const filters: FilterBarFilter<Payment>[] = [{ key: "amount", label: "Amount", type: "number", get: (r) => r.amount }];
+  const due: number = invoiceTotals({ items: [{ quantity: 1, unitPrice: amount ?? 0 }] }).due;
+  return (
+    <>
+      <FilterBar filters={filters} value={value} onChange={setValue} />
+      <DataTable<Payment> selectable selected={picked} onSelectedChange={setPicked} rows={filterRows(rows, filters, value)} groupBy={(r) => r.who} footer={(c, shown) => (c.key === "amount" ? <Amount value={shown.length} /> : null)} columns={[{ key: "amount", label: "Amount", hideBelow: 400, render: (r) => <Amount value={r.amount} tone="auto" /> }]} />
+      <BulkActionBar count={picked.length} actions={[{ label: "Pay", variant: "primary", onSelect: () => {} }]} />
+      <AmountField label="Amount" value={amount} onChange={setAmount} presets={[10, { label: "All", value: due }]} />
+      <SortableList items={order} onChange={setOrder} renderItem={(item) => item.weight.toFixed()} />
+    </>
+  );
 };

@@ -1,0 +1,32 @@
+---
+title: Amount field
+description: Type an amount of money, with the currency shown and separators added for you.
+---
+
+<Since version="0.14.0" />
+
+Amount field takes digits, commas and pasted amounts such as `$1,204.50`, and gives you a number. It keeps the cursor where people left it.
+
+<Preview title="PAY A BALANCE" name="amount-field-overview" />
+
+## When to use
+
+- Use it for amounts people type: a payment, a limit, a budget.
+- Set `presets` when most people pick one of a few amounts.
+- For a count or a percentage, use a `TextField` or a `Slider`.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="amount-field-loading" />
+
+## Accessibility
+
+- The label, hint and error are tied to the field.
+- The number keyboard opens on phones.
+- The currency is part of the field's description.
+
+## Props
+
+<PropsTable component="AmountField" />

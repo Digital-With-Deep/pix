@@ -1,0 +1,41 @@
+---
+title: Invoice preview
+description: An invoice as the customer will see it, adding itself up.
+---
+
+<Since version="0.14.0" />
+
+Invoice preview updates while someone fills in the form beside it. It adds up the lines, discount, tax and payments itself, so the preview and the total never disagree. `invoiceTotals` gives you the same numbers.
+
+<Preview title="AN OPEN INVOICE" name="invoice-preview-overview" />
+
+## When to use
+
+- Use it beside a form for a new invoice, and in the details of one that was sent.
+- Pass a payment button in `payment` on the page a customer opens.
+- Keep words such as Draft or Paid in `status`, so they are never only a color.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="invoice-preview-loading" />
+
+## Accessibility
+
+- The lines are a real table.
+- The status, dates and amount due are read in the order they are shown.
+
+## Props
+
+### InvoicePreview
+
+<PropsTable component="InvoicePreview" />
+
+### InvoiceItem
+
+<PropsTable component="InvoiceItem" />
+
+### InvoiceParty
+
+<PropsTable component="InvoiceParty" />

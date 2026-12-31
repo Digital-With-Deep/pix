@@ -8,9 +8,9 @@
 // dependency on @pix-ui/react. Each block on /blocks is an item too, named
 // block-<slug>, holding the whole screen as one file. The output is generated
 // (gitignored) and served as static files by the docs export.
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { docsRoot, readPreviewPages, readTsxExamples, sentenceCase, siteUrl } from "./docs-content.mjs";
+import { docsRoot, findWaiting, readPreviewPages, readTsxExamples, sentenceCase, siteUrl } from "./docs-content.mjs";
 import { BLOCKS, blockDependencies, blockKindInline, blockRegistryName, blockSourcePath, blockTarget, readBlockSource, standaloneBlockSource } from "./blocks-content.mjs";
 
 export const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
@@ -129,7 +129,10 @@ export function buildRegistry(examples, pages, blocks = []) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const outDir = join(docsRoot, "public", "r");
   const blocks = BLOCKS.map((block) => ({ block, source: readBlockSource(block.slug) }));
-  const { items, index } = buildRegistry(readTsxExamples(), readPreviewPages(), blocks);
+  // Examples of parts that are not on npm yet would install a package without them, so they wait for the release.
+  const released = JSON.parse(readFileSync(join(docsRoot, "..", "..", "packages", "react", "package.json"), "utf8")).version;
+  const pages = readPreviewPages(), waiting = new Set(pages.flatMap((p) => findWaiting(p.body, released)));
+  const { items, index } = buildRegistry(readTsxExamples().filter((e) => !waiting.has(e.name)), pages, blocks);
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
   for (const item of items) writeFileSync(join(outDir, `${item.name}.json`), JSON.stringify(item, null, 2) + "\n");

@@ -1,0 +1,31 @@
+---
+title: Masked value
+description: A secret shown by its last characters, with buttons to reveal and copy it.
+---
+
+<Since version="0.14.0" />
+
+Masked value covers account numbers, tax IDs and API keys. It hides itself again after 30 seconds.
+
+<Preview title="ACCOUNT DETAILS" name="masked-value-overview" />
+
+## When to use
+
+- Use it for values people need now and then, and others should not read over a shoulder.
+- Send only what the person may see. The whole value is in the page once it is revealed.
+- For a password people type, use a `TextField` with `type="password"`.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="masked-value-loading" />
+
+## Accessibility
+
+- The buttons name what they show and copy: "Show account number".
+- Screen readers hear that the value is hidden and how it ends.
+
+## Props
+
+<PropsTable component="MaskedValue" />
