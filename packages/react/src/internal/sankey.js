@@ -3,8 +3,9 @@
 /**
  * Places nodes in columns and links between them. A node's column is its longest path from a
  * source, unless it names one. Heights share one scale, so a link is as thick at both ends.
+ * `room` is the least height a node takes with its two lines of text, so names never run into each other.
  */
-export function layoutSankey({ nodes, links, width, height, nodeWidth = 12, gap = 14 }) {
+export function layoutSankey({ nodes, links, width, height, nodeWidth = 12, gap = 8, room = 30 }) {
   const byId = new Map(nodes.map((n) => [n.id, { ...n, in: [], out: [] }]));
   const used = links.filter((l) => l.value > 0 && byId.has(l.source) && byId.has(l.target) && l.source !== l.target).map((l) => ({ ...l }));
   for (const l of used) { byId.get(l.source).out.push(l); byId.get(l.target).in.push(l); }
@@ -21,14 +22,19 @@ export function layoutSankey({ nodes, links, width, height, nodeWidth = 12, gap 
   const cols = [];
   for (const n of list) (cols[n.col] = cols[n.col] || []).push(n);
   const columns = cols.filter(Boolean);
-  const scale = Math.min(...columns.map((c) => Math.max(20, height - gap * (c.length - 1)) / (c.reduce((s, n) => s + n.value, 0) || 1)));
+  // The largest scale at which every column fits, once its thin nodes have taken the room their text needs.
+  const slots = columns.map((c) => Math.min(room, (height - gap * (c.length - 1)) / c.length));
+  const tallAt = (c, i, k) => c.reduce((s, n) => s + Math.max(slots[i], n.value * k), 0) + gap * (c.length - 1);
+  let scale = 0, high = height / Math.max(...columns.map((c) => c.reduce((s, n) => s + n.value, 0)), 1e-9);
+  for (let i = 0; i < 40; i++) { const k = (scale + high) / 2; if (columns.every((c, j) => tallAt(c, j, k) <= height + 1e-6)) scale = k; else high = k; }
   columns.forEach((c, i) => {
-    const tall = c.reduce((s, n) => s + Math.max(2, n.value * scale), 0) + gap * (c.length - 1);
-    let y = Math.max(0, (height - tall) / 2);
+    let y = Math.max(0, (height - tallAt(c, i, scale)) / 2);
     for (const n of c) {
       n.x = columns.length > 1 ? (i / (columns.length - 1)) * (width - nodeWidth) : 0;
-      n.y = y; n.h = Math.max(2, n.value * scale); n.last = i === columns.length - 1; n.first = i === 0;
-      y += n.h + gap;
+      n.h = Math.max(2, n.value * scale);
+      const slot = Math.max(slots[i], n.h);
+      n.y = y + (slot - n.h) / 2; n.last = i === columns.length - 1; n.first = i === 0;
+      y += slot + gap;
     }
   });
   for (const n of list) { // links leave and arrive in the order of the nodes they join, so they cross as little as possible

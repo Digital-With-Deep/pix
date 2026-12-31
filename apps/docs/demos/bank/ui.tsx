@@ -85,10 +85,12 @@ export const Two = ({ a, b }: { a: Kids; b?: Kids }) => (
 /** Letters on a tile for a company or person in a list. */
 export function Mark({ name, size = 30 }: { name: string; size?: number }) {
   const letters = name.split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
-  return <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: size, height: size, borderRadius: 'var(--radius-md, 4px)', background: 'var(--bg-muted, #f4f4f5)', color: muted, font: `600 11px/1 ${sans}` }}>{letters}</span>;
+  return <span aria-hidden="true" className="lw-mark" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: size, height: size, borderRadius: 'var(--radius-md, 4px)', background: 'var(--bg-muted, #f4f4f5)', color: muted, font: `600 11px/1 ${sans}` }}>{letters}</span>;
 }
 export const Who = ({ name, sub }: { name: string; sub?: Kids }) => <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}><Mark name={name} /><Two a={name} b={sub} /></span>;
 export const Money = Amount;
+/** A switch with its words, flush with the card or form around it. */
+export const Toggle = (p: Parameters<typeof Switch>[0]) => <Switch {...p} style={{ paddingLeft: 0, paddingRight: 0, ...p.style }} />;
 
 /** A row of headline numbers. */
 export function Stats({ items }: { items: { label: string; value: Kids; note?: Kids }[] }) {
@@ -165,7 +167,7 @@ export function useForm(fields: FieldDef[]) {
     if (f.kind === 'select') return <Select key={f.key} label={f.label} hint={f.hint} error={error} options={(f.options ?? []).map((o) => (typeof o === 'string' ? { value: o, label: o } : o))} value={v as string} onChange={(x) => set(f.key, x)} searchable={(f.options?.length ?? 0) > 6} />;
     if (f.kind === 'date') return <DateField key={f.key} label={f.label} hint={f.hint} error={error} value={v as string} onChange={(x) => set(f.key, x)} />;
     if (f.kind === 'long') return <Textarea key={f.key} label={f.label} hint={f.hint} error={error} value={v as string} onChange={(x) => set(f.key, x)} rows={3} />;
-    if (f.kind === 'switch') return <Switch key={f.key} label={f.label} description={f.hint} checked={!!v} onChange={(x) => set(f.key, x)} />;
+    if (f.kind === 'switch') return <Toggle key={f.key} label={f.label} description={f.hint} checked={!!v} onChange={(x) => set(f.key, x)} />;
     return <TextField key={f.key} label={f.label} hint={f.hint} error={error} value={v as string} onChange={(x) => set(f.key, x)} />;
   });
   return { values, set, valid, body };

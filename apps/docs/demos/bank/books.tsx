@@ -1,11 +1,11 @@
 'use client';
 // The Books area: records, reports and setup.
 import * as React from 'react';
-import { ActivityFeed, AllocationBar, Badge, BarChart, Button, ButtonGroup, Callout, Card, DataTable, DescriptionList, LineChart, Select, SortableList, Stack, StatementTable, Switch, TimeBrush, type StatementRow } from '@pix-ui/react';
+import { ActivityFeed, AllocationBar, Badge, BarChart, Button, ButtonGroup, Callout, Card, DataTable, DescriptionList, LineChart, Select, SortableList, Stack, StatementTable, TimeBrush, type StatementRow } from '@pix-ui/react';
 import { ACCOUNTS, CATEGORIES, COMPANY, LEDGER, LINKED, ME, MONTHS, MONTH_NAMES, TODAY, cashLedger, cents, day, invoiceTotal, ledgerFor, monthOf, moves, sum, type Ledger, type Rule, type Txn } from './data';
 import { balanceOn, useBank } from './store';
 import { AGES, START, accountFor, aging, entries, holdings, monthEnd, monthStart, moved, netIncome, type Basis, type Entry } from './ledger';
-import { A, AdminButton, Confirm, DOWNLOAD, Detail, FormDialog, LinkButton, Listing, Money, PLUS, Screen, Stats, Status, Two, Two2, When, Who, download, mono, muted, rule, text, useMoney, useSay } from './ui';
+import { A, AdminButton, Confirm, DOWNLOAD, Detail, FormDialog, LinkButton, Listing, Money, PLUS, Screen, Stats, Status, Two, Two2, When, Who, download, mono, muted, rule, text, useMoney, useSay, Toggle } from './ui';
 import { TxnDetail, topOf } from './money';
 
 const PNL = LEDGER.filter((l) => l.type === 'Revenue' || l.type === 'Expenses');
@@ -60,7 +60,7 @@ function Open({ kind }: { kind: 'invoice' | 'bill' }) {
   return (
     <Screen sub={kind === 'invoice' ? 'Invoices you sent that nobody has paid in full.' : 'Bills you have and still have to pay.'} actions={<LinkButton to={kind === 'invoice' ? 'invoices' : 'payments/bills'}>{kind === 'invoice' ? 'Open invoicing' : 'Pay bills'}</LinkButton>}>
       <Stats items={[{ label: kind === 'invoice' ? 'Accounts receivable' : 'Accounts payable', value: <Money value={sum(rows.map((r) => r.amount))} /> }, { label: 'Late', value: <Money value={sum(late.map((r) => r.amount))} />, note: `${late.length} of ${rows.length}` }]} />
-      <Listing rows={rows} noun={kind} searchKeys={['who', 'label']} sort={{ key: 'due', dir: 'asc' }} columns={[{ key: 'who', label: kind === 'invoice' ? 'Customer' : 'Vendor', render: (r) => <Who name={r.who} sub={<span style={{ fontFamily: mono }}>{r.label}</span>} /> }, { key: 'due', label: 'Due', sortable: true, render: (r) => <span>{day(r.due)}{r.due < TODAY ? <span style={{ marginLeft: 8 }}><Badge tone="danger">Late</Badge></span> : null}</span> }, { key: 'amount', label: 'Left to pay', align: 'right', numeric: true, sortable: true, render: (r) => <Money value={r.amount} /> }]} footer={(c, l) => (c.key === 'who' ? 'Total' : c.key === 'amount' ? <Money value={sum(l.map((r) => r.amount))} /> : null)} />
+      <Listing rows={rows} noun={kind} searchKeys={['who', 'label']} sort={{ key: 'due', dir: 'asc' }} columns={[{ key: 'who', label: kind === 'invoice' ? 'Customer' : 'Vendor', render: (r) => <Who name={r.who} sub={<span style={{ fontFamily: mono }}>{r.label}</span>} /> }, { key: 'due', label: 'Due', sortable: true, render: (r) => <span>{day(r.due)}{r.due < TODAY ? <span>{'\u2002'}<Badge tone="danger">Late</Badge></span> : null}</span> }, { key: 'amount', label: 'Left to pay', align: 'right', numeric: true, sortable: true, render: (r) => <Money value={r.amount} /> }]} footer={(c, l) => (c.key === 'who' ? 'Total' : c.key === 'amount' ? <Money value={sum(l.map((r) => r.amount))} /> : null)} />
     </Screen>
   );
 }
@@ -258,7 +258,7 @@ export function BookDetails() {
     <Screen actions={!closed ? <AdminButton onClick={() => setClose(true)}>Close December</AdminButton> : undefined}>
       <Two2>
         <Card title="Basics"><DescriptionList layout="between" items={[{ label: 'Company', value: `${COMPANY}, Inc.` }, { label: 'Year starts', value: 'January 1' }, { label: 'Usual basis', value: 'Accrual' }, { label: 'Currency', value: 'US dollars' }, { label: 'Closed through', value: closed ? 'Dec 31' : 'Nov 30' }]} /></Card>
-        <Card title="Automation"><Switch label="Suggest a ledger account" description="For payments no rule fits. You check them on Categorize." checked={state.flags['suggest-ledger'] !== false} onChange={(v) => flag('suggest-ledger', v)} /><Switch divider label="Match paydays by themselves" description="Payroll entries appear with no work." checked={state.flags['match-payroll'] !== false} onChange={(v) => flag('match-payroll', v)} /></Card>
+        <Card title="Automation"><Toggle label="Suggest a ledger account" description="For payments no rule fits. You check them on Categorize." checked={state.flags['suggest-ledger'] !== false} onChange={(v) => flag('suggest-ledger', v)} /><Toggle divider label="Match paydays by themselves" description="Payroll entries appear with no work." checked={state.flags['match-payroll'] !== false} onChange={(v) => flag('match-payroll', v)} /></Card>
       </Two2>
       <Card title="Latest changes"><ActivityFeed items={[{ id: '1', actor: 'Priya Nair', action: 'added', target: 'December depreciation, kilns', time: 'Today' }, { id: '2', actor: 'Tandem Accounting', action: 'closed', target: 'November', time: 'Dec 9' }, { id: '3', actor: 'Books assistant', agent: true, action: 'sorted', target: '112 payments in November', time: 'Dec 2' }]} /></Card>
       {close ? <Confirm danger={false} title="Close December?" body="Payments and entries in December can’t be changed after this, unless an admin opens the month again." yes="Close December" onYes={() => { flag('closedDec', true); say('December is closed'); }} onClose={() => setClose(false)} /> : null}

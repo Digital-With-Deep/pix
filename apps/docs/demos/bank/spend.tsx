@@ -1,10 +1,10 @@
 'use client';
 // Cards, Subscriptions, Credit card, Team spending, Budgets, Reimbursements and Policies.
 import * as React from 'react';
-import { AllocationBar, Amount, AvatarGroup, Badge, BarChart, Button, ButtonGroup, Card, DataTable, DescriptionList, Dialog, Grid, MaskedValue, PaymentCard, Progress, Switch, AmountField, type FilterBarFilter } from '@pix-ui/react';
+import { AllocationBar, Amount, AvatarGroup, Badge, BarChart, Button, ButtonGroup, Card, DataTable, DescriptionList, Dialog, Grid, MaskedValue, PaymentCard, Progress, AmountField, type FilterBarFilter } from '@pix-ui/react';
 import { CATEGORIES, ME, MONTHS, SUBSCRIPTIONS, TODAY, addDays, cents, day, monthOf, sum, type BankCard, type Budget, type Reimbursement } from './data';
 import { useBank } from './store';
-import { A, AdminButton, Confirm, DOWNLOAD, Detail, FormDialog, LinkButton, Listing, Money, PLUS, Screen, Stats, Status, Two, Two2, When, Who, download, muted, rule, text, useMoney, useSay } from './ui';
+import { A, AdminButton, Confirm, DOWNLOAD, Detail, FormDialog, LinkButton, Listing, Money, PLUS, Screen, Stats, Status, Two, Two2, When, Who, download, muted, rule, text, useMoney, useSay, Toggle } from './ui';
 import { totals, txnColumns, useCredit } from './money';
 
 const CARD_STATUS = { active: 'Active', frozen: 'Frozen', canceled: 'Canceled' };
@@ -20,7 +20,7 @@ export function Cards() {
       <Listing rows={rows} noun="card" searchKeys={['label', 'holder', 'last4']} onOpen={(x) => setOpen(x.id)} openId={open} groupBy={mine ? undefined : 'holder'} rowLabel={(x) => x.label}
         filters={[{ key: 'status', label: 'Status', options: [{ value: 'active', label: 'Active' }, { value: 'frozen', label: 'Frozen' }, { value: 'canceled', label: 'Canceled' }] }, { key: 'form', label: 'Form', options: ['Virtual', 'Physical'] }, { key: 'kind', label: 'Kind', options: ['Debit', 'Credit'] }] as FilterBarFilter<BankCard>[]}
         columns={[
-          { key: 'label', label: 'Card', render: (x) => <Two a={<>{x.label}{x.agent ? <span style={{ marginLeft: 8 }}><Badge tone="info">Agent</Badge></span> : null}{x.single ? <span style={{ marginLeft: 8 }}><Badge>One use</Badge></span> : null}</>} b={<span style={{ fontFamily: 'var(--font-mono, ui-monospace, monospace)' }}>•••• {x.last4}</span>} /> },
+          { key: 'label', label: 'Card', render: (x) => <Two a={<>{x.label}{x.agent ? <span>{'\u2002'}<Badge tone="info">Agent</Badge></span> : null}{x.single ? <span>{'\u2002'}<Badge>One use</Badge></span> : null}</>} b={<span style={{ fontFamily: 'var(--font-mono, ui-monospace, monospace)' }}>•••• {x.last4}</span>} /> },
           { key: 'form', label: 'Kind', hideBelow: 700, render: (x) => `${x.form}, ${x.kind.toLowerCase()}` },
           { key: 'spent', label: 'Spent of its limit', render: (x) => <span style={{ display: 'block', minWidth: 120 }}><span style={text(12, 400, muted)}><Money value={x.spent} cents={false} /> of {money(x.limit)}</span><Progress size="sm" value={x.spent} max={x.limit} showValue={false} tone={x.spent / x.limit > 0.9 ? 'warning' : 'neutral'} /></span> },
           { key: 'status', label: 'Status', align: 'right', render: (x) => <Status s={CARD_STATUS[x.status]} /> },
@@ -65,7 +65,7 @@ export function CreditCard() {
     <Screen crumb={[{ label: 'Cards', to: 'cards' }, { label: 'Credit card' }]} sub="One balance for every credit card you gave out." actions={<AdminButton onClick={() => { setAmount(c.balance); setPay(true); }}>Pay the balance</AdminButton>}>
       <Two2>
         <Card title="Balance"><Amount value={c.balance} size="xl" /><AllocationBar style={{ marginTop: 14 }} label="Limit" total={c.limit} restLabel="Left to spend" formatValue={(v) => money(v)} items={[{ label: 'Settled', value: cents(c.balance - c.pending) }, { label: 'On the way', value: c.pending }]} /></Card>
-        <Card title="Payment"><DescriptionList layout="between" size="sm" items={[{ label: 'Due', value: day(c.due) }, { label: 'Pays from', value: 'Operating' }, { label: 'Cash back this month', value: <Money value={c.back} tone="in" /> }]} /><Switch label="Pay it in full by itself" description={state.flags['autopay-card'] ? `Takes the whole balance on ${day(c.due)}.` : 'Off. Pay it yourself before the due date.'} checked={state.flags['autopay-card']} disabled={!can.move} onChange={(v) => flag('autopay-card', v)} /></Card>
+        <Card title="Payment"><DescriptionList layout="between" size="sm" items={[{ label: 'Due', value: day(c.due) }, { label: 'Pays from', value: 'Operating' }, { label: 'Cash back this month', value: <Money value={c.back} tone="in" /> }]} /><Toggle label="Pay it in full by itself" description={state.flags['autopay-card'] ? `Takes the whole balance on ${day(c.due)}.` : 'Off. Pay it yourself before the due date.'} checked={state.flags['autopay-card']} disabled={!can.move} onChange={(v) => flag('autopay-card', v)} /></Card>
       </Two2>
       <Card title="Spent on credit each month"><BarChart bare height={170} series={[{ label: 'Spent', color: 'var(--accent-solid, #047857)' }]} data={months} formatValue={(v) => money(v)} /></Card>
       <Listing rows={rows} noun="purchase" searchKeys={['who', 'by']} pageSize={15} filters={[{ key: 'by', label: 'Person', options: ['Marcus Boyd', 'Ines Carvalho', 'Jonah Reyes'] }, { key: 'date', label: 'Date', type: 'date' }]} columns={[...txnColumns().filter((x) => ['date', 'who', 'category', 'amount'].includes(x.key)), { key: 'back', label: 'Cash back', align: 'right', hideBelow: 640, render: (t) => <Money value={cents(-t.amount * 0.015)} tone="quiet" /> }]} />
@@ -137,7 +137,7 @@ export function Policies() {
         <Card key={g} title={g} padding="none">{state.policies.filter((p) => p.group === g).map((p, i) => (
           <div key={p.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 16px', padding: '14px 18px', borderTop: i ? rule : 0 }}>
             <span style={{ flex: '1 1 280px' }}><Two a={p.name} b={p.rule} /></span>{p.amount != null ? <Button size="sm" variant="ghost" disabled={!can.move} onClick={() => setEdit(p)}>Above {money(p.amount)}</Button> : null}
-            <Switch aria-label={p.name} checked={p.on} disabled={!can.move} onChange={(on) => { patch('policies', p.id, { on }); say(on ? 'Rule is on' : 'Rule is off', p.name); }} />
+            <Toggle aria-label={p.name} checked={p.on} disabled={!can.move} onChange={(on) => { patch('policies', p.id, { on }); say(on ? 'Rule is on' : 'Rule is off', p.name); }} />
           </div>))}</Card>
       ))}
       {edit ? <FormDialog title={edit.name} sub={edit.rule} submit="Save" onClose={() => setEdit(null)} fields={[{ key: 'amount', label: 'Above', kind: 'amount', value: edit.amount }]} onSubmit={(v) => { patch('policies', edit.id, { amount: Number(v.amount) }); say('Rule saved'); }} /> : null}

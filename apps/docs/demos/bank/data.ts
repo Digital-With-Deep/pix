@@ -190,10 +190,10 @@ export const RECIPIENTS: Recipient[] = [
   { id: 'wren', name: 'Wren Abbott', email: 'wren@cobaltkiln.example', kind: 'Person', method: 'ACH', last4: '9912', paid: 41600, last: '2026-12-28', tax: 'W-9 on file', status: 'Ready', category: 'Professional services' },
   { id: 'saltmarsh', name: 'Saltmarsh Print', email: 'studio@saltmarsh.example', kind: 'Business', method: 'Check', last4: '', paid: 0, tax: 'W-9 needed', status: 'Invited', category: 'Advertising' },
 ].map((r) => { const t = TXNS.filter((x) => x.who === r.name && x.amount < 0 && moves(x)); return t.length ? { ...r, paid: -sum(t.map((x) => x.amount)), last: t[0].date } : r; }) as Recipient[];
-export type Bill = { id: string; vendor: string; number: string; amount: number; issued: string; due: string; status: 'Inbox' | 'Needs approval' | 'Scheduled' | 'Paid'; category: string; pays?: string; by?: string };
+export type Bill = { id: string; vendor: string; number: string; amount: number; issued: string; due: string; status: 'Inbox' | 'Needs approval' | 'Scheduled' | 'Paid'; category: string; pays?: string; by?: string; /** The day it counts in the books, when that is later than the day it was issued. */ counts?: string };
 export const BILLS: Bill[] = [
   { id: 'b1', vendor: 'Pinecrest Clay Supply', number: 'PC-20418', amount: 18240.5, issued: '2026-12-22', due: '2027-01-05', status: 'Needs approval', category: 'Clay and glaze', by: 'Priya Nair' },
-  { id: 'b2', vendor: 'Dockside Studios', number: 'JAN-2027', amount: 14500, issued: '2026-12-28', due: '2027-01-02', status: 'Scheduled', category: 'Rent', pays: '2027-01-02' },
+  { id: 'b2', vendor: 'Dockside Studios', number: 'JAN-2027', amount: 14500, issued: '2026-12-28', due: '2027-01-02', status: 'Scheduled', category: 'Rent', pays: '2027-01-02', counts: '2027-01-01' },
   { id: 'b3', vendor: 'Bramble Legal', number: '7731', amount: 3600, issued: '2026-12-01', due: '2026-12-24', status: 'Inbox', category: 'Professional services' },
   { id: 'b4', vendor: 'Slateline Freight', number: 'SF-88102', amount: 9315.75, issued: '2026-12-27', due: '2027-01-11', status: 'Inbox', category: 'Shipping' },
   { id: 'b5', vendor: 'Volt and Company Electric', number: '5529-12', amount: 4188.32, issued: '2026-12-26', due: '2027-01-15', status: 'Needs approval', category: 'Utilities', by: 'Priya Nair' },

@@ -2,9 +2,9 @@
 // The Payroll area: home, pay runs, reports, benefits, and what each person sees about their own pay.
 import * as React from 'react';
 import { ACCOUNTS, COMPANY, ME, MONTHS, PAY_RUNS, PEOPLE, TODAY, addDays, cents, day, fullDay, monthOf, payFor, sum, type PayRun, type Person } from './data';
-import { AllocationBar, Amount, Badge, BarChart, Button, Card, DataTable, DescriptionList, EmptyState, MilestoneTrack, RadioGroup, Select, Stack, StatementTable, Switch, type StatementRow } from '@pix-ui/react';
+import { AllocationBar, Amount, Badge, BarChart, Button, Card, DataTable, DescriptionList, EmptyState, MilestoneTrack, RadioGroup, Select, Stack, StatementTable, type StatementRow } from '@pix-ui/react';
 import { useBank } from './store';
-import { A, AdminButton, Confirm, DOWNLOAD, Detail, LinkButton, Listing, Money, Screen, Stats, Status, Two, Two2, When, Who, download, muted, rule, text, useMoney, useSay } from './ui';
+import { A, AdminButton, Confirm, DOWNLOAD, Detail, LinkButton, Listing, Money, Screen, Stats, Status, Two, Two2, When, Who, download, muted, rule, text, useMoney, useSay, Toggle } from './ui';
 
 type Run = PayRun & { net: number; tax: number; benefits: number; employer: number; gross: number; all: number; people: number };
 function costOf(r: PayRun, people: Person[]): Run {
@@ -32,7 +32,7 @@ export function PayrollHome() {
         <Stack gap={20}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '8px 28px' }}><Amount value={next.all} size="xl" /><p style={text(13, 400, muted)}>Payroll holds {money(balance('payroll'), { cents: true })}. {balance('payroll') >= next.all ? 'That covers it.' : 'Top it up before the money leaves.'}</p></div>
           <MilestoneTrack label="Next payday" steps={track(next)} />
-          <Switch divider label="Run payroll by itself" description={state.flags['autopay-payroll'] ? 'On. It goes out as planned unless someone changes it.' : 'Off. An admin approves each payday.'} checked={state.flags['autopay-payroll']} disabled={!can.move} onChange={(v) => { flag('autopay-payroll', v); say(v ? 'Payroll runs by itself' : 'You approve each payday'); }} />
+          <Toggle divider label="Run payroll by itself" description={state.flags['autopay-payroll'] ? 'On. It goes out as planned unless someone changes it.' : 'Off. An admin approves each payday.'} checked={state.flags['autopay-payroll']} disabled={!can.move} onChange={(v) => { flag('autopay-payroll', v); say(v ? 'Payroll runs by itself' : 'You approve each payday'); }} />
         </Stack>
       </Card>
       <Card title="Paid this year"><BarChart bare stacked height={230} series={[{ label: 'To people', color: 'var(--accent-solid, #047857)' }, { label: 'Taxes', color: 'var(--chart-2, #ea580c)' }, { label: 'Benefits', color: 'var(--chart-4, #7c3aed)' }]} data={months} formatValue={(v) => money(v)} /></Card>

@@ -3,12 +3,12 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Amount, AmountField, Button, Callout, Card, DataTable, DateField, DescriptionList, FileUpload, IconButton, InvoicePreview, MaskedValue, MilestoneTrack, PaymentCard, RadioGroup, SearchField, Select, Stack, Stepper, Switch, TextField, Textarea, invoiceTotals, type UploadFile } from '@pix-ui/react';
+import { Amount, AmountField, Button, ButtonGroup, Callout, Card, DataTable, DateField, DescriptionList, FileUpload, IconButton, InvoicePreview, MaskedValue, MilestoneTrack, PaymentCard, RadioGroup, SearchField, Select, Stack, Stepper, TextField, Textarea, invoiceTotals, type UploadFile } from '@pix-ui/react';
 import { ACCOUNTS, BANK, COMPANY, ME, TODAY, addDays, cents, day, sum, type InvoiceLine, type Method } from './data';
 import { arrives, useBank } from './store';
 import { href } from './routes';
 import { Logo } from './shell-logo';
-import { LinkButton, Money, PLUS, Two, Who, accountOptions, muted, text, useMoney, useSay, type Kids } from './ui';
+import { LinkButton, Money, PLUS, Two, Who, accountOptions, muted, text, useMoney, useSay, type Kids, Toggle } from './ui';
 import { RecipientForm, seller } from './payments';
 
 const X = 'M6 6l12 12M18 6L6 18';
@@ -117,10 +117,10 @@ export function RequestMoney() {
   return (
     <Flow title="Request money" aside={<div style={{ position: 'sticky', top: 61 }}><p style={{ ...text(12, 500, muted), marginBottom: 8 }}>What {customer || 'your customer'} sees</p><InvoicePreview number={number} from={seller} to={c ? { name: c.name, email: c.email, address: c.address } : undefined} issued={day(TODAY)} due={day(due)} items={items.filter((i) => i.description || i.unitPrice)} note={note} /></div>}
       actions={<><Button onClick={() => save('Open')}>{kind === 'Payment link' ? 'Create the link' : 'Send invoice'}</Button><Button variant="outline" onClick={() => save('Draft')}>Save as a draft</Button></>}>
-      <RadioGroup label="Kind" variant="cards" columns={3} value={kind} onChange={(v) => setKind(v as typeof kind)} options={[{ value: 'One time', label: 'One time' }, { value: 'Recurring', label: 'Recurring' }, { value: 'Payment link', label: 'Payment link' }]} />
+      <ButtonGroup label="Kind" fullWidth value={kind} onChange={(v) => setKind(v as typeof kind)} items={[{ label: 'One time' }, { label: 'Recurring' }, { label: 'Payment link' }]} />
       <Select label="Customer" options={state.customers.map((x) => ({ value: x.name, label: x.name, description: x.terms }))} value={customer} onChange={setCustomer} error={tried && !customer ? 'Choose a customer.' : undefined} />
       <div><p style={{ ...text(13, 500), marginBottom: 6 }}>Items</p><Stack gap={12}>
-        {items.map((it, i) => <div key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 76px 130px 30px', gap: 8, alignItems: 'start' }}>
+        {items.map((it, i) => <div key={i} className="lw-line">
           <Select aria-label={`Item ${i + 1}`} value={it.description} placeholder="Choose from the catalog" options={state.catalog.map((x) => ({ value: x.name, label: x.name, meta: money(x.price, { cents: true }) }))} onChange={(v) => line(i, { description: v, unitPrice: state.catalog.find((x) => x.name === v)!.price })} error={tried && !it.description ? 'Choose an item.' : undefined} menuWidth={320} />
           <TextField aria-label={`Quantity of item ${i + 1}`} type="number" min={1} value={String(it.quantity)} onChange={(v) => line(i, { quantity: Math.max(0, Math.floor(Number(v))) })} />
           <AmountField aria-label={`Price of item ${i + 1}`} value={it.unitPrice} onChange={(v) => line(i, { unitPrice: v ?? 0 })} />
@@ -147,7 +147,7 @@ export function NewCard() {
       <RadioGroup label="Pays from" variant="cards" columns={2} value={kind} onChange={(v) => setKind(v as typeof kind)} options={[{ value: 'Credit', label: 'Credit', description: 'Paid back once a month' }, { value: 'Debit', label: 'Debit', description: 'Straight from Operating' }]} />
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 170px', gap: 12, alignItems: 'start' }}><AmountField label="Limit" value={limit} onChange={setLimit} error={tried && !limit ? 'Enter an amount above zero.' : undefined} /><Select label="How often" value={per} onChange={(v) => setPer(v as typeof per)} searchable={false} options={[{ value: 'month', label: 'Each month' }, { value: 'day', label: 'Each day' }, { value: 'use', label: 'One payment' }]} /></div>
       <Select label="Budget" value={budget} onChange={setBudget} searchable={false} options={[{ value: 'none', label: 'No budget' }, ...state.budgets.filter((b) => b.status === 'Active').map((b) => ({ value: b.id, label: b.name, description: `${money(Math.max(0, b.limit - b.spent))} left` }))]} />
-      <Switch label="An agent will use this card" description="It pays only within the limit, and never sees the number of another card." checked={agent} onChange={setAgent} />
+      <Toggle label="An agent will use this card" description="It pays only within the limit, and never sees the number of another card." checked={agent} onChange={setAgent} />
     </Flow>
   );
 }

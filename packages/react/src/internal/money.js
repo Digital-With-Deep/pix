@@ -12,7 +12,8 @@ function formatter(locale, options) {
  */
 export function formatAmount(value, { currency = "USD", locale = "en-US", sign = "auto", cents = true, compact = false, accounting = false } = {}) {
   const n = Number(value) || 0;
-  const digits = compact ? { notation: "compact", maximumFractionDigits: Math.abs(n) >= 1e4 ? 1 : 0 } : cents ? null : { minimumFractionDigits: 0, maximumFractionDigits: 0 };
+  // The least digits are set too: engines disagree on "$1M" or "$1.0M" by default, and a page must read the same on the server.
+  const digits = compact ? { notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: Math.abs(n) >= 1e4 ? 1 : 0 } : cents ? null : { minimumFractionDigits: 0, maximumFractionDigits: 0 };
   let text;
   try { text = formatter(locale, { style: "currency", currency, ...digits }).format(Math.abs(n)); }
   catch (e) { text = `${Math.abs(n).toFixed(cents ? 2 : 0)} ${currency}`; }

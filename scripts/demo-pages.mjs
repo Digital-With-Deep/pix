@@ -44,7 +44,7 @@ const FLOWS = {
     await go("payments/bills");
     await page.locator("tbody tr", { hasText: "Volt and Company" }).click();
     await page.getByRole("button", { name: "Pay $4,188.32" }).click();
-    await page.getByRole("tab", { name: /^Paid/ }).click();
+    await page.getByRole("button", { name: /^Paid/ }).click();
     await page.locator("tbody tr", { hasText: "Volt and Company" }).waitFor();
     await see("Paid");
   },
@@ -67,7 +67,7 @@ const FLOWS = {
     await go("move/card");
     await page.getByRole("button", { name: "Create card" }).click();
     await see("Enter a name.");
-    await page.getByLabel("Card name").fill("Kiln parts");
+    await page.getByRole("textbox", { name: "Card name" }).fill("Kiln parts");
     await page.getByRole("button", { name: "Create card" }).click();
     await see("Kiln parts is ready");
     await page.getByRole("link", { name: "See your cards" }).click();
@@ -89,7 +89,7 @@ const FLOWS = {
   },
   "filter and search payments": async ({ go, page, see }) => {
     await go("transactions");
-    await page.getByRole("searchbox").first().fill("Osprey");
+    await page.getByPlaceholder("Search payments").fill("Osprey");
     await see("12 of 479");
     await page.getByRole("button", { name: /^Category/ }).click();
     await page.getByRole("checkbox", { name: "Rent" }).check();
@@ -98,7 +98,7 @@ const FLOWS = {
   "open a payment and change its category": async ({ go, page, see, shoot }) => {
     await go("transactions");
     await page.locator("tbody tr", { hasText: "Tern Air" }).first().click();
-    await see("Where it is");
+    await see("Categorized");
     await shoot("payment details");
     await page.getByRole("dialog").getByRole("button", { name: /Category/ }).or(page.getByRole("dialog").getByRole("combobox", { name: /Category/ })).first().click();
     await page.getByRole("option", { name: "Travel" }).click();
@@ -131,7 +131,7 @@ const FLOWS = {
     await page.setViewportSize({ width: 390, height: 844 });
     await go("cards");
     await page.getByRole("button", { name: "Open the menu" }).click();
-    await page.getByRole("link", { name: "Bills", exact: true }).click();
+    await page.getByRole("link", { name: "Bills", exact: true }).first().click();
     await see("Past due");
   },
   "look as an employee": async ({ go, page, see }) => {

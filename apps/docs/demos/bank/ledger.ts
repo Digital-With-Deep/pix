@@ -11,7 +11,7 @@ export const monthStart = (m: number) => `2026-${String(m + 1).padStart(2, '0')}
 /** The ledger account across from the cash: what the money was for. */
 export const accountFor = (t: Txn) => (t.category === 'Transfers' ? 'Credit card' : t.category === 'Loan payments' ? 'Growth loan' : ledgerFor(t.category)?.name ?? 'Uncategorized');
 const open = (i: Invoice, d: string) => (i.issued <= d && !['Draft', 'Canceled'].includes(i.status) && !(i.paidOn && i.paidOn <= d) ? cents(invoiceTotal(i) - (i.paidOn ? 0 : i.paid)) : 0);
-const due = (b: Bill, d: string) => (b.issued <= d && !(b.status === 'Paid' && b.pays && b.pays <= d) ? b.amount : 0);
+const due = (b: Bill, d: string) => ((b.counts ?? b.issued) <= d && !(b.status === 'Paid' && b.pays && b.pays <= d) ? b.amount : 0);
 
 /** How much each ledger account moved after one day and through another. Above zero is a debit. */
 export function moved(s: BookState, after: string, through: string, basis: Basis = 'accrual') {

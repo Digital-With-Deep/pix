@@ -30,7 +30,7 @@ function DataTableRow({ r, columns, onRowClick, select, active }) {
       tabIndex={onRowClick ? 0 : undefined} className={onRowClick ? "pix-o-focus" : undefined} aria-selected={select ? select.on : undefined}
       onKeyDown={onRowClick ? e => { if (e.key === "Enter" && !onControl(e)) { e.preventDefault(); onRowClick(r); } } : undefined}
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
-      style={{ cursor: onRowClick ? "pointer" : "default", outlineOffset: -2, background: active || (select && select.on) ? "var(--emerald-50, #ecfdf5)" : hover ? "var(--bg-muted, #f4f4f5)" : "transparent", transition: "background 120ms" }}>
+      style={{ cursor: onRowClick ? "pointer" : "default", outlineOffset: -2, background: active ? "var(--emerald-50, #ecfdf5)" : hover || (select && select.on) ? "var(--bg-muted, #f4f4f5)" : "transparent", transition: "background 120ms" }}>
       {select && <td style={{ ...cell, width: 16, paddingRight: 0 }}><Checkbox aria-label={`Select ${select.name}`} checked={select.on} onChange={select.flip} /></td>}
       {columns.map(c => (
         <td key={c.key} style={{ ...cell, textAlign: c.align || "left",
@@ -102,12 +102,15 @@ function DataTableBase({
       select={selectable ? { on, name: nameOf(r), flip: () => setChosen(on ? chosen.filter(x => x !== id) : [...chosen, id]) } : null} />;
   };
   const groups = [];
+  const groupOf = r => (typeof groupBy === "function" ? groupBy(r) : r[groupBy]);
   if (groupBy) for (const r of shown) {
-    const name = typeof groupBy === "function" ? groupBy(r) : r[groupBy];
+    const name = groupOf(r);
     let g = groups.find(x => x.name === name);
     if (!g) groups.push(g = { name, rows: [] });
     g.rows.push(r);
   }
+  // A heading counts its whole group, also when only the first of its rows are on the page.
+  const whole = g => (more ? view.filter(r => groupOf(r) === g.name) : g.rows);
 
   return (
     <div ref={box} style={{ ...(bare ? null : { background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))" }), overflow: "hidden", ...style }}>
@@ -168,7 +171,7 @@ function DataTableBase({
           <tbody>
             {groupBy ? groups.map(g => (
               <React.Fragment key={String(g.name)}>
-                <tr><th scope="rowgroup" colSpan={span} style={{ padding: "10px 14px", textAlign: "left", background: "var(--bg-subtle, #fafafa)", borderTop: "1px solid var(--border, #e4e4e7)", font: `600 13px/1.5 ${tblFont}`, color: "var(--fg1, #18181b)" }}>{renderGroup ? renderGroup(g.name, g.rows) : <>{g.name} <span style={{ fontWeight: 400, color: "var(--fg2, #52525b)" }}>{g.rows.length}</span></>}</th></tr>
+                <tr><th scope="rowgroup" colSpan={span} style={{ padding: "10px 14px", textAlign: "left", background: "var(--bg-subtle, #fafafa)", borderTop: "1px solid var(--border, #e4e4e7)", font: `600 13px/1.5 ${tblFont}`, color: "var(--fg1, #18181b)" }}>{renderGroup ? renderGroup(g.name, whole(g)) : <>{g.name} <span style={{ fontWeight: 400, color: "var(--fg2, #52525b)" }}>{whole(g).length}</span></>}</th></tr>
                 {g.rows.map(rowOf)}
               </React.Fragment>
             )) : shown.map(rowOf)}

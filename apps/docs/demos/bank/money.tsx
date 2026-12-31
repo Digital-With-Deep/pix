@@ -3,13 +3,13 @@
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  AllocationBar, Amount, Badge, BarChart, Button, ButtonGroup, Callout, Card, Conversation, DataTable, DescriptionList, Dialog, EmptyState, FileUpload, Grid, LineChart, MaskedValue, MilestoneTrack, PaymentCard, Progress, PromptInput, SankeyChart, Select, SortableList, Stack, Switch, TimeBrush, UsageMeter,
+  AllocationBar, Amount, Badge, BarChart, Button, ButtonGroup, Callout, Card, Conversation, DataTable, DescriptionList, Dialog, EmptyState, FileUpload, Grid, LineChart, MaskedValue, MilestoneTrack, PaymentCard, Progress, PromptInput, SankeyChart, Select, SortableList, Stack, TimeBrush, UsageMeter,
   type ConversationMessage, type DataTableColumn, type UploadFile,
 } from '@pix-ui/react';
 import { ACCOUNTS, CATEGORIES, COMPANY, ME, MONTHS, MONTH_NAMES, TODAY, addDays, cents, day, fullDay, isTransfer, monthOf, moves, sum, type Account, type Task, type Txn } from './data';
 import { balanceOn, useBank } from './store';
 import { href } from './routes';
-import { A, AdminButton, Confirm, DOWNLOAD, Detail, FormDialog, LinkButton, Listing, Money, PLUS, Screen, Stats, Status, Two, Two2, When, Who, accountOptions, download, muted, rule, text, useMoney, useSay, type Kids } from './ui';
+import { A, AdminButton, Confirm, DOWNLOAD, Detail, FormDialog, LinkButton, Listing, Money, PLUS, Screen, Stats, Status, Two, Two2, When, Who, accountOptions, download, muted, rule, text, useMoney, useSay, type Kids, Toggle } from './ui';
 
 const nameOf = (id: string) => ACCOUNTS.find((a) => a.id === id)?.name ?? id;
 export const IN = 'var(--chart-3, #0d9488)';
@@ -146,7 +146,7 @@ export function Home() {
       {rows.map((r) => (r.length === 1 && wide.has(r[0]) ? <React.Fragment key={r[0]}>{cards[r[0]]}</React.Fragment> : <Grid key={r.join()} min={330} gap={20} align="stretch">{r.map((k) => <div key={k} style={{ minWidth: 0, display: 'grid' }}>{cards[k]}</div>)}</Grid>))}
       <Dialog open={edit} onOpenChange={setEdit} title="Arrange your home page" description="Drag to change the order. Switch off what you don’t need." size="sm" footer={<Button onClick={() => setEdit(false)}>Done</Button>}>
         <SortableList label="Parts of the home page" items={state.home.map((k) => ({ id: k, label: MODULES[k] }))} onChange={(l) => update(() => ({ home: l.map((x) => x.id) }))}
-          renderItem={(it) => <span style={{ display: 'flex', alignItems: 'center' }}><span style={{ flex: 1 }}>{it.label}</span><Switch aria-label={`Show ${it.label}`} checked={!state.homeOff.includes(it.id)} onChange={(v) => update((s) => ({ homeOff: v ? s.homeOff.filter((x) => x !== it.id) : [...s.homeOff, it.id] }))} /></span>} />
+          renderItem={(it) => <span style={{ display: 'flex', alignItems: 'center' }}><span style={{ flex: 1 }}>{it.label}</span><Toggle aria-label={`Show ${it.label}`} checked={!state.homeOff.includes(it.id)} onChange={(v) => update((s) => ({ homeOff: v ? s.homeOff.filter((x) => x !== it.id) : [...s.homeOff, it.id] }))} /></span>} />
       </Dialog>
     </Screen>
   );
@@ -268,7 +268,7 @@ export function Accounts() {
       ) : (
         <Card padding="none">{state.autoRules.map((r, i) => (
           <div key={r.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 20px', padding: '14px 18px', borderTop: i ? rule : 0 }}>
-            <span style={{ flex: '1 1 260px' }}><Two a={r.name} b={`${r.when}, from ${nameOf(r.from)} to ${nameOf(r.to)}`} /></span><Money value={r.amount} cents={false} /><Switch aria-label={r.name} checked={r.on} onChange={(on) => { patch('autoRules', r.id, { on }); say(on ? 'Rule is on' : 'Rule is off'); }} />
+            <span style={{ flex: '1 1 260px' }}><Two a={r.name} b={`${r.when}, from ${nameOf(r.from)} to ${nameOf(r.to)}`} /></span><Money value={r.amount} cents={false} /><Toggle aria-label={r.name} checked={r.on} onChange={(on) => { patch('autoRules', r.id, { on }); say(on ? 'Rule is on' : 'Rule is off'); }} />
           </div>))}
         </Card>
       )}
@@ -350,7 +350,7 @@ export function Financing() {
 // --- transactions -----------------------------------------------------------
 export const txnColumns = (): DataTableColumn<Txn>[] => [
   { key: 'date', label: 'Date', sortable: true, render: (t) => <When d={t.date} /> },
-  { key: 'who', label: 'To or from', sortable: true, render: (t) => <Two a={<>{t.who}{t.status !== 'Settled' ? <span style={{ marginLeft: 8 }}><Status s={t.status} /></span> : null}</>} b={t.by && t.by !== ME ? t.by : undefined} /> },
+  { key: 'who', label: 'To or from', sortable: true, render: (t) => <Two a={<>{t.who}{t.status !== 'Settled' ? <span>{'\u2002'}<Status s={t.status} /></span> : null}</>} b={t.by && t.by !== ME ? t.by : undefined} /> },
   { key: 'amount', label: 'Amount', align: 'right', numeric: true, sortable: true, render: (t) => <Money value={t.amount} tone="auto" struck={t.status === 'Failed'} /> },
   { key: 'account', label: 'Account', hideBelow: 820, render: (t) => nameOf(t.account) },
   { key: 'method', label: 'How', hideBelow: 980, render: (t) => (t.card ? <>Card <span style={{ fontFamily: 'var(--font-mono, ui-monospace, monospace)' }}>{t.card}</span></> : t.method) },
