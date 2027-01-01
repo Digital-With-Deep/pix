@@ -1,5 +1,13 @@
 # @pix-ui/docs
 
+## 0.0.50
+
+### Patch Changes
+
+- fdd67fd: Add Larkwell, a demo of a business bank built only from PIX: accounts, cards, bills, invoices, payroll and books, with made-up data. Add pages for the thirteen new parts, which say when a part is not on npm yet.
+- Updated dependencies [fdd67fd]
+  - @pix-ui/react@0.14.0
+
 ## 0.0.49
 
 ### Patch Changes
