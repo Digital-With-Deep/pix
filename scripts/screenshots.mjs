@@ -108,6 +108,7 @@ export const SECTIONS = [
   { slug: "home-illustrations-phone", path: "/", selector: "#illustrations", width: 390 },
   { slug: "home-illustrations-motion", path: "/", selector: "#illustrations", motion: 300 },
   { slug: "home-components", path: "/", selector: "section[aria-labelledby='presets-title'] + section" },
+  { slug: "home-components-phone", path: "/", selector: "section[aria-labelledby='presets-title'] + section", width: 390 },
   { slug: "docs-illustration", path: "/docs/components/illustration/", selector: "article" },
   { slug: "docs-illustration-phone", path: "/docs/components/illustration/", selector: "article", width: 390 },
   { slug: "walkthrough-open", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-overview']", open: "[data-preview='walkthrough-overview'] [data-preview-pane] button" },
