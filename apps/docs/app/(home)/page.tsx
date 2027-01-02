@@ -9,6 +9,7 @@ import {
 } from '@pix-ui/react';
 import { WhatsNew } from '@/components/WhatsNew';
 import { HeroStarter } from '@/components/HeroStarter';
+import { HomeDemo } from '@/components/HomeDemo';
 import { ThemedShell } from '@/components/ThemedShell';
 import { HomeGroups } from '@/components/HomeGroups';
 import { HomeGuidelines } from '@/components/HomeGuidelines';
@@ -110,6 +111,9 @@ export default function HomePage() {
 
       {/* The Starter template, live, under the Get started buttons */}
       <HeroStarter />
+
+      {/* The demo bank: a whole product built from PIX */}
+      <HomeDemo />
 
       {/* The five groups of the docs, each with something live from it */}
       <HomeGroups />
