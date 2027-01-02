@@ -66,6 +66,12 @@ export function RefundRequest({ approve, reject }) {
 
 If PIX saves you time, a star helps other people find it.
 
+## See it in a whole product
+
+[![The home page of Larkwell, a made-up bank: balance, accounts, things to do and a credit card, with a label that says it is a demo.](assets/marketing/demo-bank.png)](https://pixui.digitalwithdeep.com/demo/bank/)
+
+[Larkwell](https://pixui.digitalwithdeep.com/demo/bank/) is a made-up business bank built with PIX: accounts, cards, bills, invoices, payroll and books, more than 80 pages in all. Every dollar is pretend, and there is no sign-up. [Its code](apps/docs/demos/bank) is in this repo.
+
 ## Four moments every agent has
 
 | Moment | The person asks | PIX component |
