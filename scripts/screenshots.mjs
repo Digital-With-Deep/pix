@@ -96,6 +96,8 @@ const bankSlug = (p) => (p || "home").replaceAll("/", "-");
 export const SECTIONS = [
   { slug: "home-hero", path: "/", selector: "main > section:first-of-type" },
   { slug: "home-starter", path: "/", selector: "#starter" },
+  { slug: "home-demo", path: "/", selector: "#demo" },
+  { slug: "home-demo-phone", path: "/", selector: "#demo", width: 390 },
   { slug: "home-whats-new", path: "/", selector: "#whats-new" },
   { slug: "presets-composer", path: "/presets/", selector: "#composer" },
   { slug: "presets-page", path: "/presets/", selector: "main" },
