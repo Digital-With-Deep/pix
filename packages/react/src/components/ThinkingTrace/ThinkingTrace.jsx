@@ -102,8 +102,8 @@ function TtStep({ step: s, active, rail }) {
                 ? <a className="pix-tt-link" href={site.href} target="_blank" rel="noreferrer" style={{ color: "var(--fg2, #52525b)" }}>{target}</a>
                 : <span style={{ color: "var(--fg2, #52525b)" }}>{target}</span>}
             </>}
-            {kind.verb && detail && " "}
-            {detail && <span style={{ marginLeft: kind.verb ? 6 : 0, fontFamily: ttMonoFont }}>{detail}</span>}
+            {kind.verb && detail && <span style={{ marginRight: 6 }}>{" "}</span>}
+            {detail && <span style={{ display: "inline-block", maxWidth: "100%", fontFamily: ttMonoFont }}>{detail}</span>}
           </span>
         )}
         {(s.lines || []).length > 0 && (
