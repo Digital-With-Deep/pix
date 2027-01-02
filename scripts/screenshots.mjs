@@ -105,6 +105,7 @@ export const SECTIONS = [
   { slug: "home-illustrations", path: "/", selector: "#illustrations" },
   { slug: "home-illustrations-phone", path: "/", selector: "#illustrations", width: 390 },
   { slug: "home-illustrations-motion", path: "/", selector: "#illustrations", motion: 300 },
+  { slug: "home-components", path: "/", selector: "section[aria-labelledby='presets-title'] + section" },
   { slug: "docs-illustration", path: "/docs/components/illustration/", selector: "article" },
   { slug: "docs-illustration-phone", path: "/docs/components/illustration/", selector: "article", width: 390 },
   { slug: "walkthrough-open", path: "/docs/components/walkthrough/", selector: "[data-preview='walkthrough-overview']", open: "[data-preview='walkthrough-overview'] [data-preview-pane] button" },
