@@ -2,8 +2,12 @@ import * as React from "react";
 import { Skeleton } from "../Skeleton/Skeleton.jsx";
 const bcFont = "var(--font-sans, ui-sans-serif, system-ui, sans-serif)";
 
-function BarChartBase({ series = [], data = [], caption, hint, summary, height = 130, bare = false, style }) {
-  const max = Math.max(1, ...data.flatMap(d => d.values || []));
+function BarChartBase({ series = [], data = [], caption, hint, summary, height = 130, bare = false, stacked = false, formatValue, style }) {
+  const sum = d => (d.values || []).reduce((n, v) => n + v, 0);
+  const max = Math.max(1, ...data.flatMap(d => (stacked ? [sum(d)] : d.values || [])));
+  const say = v => (formatValue ? formatValue(v) : v);
+  // With many groups only some labels fit; the last one always shows.
+  const every = Math.max(1, Math.ceil(data.length / 12));
   return (
     <div style={{ ...(bare ? null : { background: "var(--surface, #fff)", border: "1px solid var(--border, #e4e4e7)", borderRadius: "var(--radius-card, var(--radius-md, 4px))", overflow: "hidden" }), fontFamily: bcFont, ...style }}>
       {(caption || hint) && (
@@ -21,19 +25,19 @@ function BarChartBase({ series = [], data = [], caption, hint, summary, height =
           ))}
           {summary && <span style={{ marginLeft: "auto", fontFamily: "var(--font-mono, ui-monospace, monospace)", fontSize: 11, color: "var(--fg3, #6f6f7a)" }}>{summary}</span>}
         </div>
-        <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height, marginTop: 16, borderBottom: "1px solid var(--border, #e4e4e7)" }}>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: data.length > 16 ? 2 : 10, height, marginTop: 16, borderBottom: "1px solid var(--border, #e4e4e7)" }}>
           {data.map(d => (
-            <div key={d.label} style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 2, height: "100%" }}>
+            <div key={d.label} style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: stacked ? "column-reverse" : "row", alignItems: stacked ? "center" : "flex-end", justifyContent: stacked ? "flex-start" : "center", gap: stacked ? 1 : 2, height: "100%" }}>
               {(d.values || []).map((v, i) => (
-                <div key={i} title={`${d.label} · ${series[i] ? series[i].label : ""} ${v}`}
-                  style={{ flex: 1, minWidth: 0, maxWidth: 18, height: `${(v / max) * 100}%`, background: series[i] ? series[i].color : "var(--zinc-300, #d4d4d8)" }} />
+                <div key={i} title={`${d.label} · ${series[i] ? series[i].label : ""} ${say(v)}`}
+                  style={{ ...(stacked ? { width: "100%", maxWidth: 40 } : { flex: 1, minWidth: 0, maxWidth: 18 }), height: `${(v / max) * 100}%`, background: series[i] ? series[i].color : "var(--zinc-300, #d4d4d8)" }} />
               ))}
             </div>
           ))}
         </div>
-        <div style={{ display: "flex", gap: 10, marginTop: 6 }}>
-          {data.map(d => (
-            <div key={d.label} style={{ flex: 1, minWidth: 0, textAlign: "center", font: `400 11px ${bcFont}`, color: "var(--fg3, #6f6f7a)" }}>{d.label}</div>
+        <div style={{ display: "flex", gap: data.length > 16 ? 2 : 10, marginTop: 6 }}>
+          {data.map((d, i) => (
+            <div key={d.label} style={{ flex: 1, minWidth: 0, textAlign: "center", font: `400 11px ${bcFont}`, color: "var(--fg3, #6f6f7a)", whiteSpace: every > 1 ? "nowrap" : undefined }}>{(data.length - 1 - i) % every === 0 ? d.label : ""}</div>
           ))}
         </div>
       </div>

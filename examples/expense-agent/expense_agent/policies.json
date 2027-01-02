@@ -1,0 +1,36 @@
+{
+  "statements": [
+    {"id": "alcohol", "text": "the receipt shows alcohol"},
+    {"id": "client", "text": "a client was there"},
+    {"id": "gift_card", "text": "it includes a gift card"},
+    {"id": "personal", "text": "it includes something personal, like clothing, a spa or a gym"}
+  ],
+  "rules": [
+    {"id": "gift-cards", "name": "Gift cards", "outcome": "deny", "tell": "We don't pay back gift cards.",
+     "when": [{"fact": "says:gift_card", "op": "is", "value": true}]},
+    {"id": "personal", "name": "Personal purchases", "outcome": "deny", "tell": "We only pay back costs for work.",
+     "when": [{"fact": "says:personal", "op": "is", "value": true}]},
+    {"id": "too-old", "name": "Too old", "outcome": "deny", "tell": "Expenses have to reach us within 90 days.",
+     "when": [{"fact": "days_old", "op": "over", "value": 90}]},
+    {"id": "no-receipt", "name": "Missing receipt", "outcome": "ask", "tell": "Could you send us the receipt, or a card statement that shows the charge?",
+     "when": [{"fact": "receipt", "op": "is", "value": false}, {"fact": "amount", "op": "over", "value": 25}]},
+    {"id": "mismatch", "name": "Claim and receipt disagree", "outcome": "ask", "tell": "The receipt shows another total. Which one is right?",
+     "when": [{"fact": "mismatch", "op": "is", "value": true}]},
+    {"id": "repeat", "name": "Sent before", "outcome": "ask", "tell": "It looks like one you sent before. Is this a new one?",
+     "when": [{"fact": "repeat", "op": "is", "value": true}]},
+    {"id": "alcohol", "name": "Alcohol without a client", "outcome": "ask", "tell": "Was a client with you?",
+     "when": [{"fact": "says:alcohol", "op": "is", "value": true}, {"fact": "says:client", "op": "is", "value": false}]},
+    {"id": "large", "name": "Large amounts", "outcome": "ask", "tell": "Who agreed to this cost?",
+     "when": [{"fact": "amount", "op": "over", "value": 1000}]},
+    {"id": "small", "name": "Small costs", "outcome": "approve", "tell": "",
+     "when": [{"fact": "amount", "op": "up_to", "value": 25}]},
+    {"id": "meals", "name": "Meals", "outcome": "approve", "tell": "",
+     "when": [{"fact": "category", "op": "is", "value": "meals"}, {"fact": "per_person", "op": "up_to", "value": 75}]},
+    {"id": "travel", "name": "Travel", "outcome": "approve", "tell": "",
+     "when": [{"fact": "category", "op": "is", "value": "travel"}, {"fact": "amount", "op": "up_to", "value": 600}]},
+    {"id": "hotels", "name": "Hotels", "outcome": "approve", "tell": "",
+     "when": [{"fact": "category", "op": "is", "value": "lodging"}, {"fact": "per_night", "op": "up_to", "value": 250}]},
+    {"id": "software", "name": "Software", "outcome": "approve", "tell": "",
+     "when": [{"fact": "category", "op": "is", "value": "software"}, {"fact": "amount", "op": "up_to", "value": 100}]}
+  ]
+}

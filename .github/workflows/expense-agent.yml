@@ -1,0 +1,85 @@
+name: Expense agent
+
+# The agent app in examples/expense-agent: its tests in memory and on the Firestore emulator, its container,
+# and its pictures.
+
+on:
+  push:
+    paths: ["examples/expense-agent/**", ".github/workflows/expense-agent.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: examples/expense-agent
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: The page, for the test that compares its rules with the server's
+        run: npm --prefix web install --no-audit --no-fund
+      - run: uv run pytest -q
+      - name: Again, on the Firestore emulator
+        run: npx --yes firebase-tools@15 emulators:exec --only firestore --project demo-expense-agent "uv run pytest -q"
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t expense-agent .
+      - name: The page and the agent answer
+        run: |
+          docker run -d -p 8080:8080 --name agent expense-agent
+          curl --retry 20 --retry-delay 1 --retry-all-errors -fsS localhost:8080/ | grep -q "Expense agent"
+          curl -fsS -X POST -H "X-Expense-Agent: 1" localhost:8080/api/start
+          for i in $(seq 60); do
+            curl -fsS localhost:8080/api/desk | grep -o '"phase":"needs_you"' | wc -l | grep -qx 6 && exit 0
+            sleep 1
+          done
+          docker logs agent; exit 1
+
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # for the pictures branch below
+    concurrency: expense-agent-pictures
+    defaults:
+      run:
+        working-directory: examples/expense-agent/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund && npm run build:demo
+      - run: npm install --no-save playwright geist@1 && npx playwright install --with-deps chromium
+      - run: node screenshots.mjs screenshots
+      - uses: actions/upload-artifact@v4
+        with: { name: expense-agent-pictures, path: examples/expense-agent/web/screenshots }
+      - name: Publish to the expense-agent-pictures branch
+        # Like pix-screenshots: one commit, replaced each time, so the pictures can be looked at before they go in the docs.
+        if: github.ref != 'refs/heads/main'
+        working-directory: examples/expense-agent/web/screenshots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git init -q -b expense-agent-pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Pictures of the expense agent at ${GITHUB_SHA:0:7}"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push --force "https://github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/expense-agent-pictures

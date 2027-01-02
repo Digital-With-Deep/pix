@@ -1,0 +1,38 @@
+---
+title: Amount
+description: Money, set the same way everywhere.
+---
+
+<Since version="0.14.0" />
+
+Amount writes money in monospace with even digits, a real minus sign and the right separators. Put `AmountPrivacy` around a page and one switch hides every amount on it.
+
+<Preview title="AMOUNTS" name="amount-overview" />
+
+## When to use
+
+- Use it for every amount: in tables, cards, totals and sentences.
+- Use `formatAmount` where only text fits, such as a chart label or a file.
+- For a headline number with a trend, put it in a `MetricCard`.
+
+## Hide every amount
+
+`AmountPrivacy` covers the amounts inside it, for screen sharing or working on a train. The rest of the page stays readable. `useAmountPrivacy` tells your own parts, such as a chart, to do the same.
+
+<Preview title="PRIVACY" name="amount-privacy" />
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="amount-loading" />
+
+## Accessibility
+
+- Money in carries a plus sign as well as a color.
+- A hidden amount reads as "Amount hidden", not as a row of dots.
+- `struck` draws a line through the number. Say why in words nearby.
+
+## Props
+
+<PropsTable component="Amount" />

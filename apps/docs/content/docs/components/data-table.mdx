@@ -40,6 +40,17 @@ off.
 
 <Preview title="VENDOR PAYOUTS" name="data-table-numeric" />
 
+## Select, group and total
+
+<Since version="0.14.0" />
+
+`selectable` adds a checkbox to every row and one for the page; pair it with a [Bulk action bar](/docs/components/bulk-action-bar).
+`groupBy` sets rows under headings, by a column or a function, and `footer` adds a row of totals over the
+rows that pass the search. `pageSize` splits long lists, and a column with `hideBelow` steps aside when the
+table is narrower than that many pixels.
+
+<Preview title="SELECT AND GROUP" name="data-table-select" />
+
 ## Loading
 
 Pass `loading` to render a skeleton in DataTable's own footprint —
@@ -104,9 +115,7 @@ search or a filter excludes every row.
 - The toolbar's search input and filter `<select>` elements are native form
   controls with visible labels or placeholders, so they're reachable and
   operable by keyboard without any extra wiring.
-- When `onRowClick` is set, rows get `cursor: pointer` as a visual affordance;
-  pair it with a keyboard-accessible way to reach the same destination (a
-  link in one of the cells) if the row click is the only way in.
+- When `onRowClick` is set, rows take focus with Tab and open with Enter.
 
 ## Props
 

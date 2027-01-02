@@ -1,0 +1,42 @@
+---
+title: Sankey chart
+description: Where an amount comes from and where it goes, as bands between columns.
+---
+
+<Since version="0.14.0" />
+
+Sankey chart follows an amount from its sources to its uses: money in to money out, tickets to outcomes, tokens to steps. Point at a part or tab to it to follow its bands.
+
+<Preview title="MONEY IN TO MONEY OUT" name="sankey-chart-overview" />
+
+## When to use
+
+- Use it when the path matters as much as the amounts, with up to about eight parts on a side.
+- Put the largest part first in each column.
+- For the parts of one total, use an `AllocationBar`. It is quicker to read.
+
+## Loading
+
+Pass `loading` for a skeleton of the same size.
+
+<Preview title="LOADING" name="sankey-chart-loading" />
+
+## Accessibility
+
+- A table with every band sits beside the drawing for screen readers.
+- Each part is reachable by keyboard, and its bands stand out while it has focus.
+- On a narrow screen the chart scrolls sideways, so names keep their size.
+
+## Props
+
+### SankeyChart
+
+<PropsTable component="SankeyChart" />
+
+### SankeyNode
+
+<PropsTable component="SankeyNode" />
+
+### SankeyLink
+
+<PropsTable component="SankeyLink" />

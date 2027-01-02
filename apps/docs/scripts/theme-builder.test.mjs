@@ -20,8 +20,8 @@ test("the theme builder has a card for every component page", () => {
 
 test("every exported component shows up in the theme builder", () => {
   const shown = Object.values(buildGallery()).flat().map((c) => read("registry/examples", `${c.preview}.tsx`)).join("\n") + read("components/ThemeInUse.tsx");
-  // Toast is drawn by ToastProvider, and AlertAction, Split and the Params rows only exist inside their parents.
-  const inside = new Set(["Toast", "AlertAction", "Split", "AuditLogParams", "SavedSearchParams"]);
+  // AmountPrivacy draws nothing of its own. Toast is drawn by ToastProvider, and AlertAction, Split and the Params rows only exist inside their parents.
+  const inside = new Set(["AmountPrivacy", "Toast", "AlertAction", "Split", "AuditLogParams", "SavedSearchParams"]);
   const missing = Object.keys(pix).filter((n) => /^[A-Z][A-Za-z]*[a-z]/.test(n) && typeof pix[n] === "function" && !inside.has(n) && !new RegExp(`<${n}\\b`).test(shown));
   assert.deepEqual(missing, []);
 });

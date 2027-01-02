@@ -25,6 +25,10 @@ export interface BarChartProps {
   summary?: React.ReactNode;
   /** Plot height in px. Default 130. */
   height?: number;
+  /** Put the series on top of each other, for parts that add up to a total. @default false */
+  stacked?: boolean;
+  /** Turns values into text for the tooltip. */
+  formatValue?: (value: number) => string;
   /** Leaves out the frame and its padding, for use inside a card that already has them. @default false */
   bare?: boolean;
   style?: React.CSSProperties;
