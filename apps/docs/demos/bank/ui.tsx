@@ -8,7 +8,7 @@ import {
   type BadgeProps, type BulkAction, type DataTableColumn, type DescriptionListItem, type FilterBarFilter, type FilterBarValue, type SelectOption,
 } from '@pix-ui/react';
 import { PinIcon } from '@pix-ui/icons';
-import { ACCOUNTS, day } from './data';
+import { ACCOUNTS, cents, day, sum } from './data';
 import { useBank } from './store';
 import { href, routeOf } from './routes';
 
@@ -185,6 +185,21 @@ export function FormDialog({ title, sub, fields, submit, onSubmit, onClose }: { 
 /** Asks once before something that can't be taken back. */
 export function Confirm({ title, body, yes, onYes, onClose, danger = true }: { title: string; body: Kids; yes: string; onYes: () => void; onClose: () => void; danger?: boolean }) {
   return <Dialog open role="alertdialog" size="sm" onOpenChange={(o) => { if (!o) onClose(); }} title={title} footer={<><Button variant="outline" onClick={onClose}>Keep it</Button><Button variant={danger ? 'destructive' : 'primary'} onClick={() => { onYes(); onClose(); }}>{yes}</Button></>}><p style={text(13, 400, muted)}>{body}</p></Dialog>;
+}
+
+export type Group = { verb: string; noun: string; rows: { key: string; name: string; note?: string; amount: number }[]; body: Kids; yes: string; danger?: boolean; onYes: () => void };
+/** Asks once more before one press settles several rows for good: how many, what they come to, and which ones. */
+export function ConfirmGroup({ ask, onClose }: { ask: Group; onClose: () => void }) {
+  const money = useMoney(), n = ask.rows.length, total = money(cents(sum(ask.rows.map((r) => r.amount))), { cents: true });
+  return (
+    <Dialog open role="alertdialog" size="sm" onOpenChange={(o) => { if (!o) onClose(); }} title={`${ask.verb} ${n} ${n === 1 ? ask.noun : plural(ask.noun)} for ${total}?`}
+      footer={<><Button variant="outline" onClick={onClose}>Go back</Button><Button variant={ask.danger ? 'destructive' : 'primary'} onClick={() => { ask.onYes(); onClose(); }}>{ask.yes}</Button></>}>
+      <Stack gap={12}>
+        <p style={text(13, 400, muted)}>{ask.body}</p>
+        <DescriptionList layout="between" size="sm" items={ask.rows.map((r) => ({ key: r.key, label: r.note ? `${r.name}, ${r.note}` : r.name, value: <Amount value={r.amount} /> }))} />
+      </Stack>
+    </Dialog>
+  );
 }
 
 /** Saves rows as a file a spreadsheet opens. */
