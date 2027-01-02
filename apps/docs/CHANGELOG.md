@@ -1,5 +1,14 @@
 # @pix-ui/docs
 
+## 0.0.51
+
+### Patch Changes
+
+- 148984f: The demo bank asks once more, with the count and the total, before it pays several bills or settles several expenses at once.
+- 5c2b4f4: Show the demo bank on the home page, with pictures of its main pages that open them.
+- Updated dependencies [1292d7b]
+  - @pix-ui/react@0.15.0
+
 ## 0.0.50
 
 ### Patch Changes
