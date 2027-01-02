@@ -17,7 +17,7 @@ permissions:
 
 # Every run force-pushes the same branch, so runs queue instead of racing.
 concurrency:
-  group: pix-screenshots-review # REVIEW ONLY
+  group: pix-screenshots
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +34,7 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
       - name: Capture screenshots
-        run: node scripts/screenshots.mjs --out screenshots --only home-demo,home-demo-phone,home-starter # REVIEW ONLY
+        run: node scripts/screenshots.mjs --out screenshots
 
       - uses: actions/upload-artifact@v4
         if: always()

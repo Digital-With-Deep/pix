@@ -20,7 +20,7 @@ export function HomeDemo() {
   return (
     <section id="demo" aria-labelledby="demo-title" className="mx-auto w-full max-w-6xl px-6" style={{ paddingBottom: 72, scrollMarginTop: 80 }}>
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between" style={{ marginBottom: 24 }}>
-        <div style={{ minWidth: 0, maxWidth: 620 }}>
+        <div style={{ minWidth: 0, maxWidth: 680 }}>
           <h2 id="demo-title" style={{ font: `700 clamp(26px, 3.4vw, 36px)/1.15 ${sans}`, letterSpacing: '-0.02em', margin: 0, textWrap: 'balance' }}>
             A whole business bank, built from PIX
           </h2>
