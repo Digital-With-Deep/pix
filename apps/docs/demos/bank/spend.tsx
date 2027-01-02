@@ -4,7 +4,7 @@ import * as React from 'react';
 import { AllocationBar, Amount, AvatarGroup, Badge, BarChart, Button, ButtonGroup, Card, DataTable, DescriptionList, Dialog, Grid, MaskedValue, PaymentCard, Progress, AmountField, type FilterBarFilter } from '@pix-ui/react';
 import { CATEGORIES, ME, MONTHS, SUBSCRIPTIONS, TODAY, addDays, cents, day, monthOf, sum, type BankCard, type Budget, type Reimbursement } from './data';
 import { useBank } from './store';
-import { A, AdminButton, Confirm, DOWNLOAD, Detail, FormDialog, LinkButton, Listing, Money, PLUS, Screen, Stats, Status, Two, Two2, When, Who, download, muted, rule, text, useMoney, useSay, Toggle } from './ui';
+import { A, AdminButton, Confirm, ConfirmGroup, DOWNLOAD, Detail, FormDialog, LinkButton, Listing, Money, PLUS, Screen, Stats, Status, Two, Two2, When, Who, download, muted, rule, text, useMoney, useSay, Toggle, type Group } from './ui';
 import { totals, txnColumns, useCredit } from './money';
 
 const CARD_STATUS = { active: 'Active', frozen: 'Frozen', canceled: 'Canceled' };
@@ -112,18 +112,25 @@ export function Budgets() {
 }
 
 export function Reimbursements() {
-  const { state, update, add, can } = useBank(), money = useMoney(), say = useSay(), [tab, setTab] = React.useState(can.seeAll ? 'review' : 'mine'), [open, setOpen] = React.useState<string | null>(null), [form, setForm] = React.useState(false);
+  const { state, update, add, can } = useBank(), money = useMoney(), say = useSay(), [tab, setTab] = React.useState(can.seeAll ? 'review' : 'mine'), [open, setOpen] = React.useState<string | null>(null), [form, setForm] = React.useState(false), [ask, setAsk] = React.useState<Group | null>(null);
   const rows = state.reimbursements.filter((r) => ({ review: r.status === 'Needs review', all: true, mine: r.who === ME })[tab]), r = state.reimbursements.find((x) => x.id === open);
   const decide = (ids: string[], status: Reimbursement['status']) => update((s) => ({ reimbursements: s.reimbursements.map((x) => (ids.includes(x.id) ? { ...x, status } : x)), tasks: s.tasks.map((t) => (t.ref && ids.includes(t.ref) && !t.done ? { ...t, done: true, outcome: status } : t)) }));
+  const askFor = (l: Reimbursement[], status: 'Approved' | 'Declined', clear: () => void) => {
+    const yes = status === 'Approved';
+    setAsk({ verb: yes ? 'Approve' : 'Decline', noun: 'expense', danger: !yes, yes: yes ? 'Approve' : 'Decline', rows: l.map((x) => ({ key: x.id, name: x.what, note: x.receipt ? undefined : 'no receipt', amount: x.amount })),
+      body: yes ? 'People get it back with payroll on Jan 15. You can’t change your answer later.' : 'People are told, and nothing is paid back. You can’t change your answer later.',
+      onYes: () => { decide(l.map((x) => x.id), status); clear(); say(`${l.length} ${status.toLowerCase()}`, yes ? 'They are paid with the next payroll.' : undefined); } });
+  };
   return (
     <Screen sub={can.seeAll ? 'What people paid for themselves, and get back with their pay.' : 'What you paid for yourself, and get back with your pay.'} actions={<Button iconPath={PLUS} onClick={() => setForm(true)}>Submit an expense</Button>} tabs={can.seeAll ? [{ value: 'review', label: 'To review', count: state.reimbursements.filter((x) => x.status === 'Needs review').length }, { value: 'all', label: 'All' }, { value: 'mine', label: 'Yours' }] : undefined} tab={tab} onTab={setTab}>
       <Listing key={tab} rows={rows} noun="expense" searchKeys={['who', 'what']} onOpen={(x) => setOpen(x.id)} openId={open} rowLabel={(x) => x.what} empty={{ title: tab === 'review' ? 'Nothing to review' : 'No expenses yet', body: tab === 'review' ? 'New expenses from your team land here.' : 'Submit one, and it is paid with your next payroll.' }}
         filters={[{ key: 'category', label: 'Category', options: ['Equipment', 'Meals', 'Office', 'Travel'] }, { key: 'status', label: 'Status', options: ['Needs review', 'Approved', 'Paid', 'Declined'] }]}
         extra={<Button size="sm" variant="ghost" iconPath={DOWNLOAD} onClick={() => download('expenses', rows)}>Export</Button>}
-        bulk={can.move && tab === 'review' ? (l, clear) => [{ label: 'Decline', onSelect: () => { decide(l.map((x) => x.id), 'Declined'); clear(); say(`${l.length} declined`); } }, { label: 'Approve', variant: 'primary', onSelect: () => { decide(l.map((x) => x.id), 'Approved'); clear(); say(`${l.length} approved`, 'They are paid with the next payroll.'); } }] : undefined} bulkDetail={(l) => <Money value={sum(l.map((x) => x.amount))} />}
+        bulk={can.move && tab === 'review' ? (l, clear) => [{ label: 'Decline', onSelect: () => askFor(l, 'Declined', clear) }, { label: 'Approve', variant: 'primary', onSelect: () => askFor(l, 'Approved', clear) }] : undefined} bulkDetail={(l) => <Money value={sum(l.map((x) => x.amount))} />}
         columns={[{ key: 'what', label: 'Expense', render: (x) => <Two a={x.what} b={x.who} /> }, { key: 'date', label: 'Date', hideBelow: 520, sortable: true, render: (x) => <When d={x.date} /> }, { key: 'category', label: 'Category', hideBelow: 680 }, { key: 'receipt', label: 'Receipt', hideBelow: 680, render: (x) => (x.receipt ? 'Attached' : 'None') }, { key: 'amount', label: 'Amount', align: 'right', numeric: true, sortable: true, render: (x) => <Money value={x.amount} /> }, { key: 'status', label: 'Status', align: 'right', render: (x) => <Status s={x.status} /> }]} />
       {r ? <Detail open onClose={() => setOpen(null)} title={r.what} sub={r.who} amount={-r.amount} status={r.status} items={[{ label: 'Date', value: day(r.date) }, { label: 'Category', value: r.category }, { label: 'Receipt', value: r.receipt ? 'Attached' : null, empty: 'None' }, { label: 'Note', value: r.note, empty: 'No note' }, { label: 'Paid back', value: r.status === 'Paid' ? 'With payroll on Dec 15' : r.status === 'Declined' ? 'No' : 'With payroll on Jan 15' }]}
         actions={r.status === 'Needs review' && can.seeAll ? <><Button size="sm" variant="outline" disabled={!can.move} onClick={() => { decide([r.id], 'Declined'); say('Declined', `${r.who} is told.`); }}>Decline</Button><AdminButton size="sm" onClick={() => { decide([r.id], 'Approved'); say('Expense approved'); }}>Approve {money(r.amount, { cents: true })}</AdminButton></> : undefined} /> : null}
+      {ask ? <ConfirmGroup ask={ask} onClose={() => setAsk(null)} /> : null}
       {form ? <FormDialog title="Submit an expense" sub="Use made-up details. Nothing is sent." submit="Submit" onClose={() => setForm(false)} fields={[{ key: 'what', label: 'What was it' }, { key: 'amount', label: 'Amount', kind: 'amount' }, { key: 'date', label: 'Date', kind: 'date', value: TODAY }, { key: 'category', label: 'Category', kind: 'select', options: CATEGORIES.slice(4, -2) }, { key: 'receipt', label: 'I have the receipt', kind: 'switch', value: true }, { key: 'note', label: 'Note', optional: true }]} onSubmit={(v) => { add('reimbursements', { id: `rx${Date.now()}`, who: ME, what: String(v.what), amount: Number(v.amount), date: String(v.date), category: String(v.category), status: 'Needs review', receipt: !!v.receipt, note: String(v.note) || undefined }); say('Expense sent for review'); }} /> : null}
     </Screen>
   );

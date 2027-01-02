@@ -54,7 +54,35 @@ const FLOWS = {
     await see("2 expenses selected");
     await shoot("two selected");
     await page.getByRole("button", { name: "Approve", exact: true }).click();
+    const ask = page.getByRole("alertdialog", { name: "Approve 2 expenses for $235.10?" });
+    await ask.getByRole("button", { name: "Go back" }).click();
+    await see("2 expenses selected");
+    await page.getByRole("button", { name: "Approve", exact: true }).click();
+    await ask.getByRole("button", { name: "Approve", exact: true }).click();
     await see("Nothing to review");
+  },
+  "pay three bills at once, after one more question": async ({ go, page, see, shoot }) => {
+    await go("payments/bills");
+    for (const vendor of ["Bramble Legal", "Pinecrest Clay Supply", "Volt and Company"]) await page.locator("tbody tr", { hasText: vendor }).getByRole("checkbox").check();
+    await see("3 bills selected");
+    const bar = page.getByRole("button", { name: "Pay now", exact: true }), ask = page.getByRole("alertdialog", { name: "Pay 3 bills for $26,028.82?" });
+    await bar.click();
+    await ask.waitFor();
+    await shoot("pay three bills");
+    await page.evaluate(() => document.documentElement.classList.add("dark"));
+    await shoot("pay three bills dark");
+    await page.evaluate(() => document.documentElement.classList.remove("dark"));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shoot("pay three bills phone");
+    await page.setViewportSize({ width: 1360, height: 900 });
+    // Escape pays nothing, and the bills stay selected.
+    await page.keyboard.press("Escape");
+    await see("3 bills selected");
+    await bar.click();
+    await ask.getByRole("button", { name: "Pay now" }).click();
+    await see("3 bills paid");
+    await go("accounts");
+    await see("$816,287.60");
   },
   "freeze a card": async ({ go, page, see }) => {
     await go("cards");
