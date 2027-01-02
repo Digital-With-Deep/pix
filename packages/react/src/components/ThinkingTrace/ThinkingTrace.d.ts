@@ -1,22 +1,24 @@
 import type React from "react";
 export interface ThinkingStep {
-  /** `thought` — a reasoning line. `tool` — a named tool call. `read` — a pull from a system of record. `write` — a push/write-back. All but `thought` render monospace. */
-  kind?: "thought" | "tool" | "read" | "write";
-  /** System or store the `read`/`write` step touches, e.g. "SAP S/4HANA", "SharePoint". A monogram mark is derived from the name (SAP, SharePoint, PowerPoint, Excel, ServiceNow, S3 and others are recognized). */
+  /** `thought` — a reasoning line. `tool` — a named tool call. `read` — a pull from a system of record. `write` — a push/write-back. `browser` — a web page the agent opened. Each has its own icon, the same while streaming and once done. */
+  kind?: "thought" | "tool" | "read" | "write" | "browser";
+  /** The page a `browser` step opened. The site's name shows under the label and links to the page in a new tab. */
+  url?: string;
+  /** System or store the `read`/`write` step touches, e.g. "SAP S/4HANA", "SharePoint". An icon for the kind of system is picked from the name: a folder for SharePoint, a ticket for ServiceNow, mail, spreadsheets, documents, slides, people and storage. Anything else shows a database. */
   system?: string;
-  /** Override the derived mark: an image URL, or your own element. */
+  /** Your own mark in place of the system icon: an image URL, or an element. On a `browser` step, the site's icon. */
   logo?: string | React.ReactNode;
-  /** Override the READ / WRITE-BACK chip label. */
+  /** The word before the system. Default "Read" (from), "Wrote back" (to) or "Visited". Shown as you write it. */
   verb?: string;
-  /** The step itself, written as something the model has established. */
+  /** The step itself, written as something the model has established. On every kind but `thought`, a label with no spaces (`get_invoice`) renders monospace. */
   label: string;
   /** Follow-on lines nested under the step. */
   lines?: string[];
-  /** Monospace qualifier under a tool step, e.g. its arguments. */
+  /** Monospace qualifier under a tool, read, write or browser step, e.g. its arguments. */
   detail?: string;
   /** Right-aligned elapsed readout, e.g. "142ms". */
   duration?: string;
-  /** Marks a completed step while the trace is still streaming. */
+  /** While streaming, the step in progress is the last one shown, unless a step says `active`. It reads in full ink and is marked as the current step for assistive tech. `done` marks a step finished. */
   state?: "done" | "active";
 }
 
